@@ -54,7 +54,8 @@ smaller than about 100 m are lost.
    not supported), weighted zero.
 6. **What's left:** each estimate on one grid, reduced by how well each area was searched. Detection probabilities are stated
    assumptions you can change.
-7. **A web viewer** on GitHub Pages: layers on and off, click any shape to see its source.
+7. **Web viewer:** `index.html` (Leaflet, GEBCO background): layers on and off, click any shape to see its source. Open it
+   through any local web server, or on GitHub Pages once enabled. New layers are listed in `layers/index.json`.
 
 Corrections and better sources are welcome as issues.
 

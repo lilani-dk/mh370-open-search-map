@@ -1,0 +1,18 @@
+{
+  "updated": "2026-11-30",
+  "groups": [
+    {
+      "title": "ATSB-led search 2014–2017",
+      "layers": [
+        { "file": "atsb-2014-2017-all-coverage.geojson", "title": "All sonar coverage (union)", "colour": "#1f6feb", "on": true },
+        { "file": "atsb-2014-2017-deeptow-sss.geojson", "title": "Deep-tow side-scan", "colour": "#0b7285", "on": false },
+        { "file": "atsb-2014-2017-auv-sss-traced.geojson", "title": "AUV side-scan (traced)", "colour": "#e8590c", "on": false },
+        { "file": "atsb-2014-2017-sas-dhj-traced.geojson", "title": "Synthetic aperture sonar, DHJ (traced)", "colour": "#9c36b5", "on": false },
+        { "file": "atsb-2014-2017-sas-gophoenix-traced.geojson", "title": "Synthetic aperture sonar, Go Phoenix (traced)", "colour": "#c2255c", "on": false },
+        { "file": "atsb-2014-2017-sas-dhj-extent.geojson", "title": "DHJ survey boundary", "colour": "#9c36b5", "on": false },
+        { "file": "atsb-2014-2017-sas-gophoenix-extent.geojson", "title": "Go Phoenix survey boundary", "colour": "#c2255c", "on": false },
+        { "file": "atsb-2017-bathymetry-extent.geojson", "title": "2017 seabed mapping survey (extent)", "colour": "#495057", "on": false }
+      ]
+    }
+  ]
+}

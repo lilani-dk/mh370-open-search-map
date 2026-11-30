@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH370 open search map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root { --bg: #f7f8fa; --fg: #1b1f24; --muted: #59636e; --line: #d8dee4; --panel: #ffffff; --accent: #1f6feb; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+#app { display: grid; grid-template-columns: 340px 1fr; height: 100%; }
+#side { overflow-y: auto; border-right: 1px solid var(--line); background: var(--panel); padding: 18px 18px 28px; }
+#map { height: 100%; }
+h1 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.01em; }
+.lead { color: var(--muted); margin: 0 0 14px; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+label.lyr { display: grid; grid-template-columns: 18px 22px 1fr; align-items: center; gap: 6px; padding: 4px 0; cursor: pointer; }
+.sw { width: 22px; height: 12px; border-radius: 3px; border: 2px solid; }
+.sw.traced { border-style: dashed; }
+.sw.extent { background: transparent !important; }
+.legend { margin-top: 18px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
+.legend div { display: flex; gap: 8px; align-items: center; }
+.note { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+.note a { color: var(--accent); }
+.leaflet-popup-content { font-size: 13px; min-width: 240px; }
+.leaflet-popup-content table { border-collapse: collapse; }
+.leaflet-popup-content td { padding: 2px 6px 2px 0; vertical-align: top; }
+.leaflet-popup-content td:first-child { color: var(--muted); white-space: nowrap; }
+@media (max-width: 760px) { #app { grid-template-columns: 1fr; grid-template-rows: auto 60vh; } #side { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>MH370 open search map</h1>
+    <p class="lead">Every underwater search for MH370, as open data. Click a shape to see where it came from.</p>
+    <div id="layers"></div>
+    <div class="legend">
+      <div><span class="sw" style="border-color:#555;background:#5553"></span>official data</div>
+      <div><span class="sw traced" style="border-color:#555;background:#5553"></span>traced from a published raster or figure</div>
+      <div><span class="sw extent" style="border-color:#555"></span>survey boundary only (not the covered area)</div>
+    </div>
+    <p class="note">Data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China);
+      traced and derived layers CC BY 4.0. Background: GEBCO. Code and method:
+      <a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>.</p>
+  </aside>
+  <div id="map"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const map = L.map('map', { preferCanvas: true }).setView([-34.5, 92], 6);
+L.tileLayer.wms('https://wms.gebco.net/mapserv?', { layers: 'GEBCO_LATEST', format: 'image/png', attribution: 'GEBCO Compilation Group (2024) GEBCO Grid' }).addTo(map);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SHOW = ['what', 'search', 'method', 'confidence', 'area_km2', 'source', 'traced_from', 'derived_from', 'fetched', 'licence'];
+function popup(p) {
+  return '<table>' + SHOW.filter(k => p[k] !== undefined).map(k => `<tr><td>${k.replace('_', ' ')}</td><td>${esc(Array.isArray(p[k]) ? p[k].join(', ') : k === 'area_km2' ? Number(p[k]).toLocaleString('en') + ' km²' : p[k])}</td></tr>`).join('') + '</table>';
+}
+function style(colour, p) {
+  const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
+  return { color: colour, weight: extent ? 2 : 1.2, dashArray: traced || extent ? '5 4' : null, fillColor: colour, fillOpacity: extent ? 0 : 0.35 };
+}
+const cache = {};
+async function toggle(l, on) {
+  if (!on) { if (cache[l.file]) map.removeLayer(cache[l.file]); return; }
+  if (!cache[l.file]) {
+    const gj = await (await fetch('layers/' + l.file)).json();
+    cache[l.file] = L.geoJSON(gj, { style: f => style(l.colour, f.properties), onEachFeature: (f, lay) => lay.bindPopup(popup(f.properties)) });
+  }
+  cache[l.file].addTo(map);
+}
+(async () => {
+  const idx = await (await fetch('layers/index.json')).json();
+  const box = document.getElementById('layers');
+  for (const g of idx.groups) {
+    const h = document.createElement('h2'); h.textContent = g.title; box.append(h);
+    for (const l of g.layers) {
+      const lab = document.createElement('label'); lab.className = 'lyr';
+      const kind = /extent/.test(l.file) ? 'extent' : /traced/.test(l.file) ? 'traced' : '';
+      lab.innerHTML = `<input type="checkbox"${l.on ? ' checked' : ''}><span class="sw ${kind}" style="border-color:${l.colour};background:${l.colour}55"></span><span>${esc(l.title)}</span>`;
+      lab.querySelector('input').addEventListener('change', e => toggle(l, e.target.checked));
+      box.append(lab);
+      if (l.on) toggle(l, true);
+    }
+  }
+})();
+</script>
+</body>
+</html>
