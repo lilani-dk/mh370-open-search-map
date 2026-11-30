@@ -11,6 +11,8 @@ const DAYS = 45;   // route length
 const API = 'https://gateway.api.globalfishingwatch.org/v3';
 const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gfw-token.txt'), 'utf8').trim();
 const H = { Authorization: 'Bearer ' + token };
+const PHOTO = { 'ARMADA 86 05': { image: 'images/ship/armada-86-05.webp', image_full: 'images/ship/armada-86-05-full.webp',
+  image_credit: 'Photo: © Simon Oates, via MarineTraffic (marinetraffic.com/en/ais/details/ships/shipid:9754405). Not covered by this map\'s CC BY licence.' } };
 const MANUAL = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'manual-positions.json'), 'utf8')).positions;
 const iso = d => d.toISOString().slice(0, 10);
 const bearing = (a, b) => { const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r), x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r); return (Math.atan2(y, x) / r + 360) % 360; };
@@ -53,6 +55,9 @@ async function events(id, from, to) {
       what: `${name}: last known position`, seen_utc: last.t.slice(0, 16).replace('T', ' '), last_event: last.what, port: last.port, heading_deg: prev ? Math.round(bearing([prev.x, prev.y], [last.x, last.y])) : 0,
       mmsi: name === 'ARMADA 86 05' ? '563283200' : '563198900', age_days: Math.floor((now - Date.parse(last.t)) / 864e5),
       live_link: 'https://www.marinetraffic.com/en/ais/details/ships/mmsi:' + (name === 'ARMADA 86 05' ? '563283200' : '563198900'),
+      // The ship's photo: © Simon Oates via MarineTraffic, used with credit (owner 2026-12-01); NOT under this repo's CC BY
+      // licence, see LICENSE-DATA.md. No freely licensed photo of the ship exists.
+      ...(PHOTO[name] || {}),
       ...(last.manual ? { what: `${name}: last reported position`, last_event: 'position read by hand from a public AIS page', source: last.manual.source, method: 'read by hand',
         note: `Global Fishing Watch has nothing newer than ${lastGfw ? lastGfw.slice(0, 10) : 'this'} (its hourly position service is down), so this position was read by hand from MarineTraffic's public page. It could be off by up to ${last.manual.uncertainty_km} km. GFW takes over again as soon as it has a newer position.`, heading_deg: last.manual.course_deg, speed_kn: last.manual.speed_kn, status: last.manual.status,
         departed: last.manual.departed, destination: last.manual.destination, eta_utc: last.manual.eta_utc, uncertainty_km: last.manual.uncertainty_km, position_basis: last.manual.position_basis } : {}) } });

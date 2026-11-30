@@ -11,3 +11,13 @@ https://creativecommons.org/licenses/by/4.0/.
   (lilani-dk)", and where they are built from the official data, also attribute the governments as above.
 
 Each feature's `source`, `traced_from` or `derived_from` property says what it was built from.
+
+## Pictures not under CC BY
+
+Popup pictures carry their own credit in the feature's `image_credit` property and keep their own rights. One is not freely
+licensed at all:
+
+- `images/ship/armada-86-05.webp` and `armada-86-05-full.webp`: photo of ARMADA 86 05, © Simon Oates, via MarineTraffic
+  (https://www.marinetraffic.com/en/ais/details/ships/shipid:9754405). Shown with credit; no freely licensed photo of the ship
+  exists. It is **not** covered by CC BY 4.0 or the MIT licence: do not reuse it without the photographer's permission. It
+  will be removed if the photographer asks.
