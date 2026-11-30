@@ -5,8 +5,9 @@ and the competing estimates of where the aircraft is. Many maps of the search ex
 them, the area totals (112,000? 120,000? 128,000 km²?) and how well each part was really searched are hard to find. This repo
 publishes them as GeoJSON layers that anyone can download, check and reuse.
 
-**Status: work in progress.** Version 0.1 holds the official 2014–2017 coverage that Geoscience Australia publishes as vector
-data. The other layers follow (see the plan below).
+**Status: work in progress.** Version 0.2: the whole 2014–2017 search, official where Geoscience Australia offers vector
+data, traced from its raster layers where it doesn't. The union comes to **120,861 km²**, which matches the ATSB's figure of
+"over 120,000 km²" searched. The other layers follow (see the plan below).
 
 ## The one rule: every shape says where it came from
 
@@ -30,13 +31,19 @@ actually covered.
 | `atsb-2014-2017-sas-dhj-extent` | Synthetic aperture sonar survey (DHJ): outer boundary only | official (extent) | 46,870 km² |
 | `atsb-2014-2017-sas-gophoenix-extent` | Synthetic aperture sonar survey (Go Phoenix): outer boundary only | official (extent) | 82,628 km² |
 | `atsb-2017-bathymetry-extent` | Ship-based seabed mapping survey (150 m grid): mapping, not a debris search | official (extent) | 738,907 km² |
+| `atsb-2014-2017-auv-sss-traced` | Autonomous underwater vehicle side-scan, mainly gap filling in steep terrain | traced | 17,028 km² |
+| `atsb-2014-2017-sas-dhj-traced` | Synthetic aperture sonar (DHJ): what the sonar covered | traced | 3,543 km² |
+| `atsb-2014-2017-sas-gophoenix-traced` | Synthetic aperture sonar (Go Phoenix): what the sonar covered | traced | 15,000 km² |
+| `atsb-2014-2017-all-coverage` | All of the above sonar coverage, overlaps counted once | derived | **120,861 km²** |
 
-Rebuild them: `node src/fetch-official.js` (Node 18+; no other dependencies).
+Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js` and
+`node src/union-2014-2017.js`. Tracing method: the raster layer is fetched as transparent PNG tiles at about 100 m per pixel,
+every pixel with data counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps
+smaller than about 100 m are lost.
 
 ## Plan
 
-1. **2014–2017 search, complete:** the autonomous underwater vehicle (AUV) coverage, which is published only as a raster,
-   traced with an open method; gaps and shadow zones where they are documented.
+1. **2014–2017 search:** done (above). Still to add: the documented gaps and shadow zones.
 2. **Ocean Infinity 2018:** traced from its published figures, labelled as traced.
 3. **Ocean Infinity 2025–2026:** traced from the figures in Malaysia's report of 8 March 2026; the remaining ~7,428 km² zone
    of the contract that runs to June 2027.
@@ -53,5 +60,6 @@ Corrections and better sources are welcome as issues.
 
 ## Sources and licences
 
-See [SOURCES.md](SOURCES.md). The official layers are © the Governments of Australia, Malaysia and the People's Republic of
-China, released under CC BY 4.0 through Geoscience Australia.
+See [SOURCES.md](SOURCES.md). Code: MIT (`LICENSE`). Map layers: CC BY 4.0 (`LICENSE-DATA.md`); the official layers are
+© the Governments of Australia, Malaysia and the People's Republic of China, released under CC BY 4.0 through Geoscience
+Australia.

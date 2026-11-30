@@ -1,0 +1,13 @@
+{
+  "name": "mh370-open-search-map",
+  "private": true,
+  "description": "Open, reproducible map of the MH370 underwater searches",
+  "license": "MIT",
+  "dependencies": {
+    "d3-contour": "4.0.2",
+    "pngjs": "7.0.0",
+    "@turf/union": "7.1.0",
+    "@turf/helpers": "7.1.0",
+    "@turf/area": "7.1.0"
+  }
+}
