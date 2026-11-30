@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const ROOT = path.join(__dirname, '..'), BASE = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'residual-config.json'), 'utf8'));
 const TMP = path.join(ROOT, 'data', 'sensitivity'); fs.mkdirSync(TMP, { recursive: true });
 const clone = o => JSON.parse(JSON.stringify(o));
-const { CASES } = require('./cases');
+const { CASES: C0, TERRAIN_CASES } = require('./cases'); const CASES = [...C0, ...TERRAIN_CASES];
 const rows = [];
 for (const [name, f] of CASES) {
   const cfg = f(clone(BASE)); cfg.name = 'sensitivity: ' + name;

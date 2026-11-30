@@ -60,6 +60,16 @@
 - **Minister of Transport, 29 June 2026** (Malay Mail): contract extended to 30 June 2027 for the remaining 7,428.54 km²;
   deployment window November 2026 to April 2027.
 
+## Terrain (`src/slope.js`, `src/steep-patches.js`; write-up `sources/terrain.md`)
+
+- **ETOPO 2022 v1, 15 arc-second surface elevation** (NOAA NCEI, doi:10.25921/fd45-gt74), tiles S15E075, S15E090, S30E075,
+  S30E090 from https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/. Public domain.
+- **ATSB, *The Operational Search for MH370*, 3 October 2017**, https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf:
+  coverage and data-gap types pp.86-87, confidence ratings (good >95%, lower probability of detection 50-90%, nominal 70%)
+  p.95, gaps and LPD areas after AUV infill in Fugro Table 4.1 (PDF p.233).
+- **Iannello, V. et al.**, posts on the unscanned steep slope near 34.53°S 93.84°E, https://mh370.radiantphysics.com (2020, 2023,
+  2025). Used only to check the model, not as an input.
+
 ## Satellite tests (`src/vbd-ships.js`, `src/contrail-2014.js`; write-up `sources/satellite-tests.md`)
 
 - **VIIRS Boat Detection (VBD) v23, final nightly global files, Suomi NPP.** Earth Observation Group, Payne Institute for

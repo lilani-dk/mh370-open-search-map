@@ -14,4 +14,11 @@ const CASES = [
   ['2018 detection 95% instead of 80%', c => { c.searches[1].pod = 0.95; return c; }],
   ['2018 detection 50% instead of 80%', c => { c.searches[1].pod = 0.5; return c; }],
 ];
-module.exports = { CASES };
+// Terrain cases (sensitivity only; not used for the suggestion's vote so the vote keeps the same 10 cases)
+const TERRAIN_CASES = [
+  ['Terrain: no adjustment (95% everywhere in the 2014-17 coverage)', c => { delete c.searches[0].terrain; return c; }],
+  ['Terrain: steep-seabed detection 50% (ATSB range low end)', c => { c.searches[0].terrain.pod_lpd = 0.5; return c; }],
+  ['Terrain: steep-seabed detection 90% (ATSB range high end)', c => { c.searches[0].terrain.pod_lpd = 0.9; return c; }],
+  ['Terrain: steep-seabed area doubled (5,020 km2)', c => { c.searches[0].terrain.lpd_km2 *= 2; return c; }],
+];
+module.exports = { CASES, TERRAIN_CASES };

@@ -13,6 +13,7 @@
       "layers": [
         { "file": "atsb-2014-2017-all-coverage.geojson", "title": "All sonar coverage", "colour": "#1f6feb", "on": true, "note": "Everything the sonar covered, overlaps counted once" },
         { "file": "atsb-2014-2017-gaps.geojson", "title": "Gaps inside the search (derived)", "colour": "#e03131", "on": false, "note": "Uncovered strips up to ~6 km wide between pieces of coverage" },
+        { "file": "steep-patches.geojson", "title": "Steep seabed where wreckage could have been missed", "colour": "#ff922b", "on": false, "note": "The 40 steep patches inside the 2014-17 search that hold the most of what is left; #1 is the known unscanned slope at 34.53°S 93.84°E" },
         { "file": "atsb-2014-2017-deeptow-sss.geojson", "title": "Deep-tow side-scan", "colour": "#0b7285", "on": false, "note": "Towed sonar swaths, official outline" },
         { "file": "atsb-2014-2017-auv-sss-traced.geojson", "title": "AUV side-scan (traced)", "colour": "#e8590c", "on": false, "note": "Underwater drone, gap filling in steep terrain" },
         { "file": "atsb-2014-2017-sas-dhj-traced.geojson", "title": "Synthetic aperture sonar, DHJ (traced)", "colour": "#9c36b5", "on": false, "note": "High-resolution sonar, Dong Hai Jiu 101" },

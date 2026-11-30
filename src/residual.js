@@ -51,9 +51,24 @@ const kmBetween = (lo1, la1, lo2, la2) => { const x = (lo2 - lo1) * Math.cos((la
   for (const s of CFG.searches) {
     const fc = JSON.parse(fs.readFileSync(L(s.file)));
     const { W: fw, H: fh, grid } = rasterise(fc.features.map(f => f.geometry), fineBox, STEP / K);
-    const { frac } = coarsen(grid, fw, fh, K);
-    let mass = 0; for (let i = 0; i < W * H; i++) { mass += prior[i] * survive[i] * s.pod * frac[i]; survive[i] *= 1 - s.pod * frac[i]; }
-    searchStats.push({ file: s.file, pod: s.pod, prior_removed: +mass.toFixed(4) });
+    // effective detection per cell = mean over its K x K fine pixels of (covered ? POD of that pixel : 0)
+    const eff = new Float64Array(W * H), stat = { file: s.file, pod: s.pod };
+    if (s.terrain) {
+      // Terrain: the steepest covered seabed, up to s.terrain.lpd_km2 in total, gets the lower POD of the ATSB's
+      // "lower probability of detection" areas (complex seabed that could hide debris); the rest keeps s.pod.
+      const T = s.terrain, SH = JSON.parse(fs.readFileSync(path.join(ROOT, T.slope + '.json'))), SL = new Float32Array(fs.readFileSync(path.join(ROOT, T.slope + '.f32')).buffer.slice(0));
+      const fs_ = STEP / K, px = [];
+      for (let r = 0; r < fh; r++) { const la = N0 - (r + 0.5) * fs_, sr = Math.floor((SH.north - la) / SH.cellsize), a = (fs_ * 111.32) * (fs_ * 111.32 * Math.cos(la * rad));
+        for (let c = 0; c < fw; c++) { if (!grid[r * fw + c]) continue; const lo = W0 + (c + 0.5) * fs_, sc = Math.floor((lo - SH.west) / SH.cellsize);
+          const v = sr >= 0 && sr < SH.nrows && sc >= 0 && sc < SH.ncols ? SL[sr * SH.ncols + sc] : 0; px.push([r * fw + c, v, a]); } }
+      px.sort((p, q) => q[1] - p[1]);
+      const lpd = new Set(); let acc = 0, minSlope = 90; for (const [k, v, a] of px) { if (acc >= T.lpd_km2) break; lpd.add(k); acc += a; minSlope = v; }
+      for (const [k] of px) { const r = (k / fw) | 0, c = k % fw, cell = ((r / K) | 0) * W + ((c / K) | 0); eff[cell] += (lpd.has(k) ? T.pod_lpd : s.pod) / (K * K); }
+      Object.assign(stat, { lpd_km2: +acc.toFixed(0), lpd_pod: T.pod_lpd, lpd_slope_from_deg: +minSlope.toFixed(1) });
+      if (process.env.LPD_OUT) fs.writeFileSync(process.env.LPD_OUT, JSON.stringify({ fw, fh, box: fineBox, step: fs_, pixels: [...lpd] }));
+    } else { const { frac } = coarsen(grid, fw, fh, K); for (let i = 0; i < W * H; i++) eff[i] = s.pod * frac[i]; }
+    let mass = 0; for (let i = 0; i < W * H; i++) { mass += prior[i] * survive[i] * eff[i]; survive[i] *= 1 - eff[i]; }
+    stat.prior_removed = +mass.toFixed(4); searchStats.push(stat);
   }
   const res = new Float64Array(W * H); let left = 0;
   for (let i = 0; i < W * H; i++) { res[i] = prior[i] * survive[i]; left += res[i]; }
@@ -71,7 +86,7 @@ const kmBetween = (lo1, la1, lo2, la2) => { const x = (lo2 - lo1) * Math.cos((la
     f.properties.area_km2 = Math.round(area(f) / 1e6);
     return f;
   });
-  const assumptions = `Prior: ${CFG.components.map(c => `${c.id} ${c.weight}`).join(', ')}. Detection: ${CFG.searches.map(s => `${s.file.replace('.geojson', '')} ${s.pod}`).join(', ')}. Config: ${CFG.name}`;
+  const assumptions = `Prior: ${CFG.components.map(c => `${c.id} ${c.weight}`).join(', ')}. Detection: ${CFG.searches.map(s => `${s.file.replace('.geojson', '')} ${s.pod}${s.terrain ? ` (steepest ${s.terrain.lpd_km2} km2: ${s.terrain.pod_lpd})` : ''}`).join(', ')}. Config: ${CFG.name}`;
   for (const f of hpd) Object.assign(f.properties, { confidence: 'A model, not a finding: it is only as good as the stated assumptions, which you can change in the config and rerun', inputs: assumptions, licence: 'CC BY 4.0' });
   fs.writeFileSync(L('residual-hpd.geojson'), JSON.stringify({ type: 'FeatureCollection', features: hpd }) + '\n');
 

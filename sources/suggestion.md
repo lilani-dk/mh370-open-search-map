@@ -12,8 +12,9 @@
 1. All published end-point estimates with a source were put on one grid (`src/residual.js`, `sources/residual-config.json`):
    the DST Group satellite analysis, the CSIRO drift study, the Independent Group (2020) and Blelly & Marchand (2023).
    The WSPR claims get no weight: our pre-registered blind test of the method found no signal.
-2. Each cell was reduced by how well it has been searched. Detection is 95% for 2014–17, as the ATSB states, and an
-   assumed 80% for the 2018 Ocean Infinity boxes.
+2. Each cell was reduced by how well it has been searched. Detection is 95% for 2014–17, as the ATSB states, lowered to
+   80% on the steepest 2,510 km² where the ATSB rated complex seabed at 50–90% (see `sources/terrain.md`), and an assumed
+   80% for the 2018 Ocean Infinity boxes.
 3. We reran this with ten different assumptions (`src/cases.js`), dropping one estimate at a time, doubling the
    satellite weight, widening the arc band, and changing the detection rates.
 4. The area is where the top half of the remaining probability falls in at least 8 of the 10 runs (`src/suggestion.js`).
