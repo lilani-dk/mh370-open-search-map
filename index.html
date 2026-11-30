@@ -120,6 +120,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 #busy { position: fixed; z-index: 1001; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 7px 14px 7px 12px;
   border-radius: 999px; font-size: 12.5px; font-weight: 500; display: flex; gap: 8px; align-items: center; }
 #busy[hidden] { display: none; }
+#toast { position: fixed; z-index: 1001; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); padding: 8px 14px;
+  border-radius: 10px; font-size: 13px; font-weight: 500; }
 #busy::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--track); border-top-color: var(--accent); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -192,7 +194,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
   <div class="head">
     <div class="eyebrow">Open data · CC BY 4.0</div>
     <h1>MH370 open search map</h1>
-    <button class="iconbtn" id="closePanel" title="Hide panel" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="iconbtn" id="closePanel" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
     <p class="lead">Every underwater search for MH370 as open layers. Click any shape to see where it came from.</p>
   </div>
   <div class="stats">
@@ -256,16 +258,17 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 
 <div class="ctl">
   <div class="card">
-    <button class="iconbtn" id="zin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button class="iconbtn" id="zout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <button class="iconbtn" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="iconbtn" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
   </div>
   <div class="card">
-    <button class="iconbtn" id="home" title="Back to the search area" aria-label="Back to the search area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-    <button class="iconbtn" id="share" title="Copy a link to this view" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+    <button class="iconbtn" id="home" aria-label="Back to the search area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <button class="iconbtn" id="share" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
   </div>
 </div>
 <div id="br"><div id="readout" class="card">34.50°S 92.00°E</div></div>
 <div id="busy" class="card" hidden>Loading layer</div>
+<div id="toast" class="card" role="status" hidden></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -294,9 +297,10 @@ $('#home').onclick = () => map.flyTo(HOME[0], HOME[1], { duration: .8 });
 const hashNow = () => { const c = map.getCenter(); return `#${map.getZoom()}/${c.lat.toFixed(3)}/${c.lng.toFixed(3)}`; };
 map.on('moveend', () => { history.replaceState(null, '', hashNow()); const c = map.getCenter(); store.set('view', JSON.stringify([[+c.lat.toFixed(3), +c.lng.toFixed(3)], map.getZoom()])); });
 $('#share').onclick = async e => {
-  const url = location.href.split('#')[0] + hashNow(), b = e.currentTarget, t = b.title;
-  try { await navigator.clipboard.writeText(url); b.title = 'Link copied'; } catch { b.title = url; }   // the address bar also holds the view
-  b.style.color = 'var(--accent)'; setTimeout(() => { b.style.color = ''; b.title = t; }, 1400);
+  const url = location.href.split('#')[0] + hashNow(), b = e.currentTarget, toast = $('#toast');
+  let ok = true; try { await navigator.clipboard.writeText(url); } catch { ok = false; }   // the address bar also holds the view
+  toast.textContent = ok ? 'Link to this view copied' : 'Copy the link from the address bar'; toast.hidden = false;
+  b.style.color = 'var(--accent)'; clearTimeout(toast._t); toast._t = setTimeout(() => { b.style.color = ''; toast.hidden = true; }, 1800);
 };
 const fmt = (v, p, n) => Math.abs(v).toFixed(2) + '°' + (v < 0 ? n : p);
 map.on('mousemove', e => { $('#readout').textContent = `${fmt(e.latlng.lat, 'N', 'S')} ${fmt(L.Util.wrapNum(e.latlng.lng, [-180, 180], true), 'E', 'W')}`; });
@@ -417,7 +421,7 @@ function callout(p, ll) {
   const html = `<svg class="cl-line" width="1" height="1"><line x1="0" y1="0" x2="${p.dx}" y2="${p.dy}"/></svg><span class="cl-dot" style="background:${c}"></span>` +
     `<div class="cl-box${left ? ' left' : ''}" style="left:${p.dx}px;top:${p.dy}px"><b>${esc(p.time)} <small>UTC</small></b><span class="cl-t">${esc(p.title)}</span>` +
     `<span class="cl-by"><i style="background:${c}"></i>${esc(p.tracked_by)}</span></div>`;
-  return L.marker(ll, { icon: L.divIcon({ className: `cl p${p.prio}`, html, iconSize: [0, 0] }), riseOnHover: true, keyboard: true, title: `${p.time} UTC: ${p.title}` });
+  return L.marker(ll, { icon: L.divIcon({ className: `cl p${p.prio}`, html, iconSize: [0, 0] }), riseOnHover: true, keyboard: true, alt: `${p.time} UTC: ${p.title}` });
 }
 function eventPopup(p, file) {
   const [c, kind] = TRACK[p.type] || ['#888', ''];

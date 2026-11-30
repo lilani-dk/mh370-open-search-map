@@ -12,22 +12,7 @@ const BOX = [86, -40, 97.5, -32];                             // lon/lat bounds 
 (async () => {
   const { contours } = await import('d3-contour'); const { area } = await import('@turf/area');
   const cov = JSON.parse(fs.readFileSync(path.join(OUT, 'atsb-2014-2017-all-coverage.geojson'))).features[0].geometry;
-  const W = Math.round((BOX[2] - BOX[0]) / STEP), H = Math.round((BOX[3] - BOX[1]) / STEP);
-  const grid = new Uint8Array(W * H);
-  // scanline fill, even-odd over all rings (holes included), sampling at cell centres; row 0 = north
-  const rings = (cov.type === 'Polygon' ? [cov.coordinates] : cov.coordinates).flat();
-  for (let row = 0; row < H; row++) {
-    const lat = BOX[3] - (row + 0.5) * STEP, xs = [];
-    for (const r of rings) for (let i = 1; i < r.length; i++) {
-      const [x1, y1] = r[i - 1], [x2, y2] = r[i];
-      if ((y1 > lat) !== (y2 > lat)) xs.push(x1 + (lat - y1) * (x2 - x1) / (y2 - y1));
-    }
-    xs.sort((a, b) => a - b);
-    for (let k = 0; k + 1 < xs.length; k += 2) {
-      const c0 = Math.max(0, Math.ceil((xs[k] - BOX[0]) / STEP - 0.5)), c1 = Math.min(W - 1, Math.floor((xs[k + 1] - BOX[0]) / STEP - 0.5));
-      for (let c = c0; c <= c1; c++) grid[row * W + c] = 1;
-    }
-  }
+  const { W, H, grid } = require('./raster').rasterise([cov], BOX, STEP);
   // closing = dilate then erode with an elliptical disc (cells are narrower in longitude by cos(lat))
   const ry = Math.round(R_KM / 111.2 / STEP), rx = Math.round(R_KM / (111.2 * Math.cos(36 * Math.PI / 180)) / STEP);
   const morph = (src, grow) => {   // separable approximation: a rectangle-free disc via row spans
