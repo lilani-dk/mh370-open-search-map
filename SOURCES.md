@@ -22,6 +22,17 @@
 - **Ulich, B., Godfrey, R., Iannello, V., Banks, A. (7 March 2020).** *The Final Resting Place of MH370*. p.51: the 7th arc
   at BTO 18,390 µs and 20,000 ft, with the point 34.2342°S, 93.7875°E, used as the self-check.
 
+## The flight (`src/flight.js`, `sources/flight-events.json`)
+
+- **Malaysian ICAO Annex 13 Safety Investigation Team, *Safety Investigation Report MH370 (9M-MRO)*, MH370/01/2018, 2 July
+  2018.** Section 1.1 (pp.1-20), Table 1.9A (ACARS positions, p.113), Table 1.9C (pp.124-130). Page references in the events
+  file give the printed page and the PDF page.
+- **ATSB, *The Operational Search for MH370*, 3 October 2017,** Tables 3 and 4 (pp.9-11).
+- **Ashton et al. (2015),** Tables 1 and 6 (BTO and BFO of every handshake), Table 4 (satellite position and velocity).
+- **AIP Malaysia, ENR 3.3** (RNAV routes N571 and M765): waypoint coordinates (IGARI, VAMPI, MEKAR, NILAM, IGOGU, ...).
+- **Not official, used only where flagged:** Ulich et al. (2020) for two positions near Penang.
+- What is solid, what is derived and the conflicts between sources: `sources/flight-events-notes.md`.
+
 ## Ocean Infinity 2018 (method `traced`, `src/trace-oi-2018.js`)
 
 - **Malaysia, Ministry of Transport, *MH370 Operational Search Update*, 24 April 2018 (English), Diagram 1.** Formerly at

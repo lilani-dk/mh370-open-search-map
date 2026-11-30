@@ -2,6 +2,13 @@
   "updated": "2026-11-30",
   "groups": [
     {
+      "title": "The flight, 7 to 8 March 2014 (UTC)",
+      "layers": [
+        { "file": "flight-path.geojson", "with": [ "flight-events.geojson" ], "title": "Flight path and tracking events", "colour": "#f59f00", "on": true, "note": "Who tracked the aircraft, and when it went dark. Click a box for sources" },
+        { "file": "handshake-arcs.geojson", "title": "Satellite handshake arcs 1 to 6", "colour": "#a855f7", "on": false, "note": "Each ring: where the aircraft was at that handshake" }
+      ]
+    },
+    {
       "title": "ATSB-led search 2014–2017",
       "layers": [
         { "file": "atsb-2014-2017-all-coverage.geojson", "title": "All sonar coverage", "colour": "#1f6feb", "on": true, "note": "Everything the sonar covered, overlaps counted once" },

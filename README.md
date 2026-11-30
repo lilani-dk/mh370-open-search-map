@@ -40,10 +40,12 @@ actually covered.
 | `atsb-2014-2017-all-coverage` | All of the above sonar coverage, overlaps counted once | derived | **120,604 km²** |
 | `arc7` | The 7th arc (00:19:29 UTC): the ATSB reference arc (40,000 ft), the same timing at sea level, and the Independent Group's 2020 arc | derived | line |
 | `arc7-band-25nm` | 25 NM either side of the ATSB reference arc, the band the search worked within from late 2016 | derived | band |
+| `flight-path`, `flight-events` | The flight: the six ACARS positions (official), then an approximate line through published waypoints and described radar points; 11 callouts grouping 48 sourced events (who tracked the aircraft, when systems went silent) | official / approximate | |
+| `handshake-arcs` | Satellite handshake arcs 1 to 6 (18:25 to 00:11 UTC), same model as the 7th arc, aircraft at 35,000 ft | derived | lines |
 | `oi-2018-sites` | Ocean Infinity 2018 search, Sites 1 to 4 as drawn in Malaysia's update of 24 April 2018: the site boxes, not the exact sonar coverage | traced | 108,077 km² |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js` and, for the viewer, `node src/build-web.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js` and, for the viewer, `node src/build-web.js`.
 
 **Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
 counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
@@ -62,6 +64,12 @@ SHA-256). The figure is georeferenced on 60 crossings of its lat/lon grid (RMS 0
 by their outlines and fill colours. Two checks: the 7th arc computed here falls on the arc drawn in the figure, and the
 total (108,077 km²) sits between the 106,200 km² reported searched by 27 May and Ocean Infinity's final "over 112,000 km²".
 The boxes are what was reported as searched; Ocean Infinity's own 2024 slide shows the real coverage had gaps.
+
+**The flight:** `sources/flight-events.json` holds 48 events with times, what tracked the aircraft, positions where published,
+and page references (mainly the Safety Investigation Report of 2 July 2018, the ATSB and Ashton et al. 2015); its notes
+(`sources/flight-events-notes.md`) list what is solid, what is derived and where the sources disagree. Malaysia never
+published the military radar positions, so the line after IGARI is approximate and says so. Arcs 1 to 6 use the satellite
+position and velocity of Ashton et al. Table 4; check: arc 7 from the same code lies within ~2 km of `arc7`.
 
 **The viewer's copies:** `web/lo`, `web/mid` and `web/hi` are lighter copies of the layers for the map (simplified to about
 1 km, 200 m and 50 m, leaving out polygons and holes smaller than about two screen pixels at the zoom they are shown at). From

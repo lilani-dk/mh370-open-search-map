@@ -22,6 +22,7 @@ function simplifyGeom(g, eps, dec, min) {
     case 'Polygon': { const p = poly(g.coordinates); return p && { type: 'Polygon', coordinates: p }; }
     case 'MultiPolygon': { const ps = g.coordinates.map(poly).filter(Boolean); return ps.length ? { type: 'MultiPolygon', coordinates: ps } : null; }
     case 'LineString': return { type: 'LineString', coordinates: clean(dpOpen(g.coordinates, eps / 5)) };
+    case 'MultiLineString': return { type: 'MultiLineString', coordinates: g.coordinates.map(l => clean(dpOpen(l, eps / 5))).filter(l => l.length > 1) };
     default: return g;
   }
 }
