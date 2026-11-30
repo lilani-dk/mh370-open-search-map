@@ -380,12 +380,13 @@
       "found": "2016-05-10",
       "place": "Ilot Bernache",
       "country": "Mauritius",
-      "lat": null,
-      "lon": null,
-      "position_basis": "not geocoded: islet name not found in OpenStreetMap; no coordinates in the SIR",
+      "lat": -20.0255,
+      "lon": 57.7016,
+      "position_basis": "approximate: centre of the islet named \"Ilot Bernaches\" in OpenStreetMap (coastline traced from Bing imagery, off north-east Mauritius), matched by name to the SIR's \"Ilot Bernache\" (2026-11-30); the SIR publishes no find coordinates",
       "classification": "Confirmed",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.144"
+      "page": "p.144",
+      "notes": "Date: Table 1.12A (p.144) gives 10 May 2016; the text of section 1.12.3 gives 08 May 2016."
     },
     {
       "id": "item-11",

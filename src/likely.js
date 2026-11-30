@@ -52,7 +52,7 @@ for (const e of SRC.estimates) {
 const debris = SRC.debris.filter(d => d.lat != null).map(d => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [d.lon, d.lat] }, properties: {
   layer: 'debris', kind: 'debris', what: `Debris: ${d.item}`, item: d.item, found: d.found, place: `${d.place}, ${d.country}`, classification: d.classification,
   class: /^Confirmed/.test(d.classification) ? 'confirmed' : /^Almost/.test(d.classification) ? 'almost' : /^Highly/.test(d.classification) ? 'highly' : 'likely',
-  method: 'approximate', position_basis: d.position_basis, source: d.source, page: d.page, licence } }));
+  method: 'approximate', position_basis: d.position_basis, notes: d.notes, source: d.source, page: d.page, licence } }));
 const missing = SRC.debris.filter(d => d.lat == null).map(d => `${d.id} ${d.item} (${d.place})`);
 for (const [k, f] of Object.entries(out)) fs.writeFileSync(path.join(OUT, `estimates-${k}.geojson`), JSON.stringify({ type: 'FeatureCollection', features: f }) + '\n');
 fs.writeFileSync(path.join(OUT, 'debris.geojson'), JSON.stringify({ type: 'FeatureCollection', features: debris }) + '\n');
