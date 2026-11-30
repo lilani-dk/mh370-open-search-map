@@ -55,7 +55,14 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .tabs button { flex: 1; border: 0; background: transparent; padding: 6px 8px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 .scroll { flex: 1; overflow-y: auto; padding: 8px 10px 14px; min-height: 0; }
-.scroll::-webkit-scrollbar { width: 8px; } .scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+/* one slim scrollbar style for the panel and the popups */
+.scroll, .leaflet-popup-content { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.scroll::-webkit-scrollbar, .leaflet-popup-content::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-track, .leaflet-popup-content::-webkit-scrollbar-track { background: transparent; }
+.scroll::-webkit-scrollbar-thumb, .leaflet-popup-content::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+.scroll::-webkit-scrollbar-thumb:hover, .leaflet-popup-content::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+.scroll::-webkit-scrollbar-button, .leaflet-popup-content::-webkit-scrollbar-button { display: none; }
+.leaflet-popup-scrolled { border: 0; padding-right: 6px; }
 
 .group { margin-top: 6px; }
 .ghead { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; padding: 8px; border-radius: 10px; cursor: pointer; text-align: left; }
@@ -131,7 +138,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .pp .tags span { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--hover); border: 1px solid var(--line); }
 .pp .tags .m-official { color: #1a7f37; } .pp .tags .m-traced { color: #bc4c00; } .pp .tags .m-derived { color: var(--accent); } .pp .tags .m-approximate { color: #cf222e; }
-.pp dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; max-height: 260px; overflow-y: auto; }
+.pp dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; }
 .pp dt { color: var(--muted); font-size: 12px; } .pp dd { margin: 0; font-size: 12.5px; overflow-wrap: anywhere; }
 .pp .dl { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font-weight: 600; font-size: 12.5px; color: var(--accent); text-decoration: none; }
 .pp .dl:hover { text-decoration: underline; }
@@ -422,6 +429,13 @@ function eventPopup(p, file) {
 }
 const zoomClass = () => $('#map').classList.toggle('zlow', map.getZoom() < 6);
 map.on('zoomend', zoomClass); zoomClass();
+// popups pan clear of the floating panel (desktop) and the controls on the right
+map.on('popupopen', e => {
+  const wide = !matchMedia('(max-width: 720px)').matches, open = !$('#panel').classList.contains('closed');
+  e.popup.options.autoPanPaddingTopLeft = L.point(wide && open ? 392 : 16, 16);
+  e.popup.options.autoPanPaddingBottomRight = L.point(70, 70);
+  if (e.popup._adjustPan) e.popup._adjustPan();
+});
 async function show(file) {
   const a = active.get(file); if (!a) return;
   let lay; try { lay = await load(a.l, level()); } catch (e) { console.error(e); return; }
