@@ -119,9 +119,10 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .leaflet-container { font: inherit; background: var(--bg); }
 .leaflet-control-attribution { background: var(--panel) !important; color: var(--muted) !important; border-radius: 8px 0 0 0; font-size: 10.5px; padding: 2px 8px !important; backdrop-filter: blur(8px); }
 .leaflet-control-attribution a { color: var(--muted) !important; }
-.leaflet-control-scale { margin-left: 392px !important; margin-bottom: 14px !important; transition: margin .25s; }
+.leaflet-control-scale { margin-left: 392px !important; margin-bottom: 30px !important; transition: margin .25s; padding: 7px 10px 6px; border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
 body.panel-closed .leaflet-control-scale { margin-left: 16px !important; }
-.leaflet-control-scale-line { background: var(--panel); color: var(--fg); border-color: var(--fg); font: 500 11px var(--mono); text-shadow: none; backdrop-filter: blur(8px); }
+.leaflet-control-scale-line { background: transparent; color: var(--fg); border: 2px solid var(--fg); border-top: 0; border-radius: 0 0 2px 2px; padding: 0 6px 1px; font: 500 12px/1.3 var(--mono); text-shadow: none; box-sizing: content-box; }
 .leaflet-popup-content-wrapper { background: var(--panel-solid); color: var(--fg); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); }
 .leaflet-popup-tip { background: var(--panel-solid); }
 .leaflet-popup-content { margin: 14px 16px; font-size: 13px; width: 300px !important; max-width: calc(100vw - 80px); }
@@ -228,7 +229,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // view: from the link (#zoom/lat/lon) or the default
 const HOME = [[-34.5, 92], 6];
 const fromHash = () => { const m = location.hash.match(/^#(\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/); return m ? [[+m[2], +m[3]], +m[1]] : null; };
-const start = fromHash() || HOME;
+const json = (k, d) => { try { return JSON.parse(store.get(k)) ?? d; } catch { return d; } };
+const saved = { layers: json('layers', {}), shut: json('shut', []), view: json('view', null) };
+const start = fromHash() || saved.view || HOME;
 // the map stays inside the region of the story (Malaysia, the search area off Perth, the debris coasts of East Africa) and
 // never zooms out so far that the region is smaller than the screen
 const REGION = L.latLngBounds([-60, 20], [30, 160]);
@@ -241,7 +244,7 @@ map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank
 $('#zin').onclick = () => map.zoomIn(); $('#zout').onclick = () => map.zoomOut();
 $('#home').onclick = () => map.flyTo(HOME[0], HOME[1], { duration: .8 });
 const hashNow = () => { const c = map.getCenter(); return `#${map.getZoom()}/${c.lat.toFixed(3)}/${c.lng.toFixed(3)}`; };
-map.on('moveend', () => history.replaceState(null, '', hashNow()));
+map.on('moveend', () => { history.replaceState(null, '', hashNow()); const c = map.getCenter(); store.set('view', JSON.stringify([[+c.lat.toFixed(3), +c.lng.toFixed(3)], map.getZoom()])); });
 $('#share').onclick = async e => {
   const url = location.href.split('#')[0] + hashNow(), b = e.currentTarget, t = b.title;
   try { await navigator.clipboard.writeText(url); b.title = 'Link copied'; } catch { b.title = url; }   // the address bar also holds the view
@@ -275,7 +278,8 @@ $('#bases').innerHTML = BASES.map(b => `<button class="base" data-id="${b.id}" a
 $$('.base').forEach(x => x.onclick = () => setBase(x.dataset.id));
 setBase(store.get('base') || 'relief');
 const measured = wms('GEBCO_LATEST_3', { format: 'image/png', transparent: true, opacity: .9 });
-$('#measured').onchange = e => e.target.checked ? measured.addTo(map) : map.removeLayer(measured);
+$('#measured').onchange = e => { e.target.checked ? measured.addTo(map) : map.removeLayer(measured); store.set('measured', e.target.checked ? '1' : ''); };
+if (store.get('measured') === '1') { $('#measured').checked = true; measured.addTo(map); }
 
 // interface theme
 function setTheme(v) {
@@ -291,8 +295,9 @@ $('#closePanel').onclick = () => openP(false); $('#openPanel').onclick = () => o
 if (matchMedia('(max-width: 720px)').matches) openP(false);
 $$('.tabs button').forEach(t => t.onclick = () => {
   $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === t));
-  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab);
+  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab); store.set('tab', t.dataset.tab);
 });
+{ const t = $('.tabs button[data-tab="' + store.get('tab') + '"]'); if (t) t.click(); }
 
 // popups
 const SHOW = ['search', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'area_km2', 'confidence', 'self_check', 'source', 'traced_from', 'derived_from', 'fetched', 'licence'];
@@ -352,14 +357,17 @@ const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
   for (const g of idx.groups) {
     const grp = document.createElement('section'); grp.className = 'group';
     grp.innerHTML = `<button class="ghead" aria-expanded="true">${CHEV}<span class="t">${esc(g.title)}</span><span class="n"></span></button><div class="rows"></div>`;
-    grp.querySelector('.ghead').onclick = e => { grp.classList.toggle('shut'); e.currentTarget.setAttribute('aria-expanded', !grp.classList.contains('shut')); };
+    const setShut = sh => { grp.classList.toggle('shut', sh); grp.querySelector('.ghead').setAttribute('aria-expanded', !sh); };
+    setShut(saved.shut.includes(g.title));
+    grp.querySelector('.ghead').onclick = () => { setShut(!grp.classList.contains('shut')); saved.shut = saved.shut.filter(t => t !== g.title).concat(grp.classList.contains('shut') ? [g.title] : []); store.set('shut', JSON.stringify(saved.shut)); };
     for (const l of g.layers) {
+      if (saved.layers[l.file] !== undefined) l.on = saved.layers[l.file];   // the viewer's own choice wins over the default
       const kind = /extent/.test(l.file) ? 'extent' : /traced/.test(l.file) ? 'traced' : /arc7\./.test(l.file) ? 'line' : '';
       const row = document.createElement('label'); row.className = 'row';
       row.innerHTML = `<span class="chip ${kind}" style="border-color:${l.colour};background:${kind === 'line' ? l.colour : l.colour + '55'}"></span>` +
         `<span class="name">${esc(l.title)}${l.note ? `<span class="sub">${esc(l.note)}</span>` : ''}</span>` +
         `<span class="sw"><input type="checkbox"${l.on ? ' checked' : ''} aria-label="${esc(l.title)}"><i></i></span>`;
-      row.querySelector('input').addEventListener('change', e => toggle(l, e.target.checked));
+      row.querySelector('input').addEventListener('change', e => { toggle(l, e.target.checked); saved.layers[l.file] = e.target.checked; store.set('layers', JSON.stringify(saved.layers)); });
       grp.querySelector('.rows').append(row);
     }
     box.append(grp);
