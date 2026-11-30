@@ -57,3 +57,11 @@ the 18 placed debris items were found?
 
 **Most of the northern band has already been searched.** Ocean Infinity's 2018 sites cover the arc from about 36.4°S north to
 about 26.3°S. North of that, 25.5–26.3°S has not been searched by anyone.
+
+## Paths to each find (layer `drift-paths`)
+
+For every debris find, the model keeps up to 300 paths of particles that reached it (`DRIFT_PATHS` in `src/drift.js`, seed 11).
+`src/drift-paths.js` draws the most typical one (the path closest on average to all others) and four that differ most from it,
+smoothed over two weeks for drawing. In this model the paths to Mauritius, Rodrigues and Madagascar start mostly at 20.5–25°S, and
+the paths to Mozambique and South Africa at about 22–35°S. The flaperon's paths start at 21.5–33°S (middle 80%). These are
+model paths, not observed tracks, and they share the model's limits listed above.

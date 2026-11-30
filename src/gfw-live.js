@@ -45,7 +45,8 @@ async function events(id, from, to) {
       properties: { ...common, kind: 'ship-route', what: `${name}: route, last ${DAYS} days`, from_utc: pts[0].t.slice(0, 16).replace('T', ' '), to_utc: last.t.slice(0, 16).replace('T', ' '), points: pts.length } });
     features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+last.x.toFixed(3), +last.y.toFixed(3)] }, properties: { ...common, kind: 'ship-now',
       what: `${name}: last known position`, seen_utc: last.t.slice(0, 16).replace('T', ' '), last_event: last.what, port: last.port, heading_deg: prev ? Math.round(bearing([prev.x, prev.y], [last.x, last.y])) : 0,
-      mmsi: name === 'ARMADA 86 05' ? '563283200' : '563198900' } });
+      mmsi: name === 'ARMADA 86 05' ? '563283200' : '563198900', age_days: Math.floor((now - Date.parse(last.t)) / 864e5),
+      live_link: 'https://www.marinetraffic.com/en/ais/details/ships/mmsi:' + (name === 'ARMADA 86 05' ? '563283200' : '563198900') } });
     console.log(`${name}: ${pts.length} points from ${source.split(' (')[0]}; last ${last.t.slice(0, 16)} at ${last.y.toFixed(2)}, ${last.x.toFixed(2)}`);
   }
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-ship-live.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');

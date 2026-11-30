@@ -81,15 +81,19 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
   const ca = Math.cos(CFG.leeway_angle_deg * rad), sa = Math.sin(CFG.leeway_angle_deg * rad);   // rotate the wind vector counter-clockwise = to the left
   const hit = new Float64Array(starts.length * finds.length), waHit = new Float64Array(starts.length), anyHit = new Float64Array(starts.length);   // share of a start's particles that reached each find in time
   const R2 = CFG.R_km ** 2, ts = (t0 - Date.UTC(2014, 2, 8)) / DAY;
+  // optional: keep the paths of particles that reached a find (every 2 days, up to the arrival), for the paths layer
+  const PATHS = process.env.DRIFT_PATHS ? finds.map(() => []) : null, MAXP = 300, trk = [];
   for (const [si, s] of starts.entries()) {
     for (const wnd of CFG.windage) for (let n = 0; n < CFG.per_start; n++) {
-      let x = s.x, y = s.y, alive = true, wa = 0, anyFind = 0; const got = new Uint8Array(finds.length);
+      let x = s.x, y = s.y, alive = true, wa = 0, anyFind = 0; const got = new Uint8Array(finds.length); if (PATHS) { trk.length = 0; trk.push([+x.toFixed(2), +y.toFixed(2)]); }
       for (let st = 0; st < steps && alive; st++) {
         const td = ts + st * dts / 86400, c = cur(x, y, td); if (!c) { alive = false; break; }   // ran aground on the coarse grid
         const w0 = wind(x, y, td), w = [w0[0] * ca - w0[1] * sa, w0[0] * sa + w0[1] * ca], ux = c[0] + wnd * w[0] + sig * gauss() / dts, vy = c[1] + wnd * w[1] + sig * gauss() / dts;
         x += ux * dts / (111320 * Math.cos(y * rad)); y += vy * dts / 110574;
+        if (PATHS && (st & 7) === 7) trk.push([+x.toFixed(2), +y.toFixed(2)]);
         if ((st & 3) === 3) for (const [fi, f] of finds.entries()) { if (got[fi] || td > f.t) continue; if (f.flaperon && td < f.t - CFG.flaperon_window_days) continue;
-          const dx = (x - f.x) * 111.32 * Math.cos(y * rad), dy = (y - f.y) * 110.57; if (dx * dx + dy * dy < R2) got[fi] = 1; }
+          const dx = (x - f.x) * 111.32 * Math.cos(y * rad), dy = (y - f.y) * 110.57; if (dx * dx + dy * dy < R2) { got[fi] = 1;
+            if (PATHS) { const P = PATHS[fi], rec = { lat: s.lat, off: s.off, wnd, days: +td.toFixed(0), path: [...trk, [+x.toFixed(2), +y.toFixed(2)]] }; if (P.length < MAXP) P.push(rec); else { const k = Math.floor(rnd() * (P.length + 1)); if (k < MAXP) P[k] = rec; } } } }
         if ((st & 3) === 3) { if (!anyFind) for (const f of finds) { const dx = (x - f.x) * 111.32 * Math.cos(y * rad), dy = (y - f.y) * 110.57; if (dx * dx + dy * dy < R2) { anyFind = 1; break; } }
           if (!wa && x > 110) for (let k = 1; k < WA.length; k++) { const [ax, ay] = WA[k - 1], [bx, by] = WA[k]; const cx = Math.cos(y * rad) * 111.32, px = (x - ax) * cx, py = (y - ay) * 110.57, qx = (bx - ax) * cx, qy = (by - ay) * 110.57; const tt = Math.max(0, Math.min(1, (px * qx + py * qy) / (qx * qx + qy * qy))); if ((px - tt * qx) ** 2 + (py - tt * qy) ** 2 < R2) { wa = 1; break; } } }
       }
@@ -99,6 +103,7 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
     }
     if (si % 20 === 0) console.log(`start ${si + 1}/${starts.length} (${s.lat}, ${s.off} km)`);
   }
+  if (PATHS) fs.writeFileSync(process.env.DRIFT_PATHS, JSON.stringify(finds.map((f, i) => ({ id: f.id, item: f.item, x: f.x, y: f.y, found_day: Math.round(f.t), paths: PATHS[i] }))));
   // ---- likelihood per arc latitude (offsets pooled)
   const lats = [...new Set(starts.map(s => s.lat))].sort((a, b) => a - b);
   const rows = lats.map(lat => { const ss = starts.map((s, i) => [s, i]).filter(([s]) => Math.abs(s.lat - lat) <= CFG.smooth_deg + 1e-9);
