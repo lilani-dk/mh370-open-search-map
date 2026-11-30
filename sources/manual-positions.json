@@ -1,0 +1,20 @@
+{
+  "about": "Ship positions read by hand from a public source when Global Fishing Watch has nothing newer. src/gfw-live.js adds an entry to the ship's route and icon only while it is newer than GFW's last position, so GFW takes over again by itself. Each entry says where it was read and how exact it is.",
+  "positions": [
+    {
+      "ship": "ARMADA 86 05",
+      "utc": "2026-11-25 17:10",
+      "lat": -6.37,
+      "lon": 105.28,
+      "uncertainty_km": 5,
+      "position_basis": "Read from a screenshot of MarineTraffic's public vessel map (zoom 9, scaled against Kota Agung and Bandar Lampung; about 364 px per degree, matching the 30 km scale bar). MarineTraffic's popup does not print the coordinates.",
+      "source": "MarineTraffic public vessel page, read by hand on 2026-12-01 (AIS source shown as \"Roaming\"). https://www.marinetraffic.com/en/ais/details/ships/shipid:9754405",
+      "speed_kn": 9.1,
+      "course_deg": 237,
+      "status": "Underway using engine",
+      "departed": "Singapore, 2026-11-22 07:46",
+      "destination": "SURVEY SITE (as reported by the ship)",
+      "eta_utc": "2026-12-05 11:00"
+    }
+  ]
+}

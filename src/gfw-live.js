@@ -11,6 +11,7 @@ const DAYS = 45;   // route length
 const API = 'https://gateway.api.globalfishingwatch.org/v3';
 const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gfw-token.txt'), 'utf8').trim();
 const H = { Authorization: 'Bearer ' + token };
+const MANUAL = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'manual-positions.json'), 'utf8')).positions;
 const iso = d => d.toISOString().slice(0, 10);
 const bearing = (a, b) => { const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r), x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r); return (Math.atan2(y, x) / r + 360) % 360; };
 async function presence(id, from, to) {
@@ -38,6 +39,11 @@ async function events(id, from, to) {
     const p = await presence(id, from, to);
     if (p.pts && p.pts.length) { pts = p.pts; source = 'GFW hourly AIS positions (public-global-presence), about 4 days behind'; }
     else { pts = await events(id, from, to); source = 'GFW AIS events only (port visits and slow movement)'; note = `GFW's hourly position service was unavailable${p.error ? ' (' + p.error.split(':')[0] + ')' : ''}, so the route only joins the ship's recorded events and can be days old. It switches to hourly positions automatically when GFW restores them.`; }
+    // Positions read by hand (sources/manual-positions.json), only while newer than GFW's last: GFW takes over again by itself
+    const lastGfw = pts.length ? pts[pts.length - 1].t : '';
+    const manual = MANUAL.filter(m => m.ship === name).map(m => ({ ...m, t: m.utc.replace(' ', 'T') + ':00Z' })).filter(m => !lastGfw || Date.parse(m.t) > Date.parse(lastGfw));
+    for (const m of manual) pts.push({ t: m.t, x: m.lon, y: m.lat, what: 'reported position (read by hand)', manual: m });
+    if (manual.length) note = (note ? note + ' ' : '') + 'The newest point was read by hand from a public source because GFW has nothing newer yet; see its own popup for how exact it is.';
     if (!pts.length) { console.log(name, 'no data in the last', DAYS, 'days'); continue; }
     const last = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null;
     const common = { layer: 'oi-ship-live', ship: name, source, note, method: 'observed', fetched: iso(now), licence };
@@ -46,7 +52,10 @@ async function events(id, from, to) {
     features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+last.x.toFixed(3), +last.y.toFixed(3)] }, properties: { ...common, kind: 'ship-now',
       what: `${name}: last known position`, seen_utc: last.t.slice(0, 16).replace('T', ' '), last_event: last.what, port: last.port, heading_deg: prev ? Math.round(bearing([prev.x, prev.y], [last.x, last.y])) : 0,
       mmsi: name === 'ARMADA 86 05' ? '563283200' : '563198900', age_days: Math.floor((now - Date.parse(last.t)) / 864e5),
-      live_link: 'https://www.marinetraffic.com/en/ais/details/ships/mmsi:' + (name === 'ARMADA 86 05' ? '563283200' : '563198900') } });
+      live_link: 'https://www.marinetraffic.com/en/ais/details/ships/mmsi:' + (name === 'ARMADA 86 05' ? '563283200' : '563198900'),
+      ...(last.manual ? { what: `${name}: last reported position`, last_event: 'position read by hand from a public AIS page', source: last.manual.source, method: 'read by hand',
+        note: `Global Fishing Watch has nothing newer than ${lastGfw ? lastGfw.slice(0, 10) : 'this'} (its hourly position service is down), so this position was read by hand from MarineTraffic's public page. It could be off by up to ${last.manual.uncertainty_km} km. GFW takes over again as soon as it has a newer position.`, heading_deg: last.manual.course_deg, speed_kn: last.manual.speed_kn, status: last.manual.status,
+        departed: last.manual.departed, destination: last.manual.destination, eta_utc: last.manual.eta_utc, uncertainty_km: last.manual.uncertainty_km, position_basis: last.manual.position_basis } : {}) } });
     console.log(`${name}: ${pts.length} points from ${source.split(' (')[0]}; last ${last.t.slice(0, 16)} at ${last.y.toFixed(2)}, ${last.x.toFixed(2)}`);
   }
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-ship-live.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
