@@ -60,6 +60,17 @@
 - **Minister of Transport, 29 June 2026** (Malay Mail): contract extended to 30 June 2027 for the remaining 7,428.54 km²;
   deployment window November 2026 to April 2027.
 
+## Satellite tests (`src/vbd-ships.js`, `src/contrail-2014.js`; write-up `sources/satellite-tests.md`)
+
+- **VIIRS Boat Detection (VBD) v23, final nightly global files, Suomi NPP.** Earth Observation Group, Payne Institute for
+  Public Policy, Colorado School of Mines. CC BY 4.0. https://eogdata.mines.edu/products/vbd/ (free account). Method:
+  Elvidge, C.D., Zhizhin, M., Baugh, K., Hsu, F.-C. (2015), *Automatic boat identification system for VIIRS low light
+  imaging data*, Remote Sensing 7(3), 3020-3036. Files used and SHA-256: `sources/vbd-files.json`.
+- **NASA LAADS DAAC:** VIIRS VNP02MOD/VNP03MOD collection 2 and Aqua MODIS MYD021KM/MYD03 collection 7, 7 March 2014
+  (free NASA Earthdata account).
+- **Malaysia, MH370 Operational Search Updates #1-#18 (2018)**, weekly site being surveyed (archived, see Ocean Infinity
+  2018 above).
+
 ## Where it might be (`src/likely.js`, `sources/likely-estimates.json`)
 
 - Every estimate and debris item carries its source and page in the layers; what is solid and what is approximate is in

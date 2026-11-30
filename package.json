@@ -9,6 +9,7 @@
     "@turf/helpers": "7.1.0",
     "@turf/union": "7.1.0",
     "d3-contour": "4.0.2",
+    "h5wasm": "0.10.3",
     "jpeg-js": "^0.4.4",
     "pngjs": "7.0.0"
   }
