@@ -72,7 +72,7 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
    not supported), weighted zero.
 6. **What's left:** each estimate on one grid, reduced by how well each area was searched. Detection probabilities are stated
    assumptions you can change.
-7. **Web viewer:** `index.html` (Leaflet, GEBCO background): layers on and off, click any shape to see its source. Live on GitHub Pages (link above). New layers are listed in `layers/index.json`.
+7. **Web viewer:** `index.html` (Leaflet): layers on and off, click any shape to see its source; six backgrounds (GEBCO, Esri), the GEBCO "measured seabed" overlay, light and dark themes, shareable view links. Live on GitHub Pages (link above). New layers are listed in `layers/index.json`.
 
 Corrections and better sources are welcome as issues.
 

@@ -2,81 +2,321 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MH370 open search map</title>
+<meta name="description" content="Every underwater search for MH370 as open, sourced map layers: the 2014-2017 sonar coverage, the 7th arc and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
-:root { --bg: #f7f8fa; --fg: #1b1f24; --muted: #59636e; --line: #d8dee4; --panel: #ffffff; --accent: #1f6feb; }
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff;
+  --track: #cfd8e3; --shadow: 0 8px 32px rgba(10, 30, 60, .18), 0 1px 3px rgba(10, 30, 60, .10);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e;
+  --track: #2b3a4d; --shadow: 0 8px 32px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e;
+  --track: #2b3a4d; --shadow: 0 8px 32px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
-#app { display: grid; grid-template-columns: 340px 1fr; height: 100%; }
-#side { overflow-y: auto; border-right: 1px solid var(--line); background: var(--panel); padding: 18px 18px 28px; }
-#mapwrap { position: relative; height: 100%; min-width: 0; }
-#map { height: 100%; }
-#busy { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000; background: var(--panel); color: var(--fg);
-  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 12.5px; box-shadow: 0 1px 4px #0002; }
-.leaflet-popup-content .dl { margin: 6px 0 0; }
-.leaflet-popup-content .dl a { color: var(--accent); }
-h1 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.01em; }
-.lead { color: var(--muted); margin: 0 0 14px; }
-h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
-label.lyr { display: grid; grid-template-columns: 18px 22px 1fr; align-items: center; gap: 6px; padding: 4px 0; cursor: pointer; }
-.sw { width: 22px; height: 12px; border-radius: 3px; border: 2px solid; }
-.sw.traced { border-style: dashed; }
-.sw.extent { background: transparent !important; }
-.legend { margin-top: 18px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
-.legend div { display: flex; gap: 8px; align-items: center; }
-.note { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
-.note a { color: var(--accent); }
-.leaflet-popup-content { font-size: 13px; min-width: 240px; }
-.leaflet-popup-content table { border-collapse: collapse; }
-.leaflet-popup-content td { padding: 2px 6px 2px 0; vertical-align: top; }
-.leaflet-popup-content td:first-child { color: var(--muted); white-space: nowrap; }
-@media (max-width: 760px) { #app { grid-template-columns: 1fr; grid-template-rows: auto 60vh; } #side { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); } }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+#map { position: fixed; inset: 0; background: var(--bg); }
+
+/* floating glass cards */
+.card { background: var(--panel); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+#panel { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); bottom: 16px;
+  width: 360px; display: flex; flex-direction: column; overflow: hidden; transition: transform .25s ease, opacity .25s ease; }
+#panel.closed { transform: translateX(calc(-100% - 24px)); opacity: 0; pointer-events: none; }
+.head { padding: 18px 18px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+.lead { grid-column: 1 / -1; margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.iconbtn { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; cursor: pointer; color: var(--muted); }
+.iconbtn:hover { background: var(--hover); color: var(--fg); }
+.iconbtn svg { width: 18px; height: 18px; }
+.head .iconbtn { grid-column: 2; grid-row: 1 / 3; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 18px 14px; }
+.stat { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.stat b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 11px; color: var(--muted); line-height: 1.25; display: block; }
+
+.tabs { display: flex; gap: 4px; margin: 0 18px; padding: 3px; border-radius: 11px; background: var(--hover); }
+.tabs button { flex: 1; border: 0; background: transparent; padding: 6px 8px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.scroll { flex: 1; overflow-y: auto; padding: 8px 10px 14px; min-height: 0; }
+.scroll::-webkit-scrollbar { width: 8px; } .scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+
+.group { margin-top: 6px; }
+.ghead { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; padding: 8px; border-radius: 10px; cursor: pointer; text-align: left; }
+.ghead:hover { background: var(--hover); }
+.ghead .t { flex: 1; font-size: 11.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.ghead .n { font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.ghead svg { width: 14px; height: 14px; color: var(--faint); transition: transform .2s; }
+.group.shut .ghead svg { transform: rotate(-90deg); }
+.group.shut .rows { display: none; }
+.row { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; cursor: pointer; }
+.row:hover { background: var(--hover); }
+.chip { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; }
+.chip.traced, .chip.extent { border-style: dashed; } .chip.extent { background: transparent !important; }
+.chip.line { height: 4px; border-radius: 2px; border: 0; }
+.row .name { font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.row .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+.badge { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .03em; padding: 1px 6px; border-radius: 6px; vertical-align: 1px; margin-left: 4px;
+  color: var(--muted); background: var(--hover); border: 1px solid var(--line); text-transform: lowercase; }
+/* switch */
+.sw { position: relative; width: 34px; height: 20px; flex: none; }
+.sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.sw i { position: absolute; inset: 0; border-radius: 20px; background: var(--track); transition: background .2s; pointer-events: none; }
+.sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: transform .2s; }
+.sw input:checked + i { background: var(--accent); } .sw input:checked + i::after { transform: translateX(14px); }
+.sw input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.bases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; }
+.base { border: 2px solid transparent; border-radius: 12px; padding: 0; background: transparent; cursor: pointer; text-align: left; overflow: hidden; }
+.base .img { display: block; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 9px; background-size: cover; background-position: center; border: 1px solid var(--line); }
+.base span { display: block; font-size: 12px; font-weight: 500; padding: 5px 2px 2px; color: var(--muted); }
+.base[aria-pressed="true"] { border-color: var(--accent); } .base[aria-pressed="true"] span { color: var(--fg); }
+.sect { font-size: 11.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 12px 8px 2px; }
+.seg { display: flex; gap: 4px; margin: 6px 8px; padding: 3px; border-radius: 11px; background: var(--hover); }
+.seg button { flex: 1; border: 0; background: transparent; padding: 6px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.seg button svg { width: 15px; height: 15px; }
+.seg button[aria-pressed="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+
+.about { padding: 6px 8px; font-size: 13px; color: var(--muted); display: grid; gap: 10px; }
+.about p { margin: 0; } .about a { color: var(--accent); text-decoration: none; } .about a:hover { text-decoration: underline; }
+.about h3 { margin: 6px 0 0; font-size: 13px; color: var(--fg); }
+.legend { display: grid; gap: 7px; }
+.legend div { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: center; }
+
+/* map controls */
+#openPanel { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); display: none;
+  align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 13.5px; }
+#openPanel svg { width: 18px; height: 18px; }
+#panel.closed ~ #openPanel { display: flex; }
+.ctl { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); display: flex; flex-direction: column; gap: 8px; }
+.ctl .card { display: flex; flex-direction: column; padding: 4px; border-radius: 14px; }
+.ctl .iconbtn { width: 38px; height: 38px; color: var(--fg); }
+#readout { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right)); bottom: 30px; padding: 6px 10px; border-radius: 10px;
+  font: 500 12px/1.3 var(--mono); color: var(--fg); font-variant-numeric: tabular-nums; }
+#busy { position: fixed; z-index: 1001; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 7px 14px 7px 12px;
+  border-radius: 999px; font-size: 12.5px; font-weight: 500; display: flex; gap: 8px; align-items: center; }
+#busy[hidden] { display: none; }
+#busy::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--track); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Leaflet restyle */
+.leaflet-container { font: inherit; background: var(--bg); }
+.leaflet-control-attribution { background: var(--panel) !important; color: var(--muted) !important; border-radius: 8px 0 0 0; font-size: 10.5px; padding: 2px 8px !important; backdrop-filter: blur(8px); }
+.leaflet-control-attribution a { color: var(--muted) !important; }
+.leaflet-control-scale { margin-left: 392px !important; margin-bottom: 14px !important; transition: margin .25s; }
+body.panel-closed .leaflet-control-scale { margin-left: 16px !important; }
+.leaflet-control-scale-line { background: var(--panel); color: var(--fg); border-color: var(--fg); font: 500 11px var(--mono); text-shadow: none; backdrop-filter: blur(8px); }
+.leaflet-popup-content-wrapper { background: var(--panel-solid); color: var(--fg); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.leaflet-popup-tip { background: var(--panel-solid); }
+.leaflet-popup-content { margin: 14px 16px; font-size: 13px; width: 300px !important; max-width: calc(100vw - 80px); }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); top: 8px; right: 8px; font-size: 20px; }
+.pp h4 { margin: 0 22px 8px 0; font-size: 14.5px; line-height: 1.3; letter-spacing: -.01em; }
+.pp .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pp .tags span { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--hover); border: 1px solid var(--line); }
+.pp .tags .m-official { color: #1a7f37; } .pp .tags .m-traced { color: #bc4c00; } .pp .tags .m-derived { color: var(--accent); } .pp .tags .m-approximate { color: #cf222e; }
+.pp dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; max-height: 260px; overflow-y: auto; }
+.pp dt { color: var(--muted); font-size: 12px; } .pp dd { margin: 0; font-size: 12.5px; overflow-wrap: anywhere; }
+.pp .dl { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font-weight: 600; font-size: 12.5px; color: var(--accent); text-decoration: none; }
+.pp .dl:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+  #panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62vh; border-radius: 18px 18px 0 0; border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  #panel.closed { transform: translateY(calc(100% + 24px)); }
+  #panel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--track); margin: 8px auto 0; }
+  .head { padding-top: 10px; } .stats { display: none; }
+  #closePanel svg { transform: rotate(-90deg); }
+  #openPanel { top: auto; bottom: calc(34px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+  #readout { display: none; }
+  .leaflet-control-scale { margin-left: 16px !important; }
+  body:not(.panel-closed) .leaflet-bottom { display: none; }
+}
 </style>
 </head>
 <body>
-<div id="app">
-  <aside id="side">
+<div id="map" aria-label="Map"></div>
+
+<aside id="panel" class="card" aria-label="Map layers">
+  <div class="head">
+    <div class="eyebrow">Open data · CC BY 4.0</div>
     <h1>MH370 open search map</h1>
-    <p class="lead">Every underwater search for MH370, as open data. Click a shape to see where it came from.</p>
-    <div id="layers"></div>
-    <div class="legend">
-      <div><span class="sw" style="border-color:#555;background:#5553"></span>official data</div>
-      <div><span class="sw traced" style="border-color:#555;background:#5553"></span>traced from a published raster or figure</div>
-      <div><span class="sw extent" style="border-color:#555"></span>survey boundary only (not the covered area)</div>
+    <button class="iconbtn" id="closePanel" title="Hide panel" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="lead">Every underwater search for MH370 as open layers. Click any shape to see where it came from.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>120,604</b><span>km² sonar coverage 2014–17</span></div>
+    <div class="stat"><b>~112,000</b><span>km² Ocean Infinity 2018 (reported)</span></div>
+    <div class="stat"><b>7,428</b><span>km² left in the 2025–27 contract</span></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="layers">Layers</button>
+    <button role="tab" aria-selected="false" data-tab="style">Map style</button>
+    <button role="tab" aria-selected="false" data-tab="about">About</button>
+  </div>
+  <div class="scroll">
+    <div data-pane="layers" id="layers"></div>
+    <div data-pane="style" hidden>
+      <div class="sect">Background</div>
+      <div class="bases" id="bases"></div>
+      <div class="sect">Overlay</div>
+      <label class="row"><span class="chip" style="border-color:#3b82f6;background:#3b82f655"></span>
+        <span class="name">Where the seabed was measured<span class="sub">GEBCO cells based on ship soundings; the rest is estimated</span></span>
+        <span class="sw"><input type="checkbox" id="measured"><i></i></span></label>
+      <div class="sect">Interface</div>
+      <div class="seg" id="theme">
+        <button data-v="auto" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Auto</button>
+        <button data-v="light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
+        <button data-v="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Dark</button>
+      </div>
     </div>
-    <p class="note">Data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China);
-      traced and derived layers CC BY 4.0. Background: GEBCO. Code and method:
-      <a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>.</p>
-  </aside>
-  <div id="mapwrap"><div id="map"></div><div id="busy" hidden>Loading layer…</div></div>
+    <div data-pane="about" class="about" hidden>
+      <p>An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc.
+        Every shape carries its source, its method and how far to trust it.</p>
+      <h3>How each shape was made</h3>
+      <div class="legend">
+        <div><span class="chip" style="border-color:#64748b;background:#64748b55"></span><span><b>Official</b>: vector data from the agency that holds it</span></div>
+        <div><span class="chip traced" style="border-color:#64748b;background:#64748b55"></span><span><b>Traced</b>: digitised from a published raster or figure</span></div>
+        <div><span class="chip extent" style="border-color:#64748b"></span><span><b>Boundary only</b>: where a survey took place, not what it covered</span></div>
+        <div><span class="chip line" style="background:#d6336c"></span><span><b>Derived</b>: calculated from published numbers</span></div>
+      </div>
+      <h3>Data and code</h3>
+      <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China).
+        Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT.</p>
+      <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>:
+        sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
+    </div>
+  </div>
+</aside>
+<button id="openPanel" class="card" aria-label="Show layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Layers</button>
+
+<div class="ctl">
+  <div class="card">
+    <button class="iconbtn" id="zin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="iconbtn" id="zout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div class="card">
+    <button class="iconbtn" id="home" title="Back to the search area" aria-label="Back to the search area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <button class="iconbtn" id="share" title="Copy a link to this view" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+  </div>
 </div>
+<div id="readout" class="card">34.50°S 92.00°E</div>
+<div id="busy" class="card" hidden>Loading layer</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-const map = L.map('map', { preferCanvas: true }).setView([-34.5, 92], 6);
-// GEBCO's WMS draws every tile on request, so ask for fewer, larger tiles and only once panning stops
-L.tileLayer.wms('https://wms.gebco.net/mapserv?', { layers: 'GEBCO_LATEST', format: 'image/jpeg', tileSize: 512, zoomOffset: 0,
-  updateWhenIdle: true, keepBuffer: 4, maxZoom: 12, attribution: 'GEBCO Compilation Group (2024) GEBCO Grid' }).addTo(map);
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k) { try { return localStorage.getItem('mh370map.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('mh370map.' + k, v); } catch {} } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const SHOW = ['what', 'search', 'method', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'confidence', 'self_check', 'area_km2', 'source', 'traced_from', 'derived_from', 'fetched', 'licence'];
-const LABEL = { bto_us: 'BTO', altitude_ft: 'altitude', width_nm: 'width', area_km2: 'area', self_check: 'self-check' };
+
+// view: from the link (#zoom/lat/lon) or the default
+const HOME = [[-34.5, 92], 6];
+const fromHash = () => { const m = location.hash.match(/^#(\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/); return m ? [[+m[2], +m[3]], +m[1]] : null; };
+const start = fromHash() || HOME;
+// the map stays inside the region of the story (Malaysia, the search area off Perth, the debris coasts of East Africa) and
+// never zooms out so far that the region is smaller than the screen
+const REGION = L.latLngBounds([-60, 20], [30, 160]);
+const map = L.map('map', { preferCanvas: true, zoomControl: false, maxBounds: REGION, maxBoundsViscosity: 1, maxZoom: 14 });
+const fitMin = () => map.setMinZoom(Math.ceil(map.getBoundsZoom(REGION, true) * 2) / 2);
+map.options.zoomSnap = .5; fitMin(); map.setView(start[0], Math.max(start[1], map.getMinZoom()));
+window.addEventListener('resize', () => { fitMin(); map.panInsideBounds(REGION, { animate: false }); });
+L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+$('#zin').onclick = () => map.zoomIn(); $('#zout').onclick = () => map.zoomOut();
+$('#home').onclick = () => map.flyTo(HOME[0], HOME[1], { duration: .8 });
+const hashNow = () => { const c = map.getCenter(); return `#${map.getZoom()}/${c.lat.toFixed(3)}/${c.lng.toFixed(3)}`; };
+map.on('moveend', () => history.replaceState(null, '', hashNow()));
+$('#share').onclick = async e => {
+  const url = location.href.split('#')[0] + hashNow(), b = e.currentTarget, t = b.title;
+  try { await navigator.clipboard.writeText(url); b.title = 'Link copied'; } catch { b.title = url; }   // the address bar also holds the view
+  b.style.color = 'var(--accent)'; setTimeout(() => { b.style.color = ''; b.title = t; }, 1400);
+};
+const fmt = (v, p, n) => Math.abs(v).toFixed(2) + '°' + (v < 0 ? n : p);
+map.on('mousemove', e => { $('#readout').textContent = `${fmt(e.latlng.lat, 'N', 'S')} ${fmt(L.Util.wrapNum(e.latlng.lng, [-180, 180], true), 'E', 'W')}`; });
+
+// background maps
+const GEBCO = 'GEBCO Compilation Group (2026) GEBCO 2026 Grid';
+const wms = (layers, extra = {}) => L.tileLayer.wms('https://wms.gebco.net/mapserv?', { layers, format: 'image/jpeg', tileSize: 512, updateWhenIdle: true, keepBuffer: 4, attribution: GEBCO, ...extra });
+const wmsThumb = l => `https://wms.gebco.net/mapserv?service=WMS&request=GetMap&version=1.1.1&layers=${l}&styles=&format=image/jpeg&srs=EPSG:4326&bbox=84,-42,100,-30&width=160&height=120`;
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+const CANVAS = 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
+const BASES = [
+  { id: 'relief', name: 'Seabed relief', dark: false, thumb: wmsThumb('GEBCO_LATEST'), make: () => wms('GEBCO_LATEST') },
+  { id: 'depth', name: 'Depth colours', dark: false, thumb: wmsThumb('GEBCO_LATEST_2'), make: () => wms('GEBCO_LATEST_2') },
+  { id: 'dark', name: 'Dark', dark: true, thumb: ESRI + 'Canvas/World_Dark_Gray_Base/MapServer/tile/3/4/6', make: () => L.tileLayer(ESRI + 'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, attribution: CANVAS }) },
+  { id: 'light', name: 'Light', dark: false, thumb: ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/3/4/6', make: () => L.tileLayer(ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, attribution: CANVAS }) },
+  { id: 'satellite', name: 'Satellite', dark: true, thumb: ESRI + 'World_Imagery/MapServer/tile/3/4/6', make: () => L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 13, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }) },
+  { id: 'ocean', name: 'Ocean', dark: false, thumb: ESRI + 'Ocean/World_Ocean_Base/MapServer/tile/3/4/6', make: () => L.tileLayer(ESRI + 'Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 10, attribution: 'Tiles &copy; Esri, GEBCO, NOAA, National Geographic, Garmin, HERE and others' }) },
+];
+let base = null, baseId = null;
+function setBase(id) {
+  const b = BASES.find(x => x.id === id) || BASES[0];
+  if (base) map.removeLayer(base);
+  base = b.make().addTo(map); base.bringToBack(); baseId = b.id; store.set('base', b.id);
+  $$('.base').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === b.id));
+}
+$('#bases').innerHTML = BASES.map(b => `<button class="base" data-id="${b.id}" aria-pressed="false"><span class="img" style="background-image:url('${b.thumb}')"></span><span>${b.name}</span></button>`).join('');
+$$('.base').forEach(x => x.onclick = () => setBase(x.dataset.id));
+setBase(store.get('base') || 'relief');
+const measured = wms('GEBCO_LATEST_3', { format: 'image/png', transparent: true, opacity: .9 });
+$('#measured').onchange = e => e.target.checked ? measured.addTo(map) : map.removeLayer(measured);
+
+// interface theme
+function setTheme(v) {
+  if (v === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = v;
+  $$('#theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); store.set('theme', v);
+}
+$$('#theme button').forEach(b => b.onclick = () => setTheme(b.dataset.v));
+setTheme(store.get('theme') || 'auto');
+
+// panel, tabs
+const openP = open => { $('#panel').classList.toggle('closed', !open); document.body.classList.toggle('panel-closed', !open); };
+$('#closePanel').onclick = () => openP(false); $('#openPanel').onclick = () => openP(true);
+if (matchMedia('(max-width: 720px)').matches) openP(false);
+$$('.tabs button').forEach(t => t.onclick = () => {
+  $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === t));
+  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab);
+});
+
+// popups
+const SHOW = ['search', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'area_km2', 'confidence', 'self_check', 'source', 'traced_from', 'derived_from', 'fetched', 'licence'];
+const LABEL = { bto_us: 'BTO', altitude_ft: 'Altitude', width_nm: 'Width', area_km2: 'Area', self_check: 'Self-check', traced_from: 'Traced from', derived_from: 'Derived from' };
 const UNIT = { bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
-function popup(p) {
-  const val = k => Array.isArray(p[k]) ? p[k].join(', ') : typeof p[k] === 'number' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
-  return '<table>' + SHOW.filter(k => p[k] !== undefined).map(k => `<tr><td>${LABEL[k] || k.replace(/_/g, ' ')}</td><td>${esc(val(k))}</td></tr>`).join('') + '</table>';
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
+function popup(p, file) {
+  const val = k => Array.isArray(p[k]) ? p[k].join('; ') : typeof p[k] === 'number' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
+  const tags = [p.method && `<span class="m-${esc(p.method)}">${esc(p.method)}</span>`, p.kind && `<span>${esc(p.kind)}</span>`].filter(Boolean).join('');
+  return `<div class="pp"><h4>${esc(p.what || p.layer || '')}</h4><div class="tags">${tags}</div><dl>` +
+    SHOW.filter(k => p[k] !== undefined).map(k => `<dt>${LABEL[k] || cap(k)}</dt><dd>${esc(val(k))}</dd>`).join('') +
+    `</dl><a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download full-detail GeoJSON ↗</a></div>`;
 }
 function style(colour, p) {
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
-  if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 2.5 : 1.5, dashArray: p.altitude_ft === 0 ? '6 4' : p.layer === 'arc7-ugib-2020' ? '2 4' : null };
+  if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 3 : 1.8, dashArray: p.altitude_ft === 0 ? '7 5' : p.layer === 'arc7-ugib-2020' ? '2 5' : null, lineCap: 'round' };
   if (p.kind === 'band') return { color: colour, weight: 1, fillColor: colour, fillOpacity: 0.12 };
   return { color: colour, weight: extent ? 2 : 1.2, dashArray: traced || extent ? '5 4' : null, fillColor: colour, fillOpacity: extent ? 0 : 0.35 };
 }
-// The viewer draws light copies as you zoom in (web/lo, web/mid, web/hi; made by src/build-web.js) and, from zoom 12, the
-// full-detail data in layers/, which every popup also links to.
+
+// layers: light copies as you zoom in (web/lo, web/mid, web/hi; made by src/build-web.js) and, from zoom 12, the full data in layers/
 const level = () => { const z = map.getZoom(); return z <= 7 ? 'lo' : z <= 9 ? 'mid' : z <= 11 ? 'hi' : 'full'; };
-const cache = {}, active = new Map();   // cache['lo/file'] = L.GeoJSON; active: file -> {l, shown}
-const busy = document.getElementById('busy'); let pending = 0;
+const cache = {}, active = new Map();
+const busy = $('#busy'); let pending = 0;
 async function load(l, lv) {
   const key = lv + '/' + l.file;
   if (!cache[key]) {
@@ -85,9 +325,9 @@ async function load(l, lv) {
       const res = await fetch(lv === 'full' ? 'layers/' + l.file : 'web/' + key.replace(/\.geojson$/, '.json'));
       if (!res.ok) throw new Error(key + ': HTTP ' + res.status);
       const gj = await res.json();
-      const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;   // see src/build-web.js
+      const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
       cache[key] = L.geoJSON(gj, { style: f => style(l.colour, props(f)), smoothFactor: 1.5,
-        onEachFeature: (f, lay) => lay.bindPopup(() => popup(props(f)) + `<p class="dl"><a href="layers/${esc(l.file)}" target="_blank" rel="noopener">Full-detail data (GeoJSON)</a></p>`) });
+        onEachFeature: (f, lay) => lay.bindPopup(() => popup(props(f), l.file), { maxWidth: 340 }) });
     } finally { if (!--pending) busy.hidden = true; }
   }
   return cache[key];
@@ -95,29 +335,37 @@ async function load(l, lv) {
 async function show(file) {
   const a = active.get(file); if (!a) return;
   let lay; try { lay = await load(a.l, level()); } catch (e) { console.error(e); return; }
-  if (active.get(file) !== a) return;          // switched off while loading
+  if (active.get(file) !== a) return;
   if (a.shown !== lay) { if (a.shown) map.removeLayer(a.shown); a.shown = lay.addTo(map); }
 }
 function toggle(l, on) {
   const a = active.get(l.file);
-  if (!on) { if (a && a.shown) map.removeLayer(a.shown); active.delete(l.file); return; }
-  if (!a) { active.set(l.file, { l, shown: null }); show(l.file); }
+  if (!on) { if (a && a.shown) map.removeLayer(a.shown); active.delete(l.file); }
+  else if (!a) { active.set(l.file, { l, shown: null }); show(l.file); }
+  for (const g of $$('.group')) g.querySelector('.n').textContent = `${g.querySelectorAll('input:checked').length} of ${g.querySelectorAll('input').length} on`;
 }
 map.on('zoomend', () => { for (const f of active.keys()) show(f); });
+const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 (async () => {
   const idx = await (await fetch('layers/index.json')).json();
-  const box = document.getElementById('layers');
+  const box = $('#layers');
   for (const g of idx.groups) {
-    const h = document.createElement('h2'); h.textContent = g.title; box.append(h);
+    const grp = document.createElement('section'); grp.className = 'group';
+    grp.innerHTML = `<button class="ghead" aria-expanded="true">${CHEV}<span class="t">${esc(g.title)}</span><span class="n"></span></button><div class="rows"></div>`;
+    grp.querySelector('.ghead').onclick = e => { grp.classList.toggle('shut'); e.currentTarget.setAttribute('aria-expanded', !grp.classList.contains('shut')); };
     for (const l of g.layers) {
-      const lab = document.createElement('label'); lab.className = 'lyr';
-      const kind = /extent/.test(l.file) ? 'extent' : /traced/.test(l.file) ? 'traced' : '';
-      lab.innerHTML = `<input type="checkbox"${l.on ? ' checked' : ''}><span class="sw ${kind}" style="border-color:${l.colour};background:${l.colour}55"></span><span>${esc(l.title)}</span>`;
-      lab.querySelector('input').addEventListener('change', e => toggle(l, e.target.checked));
-      box.append(lab);
-      if (l.on) toggle(l, true);
+      const kind = /extent/.test(l.file) ? 'extent' : /traced/.test(l.file) ? 'traced' : /arc7\./.test(l.file) ? 'line' : '';
+      const row = document.createElement('label'); row.className = 'row';
+      row.innerHTML = `<span class="chip ${kind}" style="border-color:${l.colour};background:${kind === 'line' ? l.colour : l.colour + '55'}"></span>` +
+        `<span class="name">${esc(l.title)}${l.note ? `<span class="sub">${esc(l.note)}</span>` : ''}</span>` +
+        `<span class="sw"><input type="checkbox"${l.on ? ' checked' : ''} aria-label="${esc(l.title)}"><i></i></span>`;
+      row.querySelector('input').addEventListener('change', e => toggle(l, e.target.checked));
+      grp.querySelector('.rows').append(row);
     }
+    box.append(grp);
+    for (const l of g.layers) if (l.on) toggle(l, true);
   }
+  for (const g of $$('.group')) g.querySelector('.n').textContent = `${g.querySelectorAll('input:checked').length} of ${g.querySelectorAll('input').length} on`;
 })();
 </script>
 </body>

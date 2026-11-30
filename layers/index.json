@@ -4,21 +4,21 @@
     {
       "title": "ATSB-led search 2014–2017",
       "layers": [
-        { "file": "atsb-2014-2017-all-coverage.geojson", "title": "All sonar coverage (union)", "colour": "#1f6feb", "on": true },
-        { "file": "atsb-2014-2017-deeptow-sss.geojson", "title": "Deep-tow side-scan", "colour": "#0b7285", "on": false },
-        { "file": "atsb-2014-2017-auv-sss-traced.geojson", "title": "AUV side-scan (traced)", "colour": "#e8590c", "on": false },
-        { "file": "atsb-2014-2017-sas-dhj-traced.geojson", "title": "Synthetic aperture sonar, DHJ (traced)", "colour": "#9c36b5", "on": false },
-        { "file": "atsb-2014-2017-sas-gophoenix-traced.geojson", "title": "Synthetic aperture sonar, Go Phoenix (traced)", "colour": "#c2255c", "on": false },
-        { "file": "atsb-2014-2017-sas-dhj-extent.geojson", "title": "DHJ survey boundary", "colour": "#9c36b5", "on": false },
-        { "file": "atsb-2014-2017-sas-gophoenix-extent.geojson", "title": "Go Phoenix survey boundary", "colour": "#c2255c", "on": false },
-        { "file": "atsb-2017-bathymetry-extent.geojson", "title": "2017 seabed mapping survey (extent)", "colour": "#495057", "on": false }
+        { "file": "atsb-2014-2017-all-coverage.geojson", "title": "All sonar coverage", "colour": "#1f6feb", "on": true, "note": "Everything the sonar covered, overlaps counted once" },
+        { "file": "atsb-2014-2017-deeptow-sss.geojson", "title": "Deep-tow side-scan", "colour": "#0b7285", "on": false, "note": "Towed sonar swaths, official outline" },
+        { "file": "atsb-2014-2017-auv-sss-traced.geojson", "title": "AUV side-scan (traced)", "colour": "#e8590c", "on": false, "note": "Underwater drone, gap filling in steep terrain" },
+        { "file": "atsb-2014-2017-sas-dhj-traced.geojson", "title": "Synthetic aperture sonar, DHJ (traced)", "colour": "#9c36b5", "on": false, "note": "High-resolution sonar, Dong Hai Jiu 101" },
+        { "file": "atsb-2014-2017-sas-gophoenix-traced.geojson", "title": "Synthetic aperture sonar, Go Phoenix (traced)", "colour": "#c2255c", "on": false, "note": "High-resolution sonar, Go Phoenix" },
+        { "file": "atsb-2014-2017-sas-dhj-extent.geojson", "title": "DHJ survey boundary", "colour": "#9c36b5", "on": false, "note": "Outer boundary only" },
+        { "file": "atsb-2014-2017-sas-gophoenix-extent.geojson", "title": "Go Phoenix survey boundary", "colour": "#c2255c", "on": false, "note": "Outer boundary only" },
+        { "file": "atsb-2017-bathymetry-extent.geojson", "title": "2017 seabed mapping survey (extent)", "colour": "#495057", "on": false, "note": "Seabed mapping by ship, not a debris search" }
       ]
     },
     {
       "title": "The 7th arc (00:19 UTC, 8 March 2014)",
       "layers": [
-        { "file": "arc7.geojson", "title": "7th arc: ATSB reference, sea level, Independent Group 2020", "colour": "#d6336c", "on": true },
-        { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": false }
+        { "file": "arc7.geojson", "title": "The 7th arc, three versions", "colour": "#d6336c", "on": true, "note": "Solid: reference. Dashed: sea level. Dotted: IG 2020" },
+        { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": false, "note": "Where 99% of the modelled end points fall" }
       ]
     }
   ]
