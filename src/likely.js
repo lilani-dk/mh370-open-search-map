@@ -1,0 +1,59 @@
+// "Where it might be": the published end-point estimates and the debris finds, from sources/likely-estimates.json (see
+// sources/likely-estimates-notes.md for what is solid and what is approximate).
+//   node src/likely.js  -> layers/estimates-official.geojson, estimates-independent.geojson, estimates-disputed.geojson,
+//                          debris.geojson
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'layers');
+const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'likely-estimates.json'), 'utf8'));
+const rad = Math.PI / 180, NM = 1.852, licence = 'CC BY 4.0';
+const arc = JSON.parse(fs.readFileSync(path.join(OUT, 'arc7.geojson'))).features.find(f => f.properties.layer === 'arc7-atsb-reference').geometry.coordinates;
+const dest = ([lon, lat], brg, km) => { const d = km / 6371.0088, b = brg * rad, p1 = lat * rad, l1 = lon * rad;
+  const p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(b));
+  return [+((l1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2))) / rad).toFixed(4), +(p2 / rad).toFixed(4)]; };
+const bearing = ([lo1, la1], [lo2, la2]) => { const p1 = la1 * rad, p2 = la2 * rad, dl = (lo2 - lo1) * rad; return Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / rad; };
+const arcPart = ([s, n]) => arc.filter(([, la]) => la >= s - 1e-6 && la <= n + 1e-6);
+const band = (range, nm) => { const ref = arcPart(range), e = [], w = [];
+  for (let i = 0; i < ref.length; i++) { const b = bearing(ref[Math.max(0, i - 1)], ref[Math.min(ref.length - 1, i + 1)]); e.push(dest(ref[i], b + 90, nm * NM)); w.push(dest(ref[i], b - 90, nm * NM)); }
+  return [[...w.reverse(), ...e, w[0]].reverse()]; };
+// ellipse with semi-axes (km) along and across the arc, centred on a point
+const ellipse = ([lon, lat], alongKm, acrossKm) => {
+  const near = arc.reduce((b, p) => Math.hypot(p[0] - lon, p[1] - lat) < Math.hypot(b[0] - lon, b[1] - lat) ? p : b);
+  const i = arc.indexOf(near), brg = bearing(arc[Math.max(0, i - 1)], arc[Math.min(arc.length - 1, i + 1)]), ring = [];
+  for (let t = 0; t <= 360; t += 6) { const a = alongKm * Math.cos(t * rad), c = acrossKm * Math.sin(t * rad); ring.push(dest([lon, lat], brg + Math.atan2(c, a) / rad, Math.hypot(a, c))); }
+  return [ring];
+};
+const TIER = { // which layer each estimate goes to, and how it is drawn
+  'atsb-2014-oct-arc-range': 'official', 'atsb-dstg-2015-indicative': 'official', 'atsb-fpr-2016-new-area': 'official', 'csiro-2016-near-35s': 'official',
+  'csiro-2017-part3-best': 'official', 'csiro-2017-part3-west-a': 'official', 'csiro-2017-part3-west-b': 'official', 'inmarsat-2015-example-path': 'official',
+  'ulich-2020-lep': 'independent', 'blelly-marchand-2023': 'independent',
+  'godfrey-2021-wspr': 'disputed', 'godfrey-2023-wspr': 'disputed', 'lyne-2024-penang-longitude': 'disputed', 'kristensen-2018-christmas-island': 'disputed' };
+const WSPR_TEST = 'Our pre-registered blind test of WSPR aircraft detection (github.com/lilani-dk/wspr-aircraft-blind-test, 2026) found no signal: AUC 0.5011, not supported. Weighted zero in the residual model.';
+const out = { official: [], independent: [], disputed: [] };
+for (const e of SRC.estimates) {
+  const tier = TIER[e.id]; if (!tier) throw new Error('no tier for ' + e.id);
+  const props = { layer: 'estimates-' + tier, id: e.id, what: e.name, by: e.by, year: e.year, tier, uncertainty: e.uncertainty, basis: e.basis,
+    confidence: e.confidence, notes: e.notes, source: e.source, page: e.page, licence };
+  if (/wspr/.test(e.id)) props.notes = (props.notes ? props.notes + ' ' : '') + WSPR_TEST;
+  if (e.type === 'point') {
+    out[tier].push({ type: 'Feature', geometry: { type: 'Point', coordinates: [e.lon, e.lat] }, properties: { ...props, kind: 'estimate', method: e.method === 'official' ? 'official' : 'approximate' } });
+    if (e.id === 'ulich-2020-lep')   // their stated 1-sigma: 19.2 NM along the arc, 16.3 NM across it
+      out[tier].push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: ellipse([e.lon, e.lat], 19.2 * NM, 16.3 * NM) }, properties: { ...props, kind: 'estimate-zone', method: 'derived', what: e.name + ': 1-sigma ellipse (19.2 NM along, 16.3 NM across the arc)' } });
+  } else if (e.type === 'lat_range') {
+    if (e.id === 'atsb-fpr-2016-new-area') {   // the FPR gives the width too: within ~25 NM of the arc
+      out[tier].push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: band(e.lat_range, 25) }, properties: { ...props, kind: 'estimate-zone', method: 'derived',
+        what: e.name + ` (${-e.lat_range[1]}-${-e.lat_range[0]} S, 25 NM either side of the arc)` } });
+    } else {                                   // latitudes only: drawn as the stretch of the 7th arc
+      out[tier].push({ type: 'Feature', geometry: { type: 'LineString', coordinates: arcPart(e.lat_range) }, properties: { ...props, kind: 'arc-range', method: 'derived',
+        what: e.name + ` (${-e.lat_range[1]}-${-e.lat_range[0]} S along the 7th arc)` } });
+    }
+  } else throw new Error('type ' + e.type);
+}
+const debris = SRC.debris.filter(d => d.lat != null).map(d => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [d.lon, d.lat] }, properties: {
+  layer: 'debris', kind: 'debris', what: `Debris: ${d.item}`, item: d.item, found: d.found, place: `${d.place}, ${d.country}`, classification: d.classification,
+  class: /^Confirmed/.test(d.classification) ? 'confirmed' : /^Almost/.test(d.classification) ? 'almost' : /^Highly/.test(d.classification) ? 'highly' : 'likely',
+  method: 'approximate', position_basis: d.position_basis, source: d.source, page: d.page, licence } }));
+const missing = SRC.debris.filter(d => d.lat == null).map(d => `${d.id} ${d.item} (${d.place})`);
+for (const [k, f] of Object.entries(out)) fs.writeFileSync(path.join(OUT, `estimates-${k}.geojson`), JSON.stringify({ type: 'FeatureCollection', features: f }) + '\n');
+fs.writeFileSync(path.join(OUT, 'debris.geojson'), JSON.stringify({ type: 'FeatureCollection', features: debris }) + '\n');
+console.log(Object.entries(out).map(([k, f]) => `${k}: ${f.length}`).join(', '), `| debris: ${debris.length} placed, ${missing.length} without a findable place: ${missing.join('; ')}`);

@@ -1,0 +1,26 @@
+{
+  "name": "default v1 (2026-11-30): one vote per independent line of evidence; WSPR and outliers weighted zero",
+  "box": [85, -42, 102, -24],
+  "cell": 0.02,
+  "components": [
+    { "id": "dstg-satellite-south", "type": "arc_band", "weight": 0.875, "arc_file": "arc7.geojson", "arc_layer": "arc7-atsb-reference",
+      "sigma_nm": 9.7, "lat_range": [-39.5, -36.1],
+      "why": "DST Group satellite-data analysis: the 2015 indicative area 36.1-39.5 S held 85-90% of the pdf (ATSB Operational Search p.73); width: 99% of DSTG end points within 25 NM of the arc (First Principles Review p.22) = a Gaussian with sigma 25/2.576 = 9.7 NM" },
+    { "id": "dstg-satellite-north", "type": "arc_band", "weight": 0.125, "arc_file": "arc7.geojson", "arc_layer": "arc7-atsb-reference",
+      "sigma_nm": 9.7, "lat_range": [-36.1, -32.5],
+      "why": "The remaining 10-15% of the DSTG pdf, north of the indicative area up to 32.5 S (the First Principles Review's northern limit, p.23)" },
+    { "id": "csiro-drift", "type": "point", "weight": 1, "lat": -35.6, "lon": 92.8, "sigma_km": 50,
+      "why": "CSIRO drift study III (Griffin & Oke 2017, p.iv, p.22): most likely 35.6 S 92.8 E; nearby locations within about 50 km also possible" },
+    { "id": "ulich-2020", "type": "point", "weight": 1, "lat": -34.2342, "lon": 93.7875, "sigma_km": 33,
+      "why": "Ulich, Godfrey, Iannello, Banks 2020 (p.51, p.55): 1-sigma 19.2 NM along and 16.3 NM across the arc; mean taken, 33 km" },
+    { "id": "blelly-marchand-2023", "type": "point", "weight": 1, "lat": -35.70, "lon": 93.03, "sigma_km": 20,
+      "why": "Blelly & Marchand 2023 (pp.3, 80): impact in a small zone around 35.70 S 93.03 E, search zone ~1,200 NM2 (radius ~36 km, sigma taken as 20 km)" }
+  ],
+  "excluded": "WSPR points (Godfrey 2021, 2023): weight zero, our blind test found no signal (AUC 0.5011). Lyne 2024, Kristensen 2018: weight zero, contradicted by the drift and satellite analyses. Ocean Infinity 2025-26: 7,571 km2 searched but no map published, so it cannot be applied.",
+  "searches": [
+    { "file": "atsb-2014-2017-all-coverage.geojson", "pod": 0.95,
+      "why": "First Principles Review p.13: 'The overall confidence of detection of the MH370 debris field within the current search area is >95%'" },
+    { "file": "oi-2018-sites.geojson", "pod": 0.8,
+      "why": "ASSUMPTION: no published figure. The traced site boxes include gaps the 2018 coverage did not reach, so lower than 0.95" }
+  ]
+}

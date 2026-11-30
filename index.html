@@ -150,6 +150,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .reset svg { width: 16px; height: 16px; } .reset:hover { border-color: var(--muted); }
 .reset.armed { background: #dc2626; border-color: #dc2626; color: #fff; }
 .hint { margin: 6px 8px 0; font-size: 12px; color: var(--muted); }
+.raster { image-rendering: auto; }
 /* tracking callouts */
 .cl { position: absolute; width: 0; height: 0; }
 .cl-dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; }
@@ -246,6 +247,11 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
         <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#a855f7"></span><span>Inmarsat satellite (distance only)</span></div>
       </div>
       <p>Times are UTC (Malaysia time is UTC+8). The path is solid where official ACARS positions exist and dotted where it is approximate: the radar positions after 17:21 were never published.</p>
+      <h3>What's left (model)</h3>
+      <p>The published estimates (satellite analysis, drift, independent studies) are put on one grid with one vote each, and every
+        cell is reduced by how well it was searched (95% detection for 2014-17, as the ATSB states; 80% assumed for the 2018 boxes).
+        The contours hold 50, 80 and 95% of what remains. It is a model, only as good as these choices, which are listed in
+        <code>sources/residual-config.json</code> and can be changed and rerun. WSPR claims get no weight.</p>
       <h3>Data and code</h3>
       <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China).
         Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT.</p>
@@ -365,12 +371,12 @@ $$('.tabs button').forEach(t => t.onclick = () => {
 { const t = $('.tabs button[data-tab="' + store.get('tab') + '"]'); if (t) t.click(); }
 
 // popups
-const SHOW = ['search', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'area_km2', 'status', 'confidence', 'self_check', 'checks', 'points', 'source', 'traced_from', 'derived_from', 'fetched', 'licence'];
+const SHOW = ['by', 'year', 'item', 'found', 'place', 'classification', 'level', 'uncertainty', 'basis', 'search', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'area_km2', 'status', 'confidence', 'self_check', 'checks', 'points', 'source', 'traced_from', 'derived_from', 'position_basis', 'notes', 'page', 'fetched', 'licence'];
 const LABEL = { bto_us: 'BTO', altitude_ft: 'Altitude', width_nm: 'Width', area_km2: 'Area', self_check: 'Self-check', traced_from: 'Traced from', derived_from: 'Derived from' };
 const UNIT = { bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 function popup(p, file) {
-  const val = k => Array.isArray(p[k]) ? p[k].join('; ') : typeof p[k] === 'number' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
+  const val = k => Array.isArray(p[k]) ? p[k].join('; ') : typeof p[k] === 'number' && k !== 'year' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
   const tags = [p.method && `<span class="m-${esc(p.method)}">${esc(p.method)}</span>`, p.kind && `<span>${esc(p.kind)}</span>`].filter(Boolean).join('');
   return `<div class="pp"><h4>${esc(p.what || p.layer || '')}</h4><div class="tags">${tags}</div><dl>` +
     SHOW.filter(k => p[k] !== undefined).map(k => `<dt>${LABEL[k] || cap(k)}</dt><dd>${esc(val(k))}</dd>`).join('') +
@@ -382,6 +388,13 @@ function style(colour, p) {
   if (p.kind === 'band') return { color: colour, weight: 1, fillColor: colour, fillOpacity: 0.12 };
   if (p.kind === 'path') return { color: colour, weight: 3.5, opacity: .95, dashArray: p.method === 'official' ? null : '2 7', lineCap: 'round' };
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
+  if (p.kind === 'estimate') { const weak = p.tier === 'disputed' || /^(low|very low)/.test(p.confidence || '');
+    return weak ? { radius: 6, color: colour, weight: 2.5, dashArray: '3 3', fillColor: colour, fillOpacity: .25 } : { radius: 7, color: '#fff', weight: 1.5, fillColor: colour, fillOpacity: 1 }; }
+  if (p.kind === 'debris') { const r = { confirmed: 8, almost: 7, highly: 6, likely: 5 }[p.class] || 5;
+    return { radius: r, color: '#fff', weight: 2, fillColor: colour, fillOpacity: p.class === 'likely' ? .4 : .95, dashArray: p.class === 'likely' ? '3 3' : null }; }
+  if (p.kind === 'estimate-zone') return { color: colour, weight: 2, dashArray: '6 5', fillColor: colour, fillOpacity: .08 };
+  if (p.kind === 'arc-range') return { color: colour, weight: 9, opacity: .45, lineCap: 'butt' };
+  if (p.kind === 'hpd') return { color: { 0.5: '#fde725', 0.8: '#5ec962', 0.95: '#3b528b' }[p.level], weight: p.level === 0.5 ? 2.5 : 1.6, dashArray: p.level === 0.95 ? '5 5' : null, fill: false };
   return { color: colour, weight: extent ? 2 : 1.2, dashArray: traced || extent ? '5 4' : null, fillColor: colour, fillOpacity: extent ? 0 : 0.35 };
 }
 
@@ -399,7 +412,7 @@ async function loadFile(file, colour, lv) {
       const gj = await res.json();
       const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
       cache[key] = L.geoJSON(gj, { style: f => style(colour, props(f)), smoothFactor: 1.5,
-        pointToLayer: (f, ll) => f.properties.kind === 'event' ? callout(f.properties, ll) : L.circleMarker(ll, { radius: 4 }),
+        pointToLayer: (f, ll) => f.properties.kind === 'event' ? callout(f.properties, ll) : L.circleMarker(ll, { radius: 6 }),
         onEachFeature: (f, lay) => lay.bindPopup(() => props(f).kind === 'event' ? eventPopup(props(f), file) : popup(props(f), file), { maxWidth: 360, maxHeight: 420 }) });
     } finally { if (!--pending) busy.hidden = true; }
   }
@@ -407,6 +420,14 @@ async function loadFile(file, colour, lv) {
 }
 // a layer can bring extra files along (index.json "with"), drawn together
 async function load(l, lv) {
+  if (l.image) {                     // raster overlay (bounds in its meta file) plus the layer's own GeoJSON
+    const key = 'img/' + l.image + '/' + lv;
+    if (!cache[key]) {
+      if (!cache['img/' + l.image]) { const m = await (await fetch(l.meta)).json(); cache['img/' + l.image] = L.imageOverlay(l.image, m.bounds, { opacity: .85, className: 'raster' }); }
+      cache[key] = L.layerGroup([cache['img/' + l.image], await loadFile(l.file, l.colour, lv)]);
+    }
+    return cache[key];
+  }
   const files = [l.file, ...(l.with || [])], key = lv + '/' + files.join('+');
   if (files.length === 1) return loadFile(l.file, l.colour, lv);
   if (!cache[key]) cache[key] = L.layerGroup(await Promise.all(files.map(f => loadFile(f, l.colour, lv))));

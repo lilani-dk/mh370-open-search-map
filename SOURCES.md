@@ -53,6 +53,19 @@
 - **Minister of Transport, 29 June 2026** (Malay Mail): contract extended to 30 June 2027 for the remaining 7,428.54 km²;
   deployment window November 2026 to April 2027.
 
+## Where it might be (`src/likely.js`, `sources/likely-estimates.json`)
+
+- Every estimate and debris item carries its source and page in the layers; what is solid and what is approximate is in
+  `sources/likely-estimates-notes.md`. Main sources: CSIRO drift studies I-III (Griffin et al. 2016-2017), ATSB First
+  Principles Review (2016), ATSB Operational Search final report (2017), Ulich et al. (2020), Blelly & Marchand (2023),
+  ATSB/Geoscience Australia MH370 Data Review (2022) for the WSPR point, and the Safety Investigation Report (2018),
+  Figure 1.12B and Table 1.12A, for the debris (place names only; positions here are the places' coordinates).
+
+## What's left (`src/residual.js`, `sources/residual-config.json`)
+
+- Detection 95% for 2014-17: ATSB First Principles Review p.13 ("overall confidence of detection ... >95%"). Every other
+  parameter and its source or the word ASSUMPTION is in the config file.
+
 ## Background
 
 - ATSB, *The Operational Search for MH370* (final report, 3 October 2017).

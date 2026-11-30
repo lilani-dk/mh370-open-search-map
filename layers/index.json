@@ -35,6 +35,21 @@
         { "file": "arc7.geojson", "title": "The 7th arc, three versions", "colour": "#d6336c", "on": true, "note": "Solid: reference. Dashed: sea level. Dotted: IG 2020" },
         { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": false, "note": "Where 99% of the modelled end points fall" }
       ]
+    },
+    {
+      "title": "Where it might be",
+      "layers": [
+        { "file": "estimates-official.geojson", "title": "Official estimates (ATSB, DSTG, CSIRO)", "colour": "#2f9e44", "on": false, "note": "Points, arc stretches and the 2016 review area" },
+        { "file": "estimates-independent.geojson", "title": "Independent estimates", "colour": "#1c7ed6", "on": false, "note": "Independent Group 2020 (with its 1-sigma ellipse), Blelly & Marchand 2023" },
+        { "file": "estimates-disputed.geojson", "title": "Disputed claims", "colour": "#868e96", "on": false, "note": "WSPR points (our test: no signal) and two outliers" },
+        { "file": "debris.geojson", "title": "Debris finds", "colour": "#f76707", "on": false, "note": "16 items placed by beach name; bigger dot = more certain" }
+      ]
+    },
+    {
+      "title": "What's left (model)",
+      "layers": [
+        { "file": "residual-hpd.geojson", "image": "web/residual.png", "meta": "web/residual.json", "title": "Remaining probability", "colour": "#fde725", "on": false, "note": "Estimates minus what was searched; contours hold 50, 80, 95%" }
+      ]
     }
   ]
 }

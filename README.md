@@ -43,11 +43,14 @@ actually covered.
 | `arc7-band-25nm` | 25 NM either side of the ATSB reference arc, the band the search worked within from late 2016 | derived | band |
 | `flight-path`, `flight-events` | The flight: the six ACARS positions (official), then an approximate line through published waypoints and described radar points; 11 callouts grouping 48 sourced events (who tracked the aircraft, when systems went silent) | official / approximate | |
 | `handshake-arcs` | Satellite handshake arcs 1 to 6 (18:25 to 00:11 UTC), same model as the 7th arc, aircraft at 35,000 ft | derived | lines |
+| `estimates-official`, `-independent`, `-disputed` | Published end-point estimates (ATSB, DSTG, CSIRO; Independent Group 2020, Blelly & Marchand 2023; WSPR and outlier claims), points, arc stretches and zones as published | official / derived / approximate | |
+| `debris` | 16 debris items classed confirmed to likely by the Malaysian investigation, placed by beach name (no coordinates are published; 4 places not found) | approximate | |
+| `residual-hpd` + `web/residual.png` | **What's left (model):** the estimates on one grid, reduced by how well each cell was searched; contours of the smallest areas holding 50, 80 and 95% | derived (model) | 3,465 / 21,513 / 76,398 km² |
 | `oi-2018-sites` | Ocean Infinity 2018 search, Sites 1 to 4 as drawn in Malaysia's update of 24 April 2018: the site boxes, not the exact sonar coverage | traced | 108,077 km² |
 | `oi-2025-zone` | Ocean Infinity 2025-27: the target zone as described (33-36°S, ±45 NM from the arc), boundary only; no map of the 2025-26 search is published (7,571 km² searched, 7,428.54 km² left to June 2027) | approximate (extent) | 79,934 km² zone |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js` and, for the viewer, `node src/build-web.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js`, `node src/likely.js`, `node src/residual.js` and, for the viewer, `node src/build-web.js`.
 
 **Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
 counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
@@ -73,6 +76,14 @@ and page references (mainly the Safety Investigation Report of 2 July 2018, the 
 published the military radar positions, so the line after IGARI is approximate and says so. Arcs 1 to 6 use the satellite
 position and velocity of Ashton et al. Table 4; check: arc 7 from the same code lies within ~2 km of `arc7`.
 
+**What's left (model):** `src/residual.js` with `sources/residual-config.json`. The prior gives one vote to each independent
+line of evidence: the DSTG satellite analysis (85-90% of it in 36.1-39.5°S, the rest up to 32.5°S, 25 NM wide), the CSIRO drift
+point (35.6°S 92.8°E, ~50 km), the Independent Group 2020 point and Blelly & Marchand 2023; WSPR and outlier claims get zero.
+Each cell is then reduced by the searches: detection 95% for 2014-17 (the ATSB's figure) and 80% assumed for the 2018 boxes.
+With these defaults the searches have covered 64% of the starting probability, and half of what remains lies in about
+3,465 km² at 35.4-36.1°S, 92.7-93.5°E, where the drift and glide estimates overlap. This follows from the choices; change
+the config and rerun to see how it moves. The 2025-26 search is not applied because its area is not published.
+
 **The viewer's copies:** `web/lo`, `web/mid` and `web/hi` are lighter copies of the layers for the map (simplified to about
 1 km, 200 m and 50 m, leaving out polygons and holes smaller than about two screen pixels at the zoom they are shown at). From
 zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analysis.
@@ -85,11 +96,11 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
 3. **Ocean Infinity 2025–2027:** the zone as described is added (`src/oi-2025.js`). Neither the 7,571 km² searched in
    2025–26 nor the 7,428.54 km² left under the contract to June 2027 has been published as a map; they are added if one appears.
 4. **The 7th arc:** done (above), derived from the published satellite timing data, with the ±25 NM band.
-5. **Where it might be:** the published estimates as separate layers (the DSTG Bayesian analysis, the First Principles Review
+5. **Where it might be:** done (above). The published estimates as separate layers (the DSTG Bayesian analysis, the First Principles Review
    zone, CSIRO drift results, the Independent Group's 2020 point, debris finds), and the WSPR point with the result of the
    pre-registered test of that method ([lilani-dk/wspr-aircraft-blind-test](https://github.com/lilani-dk/wspr-aircraft-blind-test):
    not supported), weighted zero.
-6. **What's left:** each estimate on one grid, reduced by how well each area was searched. Detection probabilities are stated
+6. **What's left:** done (above). Each estimate on one grid, reduced by how well each area was searched. Detection probabilities are stated
    assumptions you can change.
 7. **Web viewer:** `index.html` (Leaflet): layers on and off, click any shape to see its source; six backgrounds (GEBCO, Esri), the GEBCO "measured seabed" overlay, light and dark themes, shareable view links. Live on GitHub Pages (link above). New layers are listed in `layers/index.json`.
 
