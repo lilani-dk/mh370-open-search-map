@@ -60,6 +60,19 @@
    "lon": 93.03,
    "sigma_km": 20,
    "why": "Blelly & Marchand 2023 (pp.3, 79-80): impact in a small zone around 35.70 S 93.03 E, search zone ~1,200 NM2 (radius ~36 km, sigma taken as 20 km)"
+  },
+  {
+   "id": "nesterov-2018",
+   "type": "arc_band",
+   "weight": 1,
+   "arc_file": "arc7.geojson",
+   "arc_layer": "arc7-atsb-reference",
+   "sigma_nm": 9.7,
+   "lat_range": [
+    -30.5,
+    -25.5
+   ],
+   "why": "Nesterov, O. (2018), Consideration of various aspects in a drift study of MH370 debris, Ocean Science 14, 387-402 (abstract): \"the likelihood of the crash site to be located between 25.5 and 30.5° S\", \"the segment from 28 to 30° S being the most promising\"; uses the aerial search, flaperon water temperatures and beached debris. Width across the arc: ASSUMPTION, same as the satellite analysis (sigma 9.7 NM), because a drift study does not constrain distance from the arc. An open drift model in this repository (src/drift.js, sources/drift.md) also favours 25.5-32 S."
   }
  ],
  "excluded": "WSPR points (Godfrey 2021, 2023): weight zero, our blind test found no signal (AUC 0.5011). Lyne 2024, Kristensen 2018: weight zero, contradicted by the drift and satellite analyses. Ocean Infinity 2025-26: 7,571 km2 searched but no map published, so it cannot be applied.",

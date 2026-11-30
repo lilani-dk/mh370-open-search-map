@@ -1,0 +1,59 @@
+# An open debris-drift test along the 7th arc
+
+*Frederik Lilani and Claude, 30 November 2026.*
+
+**Question:** if MH370 ended at a given point on the 7th arc, how well would floating debris from there explain where and when
+the 18 placed debris items were found?
+
+## Method (`src/drift.js`)
+
+- **Currents:** OSCAR v2 final (NASA PO.DAAC), daily 0.25°, top-30 m average including the wind-driven flow, 8 March 2014 to
+  31 December 2016, cut to 20–120°E, 50°S–10°N through NASA's OPeNDAP service.
+- **Wind:** MERRA-2 10 m wind (NASA GES DISC), 6-hourly. Debris gets 0.5%, 1.5% or 2.5% of it ("windage": low, mid and high
+  floating pieces).
+- **Start:** 8 March 2014 00:19 UTC, every 0.5° along the ATSB reference 7th arc from 40°S to 20°S, at 0, ±30 and ±60 km from
+  the arc. 1,200 particles per start point; three runs with different random seeds.
+- **Motion:** 6-hour steps; currents bilinear in space and linear in time; random walk with an eddy diffusivity of 1,000 m²/s.
+- **Test:**
+  - A find counts as reached if particles come within 50 km of its place before its find date.
+  - The flaperon must arrive in the 120 days before it was found, because barnacles showed it was afloat until shortly before
+    (Al-Qattan et al. 2023).
+  - The score multiplies the 18 chances.
+  - A penalty applies because no MH370 debris was ever found in Western Australia. The expected number of WA finds is scaled
+    from the 18 found elsewhere; WA reporting is assumed equal to elsewhere and tested from 0 to ×1.
+- **Not in the model:**
+  - the 2014 aerial and ship search, because its daily areas exist only as images (`research_notes/MH370 surface search 2014.md`);
+  - Stokes drift;
+  - measured leeway of the real flaperon (tested only as a case).
+
+## Result
+
+- **The finds point to 25.5–32°S.** All three seed runs agree: best fit at 30.5–31°S and 26–27°S, with 98% of the weight at
+  25.5–32.5°S and practically none at 33–40°S (`sources/drift-seed11/22/33.json`, layer `drift-arc`).
+- **Robust within the model.** The result does not depend on the Western Australia assumption: without it, 94% is still at
+  25.5–32°S. It also holds with high windage only, a 100 km arrival distance, and low or high diffusion. With low windage only,
+  or with the flaperon's 20° leftward drift that CSIRO measured, it moves further north, to about 22°S.
+- **Why the south scores badly here:** particles starting at 35–40°S are carried east by the westerly winds. Only a few reach
+  Mozambique and South Africa by the end of 2016, and 8–16% of them pass close to the Western Australian coast.
+
+## How this compares
+
+| Study | Most likely along the arc | Notes |
+|---|---|---|
+| This model | 25.5–32°S | Open data and code; debris finds only |
+| Nesterov (2018), *Ocean Science* 14:387 | 25.5–30.5°S, "28 to 30° S being the most promising" | Includes the aerial search, flaperon water temperatures and beached debris |
+| CSIRO (Griffin & Oke 2017) | ~35.6°S (a new area "near 35 degrees south") | Own ocean model; real-flaperon drift tests; Pleiades image objects; the aerial search, which "effectively ruled out impacts between about 26°S and 32.5°S" from 28 March 2014 |
+| Trinanes et al. (2016, NOAA) | Consistent with the official search area | Drifter data and model currents |
+| DST Group satellite analysis | ~33–39°S, peak near 38°S | Satellite timing and frequency data, not drift |
+
+**What this means:**
+- **Drift studies disagree with each other.** Open models that use only the debris finds (this one, Nesterov's) favour the
+  north. CSIRO's model adds measured flaperon behaviour, the Pleiades objects and the aerial search, and lands near 35°S, which
+  agrees with the satellite analysis.
+- **We cannot settle which is right.** The aerial search areas and CSIRO's search-effort data are not public; CSIRO's data
+  collection (data.csiro.au, csiro:22476) has no files yet.
+- **What we do with it:** treat the drift evidence as uncertain and use the published estimates. Nesterov (2018) is now part of
+  the "what's left" model as one published estimate, next to CSIRO.
+
+**Most of the northern band has already been searched.** Ocean Infinity's 2018 sites cover the arc from about 36.4°S north to
+about 26.3°S. North of that, 25.5–26.3°S has not been searched by anyone.

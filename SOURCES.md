@@ -70,6 +70,18 @@
 - **Iannello, V. et al.**, posts on the unscanned steep slope near 34.53°S 93.84°E, https://mh370.radiantphysics.com (2020, 2023,
   2025). Used only to check the model, not as an input.
 
+## Debris drift (`src/drift.js`, `src/drift-layer.js`; write-up `sources/drift.md`)
+
+- **OSCAR v2 final** ocean surface currents, NASA PO.DAAC (doi:10.5067/OSCAR-25F20), daily 0.25°, through NASA OPeNDAP (free
+  Earthdata account).
+- **MERRA-2** tavg1_2d_slv_Nx (M2T1NXSLV v5.12.4) 10 m wind, NASA GES DISC (doi:10.5067/VJAFPLI1CSIV), through NASA OPeNDAP.
+- **Nesterov, O. (2018)**, *Consideration of various aspects in a drift study of MH370 debris*, Ocean Science 14, 387-402,
+  https://os.copernicus.org/articles/14/387/2018/ (25.5-30.5°S). Also used as a published estimate in the "what's left" model.
+- **CSIRO (2017)**, *What debris and the Indian Ocean told drift modellers about MH370 search area*,
+  https://www.csiro.au/en/news/all/articles/2017/april/mh370, and Griffin & Oke, *The search for MH370 and ocean surface drift*
+  Parts I-IV (ATSB). Aerial search statement (26-32.5°S ruled out from 28 March 2014): ATSB Operational Search Fig 20 and Part IV.
+- **Trinanes et al. (2016)**, J. Operational Oceanography 9(2):126-138, doi:10.1080/1755876X.2016.1248149.
+
 ## Pictures in the popups (`images/`, WebP)
 
 - **Debris photos** (`src/debris-images.js`): Malaysian ICAO Annex 13 Safety Investigation Team for MH370, *Summary of Possible

@@ -7,6 +7,7 @@ const CASES = [
   ['Satellite analysis only (no drift, no independent points)', c => { c.components = c.components.filter(x => x.id.startsWith('dstg')); return c; }],
   ['Drift (CSIRO) only', c => { c.components = c.components.filter(x => x.id === 'csiro-drift'); return c; }],
   ['Without Blelly & Marchand', c => { c.components = c.components.filter(x => x.id !== 'blelly-marchand-2023'); return c; }],
+  ['Without Nesterov (2018)', c => { c.components = c.components.filter(x => x.id !== 'nesterov-2018'); return c; }],
   ['Without the Independent Group point', c => { c.components = c.components.filter(x => x.id !== 'ulich-2020'); return c; }],
   ['Satellite analysis counts double', c => { comp(c, 'dstg-satellite-south').weight *= 2; comp(c, 'dstg-satellite-north').weight *= 2; return c; }],
   ['Wider arc band (sigma 15 NM)', c => { comp(c, 'dstg-satellite-south').sigma_nm = 15; comp(c, 'dstg-satellite-north').sigma_nm = 15; return c; }],

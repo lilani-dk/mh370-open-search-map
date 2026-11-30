@@ -44,7 +44,8 @@
         { "file": "estimates-official.geojson", "title": "Official estimates (ATSB, DSTG, CSIRO)", "colour": "#2f9e44", "on": false, "note": "Points, arc stretches and the 2016 review area" },
         { "file": "estimates-independent.geojson", "title": "Independent estimates", "colour": "#1c7ed6", "on": false, "note": "Independent Group 2020 (with its 1-sigma ellipse), Blelly & Marchand 2023" },
         { "file": "estimates-disputed.geojson", "title": "Disputed claims", "colour": "#868e96", "on": false, "note": "WSPR points (our test: no signal) and two outliers" },
-        { "file": "debris.geojson", "title": "Debris finds", "colour": "#f76707", "on": false, "note": "17 items placed by beach name; bigger dot = more certain" }
+        { "file": "debris.geojson", "title": "Debris finds", "colour": "#f76707", "on": false, "note": "17 items placed by beach name; bigger dot = more certain" },
+        { "file": "drift-arc.geojson", "title": "Debris drift fit along the 7th arc (our open model)", "colour": "#20c997", "on": false, "note": "Thicker = explains the debris finds better. Favours 25.5-32°S, like Nesterov (2018); CSIRO found ~35.6°S. Debris only, see the method" }
       ]
     },
     {

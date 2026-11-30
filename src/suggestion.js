@@ -10,7 +10,7 @@ const { CASES } = require('./cases'), { rasterise, coarsen } = require('./raster
 const ROOT = path.join(__dirname, '..'), L = f => path.join(ROOT, 'layers', f);
 const BASE = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'residual-config.json'), 'utf8'));
 const TMP = path.join(ROOT, 'data', 'suggestion'); fs.mkdirSync(TMP, { recursive: true });
-const MIN_CASES = 8;
+const MIN_CASES = Math.ceil(0.8 * CASES.length);   // in the top half in at least 80% of the cases (8 of 10, 9 of 11)
 (async () => {
   const { contours } = await import('d3-contour'), { area } = await import('@turf/area');
   let W, H, box, cell, votes, deflt;
