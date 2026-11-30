@@ -84,6 +84,11 @@ With these defaults the searches have covered 64% of the starting probability, a
 3,465 km² at 35.4-36.1°S, 92.7-93.5°E, where the drift and glide estimates overlap. This follows from the choices; change
 the config and rerun to see how it moves. The 2025-26 search is not applied because its area is not published.
 
+**How robust is it?** `node src/sensitivity.js` reruns the model with one assumption changed at a time
+([sources/sensitivity.md](sources/sensitivity.md)). In 9 of 10 cases the area holding half of what is left centres on
+35.8°S 93.1°E; it is driven by the CSIRO drift estimate (drift alone gives the same place), so it inherits that study's
+assumptions. With the satellite analysis alone it moves to about 38.0°S 88.2°E.
+
 **The viewer's copies:** `web/lo`, `web/mid` and `web/hi` are lighter copies of the layers for the map (simplified to about
 1 km, 200 m and 50 m, leaving out polygons and holes smaller than about two screen pixels at the zoom they are shown at). From
 zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analysis.
