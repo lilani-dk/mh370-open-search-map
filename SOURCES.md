@@ -39,12 +39,17 @@
   mh370.gov.my; archived: https://web.archive.org/web/20201109021509id_/http://mh370.gov.my/en/mh370-underwater-search-2018?download=139:24-april-2018-english-version
   (SHA-256 e54c75ed9c4deea4b41ddc5494fbbdd4f6ecc861a76f0d470b671d22d5931be0). Site versions P04S01_v11, P04S02_v18,
   P04S03_v16, P04S04_v7.
-- **Same series, 29 May 2018:** 88,200 km² searched in Sites 1 to 3 and 18,000 km² in Site 4 as of 27 May 2018.
+- **Same series, Update #18, 29 May 2018 (the last one):** "Total area covered as of 27 May 2018 within Site 1, Site 2 and
+  Site 3 is 88,200 square kilometres and 18,000 square kilometres within Site 4." Its Diagram 3 shades the surveyed part of
+  Site 4; the north end of the box was still being surveyed. Re-fetched and checked on 30 November 2026 (SHA-256
+  48421a60fad43a7bb5d5bc7cc3d3d03c454af9d151de7fcb69f013011b5f99ac).
   https://web.archive.org/web/20190920215828id_/http://mh370.gov.my/en/mh370-underwater-search-2018?download=150:29-may-2018-english-version
 - **Ocean Infinity, "Conclusion of current search for Malaysian Airlines flight MH370", 29 May 2018:** "over 112,000 km²".
-  (The 29 May figures and this quote were read from the archived documents during research; an independent check on 30 November
-  2026 could not re-fetch them because the archive blocked the checker. Corrections welcome.)
-- No vector outline or sonar data of the 2018 search has been published.
+  That is about 6,000 km² more than the 27 May total, which suggests Site 4 was finished, but no map confirms it. (This quote
+  was read from the archived document during research; an independent check on 30 November 2026 could not re-fetch it.)
+- All 18 weekly updates (30 January to 29 May 2018) are archived at the same address (`download=108` to `151`). Every one
+  shades whole site boxes as searched. No map of the actual sonar swaths, or of gaps inside the boxes, has been published by
+  Malaysia or Ocean Infinity, and no vector outline or sonar data of the 2018 search is public (checked 30 November 2026).
 
 ## Ocean Infinity 2025-2027 (method `approximate`, `src/oi-2025.js`)
 
