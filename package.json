@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "pdfjs-dist": "4.10.38",
+    "seisplotjs": "3.1.4",
     "sharp": "0.34.3"
   }
 }

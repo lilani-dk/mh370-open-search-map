@@ -27,6 +27,7 @@
       "title": "Ocean Infinity 2018 and 2025-2027",
       "layers": [
         { "file": "oi-2018-sites.geojson", "title": "Search sites 1 to 4 (traced)", "colour": "#7048e8", "on": false, "note": "Site boxes as reported, not the exact sonar coverage" },
+        { "file": "oi-2018-ship.geojson", "title": "Seabed Constructor 2018: where it worked (AIS)", "colour": "#da77f2", "on": false, "note": "Global Fishing Watch AIS, Jan-Jun 2018. Includes 30 May-7 Jun work at 24.9-25.9°S, after the official end" },
         { "file": "oi-2025-zone.geojson", "title": "2025-27 target zone (as described)", "colour": "#be4bdb", "on": false, "note": "Boundary only: no map of the 2025-26 search is published" },
         { "file": "oi-ship-live.geojson", "title": "Search ship now: last position and route (AIS)", "colour": "#fab005", "on": true, "note": "Global Fishing Watch AIS, updated daily, about 4 days behind. Dashed = only events known (GFW positions service paused)" },
         { "file": "oi-2025-ship.geojson", "title": "Search ships 2025-26: where they worked (AIS)", "colour": "#fab005", "on": false, "note": "Global Fishing Watch AIS, updated daily, ~4 days delay. Shaded = probably searched (ship track + 5 km, matched to the 7,571 km² reported)" },

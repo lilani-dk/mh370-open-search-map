@@ -23,7 +23,7 @@ the published work and the search ships' AIS. Our assessment, not an official es
 | Drift: Nesterov (2018, peer-reviewed) and our open model (`sources/drift.md`) | 25.5–30.5°S and 25.5–32°S, from the debris finds | Real but disputed. Drift studies disagree, and the north is largely searched already |
 | 2014 aerial search | ATSB/CSIRO: from 28 March it "effectively ruled out impacts between about 26°S and 32.5°S" | Moderate. Stated by ATSB/CSIRO, but the area data is not public |
 | 2014–17 sonar search | 120,604 km² at 33–39.5°S, >95% detection, lower on steep seabed (`sources/terrain.md`) | Strong |
-| Ocean Infinity 2018 | Sites cover ~26.3–36.4°S near the arc; detection assumed 80% | Moderate; no coverage data published |
+| Ocean Infinity 2018 | Sites cover ~26.3–36.4°S near the arc; detection assumed 80%. AIS (layer `oi-2018-ship`) matches the weekly site schedule and shows extra work at 24.9–25.9°S on 30 May–7 June 2018, just north of our second candidate (covers 0–10% of it) | Moderate; no coverage data published |
 | Ocean Infinity 2025–26 | 7,571 km² searched, no map. **AIS (Global Fishing Watch):**<br>- ARMADA 78 06 worked 35.2–36.5°S, 92.1–93.7°E on 11–28 March 2025<br>- ARMADA 86 05 worked 34.0–35.5°S, 93.6–95.0°E from 31 Dec 2025 to 23 Jan 2026, matching our satellite night lights (layer `oi-2025-ship`) | Strong for where the ships were. Approximate for what was searched: ship track + 5 km, calibrated to the reported total |
 | WSPR radio claims | Our pre-registered blind test: no signal (AUC 0.5011) | None |
 | Contrails, 7 March 2014 | No contrail from any aircraft is visible, so the method cannot help | None |

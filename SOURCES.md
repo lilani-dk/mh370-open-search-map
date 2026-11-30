@@ -90,6 +90,16 @@
   Parts I-IV (ATSB). Aerial search statement (26-32.5°S ruled out from 28 March 2014): ATSB Operational Search Fig 20 and Part IV.
 - **Trinanes et al. (2016)**, J. Operational Oceanography 9(2):126-138, doi:10.1080/1755876X.2016.1248149.
 
+## Seismic check (`src/seismic-*.mjs`; write-up `sources/seismic-test.md`)
+
+- **IRIS Data Management Center**, FDSN web services: II.COCO, II.DGAR (IRIS/IDA network, doi:10.7914/SN/II), AU.XMIS, AU.NWAO
+  (Australian National Seismograph Network, Geoscience Australia), 8 March 2014.
+- **USGS** earthquake catalogue (FDSN event service).
+
+## Seabed Constructor 2018 (`src/gfw-2018.js`)
+
+- **Global Fishing Watch API v3**, loitering events for SEABED CONSTRUCTOR (MMSI 257224000), January-June 2018.
+
 ## Pictures in the popups (`images/`, WebP)
 
 - **Debris photos** (`src/debris-images.js`): Malaysian ICAO Annex 13 Safety Investigation Team for MH370, *Summary of Possible
