@@ -7,9 +7,10 @@ publishes them as GeoJSON layers that anyone can download, check and reuse.
 
 **Open the map: https://lilani-dk.github.io/mh370-open-search-map/**
 
-**Status: work in progress.** Version 0.2: the whole 2014–2017 search, official where Geoscience Australia offers vector
+**Status: work in progress.** Version 0.3: the whole 2014–2017 search, official where Geoscience Australia offers vector
 data, traced from its raster layers where it doesn't. The union comes to **120,861 km²**, which matches the ATSB's figure of
-"over 120,000 km²" searched. The other layers follow (see the plan below).
+"over 120,000 km²" searched. Plus the 7th arc, computed from the published satellite data. The other layers follow (see the
+plan below).
 
 ## The one rule: every shape says where it came from
 
@@ -37,9 +38,17 @@ actually covered.
 | `atsb-2014-2017-sas-dhj-traced` | Synthetic aperture sonar (DHJ): what the sonar covered | traced | 3,543 km² |
 | `atsb-2014-2017-sas-gophoenix-traced` | Synthetic aperture sonar (Go Phoenix): what the sonar covered | traced | 15,000 km² |
 | `atsb-2014-2017-all-coverage` | All of the above sonar coverage, overlaps counted once | derived | **120,861 km²** |
+| `arc7` | The 7th arc (00:19:29 UTC): the ATSB reference arc (40,000 ft), the same timing at sea level, and the Independent Group's 2020 arc | derived | line |
+| `arc7-band-25nm` | 25 NM either side of the ATSB reference arc, the band the search worked within from late 2016 | derived | band |
 
-Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js` and
-`node src/union-2014-2017.js`. Tracing method: the raster layer is fetched as transparent PNG tiles at about 100 m per pixel,
+Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
+`node src/union-2014-2017.js` and `node src/seventh-arc.js`.
+
+**How the 7th arc is computed:** the satellite timing value (BTO) is the round trip Perth ground station → satellite →
+aircraft and back, plus a fixed bias: BTO = 2(|S−G| + |S−A|)/c + bias (Ashton et al. 2015, Eq. 1). With the published bias
+(−495,679 µs), ground station position and satellite position (interpolated to 00:19:29), the script finds, for each
+latitude, the longitude where an aircraft would give the measured BTO, on the WGS84 ellipsoid at the stated altitude. As a
+check it reproduces the Independent Group's published arc point (34.2342°S, 93.7875°E) to within 0.14 km. Tracing method: the raster layer is fetched as transparent PNG tiles at about 100 m per pixel,
 every pixel with data counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps
 smaller than about 100 m are lost.
 
@@ -49,7 +58,7 @@ smaller than about 100 m are lost.
 2. **Ocean Infinity 2018:** traced from its published figures, labelled as traced.
 3. **Ocean Infinity 2025–2026:** traced from the figures in Malaysia's report of 8 March 2026; the remaining ~7,428 km² zone
    of the contract that runs to June 2027.
-4. **The 7th arc:** derived from the published satellite timing data, with the ±25 NM band searchers use.
+4. **The 7th arc:** done (above), derived from the published satellite timing data, with the ±25 NM band.
 5. **Where it might be:** the published estimates as separate layers (the DSTG Bayesian analysis, the First Principles Review
    zone, CSIRO drift results, the Independent Group's 2020 point, debris finds), and the WSPR point with the result of the
    pre-registered test of that method ([lilani-dk/wspr-aircraft-blind-test](https://github.com/lilani-dk/wspr-aircraft-blind-test):

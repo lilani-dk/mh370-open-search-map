@@ -52,12 +52,14 @@ label.lyr { display: grid; grid-template-columns: 18px 22px 1fr; align-items: ce
 const map = L.map('map', { preferCanvas: true }).setView([-34.5, 92], 6);
 L.tileLayer.wms('https://wms.gebco.net/mapserv?', { layers: 'GEBCO_LATEST', format: 'image/png', attribution: 'GEBCO Compilation Group (2024) GEBCO Grid' }).addTo(map);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const SHOW = ['what', 'search', 'method', 'confidence', 'area_km2', 'source', 'traced_from', 'derived_from', 'fetched', 'licence'];
+const SHOW = ['what', 'search', 'method', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'confidence', 'self_check', 'area_km2', 'source', 'traced_from', 'derived_from', 'fetched', 'licence'];
 function popup(p) {
-  return '<table>' + SHOW.filter(k => p[k] !== undefined).map(k => `<tr><td>${k.replace('_', ' ')}</td><td>${esc(Array.isArray(p[k]) ? p[k].join(', ') : k === 'area_km2' ? Number(p[k]).toLocaleString('en') + ' km²' : p[k])}</td></tr>`).join('') + '</table>';
+  return '<table>' + SHOW.filter(k => p[k] !== undefined).map(k => `<tr><td>${k.replace(/_/g, ' ')}</td><td>${esc(Array.isArray(p[k]) ? p[k].join(', ') : k === 'area_km2' ? Number(p[k]).toLocaleString('en') + ' km²' : p[k])}</td></tr>`).join('') + '</table>';
 }
 function style(colour, p) {
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
+  if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 2.5 : 1.5, dashArray: p.altitude_ft === 0 ? '6 4' : p.layer === 'arc7-ugib-2020' ? '2 4' : null };
+  if (p.kind === 'band') return { color: colour, weight: 1, fillColor: colour, fillOpacity: 0.12 };
   return { color: colour, weight: extent ? 2 : 1.2, dashArray: traced || extent ? '5 4' : null, fillColor: colour, fillOpacity: extent ? 0 : 0.35 };
 }
 const cache = {};

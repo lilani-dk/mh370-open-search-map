@@ -13,6 +13,13 @@
         { "file": "atsb-2014-2017-sas-gophoenix-extent.geojson", "title": "Go Phoenix survey boundary", "colour": "#c2255c", "on": false },
         { "file": "atsb-2017-bathymetry-extent.geojson", "title": "2017 seabed mapping survey (extent)", "colour": "#495057", "on": false }
       ]
+    },
+    {
+      "title": "The 7th arc (00:19 UTC, 8 March 2014)",
+      "layers": [
+        { "file": "arc7.geojson", "title": "7th arc: ATSB reference, sea level, Independent Group 2020", "colour": "#d6336c", "on": true },
+        { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": false }
+      ]
     }
   ]
 }

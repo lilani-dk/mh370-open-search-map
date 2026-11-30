@@ -11,6 +11,17 @@
 - **Licence:** CC BY 4.0, "Governments of Australia, Malaysia and the People's Republic of China, 2018", as stated with the
   phase 2 data release (DOI 10.4225/25/5b0cd2b84a2dc). Not yet checked on GA's own catalogue page: to confirm.
 
+## The 7th arc (method `derived`, `src/seventh-arc.js`)
+
+- **Ashton, C., Bruce, A. S., Colledge, G., Dickinson, M. (2015).** "The Search for MH370". *Journal of Navigation* 68(1),
+  1–22. doi:10.1017/S037346331400068X. Eq. 1 (BTO model), Table 2 (Perth ground station position), Table 3 (bias
+  −495,679 µs), Table 4 (satellite position and velocity; rows 00:10:00 and 00:20:00 used), section 3.3 (BTO 18,400 µs at
+  00:19:29).
+- **ATSB, *MH370 – First Principles Review* (20 December 2016).** p.17 (reference arc at 40,000 ft; 99% of the end points
+  within 25 NM of the arc) and p.23 (the ±25 NM band).
+- **Ulich, B., Godfrey, R., Iannello, V., Banks, A. (7 March 2020).** *The Final Resting Place of MH370*. p.51: the 7th arc
+  at BTO 18,390 µs and 20,000 ft, with the point 34.2342°S, 93.7875°E, used as the self-check.
+
 ## Background
 
 - ATSB, *The Operational Search for MH370* (final report, 3 October 2017).
