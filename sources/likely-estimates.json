@@ -281,7 +281,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates. The find was widely reported at a beach near Saint-Andre (~-20.96, 55.65); the SIR says Saint-Denis.",
       "classification": "Confirmed (French judicial authority, 3 Sep 2015; internal part numbers traced to EADS CASA manufacturing records)",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.140 (PDF p.186); details p.154"
+      "page": "p.140 (PDF p.186); details p.154",
+      "image": "images/debris/item-01.webp",
+      "image_full": "images/debris/item-01-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 1 (p.1)"
     },
     {
       "id": "item-02",
@@ -299,7 +302,10 @@
       ],
       "classification": "Almost certain",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.140; details p.155"
+      "page": "p.140; details p.155",
+      "image": "images/debris/item-02.webp",
+      "image_full": "images/debris/item-02-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 2 (p.1)"
     },
     {
       "id": "item-03",
@@ -312,7 +318,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (Vilankulo coast; the sandbank is offshore nearby)",
       "classification": "Almost certain",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.141; details p.155"
+      "page": "p.141; details p.155",
+      "image": "images/debris/item-03.webp",
+      "image_full": "images/debris/item-03-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 3 (p.2)"
     },
     {
       "id": "item-04",
@@ -325,7 +334,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates",
       "classification": "Almost certain",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.141; details p.156"
+      "page": "p.141; details p.156",
+      "image": "images/debris/item-04.webp",
+      "image_full": "images/debris/item-04-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 4 (p.2)"
     },
     {
       "id": "item-05",
@@ -338,7 +350,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (island level only)",
       "classification": "Almost certain",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.142; details p.156-157"
+      "page": "p.142; details p.156-157",
+      "image": "images/debris/item-05.webp",
+      "image_full": "images/debris/item-05-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 5 (p.3)"
     },
     {
       "id": "item-06",
@@ -351,7 +366,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (Chidenguele; item found \"south of\" it)",
       "classification": "Almost certain",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.142; details p.157"
+      "page": "p.142; details p.157",
+      "image": "images/debris/item-06.webp",
+      "image_full": "images/debris/item-06-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 6 (p.3)"
     },
     {
       "id": "item-08",
@@ -364,7 +382,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates",
       "classification": "Highly likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.143"
+      "page": "p.143",
+      "image": "images/debris/item-08.webp",
+      "image_full": "images/debris/item-08-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 8 (p.4)"
     },
     {
       "id": "item-09",
@@ -377,7 +398,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates",
       "classification": "Highly likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.144"
+      "page": "p.144",
+      "image": "images/debris/item-09.webp",
+      "image_full": "images/debris/item-09-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 9 (p.5)"
     },
     {
       "id": "item-10",
@@ -391,7 +415,10 @@
       "classification": "Confirmed",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
       "page": "p.144",
-      "notes": "Date: Table 1.12A (p.144) gives 10 May 2016; the text of section 1.12.3 gives 08 May 2016."
+      "notes": "Date: Table 1.12A (p.144) gives 10 May 2016; the text of section 1.12.3 gives 08 May 2016.",
+      "image": "images/debris/item-10.webp",
+      "image_full": "images/debris/item-10-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 10 (p.5)"
     },
     {
       "id": "item-11",
@@ -404,7 +431,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (Nosy Boraha island; beach not geocoded)",
       "classification": "Highly likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.145"
+      "page": "p.145",
+      "image": "images/debris/item-11.webp",
+      "image_full": "images/debris/item-11-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 11 (p.6)"
     },
     {
       "id": "item-15",
@@ -417,7 +447,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (island level)",
       "classification": "Highly likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.147"
+      "page": "p.147",
+      "image": "images/debris/item-15.webp",
+      "image_full": "images/debris/item-15-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 15 (p.8)"
     },
     {
       "id": "item-16",
@@ -430,7 +463,10 @@
       "position_basis": "not geocoded: OpenStreetMap has only inland villages named Antsiraka; coastal site unresolved",
       "classification": "Almost certain",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.147"
+      "page": "p.147",
+      "image": "images/debris/item-16.webp",
+      "image_full": "images/debris/item-16-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 16 (p.8)"
     },
     {
       "id": "item-18",
@@ -443,7 +479,10 @@
       "position_basis": "not geocoded (see item-16)",
       "classification": "Highly likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.148"
+      "page": "p.148",
+      "image": "images/debris/item-18.webp",
+      "image_full": "images/debris/item-18-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 18 (p.9)"
     },
     {
       "id": "item-19",
@@ -456,7 +495,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (island level)",
       "classification": "Confirmed",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.149"
+      "page": "p.149",
+      "image": "images/debris/item-19.webp",
+      "image_full": "images/debris/item-19-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 19 (p.10)"
     },
     {
       "id": "item-20",
@@ -469,7 +511,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates",
       "classification": "Highly likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.149"
+      "page": "p.149",
+      "image": "images/debris/item-20.webp",
+      "image_full": "images/debris/item-20-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 20 (p.10)"
     },
     {
       "id": "item-22",
@@ -482,7 +527,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates",
       "classification": "Almost certain",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.150"
+      "page": "p.150",
+      "image": "images/debris/item-22.webp",
+      "image_full": "images/debris/item-22-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 22 (p.11)"
     },
     {
       "id": "item-26",
@@ -495,7 +543,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (Nautilus Bay, Mossel Bay municipality: best OSM match)",
       "classification": "Highly likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.152"
+      "page": "p.152",
+      "image": "images/debris/item-26.webp",
+      "image_full": "images/debris/item-26-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 26 (p.13)"
     },
     {
       "id": "item-27",
@@ -508,7 +559,10 @@
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (Mpame, Eastern Cape: best OSM match)",
       "classification": "Highly likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.153 (PDF p.199)"
+      "page": "p.153 (PDF p.199)",
+      "image": "images/debris/item-27.webp",
+      "image_full": "images/debris/item-27-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 27 (p.14)"
     },
     {
       "id": "item-07",
@@ -522,7 +576,10 @@
       "classification": "Likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
       "page": "p.143",
-      "notes": "Below the \"highly likely\" level; shown for completeness."
+      "notes": "Below the \"highly likely\" level; shown for completeness.",
+      "image": "images/debris/item-07.webp",
+      "image_full": "images/debris/item-07-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 7 (p.4)"
     },
     {
       "id": "item-12",
@@ -536,7 +593,10 @@
       "classification": "Likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
       "page": "p.145",
-      "notes": "Below the \"highly likely\" level; shown for completeness."
+      "notes": "Below the \"highly likely\" level; shown for completeness.",
+      "image": "images/debris/item-12.webp",
+      "image_full": "images/debris/item-12-full.webp",
+      "image_credit": "Photo: Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 12 (p.6)"
     }
   ]
 }

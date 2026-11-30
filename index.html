@@ -144,6 +144,17 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp dt { color: var(--muted); font-size: 12px; } .pp dd { margin: 0; font-size: 12.5px; overflow-wrap: anywhere; }
 .pp .dl { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font-weight: 600; font-size: 12.5px; color: var(--accent); text-decoration: none; }
 .pp .dl:hover { text-decoration: underline; }
+.pp .ph { display: block; position: relative; width: 100%; margin: 0 0 6px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--line); cursor: zoom-in; }
+.pp .ph img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: cover; }
+.pp .ph .zoom { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 15px; }
+.pp .ph:hover .zoom, .pp .ph:focus-visible .zoom { background: var(--accent); }
+.pp .cap { font-size: 10.5px; line-height: 1.35; color: var(--faint); margin: 0 0 10px; }
+#lb { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: rgba(5,8,14,.88); backdrop-filter: blur(4px); cursor: zoom-out; }
+#lb figure { margin: 0; display: grid; gap: 10px; justify-items: center; max-width: min(1600px, 100%); }
+#lb img { max-width: 100%; max-height: calc(100vh - 110px); border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); background: #111; cursor: default; }
+#lb figcaption { color: #cfd6e2; font-size: 12.5px; text-align: center; max-width: 70ch; }
+#lb .x { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(20,26,38,.9); color: #fff; font-size: 20px; cursor: pointer; }
+#lb .x:hover { background: var(--accent); }
 
 .reset { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 16px); margin: 6px 8px 0; padding: 9px 12px; border-radius: 11px;
   border: 1px solid var(--line); background: var(--hover); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
@@ -379,7 +390,8 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 function popup(p, file) {
   const val = k => typeof p[k] === 'boolean' ? (p[k] ? 'Yes' : 'No') : Array.isArray(p[k]) ? p[k].join('; ') : typeof p[k] === 'number' && k !== 'year' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
   const tags = [p.method && `<span class="m-${esc(p.method)}">${esc(p.method)}</span>`, p.kind && `<span>${esc(p.kind)}</span>`].filter(Boolean).join('');
-  return `<div class="pp"><h4>${esc(p.what || p.layer || '')}</h4><div class="tags">${tags}</div><dl>` +
+  const pic = p.image ? `<button type="button" class="ph" data-full="${esc(p.image_full || p.image)}" data-cap="${esc(p.image_credit || '')}" aria-label="Open the picture full size"><img src="${esc(p.image)}" alt="${esc(p.what || '')}" loading="lazy" decoding="async"><span class="zoom">⤢</span></button>${p.image_credit ? `<div class="cap">${esc(p.image_credit)}</div>` : ''}` : '';
+  return `<div class="pp">${pic}<h4>${esc(p.what || p.layer || '')}</h4><div class="tags">${tags}</div><dl>` +
     SHOW.filter(k => p[k] !== undefined).map(k => `<dt>${LABEL[k] || cap(k)}</dt><dd>${esc(val(k))}</dd>`).join('') +
     `</dl>${p.layer === 'our-suggestion' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/suggestion.md" target="_blank" rel="noopener">Read the reasoning and caveats ↗</a><br>' : ''}${p.layer === 'vbd-search-ships' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/satellite-tests.md" target="_blank" rel="noopener">How this was tested ↗</a><br>' : ''}<a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download full-detail GeoJSON ↗</a></div>`;
 }
@@ -467,7 +479,22 @@ map.on('popupopen', e => {
   e.popup.options.autoPanPaddingTopLeft = L.point(wide && open ? 392 : 16, 16);
   e.popup.options.autoPanPaddingBottomRight = L.point(70, 70);
   if (e.popup._adjustPan) e.popup._adjustPan();
+  // a header image changes the popup's height once it loads: re-measure and pan again
+  const img = e.popup.getElement() && e.popup.getElement().querySelector('.ph img');
+  if (img && !img.complete) img.addEventListener('load', () => { e.popup.update(); if (e.popup._adjustPan) e.popup._adjustPan(); }, { once: true });
 });
+// lightbox: our own full-size picture viewer (click the picture, the backdrop or ×, or press Esc to close)
+let lbLast = null;
+function lightbox(src, cap) {
+  closeLightbox(); lbLast = document.activeElement;
+  const lb = document.createElement('div'); lb.id = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Picture');
+  lb.innerHTML = `<button type="button" class="x" aria-label="Close">×</button><figure><img src="${esc(src)}" alt=""><figcaption>${esc(cap)}</figcaption></figure>`;
+  lb.addEventListener('click', e => { if (!e.target.closest('img') || e.target.closest('.x')) closeLightbox(); });
+  document.body.append(lb); lb.querySelector('.x').focus();
+}
+function closeLightbox() { const lb = $('#lb'); if (!lb) return; lb.remove(); if (lbLast && lbLast.focus) lbLast.focus(); lbLast = null; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#lb')) { e.stopPropagation(); closeLightbox(); } }, true);
+document.addEventListener('click', e => { const b = e.target.closest('.pp .ph'); if (b) { e.preventDefault(); lightbox(b.dataset.full, b.dataset.cap); } });
 async function show(file) {
   const a = active.get(file); if (!a) return;
   let lay; try { lay = await load(a.l, level()); } catch (e) { console.error(e); return; }

@@ -70,6 +70,15 @@
 - **Iannello, V. et al.**, posts on the unscanned steep slope near 34.53°S 93.84°E, https://mh370.radiantphysics.com (2020, 2023,
   2025). Used only to check the model, not as an input.
 
+## Pictures in the popups (`images/`, WebP)
+
+- **Debris photos** (`src/debris-images.js`): Malaysian ICAO Annex 13 Safety Investigation Team for MH370, *Summary of Possible
+  MH370 Debris Recovered* (updated 30 December 2018), https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf
+  (SHA-256 369b5112…1b82). Government of Malaysia publication, reproduced with credit for non-commercial research; the CC BY
+  licence of this repository does not extend to these photos. Each popup names the item and page.
+- **Ship-light pictures** (`src/vbd-images.js`): NASA LAADS DAAC, VIIRS Day/Night Band VNP02DNB/VNP03DNB collection 2 (NASA data,
+  free to use), cropped around each VBD detection; lights from VBD (Earth Observation Group, CC BY 4.0).
+
 ## Satellite tests (`src/vbd-ships.js`, `src/contrail-2014.js`; write-up `sources/satellite-tests.md`)
 
 - **VIIRS Boat Detection (VBD) v23, final nightly global files, Suomi NPP.** Earth Observation Group, Payne Institute for

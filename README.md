@@ -54,7 +54,7 @@ actually covered.
 | `oi-2025-zone` | Ocean Infinity 2025-27: the target zone as described (33-36°S, ±45 NM from the arc), boundary only; no map of the 2025-26 search is published (7,571 km² searched, 7,428.54 km² left to June 2027) | approximate (extent) | 79,934 km² zone |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js`, `node src/likely.js`, `node src/slope.js` (before the model: it reads the slope), `node src/residual.js`, `node src/suggestion.js`, `node src/steep-patches.js`, `node src/vbd-ships.js` (after `node src/fetch-vbd.js`, see the script) and, for the viewer, `node src/build-web.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js`, `node src/likely.js`, `node src/slope.js` (before the model: it reads the slope), `node src/residual.js`, `node src/suggestion.js`, `node src/steep-patches.js`, `node src/vbd-ships.js` (after `node src/fetch-vbd.js`, see the script) then `node src/vbd-images.js`, `node src/debris-images.js` (before `node src/likely.js`) and, for the viewer, `node src/build-web.js`.
 
 **Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
 counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
