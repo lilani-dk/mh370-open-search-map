@@ -88,6 +88,8 @@
 - **CSIRO (2017)**, *What debris and the Indian Ocean told drift modellers about MH370 search area*,
   https://www.csiro.au/en/news/all/articles/2017/april/mh370, and Griffin & Oke, *The search for MH370 and ocean surface drift*
   Parts I-IV (ATSB). Aerial search statement (26-32.5°S ruled out from 28 March 2014): ATSB Operational Search Fig 20 and Part IV.
+- **NOAA Global Drifter Program**, 6-hourly interpolated data (Lumpkin & Centurioni; NOAA AOML), public AWS store
+  s3://noaa-oar-hourly-gdp-pds/experimental/gdp6h_ragged_sep23.zarr, used to test the drift model.
 - **Trinanes et al. (2016)**, J. Operational Oceanography 9(2):126-138, doi:10.1080/1755876X.2016.1248149.
 
 ## Seismic check (`src/seismic-*.mjs`; write-up `sources/seismic-test.md`)

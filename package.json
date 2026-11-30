@@ -15,6 +15,7 @@
     "pngjs": "7.0.0"
   },
   "devDependencies": {
+    "numcodecs": "0.3.2",
     "pdfjs-dist": "4.10.38",
     "seisplotjs": "3.1.4",
     "sharp": "0.34.3"

@@ -65,3 +65,25 @@ For every debris find, the model keeps up to 300 paths of particles that reached
 smoothed over two weeks for drawing. In this model the paths to Mauritius, Rodrigues and Madagascar start mostly at 20.5–25°S, and
 the paths to Mozambique and South Africa at about 22–35°S. The flaperon's paths start at 21.5–33°S (middle 80%). These are
 model paths, not observed tracks, and they share the model's limits listed above.
+
+## Test against real drifting buoys (`src/fetch-drifters.mjs`, `src/drift-test.js`, `sources/drift-test.json`)
+
+335 NOAA Global Drifter Program buoys were in the region between March 2014 and December 2016 (6-hourly data, public AWS
+store). Virtual particles were started where a buoy was, every 30 days, and compared with where the buoy really was later.
+Baseline: the buoy did not move. Skill = 1 − model error ÷ baseline error (above 0 = better than the baseline).
+
+| Buoys | Windage | 30 days | 90 days | 180 days |
+|---|---|---|---|---|
+| With drogue (follow the 15 m current) | none | 0.44 (151 km) | 0.33 (343 km) | 0.32 (584 km) |
+| Drogue lost (float like debris) | none | 0.21 | 0.21 | 0.18 |
+| Drogue lost | **1%** | **0.40 (185 km)** | **0.41 (404 km)** | **0.34 (620 km)** |
+| Drogue lost | 2% | 0.39 | 0.37 | 0.24 |
+| Drogue lost | 3% | 0.26 | 0.14 | −0.09 |
+
+- **Real but limited skill.** The model beats the baseline, but its errors grow to ~600 km after six months, and the debris
+  drifted for 16–24 months.
+- **Best windage ~1%.** With that calibrated windage, the fit to the debris moves further north, not south: 1% gives 21.5–23°S;
+  1–2% gives 70% at 25.5–32.5°S and 30% north of 25.5°S. 33–40°S gets 0% in every case.
+- **The disagreement stays.** Open drift models (this one, Nesterov 2018) point north, while the satellite analysis and CSIRO's
+  fuller model point to 33–39°S. We cannot resolve it with open data. The "what's left" model therefore uses only the
+  published drift estimates (CSIRO and Nesterov), not this model, and our suggestion keeps the north as the second candidate.

@@ -1,0 +1,96 @@
+{
+ "run": "2026-11-30",
+ "buoys": 335,
+ "results": {
+  "drogued 0 30": {
+   "segments": 914,
+   "median_error_km": 151,
+   "median_no_motion_km": 269,
+   "skill": 0.44
+  },
+  "drogued 0 90": {
+   "segments": 570,
+   "median_error_km": 343,
+   "median_no_motion_km": 510,
+   "skill": 0.33
+  },
+  "drogued 0 180": {
+   "segments": 264,
+   "median_error_km": 584,
+   "median_no_motion_km": 857,
+   "skill": 0.32
+  },
+  "undrogued 0 30": {
+   "segments": 1642,
+   "median_error_km": 242,
+   "median_no_motion_km": 308,
+   "skill": 0.21
+  },
+  "undrogued 0 90": {
+   "segments": 1260,
+   "median_error_km": 533,
+   "median_no_motion_km": 679,
+   "skill": 0.21
+  },
+  "undrogued 0 180": {
+   "segments": 821,
+   "median_error_km": 773,
+   "median_no_motion_km": 941,
+   "skill": 0.18
+  },
+  "undrogued 0.01 30": {
+   "segments": 1644,
+   "median_error_km": 185,
+   "median_no_motion_km": 308,
+   "skill": 0.4
+  },
+  "undrogued 0.01 90": {
+   "segments": 1255,
+   "median_error_km": 404,
+   "median_no_motion_km": 679,
+   "skill": 0.41
+  },
+  "undrogued 0.01 180": {
+   "segments": 818,
+   "median_error_km": 620,
+   "median_no_motion_km": 942,
+   "skill": 0.34
+  },
+  "undrogued 0.02 30": {
+   "segments": 1642,
+   "median_error_km": 187,
+   "median_no_motion_km": 308,
+   "skill": 0.39
+  },
+  "undrogued 0.02 90": {
+   "segments": 1247,
+   "median_error_km": 425,
+   "median_no_motion_km": 679,
+   "skill": 0.37
+  },
+  "undrogued 0.02 180": {
+   "segments": 790,
+   "median_error_km": 717,
+   "median_no_motion_km": 940,
+   "skill": 0.24
+  },
+  "undrogued 0.03 30": {
+   "segments": 1639,
+   "median_error_km": 228,
+   "median_no_motion_km": 307,
+   "skill": 0.26
+  },
+  "undrogued 0.03 90": {
+   "segments": 1227,
+   "median_error_km": 582,
+   "median_no_motion_km": 677,
+   "skill": 0.14
+  },
+  "undrogued 0.03 180": {
+   "segments": 741,
+   "median_error_km": 992,
+   "median_no_motion_km": 912,
+   "skill": -0.09
+  }
+ }
+}
