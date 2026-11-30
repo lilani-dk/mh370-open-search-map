@@ -5,6 +5,8 @@ and the competing estimates of where the aircraft is. Many maps of the search ex
 them, the area totals (112,000? 120,000? 128,000 km²?) and how well each part was really searched are hard to find. This repo
 publishes them as GeoJSON layers that anyone can download, check and reuse.
 
+**Open the map: https://lilani-dk.github.io/mh370-open-search-map/**
+
 **Status: work in progress.** Version 0.2: the whole 2014–2017 search, official where Geoscience Australia offers vector
 data, traced from its raster layers where it doesn't. The union comes to **120,861 km²**, which matches the ATSB's figure of
 "over 120,000 km²" searched. The other layers follow (see the plan below).
@@ -54,8 +56,7 @@ smaller than about 100 m are lost.
    not supported), weighted zero.
 6. **What's left:** each estimate on one grid, reduced by how well each area was searched. Detection probabilities are stated
    assumptions you can change.
-7. **Web viewer:** `index.html` (Leaflet, GEBCO background): layers on and off, click any shape to see its source. Open it
-   through any local web server, or on GitHub Pages once enabled. New layers are listed in `layers/index.json`.
+7. **Web viewer:** `index.html` (Leaflet, GEBCO background): layers on and off, click any shape to see its source. Live on GitHub Pages (link above). New layers are listed in `layers/index.json`.
 
 Corrections and better sources are welcome as issues.
 
