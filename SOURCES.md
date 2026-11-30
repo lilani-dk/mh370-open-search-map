@@ -66,6 +66,18 @@
 - Detection 95% for 2014-17: ATSB First Principles Review p.13 ("overall confidence of detection ... >95%"). Every other
   parameter and its source or the word ASSUMPTION is in the config file.
 
+## Data availability (checked 30 November 2026)
+
+- The only freely downloadable sonar imagery of the 2014-2017 search is the 5 m backscatter mosaic:
+  https://files.ausseabed.gov.au/survey/MH370-Phase2-SOnarImagery-Backscatter-5m-2018.zip (5.7 GB; four tiled GeoTIFFs,
+  about 5 m per pixel). The AusSeabed WMS serves the same 5 m layers; the WCS does not offer them.
+- The high-resolution data (deep-tow ~0.7 m, synthetic aperture and AUV sonar ~10-25 cm) was on NCI project iy57 until it
+  was decommissioned in April 2025. NCI's catalogue record (revised 14 April 2025) says it is available on request from
+  Geoscience Australia (clientservices@ga.gov.au, cc ausseabed@ga.gov.au). Licence: CC BY 4.0
+  (DOI 10.4225/25/5b0cd2b84a2dc).
+- At 5 m per pixel, debris pieces of 1-10 m are at most one or two pixels, so an automated re-scan of the public mosaic
+  could not credibly find or rule out a debris field. A re-scan would need the high-resolution data.
+
 ## Background
 
 - ATSB, *The Operational Search for MH370* (final report, 3 October 2017).
