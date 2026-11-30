@@ -5,8 +5,8 @@
 //   G (Perth ground station, ECEF km) = (-2368.8, 4881.1, -3342.0)   JON Table 2
 //   S (Inmarsat-3F1, ECEF km): JON Table 4 rows 00:10:00 and 00:20:00, linearly interpolated to 00:19:29
 // Arcs: the ATSB reference arc (BTO 18,400 us, JON section 3.3, at 40,000 ft: ATSB, First Principles Review 2016 p.17 fn 3);
-// the same BTO at sea level; and Ulich, Godfrey, Iannello, Banks (2020) p.51 (18,390 us at 20,000 ft). The search band is
-// +-25 NM about the reference arc (ATSB First Principles Review p.17 and p.23). Self-check: UGIB p.51 publishes 34.2342 S,
+// the same BTO at sea level; and Ulich, Godfrey, Iannello, Banks (2020) pp.51-52 (18,390 us at 20,000 ft). The search band is
+// +-25 NM about the reference arc (ATSB First Principles Review p.23; 40,000 ft reference arc p.17 fn 3). Self-check: UGIB p.52 publishes 34.2342 S,
 // 93.7875 E for their arc.   node src/seventh-arc.js
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -57,17 +57,17 @@ const bearing = ([lo1, la1], [lo2, la2]) => { const p1 = la1 * rad, p2 = la2 * r
 const ARCS = [
   { id: 'arc7-atsb-reference', bto: 18400, ft: 40000, what: 'The 7th arc, ATSB reference (search datum)', note: 'BTO 18,400 us (JON section 3.3), 40,000 ft (ATSB reference arc)' },
   { id: 'arc7-sea-level', bto: 18400, ft: 0, what: 'The 7th arc at sea level', note: 'BTO 18,400 us at 0 ft: where an aircraft at the surface would be at 00:19:29' },
-  { id: 'arc7-ugib-2020', bto: 18390, ft: 20000, what: 'The 7th arc, Ulich, Godfrey, Iannello, Banks (2020)', note: 'BTO 18,390 us (two log-on messages combined, UGIB p.51), 20,000 ft' },
+  { id: 'arc7-ugib-2020', bto: 18390, ft: 20000, what: 'The 7th arc, Ulich, Godfrey, Iannello, Banks (2020)', note: 'BTO 18,390 us (two log-on messages combined, UGIB p.52), 20,000 ft' },
 ];
 const common = { kind: 'arc', method: 'derived', time_utc: '2014-03-08T00:19:29Z',
   derived_from: ['JON Eq. 1 and Tables 2-4 (Ashton et al., J. Navigation 68, 2015, doi:10.1017/S037346331400068X)', 'bias -495,679 us', 'satellite position interpolated to 00:19:29'],
-  confidence: 'BTO noise ~30-60 us (about 3-6 NM across the arc); altitude moves the arc ~1 NM per 10,000 ft', licence: 'CC BY 4.0' };
+  confidence: 'BTO noise ~30-60 us (about 3-6 NM across the arc); altitude moves the arc ~1.3 NM per 10,000 ft (computed with this model; UGIB 2020 Table 1 also gives 1.3 NM)', licence: 'CC BY 4.0' };
 
 const lines = ARCS.map(a => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: arc(a.bto, a.ft) },
   properties: { layer: a.id, what: a.what, bto_us: a.bto, altitude_ft: a.ft, inputs: a.note, ...common } }));
-// self-check against UGIB p.51
+// self-check against UGIB p.52
 const chk = latAt(93.7875, 18390, 20000 * FT / 1000), off = (chk - -34.2342) * 111.2;
-lines[2].properties.self_check = `UGIB p.51 publishes 34.2342 S at 93.7875 E; this computation gives ${(-chk).toFixed(4)} S (${Math.abs(off).toFixed(2)} km apart)`;
+lines[2].properties.self_check = `UGIB p.52 publishes 34.2342 S at 93.7875 E; this computation gives ${(-chk).toFixed(4)} S (${Math.abs(off).toFixed(2)} km apart)`;
 
 // +-25 NM band about the reference arc
 const ref = lines[0].geometry.coordinates, w = 25 * NM, east = [], west = [];
@@ -78,7 +78,7 @@ for (let i = 0; i < ref.length; i++) {
 const ring = [...east, ...west.reverse(), east[0]];
 const band = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring.map(([a, b]) => [a, b])] }, properties: {
   layer: 'arc7-band-25nm', what: 'Band of 25 NM either side of the ATSB reference 7th arc', kind: 'band', method: 'derived', width_nm: 25,
-  source: 'ATSB, MH370 First Principles Review (Dec 2016) p.17 and p.23: 99% of the DSTG end points lie within 25 NM', licence: 'CC BY 4.0' } };
+  source: 'ATSB, MH370 First Principles Review (Dec 2016) p.23: "99% of the DST Group analysis results lie within 25 NM to the east and west of the arc"', licence: 'CC BY 4.0' } };
 // ring orientation: GeoJSON wants counter-clockwise outer rings
 const signed = r => r.reduce((s, p, i) => i ? s + (p[0] - r[i - 1][0]) * (p[1] + r[i - 1][1]) : 0, 0);
 if (signed(band.geometry.coordinates[0]) > 0) band.geometry.coordinates[0].reverse();

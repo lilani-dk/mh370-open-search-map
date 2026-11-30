@@ -1,6 +1,6 @@
 # "Where it might be" layers: research notes (2026-11-30)
 
-Output: `estimates.json` in this folder (built by `../likely-build/make.js`). New downloads are in `src/`
+Output: `likely-estimates.json` in this folder (compiled 30 November 2026; file paths in these notes refer to the compiler's working copies).
 (CSIRO drift I and III, ATSB 2022 Data Review, Blelly & Marchand 2023, Godfrey et al. 2023), each with a `.txt` from pdftotext.
 
 ## Solid (official, exact numbers printed in the source)
@@ -15,7 +15,7 @@ Output: `estimates.json` in this folder (built by `../likely-build/make.js`). Ne
 - **Debris**: the SIR (2018) Fig. 1.12B and Table 1.12A, pp.139-153, give 27 items: 3 confirmed (1 flaperon, 10 left outboard flap, 19 right outboard flap), 7 almost certain, 8 highly likely, 2 likely and 7 not identifiable. Item numbers, dates, place names and classifications are exact as printed.
 
 ## Approximate / unofficial
-- **Debris coordinates**: the SIR publishes none. I geocoded place names with OpenStreetMap Nominatim, so these are town, beach or island centroids, flagged in `position_basis`. Four places could not be resolved and have lat/lon null: Daghatane (item 2), Ilot Bernache (item 10, confirmed) and Antsiraka beach (items 16 and 18). The SIR puts item 1 in "Saint-Denis", but the flaperon was widely reported as found near Saint-Andre. The SIR names no finders. Ulich et al. 2020 thank Gibson, Begue, Lotter, Kruger and others, but do not match names to items. The ATSB says 18 items were "very likely or almost certain" (Ops search p.106). The SIR's later count is 3 + 7 + 8 = 18 at "highly likely" or above.
+- **Debris coordinates**: the SIR publishes none. I geocoded place names with OpenStreetMap Nominatim, so these are town, beach or island centroids, flagged in `position_basis`. Two places (three items) could not be resolved and have lat/lon null: Daghatane (item 2) and Antsiraka beach (items 16 and 18). Ilot Bernache (item 10, confirmed) was placed later on the OpenStreetMap islet "Ilot Bernaches" (name match); the SIR gives its find date as 10 May 2016 in Table 1.12A and 8 May 2016 in the text. The SIR puts item 1 in "Saint-Denis", but the flaperon was widely reported as found near Saint-Andre. The SIR names no finders. Ulich et al. 2020 thank Gibson, Begue, Lotter, Kruger and others, but do not match names to items. The ATSB says 18 items were "very likely or almost certain" (Ops search p.106). The SIR's later count is 3 + 7 + 8 = 18 at "highly likely" or above.
 - **Ulich et al. 2020**, 34.2342S 93.7875E. Uncertainty is 1-sigma 19.2 NM along the arc and 16.3 NM across it. The A1 area (98%) is 91 x 74 NM, 23,050 km2 (p.55). Areas A2 and A3 are on p.56.
 - **Godfrey Dec 2021 (WSPR)**, 33.177S 95.3E. This comes from a primary *official* citation: ATSB/GA Data Review, 8 Mar 2022, p.5. That review found it "highly unlikely" there is a debris field in the reviewed data, which covered 29% of a 40 NM radius.
 - **Godfrey, Coetzee & Maskell 31 Aug 2023**, 29.128S 99.934E (p.2). The key area is a 70 x 42 nmi rectangle (p.48). The blog gives a 30 km radius instead. Godfrey's point has moved several times: 33.2S 95.3E, then about 30S 98.7E (Sep 2022, press only), then 29.1S 99.9E. All WSPR results conflict with the owner's own blind test.

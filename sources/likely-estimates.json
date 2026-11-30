@@ -18,7 +18,7 @@
         -33.5
       ],
       "uncertainty": "Covers 80% of the highest-probability paths of two analyses at the 6th arc, extrapolated to the 7th arc; southern limit = max-range-cruise (MRC) intersection with the 7th arc. \"approximately\".",
-      "method": "official",
+      "method": "published",
       "basis": "Satellite (BTO/BFO) path analyses: constrained autopilot dynamics + data-error optimisation; MRC range limit.",
       "source": "ATSB, MH370 - Flight Path Analysis Update, 8 October 2014",
       "page": "PDF p.12 (text under Figure 5)",
@@ -39,7 +39,7 @@
         -36.1
       ],
       "uncertainty": "ATSB chose the remaining area to cover 85-90% of the pdf along the 7th arc (85% of paths to the north, 90% to the south), -40/+40 NM across the arc. DSTG validation: true end inside the 85% region in all 60 experiments.",
-      "method": "official",
+      "method": "published",
       "basis": "DST Group Bayesian particle filter on Inmarsat BTO/BFO + ATSB descent kernel (uniform 15 NM disc, Gaussian sd 30 NM beyond).",
       "source": "ATSB, The Operational Search for MH370 (AE-2014-054), 3 October 2017; Davey, S. et al., Bayesian Methods in the Search for MH370, Springer 2016",
       "page": "Ops search p.73 (PDF p.82) and Table 25; DSTG book Fig. 1.1 (p.3-4), descent kernel p.95-96, Fig. 10.10 (p.97)",
@@ -60,12 +60,12 @@
         -32.5
       ],
       "uncertainty": "Within ~25 NM of the 7th arc (99% of DSTG end points within 25 NM either side). Exec summary: \"bounded by latitudes of approximately 33S to 36S\"; Conclusions: \"between latitudes 32.5S and 36S\". Area approx. 25,000 km2 (orange outline, Figure 14).",
-      "method": "official",
+      "method": "published",
       "basis": "Satellite-data pdf with the searched area removed (residual pdf) + CSIRO drift analysis + revised search width.",
       "source": "ATSB, MH370 - First Principles Review, 20 December 2016; repeated in ATSB, The Operational Search for MH370 (AE-2014-054), 3 October 2017",
       "page": "FPR p.3 (summary), p.23 (Conclusions 2-4, Figure 14); Ops search Executive summary (PDF p.4): \"an area of less than 25,000 square kilometres which has the highest likelihood of containing MH370\"",
       "confidence": "official consensus 2016-2017; largely searched by Ocean Infinity in 2018 without result",
-      "notes": "No coordinates or vector outline of the Figure 14 area are published. It is the 7th-arc band +/-25 NM between ~32.5/33S and 36S MINUS the area already searched by Dec 2016. A polygon can be DERIVED (repo 7th arc +/-25 NM minus official coverage) or TRACED from FPR Figure 14; flag accordingly."
+      "notes": "No coordinates or vector outline of the Figure 14 area are published. It is the 7th-arc band +/-25 NM between ~32.5/33S and 36S MINUS the area already searched by Dec 2016. A polygon can be DERIVED (repo 7th arc +/-25 NM minus official coverage) or TRACED from FPR Figure 14; flag accordingly. Drawn on the map as the 25 NM band between 32.5 and 36 S minus the 2014-17 sonar coverage, to match the review's \"approximately 25,000 km2\" remaining area."
     },
     {
       "id": "csiro-2016-near-35s",
@@ -81,7 +81,7 @@
         -34.5
       ],
       "uncertainty": "Report footnote: integer latitudes or the word \"near\" carry an implied uncertainty of 1/2 degree. Wider prospective range: 36S to 33S \"or perhaps 32S\", close to the arc.",
-      "method": "official",
+      "method": "published",
       "basis": "Drift modelling (BRAN ocean model + measured windage of replica parts, validated with drifters) against: no detections in the 2014 surface search, no WA debris, flaperon arrival July 2015, other debris arrivals Dec 2015 onwards.",
       "source": "Griffin, D.A., Oke, P.R. & Jones, E.M. (2016), The search for MH370 and ocean surface drift, CSIRO report EP167888, 8 December 2016 (released 20 December 2016); summarised in ATSB, MH370 - First Principles Review, 20 December 2016 and ATSB, The Operational Search for MH370 (AE-2014-054), 3 October 2017",
       "page": "CSIRO I exec summary p.iii-iv (PDF p.6), conclusion p.25 (PDF p.31); FPR p.18-19; Ops search p.113 (PDF p.122)",
@@ -99,7 +99,7 @@
       "polygon": null,
       "lat_range": null,
       "uncertainty": "Not quantified as a radius. \"Other nearby (within about 50km essentially parallel to the 7th arc) locations east of the 7th arc are also certainly possible.\" Conditional on objects in the 23 March 2014 Pleiades images being MH370 debris.",
-      "method": "official",
+      "method": "published",
       "basis": "Back-drift of objects in four Pleiades satellite images (23 March 2014; Geoscience Australia: 12 probably and 28 possibly man-made) with BRAN2015/BRAN2016 currents, combined with the Part I evidence.",
       "source": "Griffin, D.A. & Oke, P.R. (2017), The search for MH370 and ocean surface drift - Part III, CSIRO report EP174155, 26 June 2017 (released by ATSB 16 August 2017); quoted in ATSB, The Operational Search for MH370 (AE-2014-054), 3 October 2017",
       "page": "CSIRO III exec summary p.iv (PDF p.6), conclusion p.22 (PDF p.28); Ops search p.113 (PDF p.122) and p.119 (PDF p.128)",
@@ -117,7 +117,7 @@
       "polygon": null,
       "lat_range": null,
       "uncertainty": "\"near\"; lower likelihood than 35.6S 92.8E.",
-      "method": "official",
+      "method": "published",
       "basis": "As csiro-2017-part3-best.",
       "source": "Griffin, D.A. & Oke, P.R. (2017), The search for MH370 and ocean surface drift - Part III, CSIRO report EP174155, 26 June 2017 (released by ATSB 16 August 2017)",
       "page": "p.iv (PDF p.6), Figure 3.4.4 (p.14), conclusion p.22",
@@ -135,7 +135,7 @@
       "polygon": null,
       "lat_range": null,
       "uncertainty": "\"near\"; lower likelihood.",
-      "method": "official",
+      "method": "published",
       "basis": "As csiro-2017-part3-best.",
       "source": "Griffin, D.A. & Oke, P.R. (2017), The search for MH370 and ocean surface drift - Part III, CSIRO report EP174155, 26 June 2017 (released by ATSB 16 August 2017); ATSB final report gives \"near 35.2S 91.9E\"",
       "page": "CSIRO III p.iv, Fig. 3.4.4 (p.14), p.22; Ops search p.114 (PDF p.123)",
@@ -144,8 +144,8 @@
     },
     {
       "id": "inmarsat-2015-example-path",
-      "name": "Inmarsat example path: last contact point",
-      "by": "Inmarsat (Ashton, Bruce, Colledge, Dickinson)",
+      "name": "Inmarsat example path: last contact point (illustrative, not an estimate)",
+      "by": "Inmarsat (Ashton, Shuster Bruce, Colledge, Dickinson)",
       "year": 2015,
       "type": "point",
       "lat": -34.7,
@@ -153,7 +153,7 @@
       "polygon": null,
       "lat_range": null,
       "uncertainty": "Authors: \"it is stressed that the sensitivity of the reconstructed flight path to frequency errors is such that there remains significant uncertainty in the final location\"; the route \"is no more valid than many other potential routes\".",
-      "method": "official",
+      "method": "published",
       "basis": "One hypothetical route (IGOGU - ISBIX - southerly, track drifting 186 to 180 deg) fitted to BTO/BFO; position at 00:19:29.",
       "source": "Ashton, C., Bruce, A.S., Colledge, G., Dickinson, M. (2015), The Search for MH370, Journal of Navigation 68(1), 1-22, doi:10.1017/S037346331400068X",
       "page": "Table 9 (p.20), Section 6.3 (p.21), Section 7 (p.22)",
@@ -174,7 +174,7 @@
       "method": "approximate",
       "basis": "Flight model (fuel, Boeing performance, weather, BTO/BFO) giving a great-circle path BEDAX - South Pole along 93.7875E; point = 7th arc at 00:19:29, 20,000 ft.",
       "source": "Ulich, B., Godfrey, R., Iannello, V., Banks, A., The Final Resting Place of MH370, 7 March 2020",
-      "page": "p.51 (point), p.55 (Table 1, A1), p.56 (A2, A3, conclusion)",
+      "page": "pp.51-52 (point), p.55 (Table 1, A1), p.56 (A2, A3, conclusion)",
       "confidence": "medium (independent, unofficial)",
       "notes": "Already used in the repo as the 7th-arc self-check. Method \"approximate\" = unofficial estimate; the coordinates are exact as published."
     },
@@ -514,9 +514,10 @@
       "lat": -26.352,
       "lon": 32.933,
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (Ponta Chemucane)",
-      "classification": "Likely (below the requested threshold; included for completeness)",
+      "classification": "Likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.143"
+      "page": "p.143",
+      "notes": "Below the \"highly likely\" level; shown for completeness."
     },
     {
       "id": "item-12",
@@ -527,9 +528,10 @@
       "lat": -16.904,
       "lon": 49.899,
       "position_basis": "approximate: place-name centroid geocoded with OpenStreetMap Nominatim (2026-11-30); the SIR publishes no find coordinates (island level)",
-      "classification": "Likely (below the requested threshold; included for completeness)",
+      "classification": "Likely",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
-      "page": "p.145"
+      "page": "p.145",
+      "notes": "Below the \"highly likely\" level; shown for completeness."
     }
   ]
 }

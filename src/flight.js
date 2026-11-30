@@ -58,19 +58,19 @@ const arcs = HS.filter(h => h.arc <= 6).map(h => {
 
 // ---- the path: published and derived points in time order, as segments by basis ----
 const P = SRC.path.filter(p => p.lat != null);
-const basisOf = p => /^official/.test(p.basis) ? 'official' : 'approximate';
+const basisOf = p => /^official/.test(p.basis) ? 'published' : 'approximate';
 const segs = [];
 for (let i = 1; i < P.length; i++) {
-  const a = P[i - 1], b = P[i], official = basisOf(a) === 'official' && basisOf(b) === 'official';
-  const last = segs[segs.length - 1], method = official ? 'official' : 'approximate';
+  const a = P[i - 1], b = P[i], official = basisOf(a) === 'published' && basisOf(b) === 'published';
+  const last = segs[segs.length - 1], method = official ? 'published' : 'approximate';
   if (last && last.properties.method === method) { last.geometry.coordinates.push([b.lon, b.lat]); last.properties.points.push(b.label); continue; }
   segs.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: [[a.lon, a.lat], [b.lon, b.lat]] }, properties: {
     layer: 'flight-path', kind: 'path', method, points: [a.label, b.label] } });
 }
 for (const s of segs) {
   const p = s.properties;
-  p.what = p.method === 'official' ? 'Flight path: ACARS position reports every 5 minutes (16:41 to 17:06 UTC)' : 'Flight path: approximate, through published waypoints and described radar points';
-  p.confidence = p.method === 'official' ? 'The six positions are official (SIR Table 1.9A, p.113); lines between them are straight' :
+  p.what = p.method === 'published' ? 'Flight path: ACARS position reports every 5 minutes (16:41 to 17:06 UTC)' : 'Flight path: approximate, through published waypoints and described radar points';
+  p.confidence = p.method === 'published' ? 'The six positions are official (SIR Table 1.9A, p.113); lines between them are straight' :
     'Radar tracked the aircraft, but Malaysia did not publish the positions. This line joins derived points (IGARI distances, AIP waypoints, the 10 NM past MEKAR point) and two non-official readings near Penang; the real track curved, and the turn-back after IGARI is not shown in detail';
   p.source = 'sources/flight-events.json: Safety Investigation Report MH370/01/2018 (2 July 2018), ATSB Operational Search (3 Oct 2017), AIP Malaysia ENR 3.3';
   p.points = p.points.join('; '); p.licence = licence;
@@ -105,7 +105,7 @@ const callouts = CALL.map(c => {
   const anchorEvent = c.ids.map(ev).find(e => e.lat != null);
   return { type: 'Feature', geometry: { type: 'Point', coordinates: c.at.map(v => +v.toFixed(4)) }, properties: {
     layer: 'flight-events', kind: 'event', id: c.id, time: c.time, title: c.title, tracked_by: c.by, type: c.type, dx: c.dx, dy: c.dy, prio: c.prio,
-    method: anchorEvent && !/^derived|approximate|NOT official/i.test(anchorEvent.position_basis) ? 'official' : 'approximate',
+    method: anchorEvent && !/^derived|approximate|NOT official/i.test(anchorEvent.position_basis) ? 'published' : 'approximate',
     position: anchorEvent ? anchorEvent.position_basis : 'No position published: the marker is placed on the arc only to carry the label',
     events, sources: [...new Set(c.ids.map(ev).flatMap(e => e.source.split('; ')))], licence } };
 });

@@ -19,6 +19,7 @@ Each feature carries `method`, `confidence`, `source`, `source_url` and `fetched
 | `method` | Meaning |
 |---|---|
 | `official` | Downloaded as vector data from the agency that holds it, unchanged except rounding to ~1 m. |
+| `published` | Numbers typed in from an official or published report (ACARS positions, waypoints, estimate points), page cited. |
 | `traced` | Digitised from a published figure or raster (the figure and the method are named). Approximate. |
 | `derived` | Calculated from published numbers (for example the 7th arc from the satellite timing data). |
 | `approximate` | Reconstructed from indirect evidence such as ship tracks. The least certain. |
@@ -44,7 +45,7 @@ actually covered.
 | `flight-path`, `flight-events` | The flight: the six ACARS positions (official), then an approximate line through published waypoints and described radar points; 11 callouts grouping 48 sourced events (who tracked the aircraft, when systems went silent) | official / approximate | |
 | `handshake-arcs` | Satellite handshake arcs 1 to 6 (18:25 to 00:11 UTC), same model as the 7th arc, aircraft at 35,000 ft | derived | lines |
 | `estimates-official`, `-independent`, `-disputed` | Published end-point estimates (ATSB, DSTG, CSIRO; Independent Group 2020, Blelly & Marchand 2023; WSPR and outlier claims), points, arc stretches and zones as published | official / derived / approximate | |
-| `debris` | 17 debris items classed confirmed to likely by the Malaysian investigation, placed by beach name (no coordinates are published; 3 items at 2 places not found: Daghatane Beach, Mozambique, and Antsiraka beach, Madagascar) | approximate | |
+| `debris` | 20 debris items classed confirmed to likely by the Malaysian investigation, 17 of them placed by beach name (no coordinates are published; 3 items at 2 places not found: Daghatane Beach, Mozambique, and Antsiraka beach, Madagascar) | approximate | |
 | `residual-hpd` + `web/residual.png` | **What's left (model):** the estimates on one grid, reduced by how well each cell was searched; contours of the smallest areas holding 50, 80 and 95% | derived (model) | 3,465 / 21,513 / 76,398 km² |
 | `oi-2018-sites` | Ocean Infinity 2018 search, Sites 1 to 4 as drawn in Malaysia's update of 24 April 2018: the site boxes, not the exact sonar coverage | traced | 108,077 km² |
 | `oi-2025-zone` | Ocean Infinity 2025-27: the target zone as described (33-36°S, ±45 NM from the arc), boundary only; no map of the 2025-26 search is published (7,571 km² searched, 7,428.54 km² left to June 2027) | approximate (extent) | 79,934 km² zone |
@@ -76,9 +77,13 @@ and page references (mainly the Safety Investigation Report of 2 July 2018, the 
 published the military radar positions, so the line after IGARI is approximate and says so. Arcs 1 to 6 use the satellite
 position and velocity of Ashton et al. Table 4; check: arc 7 from the same code lies within ~2 km of `arc7`.
 
-**What's left (model):** `src/residual.js` with `sources/residual-config.json`. The prior gives one vote to each independent
-line of evidence: the DSTG satellite analysis (85-90% of it in 36.1-39.5°S, the rest up to 32.5°S, 25 NM wide), the CSIRO drift
-point (35.6°S 92.8°E, ~50 km), the Independent Group 2020 point and Blelly & Marchand 2023; WSPR and outlier claims get zero.
+**What's left (model):** `src/residual.js` with `sources/residual-config.json`. The prior gives one vote to each published
+estimate (they are not fully independent: the satellite analyses share the Inmarsat data, and Blelly & Marchand also use the
+CSIRO work): the DSTG satellite analysis (the 2015 area 36.1-39.5°S was chosen to cover 85-90% of its pdf; putting the rest
+north up to 32.5°S is an assumption; 25 NM wide), the CSIRO drift point (35.6°S 92.8°E, which CSIRO states assuming some
+objects in the Pleiades satellite images were debris, with nearby locations within ~50 km east of and parallel to the arc
+also possible; modelled here as a round 50 km spread, a simplification), the Independent Group 2020 point and Blelly &
+Marchand 2023; WSPR and outlier claims get zero.
 Each cell is then reduced by the searches: detection 95% for 2014-17 (the ATSB's figure) and 80% assumed for the 2018 boxes.
 With these defaults the searches have covered 64% of the starting probability, and half of what remains lies in about
 3,465 km² at 35.4-36.1°S, 92.7-93.5°E, where the drift and glide estimates overlap. This follows from the choices; change

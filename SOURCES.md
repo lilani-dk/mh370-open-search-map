@@ -13,19 +13,19 @@
 
 ## The 7th arc (method `derived`, `src/seventh-arc.js`)
 
-- **Ashton, C., Bruce, A. S., Colledge, G., Dickinson, M. (2015).** "The Search for MH370". *Journal of Navigation* 68(1),
+- **Ashton, C., Shuster Bruce, A., Colledge, G., Dickinson, M. (2015).** "The Search for MH370". *Journal of Navigation* 68(1),
   1–22. doi:10.1017/S037346331400068X. Eq. 1 (BTO model), Table 2 (Perth ground station position), Table 3 (bias
   −495,679 µs), Table 4 (satellite position and velocity; rows 00:10:00 and 00:20:00 used), section 3.3 (BTO 18,400 µs at
   00:19:29).
-- **ATSB, *MH370 – First Principles Review* (20 December 2016).** p.17 (reference arc at 40,000 ft; 99% of the end points
-  within 25 NM of the arc) and p.23 (the ±25 NM band).
-- **Ulich, B., Godfrey, R., Iannello, V., Banks, A. (7 March 2020).** *The Final Resting Place of MH370*. p.51: the 7th arc
+- **ATSB, *MH370 – First Principles Review* (20 December 2016).** p.17 footnote 3 (reference arc at 40,000 ft) and p.23 (Conclusions 2: "99% of the DST
+  Group analysis results lie within 25 NM to the east and west of the arc").
+- **Ulich, B., Godfrey, R., Iannello, V., Banks, A. (7 March 2020).** *The Final Resting Place of MH370*. pp.51-52: the 7th arc
   at BTO 18,390 µs and 20,000 ft, with the point 34.2342°S, 93.7875°E, used as the self-check.
 
 ## The flight (`src/flight.js`, `sources/flight-events.json`)
 
 - **Malaysian ICAO Annex 13 Safety Investigation Team, *Safety Investigation Report MH370 (9M-MRO)*, MH370/01/2018, 2 July
-  2018.** Section 1.1 (pp.1-20), Table 1.9A (ACARS positions, p.113), Table 1.9C (pp.124-130). Page references in the events
+  2018.** Section 1.1 (pp.1-21), Table 1.9A (ACARS positions, p.113), Table 1.9C (pp.124-130). Page references in the events
   file give the printed page and the PDF page.
 - **ATSB, *The Operational Search for MH370*, 3 October 2017,** Tables 3 and 4 (pp.9-11).
 - **Ashton et al. (2015),** Tables 1 and 6 (BTO and BFO of every handshake), Table 4 (satellite position and velocity).
@@ -42,6 +42,8 @@
 - **Same series, 29 May 2018:** 88,200 km² searched in Sites 1 to 3 and 18,000 km² in Site 4 as of 27 May 2018.
   https://web.archive.org/web/20190920215828id_/http://mh370.gov.my/en/mh370-underwater-search-2018?download=150:29-may-2018-english-version
 - **Ocean Infinity, "Conclusion of current search for Malaysian Airlines flight MH370", 29 May 2018:** "over 112,000 km²".
+  (The 29 May figures and this quote were read from the archived documents during research; an independent check on 30 November
+  2026 could not re-fetch them because the archive blocked the checker. Corrections welcome.)
 - No vector outline or sonar data of the 2018 search has been published.
 
 ## Ocean Infinity 2025-2027 (method `approximate`, `src/oi-2025.js`)

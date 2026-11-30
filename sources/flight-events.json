@@ -465,7 +465,7 @@
    "tracked_by": "Malaysian military primary radar (RMAF)",
    "title": "Last military radar position, 10 nm after MEKAR",
    "detail": "Final primary radar point: 10 nm after MEKAR heading NW along N571, heading 285 deg, 516 kt, 29,500 ft (altitude/speed unreliable per SIR). CONFLICT: SIR also says \"about 195 nm from Butterworth\"; a point 10 nm past MEKAR is ~251 NM from RMAF Butterworth. JON p.18: \"passed close to MEKAR\". ATSB Table 3 event 8. DSTG did not use this point numerically (poor accuracy at long range).",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.4 (PDF p.50), p.6 (PDF p.52), Fig.1.1C p.9 (PDF p.55); OPS p.10, Table 3; JON p.18"
   },
   {
@@ -479,7 +479,7 @@
    "tracked_by": "Inmarsat SATCOM (IOR I-3, Perth GES), aircraft-initiated log-on",
    "title": "SATCOM log-on request (handshake 1, arc 1)",
    "detail": "SDU-initiated log-on ~3 min after the last radar return, after a power interruption of 22-78 min (SIR). JON corrected BTO 12520 us, BFO 142 Hz. DEC2015: SDU power restored ~18:24:27.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.125 (PDF p.171), Table 1.9C no.9; OPS p.11, Table 4; JON p.3 Table 1, p.16 Table 6"
   },
   {
@@ -521,7 +521,7 @@
    "tracked_by": "Inmarsat SATCOM, ground-to-air telephone call (BFO only, no BTO)",
    "title": "Unanswered satellite phone call 1",
    "detail": "Call from Malaysia (MAS) unanswered, cleared by the caller at 1840:56. JON Table 6: BFO 88 Hz (mean of 51 values) at 18:39:58.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.127 (PDF p.173); OPS p.11, Table 4; JON p.16 Table 6"
   },
   {
@@ -549,7 +549,7 @@
    "tracked_by": "Inmarsat SATCOM, GES log-on interrogation + aircraft response",
    "title": "Handshake 2 (arc 2)",
    "detail": "GES-initiated after ~1 h inactivity; aircraft responded. JON response burst 19:41:03, BTO 11500, BFO 111.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.127 (PDF p.173); OPS p.11; JON p.3 Table 1"
   },
   {
@@ -563,7 +563,7 @@
    "tracked_by": "Inmarsat SATCOM handshake",
    "title": "Handshake 3 (arc 3)",
    "detail": "JON burst 20:41:05, BTO 11740, BFO 141.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.127 (PDF p.173); OPS p.11; JON p.3 Table 1"
   },
   {
@@ -577,7 +577,7 @@
    "tracked_by": "Inmarsat SATCOM handshake",
    "title": "Handshake 4 (arc 4)",
    "detail": "JON burst 21:41:27, BTO 12780, BFO 168.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.128 (PDF p.174); OPS p.11; JON p.3 Table 1"
   },
   {
@@ -605,7 +605,7 @@
    "tracked_by": "Inmarsat SATCOM handshake",
    "title": "Handshake 5 (arc 5)",
    "detail": "JON burst 22:41:22, BTO 14540, BFO 204.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.128 (PDF p.174); OPS p.11; JON p.3 Table 1"
   },
   {
@@ -619,7 +619,7 @@
    "tracked_by": "Inmarsat SATCOM, ground-to-air telephone call (BFO only)",
    "title": "Unanswered satellite phone call 2",
    "detail": "Unanswered, cleared at 2315:02. JON Table 6: 23:14:03, BFO 217 Hz (mean of 29 values). CONFLICT: DSTG p.8 gives 23:15:58.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.128 (PDF p.174); OPS p.11; JON p.16 Table 6"
   },
   {
@@ -633,7 +633,7 @@
    "tracked_by": "Inmarsat SATCOM handshake",
    "title": "Handshake 6 (arc 6)",
    "detail": "GES interrogation, normal response. JON burst 00:11:00, BTO 18040, BFO 252; SIR Table 1.9D uses 252 Hz @ 0010:59.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.128 (PDF p.174), p.131 (PDF p.177); OPS p.11; JON p.3 Table 1"
   },
   {
@@ -661,7 +661,7 @@
    "tracked_by": "Inmarsat SATCOM, aircraft-initiated log-on",
    "title": "Final log-on request (handshake 7, arc 7)",
    "detail": "Aircraft-initiated log-on after a power interruption of <8 min, probably fuel exhaustion with APU power. SIR p.93 gives 0019:29.42. JON corrected BTO 18400 us, BFO 182 Hz.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.129 (PDF p.175), p.93 (PDF p.139); OPS p.11-12; JON p.16 Table 6"
   },
   {
@@ -675,7 +675,7 @@
    "tracked_by": "Inmarsat Perth GES log",
    "title": "Log-on completed: last transmission from the aircraft",
    "detail": "Log-on Acknowledge (BFO -2 Hz, BTO 49660, unusable); no Flight ID; IFE did not reconnect. Last transmission received from the aircraft terminal.",
-   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "page": "SIR p.129 (PDF p.175); JON p.3 Table 1"
   },
   {
@@ -886,7 +886,7 @@
    "type": "R-channel burst before diversion (JON Table 6: 0x62 Acknowledge User Data)",
    "bto_us": 14900,
    "bfo_hz": 125,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -896,7 +896,7 @@
    "type": "R/T access request before diversion (0x22)",
    "bto_us": 15240,
    "bfo_hz": 159,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -906,7 +906,7 @@
    "type": "R/T access request before diversion (0x22), ACARS report time",
    "bto_us": 15660,
    "bfo_hz": 132,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -916,7 +916,7 @@
    "type": "Log-on Request (0x10), aircraft-initiated, handshake 1: RAW value, do not use for arc (see corrected row)",
    "bto_us": 17120,
    "bfo_hz": 142,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -926,7 +926,7 @@
    "type": "Log-on Request, handshake 1, CORRECTED (17120 minus 4600)",
    "bto_us": 12520,
    "bfo_hz": 142,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 6 (p.16) note 1; method p.7 sec.3.3",
    "arc": 1,
    "use_for_arc": true
@@ -936,7 +936,7 @@
    "type": "log-on sequence burst (Log-on Acknowledge per SIR Table 1.9D), discard",
    "bto_us": 51700,
    "bfo_hz": 273,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -946,7 +946,7 @@
    "type": "log-on sequence burst 18:27-18:28 (SU type not reliably extracted; JON p.16 advises discarding 18:25:34-18:28:15)",
    "bto_us": 12520,
    "bfo_hz": 175,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -956,7 +956,7 @@
    "type": "log-on sequence burst 18:27-18:28 (SU type not reliably extracted; JON p.16 advises discarding 18:25:34-18:28:15)",
    "bto_us": 12560,
    "bfo_hz": 176,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -966,7 +966,7 @@
    "type": "log-on sequence burst 18:27-18:28 (SU type not reliably extracted; JON p.16 advises discarding 18:25:34-18:28:15)",
    "bto_us": 12520,
    "bfo_hz": 172,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -976,7 +976,7 @@
    "type": "log-on sequence burst 18:27-18:28 (SU type not reliably extracted; JON p.16 advises discarding 18:25:34-18:28:15)",
    "bto_us": 12500,
    "bfo_hz": 144,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -986,7 +986,7 @@
    "type": "log-on sequence burst 18:27-18:28 (SU type not reliably extracted; JON p.16 advises discarding 18:25:34-18:28:15)",
    "bto_us": 12480,
    "bfo_hz": 143,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -996,7 +996,7 @@
    "type": "Telephony Acknowledge (0x60), unanswered call 1, no BTO",
    "bto_us": null,
    "bfo_hz": 88,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 6 (p.16) note 2: mean of 51 values 86-90 Hz",
    "arc": null,
    "use_for_arc": false
@@ -1006,7 +1006,7 @@
    "type": "Log-on/Log-off Acknowledge (0x15) to GES interrogation, handshake 2",
    "bto_us": 11500,
    "bfo_hz": 111,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": 2,
    "use_for_arc": true
@@ -1016,7 +1016,7 @@
    "type": "Log-on/Log-off Acknowledge, handshake 3",
    "bto_us": 11740,
    "bfo_hz": 141,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": 3,
    "use_for_arc": true
@@ -1026,7 +1026,7 @@
    "type": "Log-on/Log-off Acknowledge, handshake 4",
    "bto_us": 12780,
    "bfo_hz": 168,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": 4,
    "use_for_arc": true
@@ -1036,7 +1036,7 @@
    "type": "Log-on/Log-off Acknowledge, handshake 5",
    "bto_us": 14540,
    "bfo_hz": 204,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": 5,
    "use_for_arc": true
@@ -1046,7 +1046,7 @@
    "type": "Telephony Acknowledge (0x60), unanswered call 2, no BTO",
    "bto_us": null,
    "bfo_hz": 217,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 6 (p.16) note 3: mean of 29 values 216-222 Hz",
    "arc": null,
    "use_for_arc": false
@@ -1056,7 +1056,7 @@
    "type": "Log-on/Log-off Acknowledge, handshake 6",
    "bto_us": 18040,
    "bfo_hz": 252,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": 6,
    "use_for_arc": true
@@ -1066,7 +1066,7 @@
    "type": "Log-on Request (0x10), aircraft-initiated, handshake 7: RAW value, do not use for arc (see corrected row)",
    "bto_us": 23000,
    "bfo_hz": 182,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false
@@ -1076,7 +1076,7 @@
    "type": "Log-on Request, handshake 7, CORRECTED (23000 minus 4600)",
    "bto_us": 18400,
    "bfo_hz": 182,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 6 (p.16) note 1; p.7 sec.3.3",
    "arc": 7,
    "use_for_arc": true
@@ -1086,7 +1086,7 @@
    "type": "log-on sequence burst (Log-on Acknowledge), discard",
    "bto_us": 49660,
    "bfo_hz": -2,
-   "source": "Ashton, Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
+   "source": "Ashton, Shuster Bruce, Colledge, Dickinson (2015), The Search for MH370, J. Navigation 68(1):1-22, doi:10.1017/S037346331400068X (\"JON\")",
    "table": "Table 1 (p.3), as recorded",
    "arc": null,
    "use_for_arc": false

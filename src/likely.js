@@ -36,13 +36,13 @@ for (const e of SRC.estimates) {
     confidence: e.confidence, notes: e.notes, source: e.source, page: e.page, licence };
   if (/wspr/.test(e.id)) props.notes = (props.notes ? props.notes + ' ' : '') + WSPR_TEST;
   if (e.type === 'point') {
-    out[tier].push({ type: 'Feature', geometry: { type: 'Point', coordinates: [e.lon, e.lat] }, properties: { ...props, kind: 'estimate', method: e.method === 'official' ? 'official' : 'approximate' } });
+    out[tier].push({ type: 'Feature', geometry: { type: 'Point', coordinates: [e.lon, e.lat] }, properties: { ...props, kind: 'estimate', method: e.method === 'published' ? 'published' : 'approximate' } });
     if (e.id === 'ulich-2020-lep')   // their stated 1-sigma: 19.2 NM along the arc, 16.3 NM across it
       out[tier].push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: ellipse([e.lon, e.lat], 19.2 * NM, 16.3 * NM) }, properties: { ...props, kind: 'estimate-zone', method: 'derived', what: e.name + ': 1-sigma ellipse (19.2 NM along, 16.3 NM across the arc)' } });
   } else if (e.type === 'lat_range') {
-    if (e.id === 'atsb-fpr-2016-new-area') {   // the FPR gives the width too: within ~25 NM of the arc
+    if (e.id === 'atsb-fpr-2016-new-area') {   // the FPR gives the width too (within ~25 NM); its ~25,000 km2 is what was NOT yet searched
       out[tier].push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: band(e.lat_range, 25) }, properties: { ...props, kind: 'estimate-zone', method: 'derived',
-        what: e.name + ` (${-e.lat_range[1]}-${-e.lat_range[0]} S, 25 NM either side of the arc)` } });
+        what: e.name + ` (${-e.lat_range[1]}-${-e.lat_range[0]} S, 25 NM either side of the arc, minus the 2014-17 coverage)` }, minusCoverage: true });
     } else {                                   // latitudes only: drawn as the stretch of the 7th arc
       out[tier].push({ type: 'Feature', geometry: { type: 'LineString', coordinates: arcPart(e.lat_range) }, properties: { ...props, kind: 'arc-range', method: 'derived',
         what: e.name + ` (${-e.lat_range[1]}-${-e.lat_range[0]} S along the 7th arc)` } });
@@ -54,6 +54,15 @@ const debris = SRC.debris.filter(d => d.lat != null).map(d => ({ type: 'Feature'
   class: /^Confirmed/.test(d.classification) ? 'confirmed' : /^Almost/.test(d.classification) ? 'almost' : /^Highly/.test(d.classification) ? 'highly' : 'likely',
   method: 'approximate', position_basis: d.position_basis, notes: d.notes, source: d.source, page: d.page, licence } }));
 const missing = SRC.debris.filter(d => d.lat == null).map(d => `${d.id} ${d.item} (${d.place})`);
+(async () => {
+const { difference } = await import('@turf/difference'), { area } = await import('@turf/area');
+const cov = JSON.parse(fs.readFileSync(path.join(OUT, 'atsb-2014-2017-all-coverage.geojson'))).features[0];
+for (const f of Object.values(out).flat()) if (f.minusCoverage) {
+  delete f.minusCoverage; const full = Math.round(area(f) / 1e6), d = difference({ type: 'FeatureCollection', features: [f, cov] });
+  f.geometry = d.geometry; f.properties.area_km2 = Math.round(area(f) / 1e6);
+  console.log(`FPR area: band ${full.toLocaleString('en')} km2, minus 2014-17 coverage ${f.properties.area_km2.toLocaleString('en')} km2 (FPR p.23: approximately 25,000 km2)`);
+}
 for (const [k, f] of Object.entries(out)) fs.writeFileSync(path.join(OUT, `estimates-${k}.geojson`), JSON.stringify({ type: 'FeatureCollection', features: f }) + '\n');
 fs.writeFileSync(path.join(OUT, 'debris.geojson'), JSON.stringify({ type: 'FeatureCollection', features: debris }) + '\n');
 console.log(Object.entries(out).map(([k, f]) => `${k}: ${f.length}`).join(', '), `| debris: ${debris.length} placed, ${missing.length} without a findable place: ${missing.join('; ')}`);
+})().catch(e => { console.error(e); process.exit(1); });
