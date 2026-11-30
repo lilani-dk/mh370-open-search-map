@@ -98,7 +98,7 @@ const CALL = [
 // leader-line directions chosen so the boxes do not overlap at zoom 6: eastern events to the right (Gulf of Thailand),
 // western ones up-left (Andaman Sea), Penang down (Strait of Malacca)
 const AIM = { takeoff: [130, 70], acars: [150, 30], goodnight: [140, -20], igari: [110, -120], turnback: [-20, -150],
-  penang: [-30, 150], perak: [-150, -50], lastradar: [-120, -130], logon: [-140, 120] };
+  penang: [-30, 168], perak: [-40, 76], lastradar: [-120, -130], logon: [-140, 120] };
 for (const c of CALL) if (AIM[c.id]) [c.dx, c.dy] = AIM[c.id];
 const callouts = CALL.map(c => {
   const events = c.ids.map(ev).map(e => ({ time_utc: e.time_utc.slice(11, 19), time_myt: e.time_myt ? e.time_myt.slice(11, 16) : null, title: e.title, tracked_by: e.tracked_by, detail: e.detail, confidence: e.confidence, position_basis: e.position_basis, page: e.page }));

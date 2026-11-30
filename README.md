@@ -43,9 +43,10 @@ actually covered.
 | `flight-path`, `flight-events` | The flight: the six ACARS positions (official), then an approximate line through published waypoints and described radar points; 11 callouts grouping 48 sourced events (who tracked the aircraft, when systems went silent) | official / approximate | |
 | `handshake-arcs` | Satellite handshake arcs 1 to 6 (18:25 to 00:11 UTC), same model as the 7th arc, aircraft at 35,000 ft | derived | lines |
 | `oi-2018-sites` | Ocean Infinity 2018 search, Sites 1 to 4 as drawn in Malaysia's update of 24 April 2018: the site boxes, not the exact sonar coverage | traced | 108,077 km² |
+| `oi-2025-zone` | Ocean Infinity 2025-27: the target zone as described (33-36°S, ±45 NM from the arc), boundary only; no map of the 2025-26 search is published (7,571 km² searched, 7,428.54 km² left to June 2027) | approximate (extent) | 79,934 km² zone |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js` and, for the viewer, `node src/build-web.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js` and, for the viewer, `node src/build-web.js`.
 
 **Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
 counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
@@ -79,7 +80,7 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
 
 1. **2014–2017 search:** done (above). Still to add: the documented gaps and shadow zones.
 2. **Ocean Infinity 2018:** done (above), traced from the government figure. Still open: the gaps in the real 2018 coverage.
-3. **Ocean Infinity 2025–2026:** traced from the figures in Malaysia's report of 8 March 2026; the remaining ~7,428 km² zone
+3. **Ocean Infinity 2025–2026:** zone as described added (`src/oi-2025.js`); waiting for any published map. Was: traced from the figures in Malaysia's report of 8 March 2026; the remaining ~7,428 km² zone
    of the contract that runs to June 2027.
 4. **The 7th arc:** done (above), derived from the published satellite timing data, with the ±25 NM band.
 5. **Where it might be:** the published estimates as separate layers (the DSTG Bayesian analysis, the First Principles Review

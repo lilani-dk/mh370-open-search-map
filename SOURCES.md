@@ -44,6 +44,15 @@
 - **Ocean Infinity, "Conclusion of current search for Malaysian Airlines flight MH370", 29 May 2018:** "over 112,000 km²".
 - No vector outline or sonar data of the 2018 search has been published.
 
+## Ocean Infinity 2025-2027 (method `approximate`, `src/oi-2025.js`)
+
+- **Ocean Infinity search proposal slide, MH370 remembrance event, March 2024** (photo published on mh370search.com,
+  5 May 2024): about 15,000 km², between 33° and 36°S, out to ~45 NM from the 7th arc, filling data gaps. No coordinates.
+- **Malaysia AAIB / Ministry of Transport statement, 8 March 2026** (reported by The Star): about 7,571 km² searched in
+  28 operational days (25-28 March 2025 and 31 December 2025 to 23 January 2026), no findings. No map.
+- **Minister of Transport, 29 June 2026** (Malay Mail): contract extended to 30 June 2027 for the remaining 7,428.54 km²;
+  deployment window November 2026 to April 2027.
+
 ## Background
 
 - ATSB, *The Operational Search for MH370* (final report, 3 October 2017).

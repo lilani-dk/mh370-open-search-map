@@ -22,9 +22,10 @@
       ]
     },
     {
-      "title": "Ocean Infinity 2018",
+      "title": "Ocean Infinity 2018 and 2025-2027",
       "layers": [
-        { "file": "oi-2018-sites.geojson", "title": "Search sites 1 to 4 (traced)", "colour": "#7048e8", "on": false, "note": "Site boxes as reported, not the exact sonar coverage" }
+        { "file": "oi-2018-sites.geojson", "title": "Search sites 1 to 4 (traced)", "colour": "#7048e8", "on": false, "note": "Site boxes as reported, not the exact sonar coverage" },
+        { "file": "oi-2025-zone.geojson", "title": "2025-27 target zone (as described)", "colour": "#be4bdb", "on": false, "note": "Boundary only: no map of the 2025-26 search is published" }
       ]
     },
     {
