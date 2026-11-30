@@ -1,0 +1,52 @@
+// The search ship now: last known position (ship icon) and recent route of Ocean Infinity's ARMADA 86 05 (and 78 06),
+// from Global Fishing Watch AIS. Uses GFW's hourly AIS presence (public-global-presence, ~96 h behind) when that service
+// is up; while GFW has it paused it falls back to the ship's events (port visits, slow movement), which are sparser.
+// The layer says which source was used. Run daily by .github/workflows/ship-track.yml. Needs GFW_TOKEN.
+//   node src/gfw-live.js   -> layers/oi-ship-live.geojson
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const SHIPS = { 'ARMADA 86 05': '7d9f03ed8-8ec3-1535-0e1f-1f1fdcfc6bef', 'ARMADA 78 06': '0b99187cb-b7cc-256e-c1f4-2ad482594e6b' };
+const DAYS = 45;   // route length
+const API = 'https://gateway.api.globalfishingwatch.org/v3';
+const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gfw-token.txt'), 'utf8').trim();
+const H = { Authorization: 'Bearer ' + token };
+const iso = d => d.toISOString().slice(0, 10);
+const bearing = (a, b) => { const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r), x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r); return (Math.atan2(y, x) / r + 360) % 360; };
+async function presence(id, from, to) {
+  const q = new URLSearchParams({ 'spatial-resolution': 'HIGH', 'temporal-resolution': 'HOURLY', 'datasets[0]': 'public-global-presence:latest', 'filters[0]': `vessel_id in ('${id}')`, 'date-range': `${from},${to}`, format: 'JSON' });
+  const r = await fetch(`${API}/4wings/report?${q}`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ geojson: { type: 'Polygon', coordinates: [[[20, -60], [160, -60], [160, 30], [20, 30], [20, -60]]] } }) });
+  if (!r.ok) return { error: `${r.status}: ${(await r.text()).slice(0, 160)}` };
+  const j = await r.json(), pts = [];
+  const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.lat != null && o.lon != null && o.date) pts.push({ t: String(o.date), x: +o.lon, y: +o.lat }); else Object.values(o).forEach(walk); } };
+  walk(j.entries); pts.sort((a, b) => a.t < b.t ? -1 : 1); return { pts };
+}
+async function events(id, from, to) {
+  const pts = [];
+  for (const ds of ['public-global-port-visits-events:latest', 'public-global-loitering-events:latest']) {
+    const q = new URLSearchParams({ 'datasets[0]': ds, 'vessels[0]': id, 'start-date': from, 'end-date': to, limit: '200', offset: '0' });
+    const r = await fetch(`${API}/events?${q}`, { headers: H }); if (!r.ok) continue;
+    for (const e of (await r.json()).entries) pts.push({ t: e.start, x: e.position.lon, y: e.position.lat, what: e.type === 'port_visit' ? 'port visit' : 'slow movement', port: e.port_visit && e.port_visit.intermediateAnchorage ? e.port_visit.intermediateAnchorage.name : undefined });
+  }
+  pts.sort((a, b) => a.t < b.t ? -1 : 1); return pts;
+}
+(async () => {
+  const now = new Date(), from = iso(new Date(now - DAYS * 864e5)), to = iso(now), features = [];
+  const licence = 'AIS data: Global Fishing Watch (globalfishingwatch.org), non-commercial use with attribution; this layer CC BY 4.0';
+  for (const [name, id] of Object.entries(SHIPS)) {
+    let pts, source, note;
+    const p = await presence(id, from, to);
+    if (p.pts && p.pts.length) { pts = p.pts; source = 'GFW hourly AIS positions (public-global-presence), about 4 days behind'; }
+    else { pts = await events(id, from, to); source = 'GFW AIS events only (port visits and slow movement)'; note = `GFW's hourly position service was unavailable${p.error ? ' (' + p.error.split(':')[0] + ')' : ''}, so the route only joins the ship's recorded events and can be days old. It switches to hourly positions automatically when GFW restores them.`; }
+    if (!pts.length) { console.log(name, 'no data in the last', DAYS, 'days'); continue; }
+    const last = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null;
+    const common = { layer: 'oi-ship-live', ship: name, source, note, method: 'observed', fetched: iso(now), licence };
+    if (pts.length > 1) features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts.map(q => [+q.x.toFixed(3), +q.y.toFixed(3)]) },
+      properties: { ...common, kind: 'ship-route', what: `${name}: route, last ${DAYS} days`, from_utc: pts[0].t.slice(0, 16).replace('T', ' '), to_utc: last.t.slice(0, 16).replace('T', ' '), points: pts.length } });
+    features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+last.x.toFixed(3), +last.y.toFixed(3)] }, properties: { ...common, kind: 'ship-now',
+      what: `${name}: last known position`, seen_utc: last.t.slice(0, 16).replace('T', ' '), last_event: last.what, port: last.port, heading_deg: prev ? Math.round(bearing([prev.x, prev.y], [last.x, last.y])) : 0,
+      mmsi: name === 'ARMADA 86 05' ? '563283200' : '563198900' } });
+    console.log(`${name}: ${pts.length} points from ${source.split(' (')[0]}; last ${last.t.slice(0, 16)} at ${last.y.toFixed(2)}, ${last.x.toFixed(2)}`);
+  }
+  fs.writeFileSync(path.join(ROOT, 'layers', 'oi-ship-live.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
+})().catch(e => { console.error(e.message); process.exit(1); });

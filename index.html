@@ -144,6 +144,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp dt { color: var(--muted); font-size: 12px; } .pp dd { margin: 0; font-size: 12.5px; overflow-wrap: anywhere; }
 .pp .dl { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font-weight: 600; font-size: 12.5px; color: var(--accent); text-decoration: none; }
 .pp .dl:hover { text-decoration: underline; }
+.leaflet-marker-icon.ship { background: none; border: 0; display: flex; align-items: center; gap: 4px; width: auto !important; white-space: nowrap; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+.leaflet-marker-icon.ship span { font: 600 11.5px/1 system-ui, sans-serif; color: #fff; background: rgba(15,20,30,.8); padding: 3px 6px; border-radius: 6px; }
 .pp .ph { display: block; position: relative; width: 100%; margin: 0 0 6px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--line); cursor: zoom-in; }
 .pp .ph img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: cover; }
 .pp .ph .zoom { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 15px; }
@@ -383,7 +385,7 @@ $$('.tabs button').forEach(t => t.onclick = () => {
 { const t = $('.tabs button[data-tab="' + store.get('tab') + '"]'); if (t) t.click(); }
 
 // popups
-const SHOW = ['by', 'ship', 'from_utc', 'to_utc', 'hours', 'ships', 'dates', 'rule', 'note', 'share', 'finds_reached', 'share_to_wa_coast', 'rank', 'max_slope_deg', 'covered_by', 'share_of_what_is_left', 'if_inside_2014_17_search', 'reasoning', 'caveats', 'nights_seen', 'lights_per_night', 'seen_utc', 'detection', 'in_lone_cluster', 'inside_our_suggestion', 'overlaps', 'distance_to_arc_km', 'year', 'item', 'found', 'place', 'classification', 'level', 'uncertainty', 'basis', 'search', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'area_km2', 'status', 'confidence', 'self_check', 'checks', 'points', 'source', 'traced_from', 'derived_from', 'position_basis', 'uncertainty_km', 'position_sources', 'notes', 'page', 'fetched', 'licence'];
+const SHOW = ['by', 'ship', 'last_event', 'port', 'mmsi', 'from_utc', 'to_utc', 'hours', 'ships', 'dates', 'rule', 'note', 'share', 'finds_reached', 'share_to_wa_coast', 'rank', 'max_slope_deg', 'covered_by', 'share_of_what_is_left', 'if_inside_2014_17_search', 'reasoning', 'caveats', 'nights_seen', 'lights_per_night', 'seen_utc', 'detection', 'in_lone_cluster', 'inside_our_suggestion', 'overlaps', 'distance_to_arc_km', 'year', 'item', 'found', 'place', 'classification', 'level', 'uncertainty', 'basis', 'search', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'area_km2', 'status', 'confidence', 'self_check', 'checks', 'points', 'source', 'traced_from', 'derived_from', 'position_basis', 'uncertainty_km', 'position_sources', 'notes', 'page', 'fetched', 'licence'];
 const LABEL = { from_utc: 'From (UTC)', to_utc: 'To (UTC)', share: 'Share of the drift fit', finds_reached: 'Debris finds it can reach', share_to_wa_coast: 'Particles passing the WA coast', max_slope_deg: 'Steepest slope', covered_by: 'Covered by', share_of_what_is_left: 'Share of what is left', if_inside_2014_17_search: 'Share if inside 2014-17', nights_seen: 'Nights seen', lights_per_night: 'Lights per night', seen_utc: 'Seen (UTC)', in_lone_cluster: 'Part of the lone-ship cluster', inside_our_suggestion: 'Inside our suggestion', uncertainty_km: 'Could be off by up to', position_sources: 'Position from', distance_to_arc_km: 'From the 7th arc', bto_us: 'BTO', altitude_ft: 'Altitude', width_nm: 'Width', area_km2: 'Area', self_check: 'Self-check', traced_from: 'Traced from', derived_from: 'Derived from' };
 const UNIT = { max_slope_deg: '°', uncertainty_km: ' km', distance_to_arc_km: ' km', bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
@@ -395,6 +397,11 @@ function popup(p, file) {
     SHOW.filter(k => p[k] !== undefined).map(k => `<dt>${LABEL[k] || cap(k)}</dt><dd>${esc(val(k))}</dd>`).join('') +
     `</dl>${p.layer === 'our-suggestion' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/suggestion.md" target="_blank" rel="noopener">Read the reasoning and caveats ↗</a><br>' : ''}${p.layer === 'drift-arc' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/drift.md" target="_blank" rel="noopener">Method and comparison with CSIRO ↗</a><br>' : ''}${p.layer === 'vbd-search-ships' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/satellite-tests.md" target="_blank" rel="noopener">How this was tested ↗</a><br>' : ''}<a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download full-detail GeoJSON ↗</a></div>`;
 }
+// the search ship: an SVG ship icon pointing along its last heading, with its name
+function shipIcon(p, ll) {
+  const svg = `<svg viewBox="0 0 24 24" width="26" height="26" style="transform:rotate(${p.heading_deg || 0}deg)"><path d="M12 2 L17 9 L17 21 L7 21 L7 9 Z" fill="#fab005" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.2" fill="#111"/></svg>`;
+  return L.marker(ll, { icon: L.divIcon({ className: 'ship', html: `${svg}<span>${esc(p.ship)}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: true, title: '' });
+}
 function style(colour, p) {
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
   if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 3 : 1.8, dashArray: p.altitude_ft === 0 ? '7 5' : p.layer === 'arc7-ugib-2020' ? '2 5' : null, lineCap: 'round' };
@@ -403,6 +410,7 @@ function style(colour, p) {
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
   if (p.kind === 'estimate') { const weak = p.tier === 'disputed' || /^(low|very low)/.test(p.confidence || '');
     return weak ? { radius: 6, color: colour, weight: 2.5, dashArray: '3 3', fillColor: colour, fillOpacity: .25 } : { radius: 7, color: '#fff', weight: 1.5, fillColor: colour, fillOpacity: 1 }; }
+  if (p.kind === 'ship-route') return { color: colour, weight: 2.5, opacity: .9, dashArray: p.source && /events only/.test(p.source) ? '6 6' : null };
   if (p.kind === 'ship-footprint') return { color: colour, weight: 1.2, fillColor: colour, fillOpacity: .28 };
   if (p.kind === 'ship-event') return { radius: 3.5, color: '#fff', weight: 1, fillColor: colour, fillOpacity: .95 };
   if (p.kind === 'drift-segment') return { color: colour, weight: 3 + 9 * p.relative, opacity: 0.15 + 0.85 * p.relative, lineCap: 'butt' };
@@ -434,7 +442,7 @@ async function loadFile(file, colour, lv) {
       const gj = await res.json();
       const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
       cache[key] = L.geoJSON(gj, { style: f => style(colour, props(f)), smoothFactor: 1.5,
-        pointToLayer: (f, ll) => f.properties.kind === 'event' ? callout(f.properties, ll) : L.circleMarker(ll, { radius: 6 }),
+        pointToLayer: (f, ll) => f.properties.kind === 'event' ? callout(f.properties, ll) : props(f).kind === 'ship-now' ? shipIcon(props(f), ll) : L.circleMarker(ll, { radius: 6 }),
         onEachFeature: (f, lay) => lay.bindPopup(() => props(f).kind === 'event' ? eventPopup(props(f), file) : popup(props(f), file), { maxWidth: 360, maxHeight: 420 }) });
     } finally { if (!--pending) busy.hidden = true; }
   }
