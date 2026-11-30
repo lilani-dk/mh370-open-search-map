@@ -39,8 +39,8 @@ function arc(bto, t, ft) {
     for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; f(dest(sub, b, m)) < bto ? lo = m : hi = m; }
     pts.push(dest(sub, b, (lo + hi) / 2).map(v => +v.toFixed(4)));
   }
-  // keep the part inside the map region (20-160 E, 60 S-30 N), as continuous runs
-  const inR = ([lo, la]) => lo >= 20 && lo <= 160 && la >= -60 && la <= 30, runs = []; let cur = [];
+  // keep the part inside the map region (0-190 E, 70 S-45 N), as continuous runs
+  const inR = ([lo, la]) => lo >= 0 && lo <= 190 && la >= -70 && la <= 45, runs = []; let cur = [];
   for (const p of [...pts, pts[0]]) { if (inR(p)) cur.push(p); else if (cur.length) { runs.push(cur); cur = []; } }
   if (cur.length) runs.push(cur);
   return runs.filter(r => r.length > 1);

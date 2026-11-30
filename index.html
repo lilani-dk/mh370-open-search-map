@@ -289,9 +289,10 @@ const fromHash = () => { const m = location.hash.match(/^#(\d+(?:\.\d+)?)\/(-?\d
 const json = (k, d) => { try { return JSON.parse(store.get(k)) ?? d; } catch { return d; } };
 const saved = { layers: json('layers', {}), shut: json('shut', []), view: json('view', null) };
 const start = fromHash() || saved.view || HOME;
-// the map stays inside the region of the story (Malaysia, the search area off Perth, the debris coasts of East Africa) and
+// the map stays inside the region of the story (Malaysia, the search area off Perth, the debris coasts of Africa, with room
+// around them for popups) and
 // never zooms out so far that the region is smaller than the screen
-const REGION = L.latLngBounds([-60, 20], [30, 160]);
+const REGION = L.latLngBounds([-70, -20], [45, 190]);
 const map = L.map('map', { preferCanvas: true, zoomControl: false, maxBounds: REGION, maxBoundsViscosity: 1, maxZoom: 14 });
 const fitMin = () => map.setMinZoom(Math.ceil(map.getBoundsZoom(REGION, true) * 2) / 2);
 map.options.zoomSnap = .5; fitMin(); map.setView(start[0], Math.max(start[1], map.getMinZoom()));
