@@ -38,6 +38,7 @@ actually covered.
 | `atsb-2014-2017-sas-dhj-traced` | Synthetic aperture sonar (DHJ): what the sonar covered | traced | 3,255 km² |
 | `atsb-2014-2017-sas-gophoenix-traced` | Synthetic aperture sonar (Go Phoenix): what the sonar covered | traced | 14,822 km² |
 | `atsb-2014-2017-all-coverage` | All of the above sonar coverage, overlaps counted once | derived | **120,604 km²** |
+| `atsb-2014-2017-gaps` | Gaps inside the 2014-17 search: seabed bounded by coverage but not covered (uncovered strips up to ~6 km wide, 40 areas of 1 km² or more); method in `src/gaps-2014-2017.js` | derived | 822 km² |
 | `arc7` | The 7th arc (00:19:29 UTC): the ATSB reference arc (40,000 ft), the same timing at sea level, and the Independent Group's 2020 arc | derived | line |
 | `arc7-band-25nm` | 25 NM either side of the ATSB reference arc, the band the search worked within from late 2016 | derived | band |
 | `flight-path`, `flight-events` | The flight: the six ACARS positions (official), then an approximate line through published waypoints and described radar points; 11 callouts grouping 48 sourced events (who tracked the aircraft, when systems went silent) | official / approximate | |
@@ -46,7 +47,7 @@ actually covered.
 | `oi-2025-zone` | Ocean Infinity 2025-27: the target zone as described (33-36°S, ±45 NM from the arc), boundary only; no map of the 2025-26 search is published (7,571 km² searched, 7,428.54 km² left to June 2027) | approximate (extent) | 79,934 km² zone |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js` and, for the viewer, `node src/build-web.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js` and, for the viewer, `node src/build-web.js`.
 
 **Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
 counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
@@ -78,7 +79,8 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
 
 ## Plan
 
-1. **2014–2017 search:** done (above). Still to add: the documented gaps and shadow zones.
+1. **2014–2017 search:** done (above), with the gaps inside it derived from the coverage (822 km², about 0.7%). Sonar shadows
+   inside swaths are not in the public data.
 2. **Ocean Infinity 2018:** done (above), traced from the government figure. Still open: the gaps in the real 2018 coverage.
 3. **Ocean Infinity 2025–2027:** the zone as described is added (`src/oi-2025.js`). Neither the 7,571 km² searched in
    2025–26 nor the 7,428.54 km² left under the contract to June 2027 has been published as a map; they are added if one appears.
