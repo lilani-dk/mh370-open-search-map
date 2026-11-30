@@ -80,8 +80,8 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
 
 1. **2014–2017 search:** done (above). Still to add: the documented gaps and shadow zones.
 2. **Ocean Infinity 2018:** done (above), traced from the government figure. Still open: the gaps in the real 2018 coverage.
-3. **Ocean Infinity 2025–2026:** zone as described added (`src/oi-2025.js`); waiting for any published map. Was: traced from the figures in Malaysia's report of 8 March 2026; the remaining ~7,428 km² zone
-   of the contract that runs to June 2027.
+3. **Ocean Infinity 2025–2027:** the zone as described is added (`src/oi-2025.js`). Neither the 7,571 km² searched in
+   2025–26 nor the 7,428.54 km² left under the contract to June 2027 has been published as a map; they are added if one appears.
 4. **The 7th arc:** done (above), derived from the published satellite timing data, with the ±25 NM band.
 5. **Where it might be:** the published estimates as separate layers (the DSTG Bayesian analysis, the First Principles Review
    zone, CSIRO drift results, the Independent Group's 2020 point, debris finds), and the WSPR point with the result of the
