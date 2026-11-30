@@ -15,6 +15,12 @@
       ]
     },
     {
+      "title": "Ocean Infinity 2018",
+      "layers": [
+        { "file": "oi-2018-sites.geojson", "title": "Search sites 1 to 4 (traced)", "colour": "#7048e8", "on": false, "note": "Site boxes as reported, not the exact sonar coverage" }
+      ]
+    },
+    {
       "title": "The 7th arc (00:19 UTC, 8 March 2014)",
       "layers": [
         { "file": "arc7.geojson", "title": "The 7th arc, three versions", "colour": "#d6336c", "on": true, "note": "Solid: reference. Dashed: sea level. Dotted: IG 2020" },

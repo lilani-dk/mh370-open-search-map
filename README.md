@@ -40,9 +40,10 @@ actually covered.
 | `atsb-2014-2017-all-coverage` | All of the above sonar coverage, overlaps counted once | derived | **120,604 km²** |
 | `arc7` | The 7th arc (00:19:29 UTC): the ATSB reference arc (40,000 ft), the same timing at sea level, and the Independent Group's 2020 arc | derived | line |
 | `arc7-band-25nm` | 25 NM either side of the ATSB reference arc, the band the search worked within from late 2016 | derived | band |
+| `oi-2018-sites` | Ocean Infinity 2018 search, Sites 1 to 4 as drawn in Malaysia's update of 24 April 2018: the site boxes, not the exact sonar coverage | traced | 108,077 km² |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js`, `node src/seventh-arc.js` and, for the viewer, `node src/build-web.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js` and, for the viewer, `node src/build-web.js`.
 
 **Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
 counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
@@ -55,6 +56,13 @@ aircraft and back, plus a fixed bias: BTO = 2(|S−G| + |S−A|)/c + bias (Ashto
 latitude, the longitude where an aircraft would give the measured BTO, on the WGS84 ellipsoid at the stated altitude. As a
 check it reproduces the Independent Group's published arc point (34.2342°S, 93.7875°E) to within 0.14 km.
 
+**How Ocean Infinity 2018 is traced:** no outline of the 2018 search has been published, so `src/trace-oi-2018.js` traces the
+site boxes from Diagram 1 of Malaysia's *MH370 Operational Search Update* of 24 April 2018 (archived copy, checked by
+SHA-256). The figure is georeferenced on 60 crossings of its lat/lon grid (RMS 0.7 px, about 1.2 km); the boxes are found
+by their outlines and fill colours. Two checks: the 7th arc computed here falls on the arc drawn in the figure, and the
+total (108,077 km²) sits between the 106,200 km² reported searched by 27 May and Ocean Infinity's final "over 112,000 km²".
+The boxes are what was reported as searched; Ocean Infinity's own 2024 slide shows the real coverage had gaps.
+
 **The viewer's copies:** `web/lo`, `web/mid` and `web/hi` are lighter copies of the layers for the map (simplified to about
 1 km, 200 m and 50 m, leaving out polygons and holes smaller than about two screen pixels at the zoom they are shown at). From
 zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analysis.
@@ -62,7 +70,7 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
 ## Plan
 
 1. **2014–2017 search:** done (above). Still to add: the documented gaps and shadow zones.
-2. **Ocean Infinity 2018:** traced from its published figures, labelled as traced.
+2. **Ocean Infinity 2018:** done (above), traced from the government figure. Still open: the gaps in the real 2018 coverage.
 3. **Ocean Infinity 2025–2026:** traced from the figures in Malaysia's report of 8 March 2026; the remaining ~7,428 km² zone
    of the contract that runs to June 2027.
 4. **The 7th arc:** done (above), derived from the published satellite timing data, with the ±25 NM band.

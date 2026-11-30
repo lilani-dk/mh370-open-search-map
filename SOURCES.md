@@ -22,6 +22,17 @@
 - **Ulich, B., Godfrey, R., Iannello, V., Banks, A. (7 March 2020).** *The Final Resting Place of MH370*. p.51: the 7th arc
   at BTO 18,390 µs and 20,000 ft, with the point 34.2342°S, 93.7875°E, used as the self-check.
 
+## Ocean Infinity 2018 (method `traced`, `src/trace-oi-2018.js`)
+
+- **Malaysia, Ministry of Transport, *MH370 Operational Search Update*, 24 April 2018 (English), Diagram 1.** Formerly at
+  mh370.gov.my; archived: https://web.archive.org/web/20201109021509id_/http://mh370.gov.my/en/mh370-underwater-search-2018?download=139:24-april-2018-english-version
+  (SHA-256 e54c75ed9c4deea4b41ddc5494fbbdd4f6ecc861a76f0d470b671d22d5931be0). Site versions P04S01_v11, P04S02_v18,
+  P04S03_v16, P04S04_v7.
+- **Same series, 29 May 2018:** 88,200 km² searched in Sites 1 to 3 and 18,000 km² in Site 4 as of 27 May 2018.
+  https://web.archive.org/web/20190920215828id_/http://mh370.gov.my/en/mh370-underwater-search-2018?download=150:29-may-2018-english-version
+- **Ocean Infinity, "Conclusion of current search for Malaysian Airlines flight MH370", 29 May 2018:** "over 112,000 km²".
+- No vector outline or sonar data of the 2018 search has been published.
+
 ## Background
 
 - ATSB, *The Operational Search for MH370* (final report, 3 October 2017).
