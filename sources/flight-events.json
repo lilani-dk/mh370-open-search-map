@@ -525,6 +525,20 @@
    "page": "SIR p.127 (PDF p.173); OPS p.11, Table 4; JON p.16 Table 6"
   },
   {
+   "id": "E36T",
+   "time_utc": "2014-03-07T18:40:00Z",
+   "time_myt": "2014-03-08T02:40:00+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published: the turn position is unknown. The map draws the north-west track continued from the last radar point (heading 285 deg, about 500 kt) from 18:25 to 18:40, the stretch where the turn happened if heading and speed were kept until then; approximate",
+   "confidence": "medium",
+   "tracked_by": "Inmarsat SATCOM: BFO of the 18:25 log-on and of the 18:40 unanswered phone call (ATSB and the Flight Path Reconstruction Group)",
+   "title": "Turn to the south, between 18:25 and 18:40 (ATSB analysis)",
+   "detail": "ATSB: at 1822 the aircraft was tracking north-west along the Malacca Strait; \"BFO data associated with the satellite arc at 1825 indicated that the aircraft had approximately continued on that track. However, by the time of the ground initiated telephone call at 1840, analysis of the BFO data associated with the telephone call indicated that the aircraft was travelling approximately south. This analysis was based on the assumption that the aircraft had maintained a relatively constant altitude during the time of the telephone call.\" (p.4) \"there is greater confidence that a turn to the south occurred before the unanswered telephone call at 1840.\" (p.5). The exact time and place of the turn are not known.",
+   "source": "ATSB, MH370 - Flight Path Analysis Update, AE-2014-054, 8 October 2014 (archived: web.archive.org/web/2015id_/https://www.atsb.gov.au/media/5163181/AE-2014-054_MH370%20-FlightPathAnalysisUpdate.pdf)",
+   "page": "ATSB Flight Path Analysis Update pp.4-5"
+  },
+  {
    "id": "E37",
    "time_utc": "2014-03-07T18:43:33Z",
    "time_myt": "2014-03-08T02:43:33+08:00",

@@ -69,6 +69,7 @@ for (let i = 1; i < P.length; i++) {
 }
 for (const s of segs) {
   const p = s.properties;
+  if (p.kind === 'turn-window') continue;
   p.what = p.method === 'published' ? 'Flight path: ACARS position reports every 5 minutes (16:41 to 17:06 UTC)' : 'Flight path: approximate, through published waypoints and described radar points';
   p.confidence = p.method === 'published' ? 'The six positions are official (SIR Table 1.9A, p.113); lines between them are straight' :
     'Radar tracked the aircraft, but Malaysia did not publish the positions. This line joins derived points (IGARI distances, AIP waypoints, the 10 NM past MEKAR point) and two non-official readings near Penang; the real track curved, and the turn-back after IGARI is not shown in detail';
@@ -81,6 +82,12 @@ const arcRuns = n => arcs.find(a => a.properties.arc === n).geometry.coordinates
 const nearestOn = (pts, [lon, lat]) => pts.reduce((b, p) => Math.hypot(p[0] - lon, p[1] - lat) < Math.hypot(b[0] - lon, b[1] - lat) ? p : b);
 const arc7 = JSON.parse(fs.readFileSync(path.join(OUT, 'arc7.geojson'))).features.find(f => f.properties.layer === 'arc7-atsb-reference').geometry.coordinates;
 const lastRadar = [ev('E32').lon, ev('E32').lat];
+// The turn south (ATSB Flight Path Analysis Update, 8 Oct 2014, pp.4-5): still north-west at 18:25, approximately south by
+// the 18:40 phone call. Where exactly is not known; drawn is the north-west track continued from the last radar point
+// (heading 285 deg, ~500 kt) from 18:25 to 18:40, the stretch where it turned if heading and speed were kept until then.
+const NM = 1.852, TURN_HDG = 285, KT = 500, minAfter = t => (secs(t) - secs('18:22:12')) / 60;
+const turnStretch = [dest(lastRadar, TURN_HDG, KT * minAfter('18:25:27') / 60 * NM), dest(lastRadar, TURN_HDG, KT * minAfter('18:39:52') / 60 * NM)];
+const turnMid = dest(lastRadar, TURN_HDG, KT * (minAfter('18:25:27') + minAfter('18:39:52')) / 2 / 60 * NM);
 const abtok = SRC.path.find(p => /ABTOK/.test(p.label));
 const CALL = [
   { id: 'takeoff', at: [ev('E02').lon, ev('E02').lat], time: '16:42', title: 'Take-off from Kuala Lumpur', by: 'Air traffic control radar, ACARS', type: 'atc', ids: ['E01', 'E02', 'E03', 'E04'], dx: -150, dy: 30, prio: 2 },
@@ -91,14 +98,20 @@ const CALL = [
   { id: 'penang', at: [ev('E24').lon, ev('E24').lat], time: '17:52', title: 'Passes Penang; co-pilot\'s phone registers', by: 'Military radar, mobile network', type: 'phone', ids: ['E22', 'E23', 'E24', 'E25', 'E26'], dx: -70, dy: 120, prio: 2 },
   { id: 'perak', at: [ev('E28').lon, ev('E28').lat], time: '18:02', title: 'Near Pulau Perak; satellite link down', by: 'Military radar; ACARS messages go unanswered', type: 'off', ids: ['E27', 'E28', 'E29', 'E30', 'E31'], dx: -150, dy: 90, prio: 2 },
   { id: 'lastradar', at: lastRadar, time: '18:22', title: 'Last radar contact', by: 'Military primary radar', type: 'radar', ids: ['E32'], dx: -110, dy: -110, prio: 1 },
-  { id: 'logon', at: nearestOn(arcRuns(1), lastRadar), time: '18:25', title: 'Satellite unit logs on again (arc 1)', by: 'Inmarsat satellite', type: 'satcom', ids: ['E33', 'E34', 'E35', 'E36', 'E37'], dx: -170, dy: 50, prio: 2 },
+  { id: 'logon', at: nearestOn(arcRuns(1), lastRadar), time: '18:25', title: 'Satellite unit logs on again (arc 1)', by: 'Inmarsat satellite', type: 'satcom', ids: ['E33', 'E34', 'E35'], dx: -170, dy: 50, prio: 2 },
+  { id: 'turn', at: turnMid, time: '18:25-18:40', title: 'Turns south (somewhere here)', by: 'Satellite frequency: north-west at 18:25, south by the 18:40 phone call', type: 'satcom', ids: ['E36', 'E36T', 'E37'], dx: -160, dy: -40, prio: 1 },
   { id: 'hourly', at: nearestOn(arcRuns(5), [93, -12]), time: '19:41-22:41', title: 'Hourly handshakes (arcs 2 to 5)', by: 'Inmarsat satellite: distance only, not position', type: 'satcom', ids: ['E38', 'E39', 'E40', 'E41', 'E42', 'E43'], dx: -170, dy: 0, prio: 2 },
   { id: 'final', at: nearestOn(arc7, [95.5, -31.5]), time: '00:19', title: 'Last transmission (arcs 6 and 7)', by: 'Inmarsat satellite: final log-on, probably fuel exhaustion', type: 'satcom', ids: ['E44', 'E45', 'E46', 'E47', 'E48'], dx: 150, dy: -60, prio: 1 },
 ];
+segs.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: [lastRadar, ...turnStretch].map(c => c.map(v => +v.toFixed(4))) }, properties: {
+  layer: 'flight-path', kind: 'turn-window', method: 'approximate', what: 'Where it turned south: between 18:25 and 18:40 UTC (approximate)',
+  confidence: 'Satellite frequency analysis (ATSB, 8 Oct 2014): the aircraft had approximately kept its north-west track at 18:25 and was travelling approximately south at 18:40, assuming roughly constant altitude. The exact time and place of the turn are not known; this line continues the last radar heading (285 deg) at about 500 kt from 18:22 to 18:40, so the turn lies on or near its far part.',
+  source: 'ATSB, MH370 - Flight Path Analysis Update, AE-2014-054, 8 October 2014, pp.4-5', points: '18:22 last radar; 18:25 log-on (still north-west); 18:40 phone call (south)', licence } });
+
 // leader-line directions chosen so the boxes do not overlap at zoom 6: eastern events to the right (Gulf of Thailand),
 // western ones up-left (Andaman Sea), Penang down (Strait of Malacca)
 const AIM = { takeoff: [130, 70], acars: [150, 30], goodnight: [140, -20], igari: [110, -120], turnback: [-20, -150],
-  penang: [-30, 168], perak: [-40, 76], lastradar: [-120, -130], logon: [-140, 120] };
+  penang: [-30, 168], perak: [-40, 76], lastradar: [70, -150], logon: [-140, 120], turn: [-150, -120] };
 for (const c of CALL) if (AIM[c.id]) [c.dx, c.dy] = AIM[c.id];
 const callouts = CALL.map(c => {
   const events = c.ids.map(ev).map(e => ({ time_utc: e.time_utc.slice(11, 19), time_myt: e.time_myt ? e.time_myt.slice(11, 16) : null, title: e.title, tracked_by: e.tracked_by, detail: e.detail, confidence: e.confidence, position_basis: e.position_basis, page: e.page }));
