@@ -1,0 +1,57 @@
+# MH370 open search map
+
+An open, reproducible map of every underwater search for Malaysia Airlines flight MH370 (2014–2026), set against the 7th arc
+and the competing estimates of where the aircraft is. Many maps of the search exist, but as pictures; the coordinates behind
+them, the area totals (112,000? 120,000? 128,000 km²?) and how well each part was really searched are hard to find. This repo
+publishes them as GeoJSON layers that anyone can download, check and reuse.
+
+**Status: work in progress.** Version 0.1 holds the official 2014–2017 coverage that Geoscience Australia publishes as vector
+data. The other layers follow (see the plan below).
+
+## The one rule: every shape says where it came from
+
+Each feature carries `method`, `confidence`, `source`, `source_url` and `fetched` (or `traced_from`) properties:
+
+| `method` | Meaning |
+|---|---|
+| `official` | Downloaded as vector data from the agency that holds it, unchanged except rounding to ~1 m. |
+| `traced` | Digitised from a published figure or raster (the figure and the method are named). Approximate. |
+| `derived` | Calculated from published numbers (for example the 7th arc from the satellite timing data). |
+| `approximate` | Reconstructed from indirect evidence such as ship tracks. The least certain. |
+
+A layer that only shows the outer boundary of a survey says so (`kind: "extent"`): a boundary is not the area the sonar
+actually covered.
+
+## Layers so far
+
+| Layer | What it is | Method | Area |
+|---|---|---|---|
+| `atsb-2014-2017-deeptow-sss` | Deep-tow side-scan sonar swaths, 2014–2017 search | official | 103,925 km² |
+| `atsb-2014-2017-sas-dhj-extent` | Synthetic aperture sonar survey (DHJ): outer boundary only | official (extent) | 46,870 km² |
+| `atsb-2014-2017-sas-gophoenix-extent` | Synthetic aperture sonar survey (Go Phoenix): outer boundary only | official (extent) | 82,628 km² |
+| `atsb-2017-bathymetry-extent` | Ship-based seabed mapping survey (150 m grid): mapping, not a debris search | official (extent) | 738,907 km² |
+
+Rebuild them: `node src/fetch-official.js` (Node 18+; no other dependencies).
+
+## Plan
+
+1. **2014–2017 search, complete:** the autonomous underwater vehicle (AUV) coverage, which is published only as a raster,
+   traced with an open method; gaps and shadow zones where they are documented.
+2. **Ocean Infinity 2018:** traced from its published figures, labelled as traced.
+3. **Ocean Infinity 2025–2026:** traced from the figures in Malaysia's report of 8 March 2026; the remaining ~7,428 km² zone
+   of the contract that runs to June 2027.
+4. **The 7th arc:** derived from the published satellite timing data, with the ±25 NM band searchers use.
+5. **Where it might be:** the published estimates as separate layers (the DSTG Bayesian analysis, the First Principles Review
+   zone, CSIRO drift results, the Independent Group's 2020 point, debris finds), and the WSPR point with the result of the
+   pre-registered test of that method ([lilani-dk/wspr-aircraft-blind-test](https://github.com/lilani-dk/wspr-aircraft-blind-test):
+   not supported), weighted zero.
+6. **What's left:** each estimate on one grid, reduced by how well each area was searched. Detection probabilities are stated
+   assumptions you can change.
+7. **A web viewer** on GitHub Pages: layers on and off, click any shape to see its source.
+
+Corrections and better sources are welcome as issues.
+
+## Sources and licences
+
+See [SOURCES.md](SOURCES.md). The official layers are © the Governments of Australia, Malaysia and the People's Republic of
+China, released under CC BY 4.0 through Geoscience Australia.
