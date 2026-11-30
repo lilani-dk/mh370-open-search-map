@@ -11,6 +11,8 @@ const IN = path.join(__dirname, '..', 'layers'), OUT = path.join(__dirname, '..'
 // left out of that copy (about 2 screen pixels at the zooms it is shown at). All in degrees.
 const LEVELS = { lo: { eps: 0.01, dec: 3, min: 0.02 }, mid: { eps: 0.002, dec: 4, min: 0.005 }, hi: { eps: 0.0005, dec: 4, min: 0.001 } };
 
+// a line that closes on itself (a full satellite arc) has a zero-length start-end baseline: simplify it as a ring
+const line = (l, eps) => { const a = l[0], b = l[l.length - 1]; return a[0] === b[0] && a[1] === b[1] ? dp(l, eps) : dpOpen(l, eps); };
 function simplifyGeom(g, eps, dec, min) {
   const f = 10 ** dec, r = c => c.map(v => Math.round(v * f) / f);
   // drop repeated points after rounding, keep the ring closed
@@ -21,8 +23,8 @@ function simplifyGeom(g, eps, dec, min) {
   switch (g.type) {
     case 'Polygon': { const p = poly(g.coordinates); return p && { type: 'Polygon', coordinates: p }; }
     case 'MultiPolygon': { const ps = g.coordinates.map(poly).filter(Boolean); return ps.length ? { type: 'MultiPolygon', coordinates: ps } : null; }
-    case 'LineString': return { type: 'LineString', coordinates: clean(dpOpen(g.coordinates, eps / 5)) };
-    case 'MultiLineString': return { type: 'MultiLineString', coordinates: g.coordinates.map(l => clean(dpOpen(l, eps / 5))).filter(l => l.length > 1) };
+    case 'LineString': return { type: 'LineString', coordinates: clean(line(g.coordinates, eps / 5)) };
+    case 'MultiLineString': return { type: 'MultiLineString', coordinates: g.coordinates.map(l => clean(line(l, eps / 5))).filter(l => l.length > 1) };
     default: return g;
   }
 }
