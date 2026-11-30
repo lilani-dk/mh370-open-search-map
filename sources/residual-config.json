@@ -92,6 +92,11 @@
    "file": "oi-2018-sites.geojson",
    "pod": 0.8,
    "why": "ASSUMPTION: no published figure. The traced site boxes include gaps the 2018 coverage did not reach, so lower than 0.95"
+  },
+  {
+   "file": "oi-2025-ship.geojson",
+   "pod": 0.8,
+   "why": "ASSUMPTION: no coverage map or detection figure published. Footprint = where Ocean Infinity's ships loitered (Global Fishing Watch AIS events), widened 5 km so the total matches the 7,571 km2 Malaysia reported as searched in 2025-26 (src/gfw-track.js). 80% as for 2018."
   }
  ]
 }

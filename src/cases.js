@@ -14,6 +14,7 @@ const CASES = [
   ['2014-17 detection 80% instead of 95%', c => { c.searches[0].pod = 0.8; return c; }],
   ['2018 detection 95% instead of 80%', c => { c.searches[1].pod = 0.95; return c; }],
   ['2018 detection 50% instead of 80%', c => { c.searches[1].pod = 0.5; return c; }],
+  ['Without the 2025-26 ship footprint', c => { c.searches = c.searches.filter(s => s.file !== 'oi-2025-ship.geojson'); return c; }],
 ];
 // Terrain cases (sensitivity only; not used for the suggestion's vote so the vote keeps the same 10 cases)
 const TERRAIN_CASES = [

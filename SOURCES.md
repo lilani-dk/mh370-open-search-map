@@ -70,6 +70,14 @@
 - **Iannello, V. et al.**, posts on the unscanned steep slope near 34.53°S 93.84°E, https://mh370.radiantphysics.com (2020, 2023,
   2025). Used only to check the model, not as an input.
 
+## Search ships 2025-26 (`src/gfw-track.js`, daily GitHub Action)
+
+- **Global Fishing Watch API v3**, loitering events (AIS) for ARMADA 78 06 (MMSI 563198900) and ARMADA 86 05 (MMSI 563283200),
+  https://globalfishingwatch.org/our-apis/. Non-commercial use with attribution; delay about 3-4 days. Data and map by
+  Global Fishing Watch, credited on the layer.
+- Reported total searched in 2025-26 (7,571 km², used to calibrate the footprint): Malaysia AAIB / Ministry of Transport,
+  8 March 2026 (reported by The Star).
+
 ## Debris drift (`src/drift.js`, `src/drift-layer.js`; write-up `sources/drift.md`)
 
 - **OSCAR v2 final** ocean surface currents, NASA PO.DAAC (doi:10.5067/OSCAR-25F20), daily 0.25°, through NASA OPeNDAP (free

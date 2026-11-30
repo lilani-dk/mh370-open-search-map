@@ -37,6 +37,13 @@ hide many nights, and the March 2025 window had only 4 days.
 **What would settle it:** Ocean Infinity or Malaysia publishing the searched area, or ship-tracking (AIS) records of the
 Armada 86 05 for those dates. AIS archives far from shore are commercial, not free.
 
+### Confirmed by AIS (added 30 November 2026)
+
+Global Fishing Watch AIS data, published later in the day, show ARMADA 86 05 working (slow movement, 46 events, 316 hours)
+at **34.03–35.49°S, 93.61–94.97°E from 1 to 23 January 2026**. The satellite night lights had placed the lone ship at
+34.1–34.7°S, 94.1–94.9°E: the same block, found independently. The AIS also shows ARMADA 78 06 working at 35.2–36.5°S,
+92.1–93.7°E from 11 to 28 March 2025 (layer `oi-2025-ship`), mostly on nights that are not in our light data.
+
 ## 2. MH370's contrail on 7 March 2014: no result
 
 Two free night-time infrared passes covered the area where MH370 flew after its last radar contact (18:22 UTC), while it

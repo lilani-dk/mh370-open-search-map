@@ -11,7 +11,7 @@
   ]
  ],
  "cell_deg": 0.02,
- "probability_searched_area_held": 0.6352,
+ "probability_searched_area_held": 0.6892,
  "searches": [
   {
    "file": "atsb-2014-2017-all-coverage.geojson",
@@ -25,12 +25,17 @@
    "file": "oi-2018-sites.geojson",
    "pod": 0.8,
    "prior_removed": 0.2596
+  },
+  {
+   "file": "oi-2025-ship.geojson",
+   "pod": 0.8,
+   "prior_removed": 0.054
   }
  ],
  "hpd_km2": {
-  "0.95": 129439,
-  "0.8": 46721,
-  "0.5": 7456
+  "0.95": 138212,
+  "0.8": 53505,
+  "0.5": 10378
  },
- "assumptions": "Prior: dstg-satellite-south 0.875, dstg-satellite-north 0.125, csiro-drift 1, ulich-2020 1, blelly-marchand-2023 1, nesterov-2018 1. Detection: atsb-2014-2017-all-coverage 0.95 (steepest 2510 km2: 0.8), oi-2018-sites 0.8. Config: default v2 (2026-11-30, after fact-check): one vote per published estimate; WSPR and outliers weighted zero"
+ "assumptions": "Prior: dstg-satellite-south 0.875, dstg-satellite-north 0.125, csiro-drift 1, ulich-2020 1, blelly-marchand-2023 1, nesterov-2018 1. Detection: atsb-2014-2017-all-coverage 0.95 (steepest 2510 km2: 0.8), oi-2018-sites 0.8, oi-2025-ship 0.8. Config: default v2 (2026-11-30, after fact-check): one vote per published estimate; WSPR and outliers weighted zero"
 }

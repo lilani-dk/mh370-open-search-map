@@ -50,7 +50,7 @@ const kmBetween = (lo1, la1, lo2, la2) => { const x = (lo2 - lo1) * Math.cos((la
   const fineBox = [W0, S0, W0 + W * STEP, S0 + H * STEP];
   for (const s of CFG.searches) {
     const fc = JSON.parse(fs.readFileSync(L(s.file)));
-    const { W: fw, H: fh, grid } = rasterise(fc.features.map(f => f.geometry), fineBox, STEP / K);
+    const { W: fw, H: fh, grid } = rasterise(fc.features.filter(f => /Polygon/.test(f.geometry.type)).map(f => f.geometry), fineBox, STEP / K);
     // effective detection per cell = mean over its K x K fine pixels of (covered ? POD of that pixel : 0)
     const eff = new Float64Array(W * H), stat = { file: s.file, pod: s.pod };
     if (s.terrain) {

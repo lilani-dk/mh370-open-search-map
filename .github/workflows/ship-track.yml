@@ -1,0 +1,29 @@
+# Daily: refresh the search-ship layer from Global Fishing Watch (AIS, ~4 days delayed) and publish it.
+# Needs the repository secret GFW_TOKEN. Only the ship layer and its web copies change; the model is rerun by hand.
+name: Ship track
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node src/gfw-track.js
+        env:
+          GFW_TOKEN: ${{ secrets.GFW_TOKEN }}
+      - run: node src/build-web.js
+      - name: Commit if changed
+        run: |
+          git config user.name "lilani-dk"
+          git config user.email "299311108+lilani-dk@users.noreply.github.com"
+          git add layers/oi-2025-ship.geojson web/lo/oi-2025-ship.json web/mid/oi-2025-ship.json web/hi/oi-2025-ship.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Ship track: daily update from Global Fishing Watch" && git push; fi
