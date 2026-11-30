@@ -52,7 +52,16 @@ for (const e of SRC.estimates) {
 const debris = SRC.debris.filter(d => d.lat != null).map(d => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [d.lon, d.lat] }, properties: {
   layer: 'debris', kind: 'debris', what: `Debris: ${d.item}`, item: d.item, found: d.found, place: `${d.place}, ${d.country}`, classification: d.classification,
   class: /^Confirmed/.test(d.classification) ? 'confirmed' : /^Almost/.test(d.classification) ? 'almost' : /^Highly/.test(d.classification) ? 'highly' : 'likely',
-  method: 'approximate', position_basis: d.position_basis, notes: d.notes, source: d.source, page: d.page, licence } }));
+  method: 'approximate', uncertainty_km: d.uncertainty_km, position_basis: d.position_basis, position_sources: d.position_sources, notes: d.notes, source: d.source, page: d.page, licence } }));
+// a rough position (uncertainty_km) also gets a circle showing how far off it may be
+for (const d of SRC.debris) if (d.lat != null && d.uncertainty_km) {
+  const ring = [];
+  for (let k = 0; k <= 64; k++) { const b = 2 * Math.PI * k / 64;
+    ring.push([+(d.lon + d.uncertainty_km / (111.2 * Math.cos(d.lat * Math.PI / 180)) * Math.sin(b)).toFixed(4), +(d.lat + d.uncertainty_km / 111.2 * Math.cos(b)).toFixed(4)]); }
+  debris.unshift({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { layer: 'debris', kind: 'debris-uncertainty',
+    what: `Rough position (within ~${d.uncertainty_km} km): ${d.item}`, place: `${d.place}, ${d.country}`, method: 'approximate',
+    position_basis: d.position_basis, position_sources: d.position_sources, source: d.source, licence } });
+}
 const missing = SRC.debris.filter(d => d.lat == null).map(d => `${d.id} ${d.item} (${d.place})`);
 (async () => {
 const { difference } = await import('@turf/difference'), { area } = await import('@turf/area');
@@ -64,5 +73,5 @@ for (const f of Object.values(out).flat()) if (f.minusCoverage) {
 }
 for (const [k, f] of Object.entries(out)) fs.writeFileSync(path.join(OUT, `estimates-${k}.geojson`), JSON.stringify({ type: 'FeatureCollection', features: f }) + '\n');
 fs.writeFileSync(path.join(OUT, 'debris.geojson'), JSON.stringify({ type: 'FeatureCollection', features: debris }) + '\n');
-console.log(Object.entries(out).map(([k, f]) => `${k}: ${f.length}`).join(', '), `| debris: ${debris.length} placed, ${missing.length} without a findable place: ${missing.join('; ')}`);
+console.log(Object.entries(out).map(([k, f]) => `${k}: ${f.length}`).join(', '), `| debris: ${debris.filter(f => f.geometry.type === 'Point').length} placed, ${missing.length} without a findable place: ${missing.join('; ')}`);
 })().catch(e => { console.error(e); process.exit(1); });

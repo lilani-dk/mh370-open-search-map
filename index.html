@@ -372,9 +372,9 @@ $$('.tabs button').forEach(t => t.onclick = () => {
 { const t = $('.tabs button[data-tab="' + store.get('tab') + '"]'); if (t) t.click(); }
 
 // popups
-const SHOW = ['by', 'rule', 'overlaps', 'distance_to_arc_km', 'year', 'item', 'found', 'place', 'classification', 'level', 'uncertainty', 'basis', 'search', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'area_km2', 'status', 'confidence', 'self_check', 'checks', 'points', 'source', 'traced_from', 'derived_from', 'position_basis', 'notes', 'page', 'fetched', 'licence'];
-const LABEL = { distance_to_arc_km: 'From the 7th arc', bto_us: 'BTO', altitude_ft: 'Altitude', width_nm: 'Width', area_km2: 'Area', self_check: 'Self-check', traced_from: 'Traced from', derived_from: 'Derived from' };
-const UNIT = { distance_to_arc_km: ' km', bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
+const SHOW = ['by', 'rule', 'overlaps', 'distance_to_arc_km', 'year', 'item', 'found', 'place', 'classification', 'level', 'uncertainty', 'basis', 'search', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'area_km2', 'status', 'confidence', 'self_check', 'checks', 'points', 'source', 'traced_from', 'derived_from', 'position_basis', 'uncertainty_km', 'position_sources', 'notes', 'page', 'fetched', 'licence'];
+const LABEL = { uncertainty_km: 'Could be off by up to', position_sources: 'Position from', distance_to_arc_km: 'From the 7th arc', bto_us: 'BTO', altitude_ft: 'Altitude', width_nm: 'Width', area_km2: 'Area', self_check: 'Self-check', traced_from: 'Traced from', derived_from: 'Derived from' };
+const UNIT = { uncertainty_km: ' km', distance_to_arc_km: ' km', bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 function popup(p, file) {
   const val = k => Array.isArray(p[k]) ? p[k].join('; ') : typeof p[k] === 'number' && k !== 'year' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
@@ -391,6 +391,7 @@ function style(colour, p) {
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
   if (p.kind === 'estimate') { const weak = p.tier === 'disputed' || /^(low|very low)/.test(p.confidence || '');
     return weak ? { radius: 6, color: colour, weight: 2.5, dashArray: '3 3', fillColor: colour, fillOpacity: .25 } : { radius: 7, color: '#fff', weight: 1.5, fillColor: colour, fillOpacity: 1 }; }
+  if (p.kind === 'debris-uncertainty') return { color: colour, weight: 1.5, dashArray: '4 4', fillColor: colour, fillOpacity: .08 };
   if (p.kind === 'debris') { const r = { confirmed: 8, almost: 7, highly: 6, likely: 5 }[p.class] || 5;
     return { radius: r, color: '#fff', weight: 2, fillColor: colour, fillOpacity: p.class === 'likely' ? .4 : .95, dashArray: p.class === 'likely' ? '3 3' : null }; }
   if (p.kind === 'estimate-zone') return { color: colour, weight: 2, dashArray: '6 5', fillColor: colour, fillOpacity: .08 };

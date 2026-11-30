@@ -289,9 +289,14 @@
       "found": "2015-12-27",
       "place": "Daghatane Beach",
       "country": "Mozambique",
-      "lat": null,
-      "lon": null,
-      "position_basis": "not geocoded: \"Daghatane\" not found in OpenStreetMap; no coordinates in the SIR",
+      "lat": -25.044,
+      "lon": 33.641,
+      "uncertainty_km": 50,
+      "position_basis": "rough: \"Daghatane\" is not in OpenStreetMap and the SIR gives no coordinates; the location map in the Summary of Possible MH370 Debris Recovered (item 2) shows only a pin on the southern Mozambique coast. News reports quoting the finder's family (Liam Lotter) say it was found near Xai-Xai, so the point is the OpenStreetMap position of Xai-Xai (Nominatim, 2026-11-30) with a 50 km circle. The exact beach is unknown",
+      "position_sources": [
+        "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), item 2 location map: https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf",
+        "NBC News, 11 Mar 2016, \"South African teen finds possible MH370 debris on Mozambique beach\" (near Xai-Xai): https://www.nbcnews.com/storyline/missing-jet/mh370-south-african-teen-finds-possible-debris-mozambique-beach-n536631"
+      ],
       "classification": "Almost certain",
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
       "page": "p.140; details p.155"
