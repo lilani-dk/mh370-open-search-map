@@ -50,6 +50,12 @@
       "layers": [
         { "file": "residual-hpd.geojson", "image": "web/residual.png", "meta": "web/residual.json", "title": "Remaining probability", "colour": "#fde725", "on": false, "note": "Estimates minus what was searched; contours hold 50, 80, 95%" }
       ]
+    },
+    {
+      "title": "Our suggestion",
+      "layers": [
+        { "file": "our-suggestion.geojson", "title": "Where we would look next", "colour": "#ff2d6f", "on": false, "note": "By Frederik Lilani and Claude: our assessment, not official. Click it for the reasoning" }
+      ]
     }
   ]
 }

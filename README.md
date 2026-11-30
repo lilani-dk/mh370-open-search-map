@@ -47,11 +47,12 @@ actually covered.
 | `estimates-official`, `-independent`, `-disputed` | Published end-point estimates (ATSB, DSTG, CSIRO; Independent Group 2020, Blelly & Marchand 2023; WSPR and outlier claims), points, arc stretches and zones as published | official / derived / approximate | |
 | `debris` | 20 debris items classed confirmed to likely by the Malaysian investigation, 17 of them placed by beach name (no coordinates are published; 3 items at 2 places not found: Daghatane Beach, Mozambique, and Antsiraka beach, Madagascar) | approximate | |
 | `residual-hpd` + `web/residual.png` | **What's left (model):** the estimates on one grid, reduced by how well each cell was searched; contours of the smallest areas holding 50, 80 and 95% | derived (model) | 3,465 / 21,513 / 76,398 km² |
+| `our-suggestion` | **Our suggestion** (Frederik Lilani and Claude): where we would look next, 35.4-36.0°S 92.7-93.4°E, starting at 35.69°S 93.03°E; our assessment, reasoning and caveats in [sources/suggestion.md](sources/suggestion.md) | derived (our assessment) | ~2,800 km² |
 | `oi-2018-sites` | Ocean Infinity 2018 search, Sites 1 to 4 as drawn in Malaysia's update of 24 April 2018: the site boxes, not the exact sonar coverage | traced | 108,077 km² |
 | `oi-2025-zone` | Ocean Infinity 2025-27: the target zone as described (33-36°S, ±45 NM from the arc), boundary only; no map of the 2025-26 search is published (7,571 km² searched, 7,428.54 km² left to June 2027) | approximate (extent) | 79,934 km² zone |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js`, `node src/likely.js`, `node src/residual.js` and, for the viewer, `node src/build-web.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js`, `node src/likely.js`, `node src/residual.js`, `node src/suggestion.js` and, for the viewer, `node src/build-web.js`.
 
 **Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
 counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
