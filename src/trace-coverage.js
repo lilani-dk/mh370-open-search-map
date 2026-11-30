@@ -1,7 +1,7 @@
 // Traces the sonar coverage of the 2014-2017 search from Geoscience Australia's raster map layers (AusSeabed WMS), for the
 // surveys that are not offered as vector outlines: the autonomous underwater vehicle (AUV) side-scan and the two synthetic
 // aperture sonar (SAS) surveys. Method (stated in every feature): the layer is requested as transparent PNG tiles of 2 x 2
-// degrees at 2048 x 2048 pixels (about 100 m per pixel); every non-transparent pixel counts as covered; the covered pixels are
+// degrees at 2048 x 2048 pixels (about 100 m per pixel); every fully opaque pixel counts as covered; the covered pixels are
 // turned into outlines with marching squares (d3-contour) and simplified to ~150 m.
 //   node src/trace-coverage.js            (writes layers/atsb-2014-2017-*-traced.geojson; tiles cached in data/tiles/)
 'use strict';
@@ -23,25 +23,7 @@ const LAYERS = [
 const R = 6371.0088, rad = Math.PI / 180;
 const ringArea = r => { let s = 0; for (let i = 0; i < r.length - 1; i++) { const [a, b] = r[i], [c, d] = r[i + 1]; s += (c - a) * rad * (2 + Math.sin(b * rad) + Math.sin(d * rad)); } return Math.abs(s * R * R / 2); };
 const polyArea = p => p.reduce((t, r, i) => t + (i ? -1 : 1) * ringArea(r), 0);
-// Douglas-Peucker on a closed ring: split at the point farthest from the start, simplify both halves (on a closed ring the
-// start and end are the same point, so the plain algorithm would measure every point against a line of length zero)
-function dp(ring, eps) {
-  if (ring.length < 5) return ring;
-  let far = 0, fd = -1; for (let i = 1; i < ring.length - 1; i++) { const d = Math.hypot(ring[i][0] - ring[0][0], ring[i][1] - ring[0][1]); if (d > fd) { fd = d; far = i; } }
-  const a = dpOpen(ring.slice(0, far + 1), eps), b = dpOpen(ring.slice(far), eps);
-  return a.concat(b.slice(1));
-}
-function dpOpen(pts, eps) {
-  if (pts.length < 5) return pts;
-  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
-  const st = [[0, pts.length - 1]];
-  while (st.length) {
-    const [a, b] = st.pop(); let md = 0, mi = -1; const [x1, y1] = pts[a], [x2, y2] = pts[b], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1e-12;
-    for (let i = a + 1; i < b; i++) { const d = Math.abs(dy * pts[i][0] - dx * pts[i][1] + x2 * y1 - y2 * x1) / L; if (d > md) { md = d; mi = i; } }
-    if (md > eps) { keep[mi] = 1; st.push([a, mi], [mi, b]); }
-  }
-  return pts.filter((_, i) => keep[i]);
-}
+const { dp } = require('./simplify');   // Douglas-Peucker for closed rings
 const r5 = v => Math.round(v * 1e5) / 1e5;
 
 async function tile(L, x, y) {
@@ -65,7 +47,9 @@ async function tile(L, x, y) {
     for (let x = L.bbox[0]; x < L.bbox[2]; x += TILE) for (let y = L.bbox[1]; y < L.bbox[3]; y += TILE) {
       const png = await tile(L, x, y);
       const v = new Float64Array(png.width * png.height); let any = 0;
-      for (let i = 0; i < v.length; i++) if (png.data[i * 4 + 3] > 0) { v[i] = 1; any++; }
+      // fully opaque pixels only: the imagery is opaque, while the SAS layers also draw faint black lines (alpha 32-150,
+      // e.g. a 2-pixel strip along 35.28 S from 93.35 to 95.85 E) that are not sonar coverage
+      for (let i = 0; i < v.length; i++) if (png.data[i * 4 + 3] === 255) { v[i] = 1; any++; }
       if (!any) continue;
       const mp = contours().size([png.width, png.height]).thresholds([0.5])(v)[0];
       const sx = TILE / png.width, sy = TILE / png.height;

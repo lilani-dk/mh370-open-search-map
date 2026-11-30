@@ -8,7 +8,7 @@ publishes them as GeoJSON layers that anyone can download, check and reuse.
 **Open the map: https://lilani-dk.github.io/mh370-open-search-map/**
 
 **Status: work in progress.** Version 0.3: the whole 2014–2017 search, official where Geoscience Australia offers vector
-data, traced from its raster layers where it doesn't. The union comes to **120,861 km²**, which matches the ATSB's figure of
+data, traced from its raster layers where it doesn't. The union comes to **120,604 km²**, which matches the ATSB's figure of
 "over 120,000 km²" searched. Plus the 7th arc, computed from the published satellite data. The other layers follow (see the
 plan below).
 
@@ -35,22 +35,29 @@ actually covered.
 | `atsb-2014-2017-sas-gophoenix-extent` | Synthetic aperture sonar survey (Go Phoenix): outer boundary only | official (extent) | 82,628 km² |
 | `atsb-2017-bathymetry-extent` | Ship-based seabed mapping survey (150 m grid): mapping, not a debris search | official (extent) | 738,907 km² |
 | `atsb-2014-2017-auv-sss-traced` | Autonomous underwater vehicle side-scan, mainly gap filling in steep terrain | traced | 17,028 km² |
-| `atsb-2014-2017-sas-dhj-traced` | Synthetic aperture sonar (DHJ): what the sonar covered | traced | 3,543 km² |
-| `atsb-2014-2017-sas-gophoenix-traced` | Synthetic aperture sonar (Go Phoenix): what the sonar covered | traced | 15,000 km² |
-| `atsb-2014-2017-all-coverage` | All of the above sonar coverage, overlaps counted once | derived | **120,861 km²** |
+| `atsb-2014-2017-sas-dhj-traced` | Synthetic aperture sonar (DHJ): what the sonar covered | traced | 3,255 km² |
+| `atsb-2014-2017-sas-gophoenix-traced` | Synthetic aperture sonar (Go Phoenix): what the sonar covered | traced | 14,822 km² |
+| `atsb-2014-2017-all-coverage` | All of the above sonar coverage, overlaps counted once | derived | **120,604 km²** |
 | `arc7` | The 7th arc (00:19:29 UTC): the ATSB reference arc (40,000 ft), the same timing at sea level, and the Independent Group's 2020 arc | derived | line |
 | `arc7-band-25nm` | 25 NM either side of the ATSB reference arc, the band the search worked within from late 2016 | derived | band |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js` and `node src/seventh-arc.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js` and, for the viewer, `node src/build-web.js`.
+
+**Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
+counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
+100 m are lost. Only fully opaque pixels count because the synthetic aperture sonar layers also draw faint black lines that
+are not sonar coverage (v0.3 fix: before it the two SAS layers came to 3,543 and 15,000 km² and the union to 120,861 km²).
 
 **How the 7th arc is computed:** the satellite timing value (BTO) is the round trip Perth ground station → satellite →
 aircraft and back, plus a fixed bias: BTO = 2(|S−G| + |S−A|)/c + bias (Ashton et al. 2015, Eq. 1). With the published bias
 (−495,679 µs), ground station position and satellite position (interpolated to 00:19:29), the script finds, for each
 latitude, the longitude where an aircraft would give the measured BTO, on the WGS84 ellipsoid at the stated altitude. As a
-check it reproduces the Independent Group's published arc point (34.2342°S, 93.7875°E) to within 0.14 km. Tracing method: the raster layer is fetched as transparent PNG tiles at about 100 m per pixel,
-every pixel with data counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps
-smaller than about 100 m are lost.
+check it reproduces the Independent Group's published arc point (34.2342°S, 93.7875°E) to within 0.14 km.
+
+**The viewer's copies:** `web/lo`, `web/mid` and `web/hi` are lighter copies of the layers for the map (simplified to about
+1 km, 200 m and 50 m, leaving out polygons and holes smaller than about two screen pixels at the zoom they are shown at). From
+zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analysis.
 
 ## Plan
 

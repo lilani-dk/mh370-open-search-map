@@ -11,7 +11,12 @@
 html, body { margin: 0; height: 100%; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
 #app { display: grid; grid-template-columns: 340px 1fr; height: 100%; }
 #side { overflow-y: auto; border-right: 1px solid var(--line); background: var(--panel); padding: 18px 18px 28px; }
+#mapwrap { position: relative; height: 100%; min-width: 0; }
 #map { height: 100%; }
+#busy { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000; background: var(--panel); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 12.5px; box-shadow: 0 1px 4px #0002; }
+.leaflet-popup-content .dl { margin: 6px 0 0; }
+.leaflet-popup-content .dl a { color: var(--accent); }
 h1 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.01em; }
 .lead { color: var(--muted); margin: 0 0 14px; }
 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
@@ -45,16 +50,21 @@ label.lyr { display: grid; grid-template-columns: 18px 22px 1fr; align-items: ce
       traced and derived layers CC BY 4.0. Background: GEBCO. Code and method:
       <a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>.</p>
   </aside>
-  <div id="map"></div>
+  <div id="mapwrap"><div id="map"></div><div id="busy" hidden>Loading layer…</div></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 const map = L.map('map', { preferCanvas: true }).setView([-34.5, 92], 6);
-L.tileLayer.wms('https://wms.gebco.net/mapserv?', { layers: 'GEBCO_LATEST', format: 'image/png', attribution: 'GEBCO Compilation Group (2024) GEBCO Grid' }).addTo(map);
+// GEBCO's WMS draws every tile on request, so ask for fewer, larger tiles and only once panning stops
+L.tileLayer.wms('https://wms.gebco.net/mapserv?', { layers: 'GEBCO_LATEST', format: 'image/jpeg', tileSize: 512, zoomOffset: 0,
+  updateWhenIdle: true, keepBuffer: 4, maxZoom: 12, attribution: 'GEBCO Compilation Group (2024) GEBCO Grid' }).addTo(map);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SHOW = ['what', 'search', 'method', 'inputs', 'bto_us', 'altitude_ft', 'width_nm', 'confidence', 'self_check', 'area_km2', 'source', 'traced_from', 'derived_from', 'fetched', 'licence'];
+const LABEL = { bto_us: 'BTO', altitude_ft: 'altitude', width_nm: 'width', area_km2: 'area', self_check: 'self-check' };
+const UNIT = { bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
 function popup(p) {
-  return '<table>' + SHOW.filter(k => p[k] !== undefined).map(k => `<tr><td>${k.replace(/_/g, ' ')}</td><td>${esc(Array.isArray(p[k]) ? p[k].join(', ') : k === 'area_km2' ? Number(p[k]).toLocaleString('en') + ' km²' : p[k])}</td></tr>`).join('') + '</table>';
+  const val = k => Array.isArray(p[k]) ? p[k].join(', ') : typeof p[k] === 'number' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
+  return '<table>' + SHOW.filter(k => p[k] !== undefined).map(k => `<tr><td>${LABEL[k] || k.replace(/_/g, ' ')}</td><td>${esc(val(k))}</td></tr>`).join('') + '</table>';
 }
 function style(colour, p) {
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
@@ -62,15 +72,38 @@ function style(colour, p) {
   if (p.kind === 'band') return { color: colour, weight: 1, fillColor: colour, fillOpacity: 0.12 };
   return { color: colour, weight: extent ? 2 : 1.2, dashArray: traced || extent ? '5 4' : null, fillColor: colour, fillOpacity: extent ? 0 : 0.35 };
 }
-const cache = {};
-async function toggle(l, on) {
-  if (!on) { if (cache[l.file]) map.removeLayer(cache[l.file]); return; }
-  if (!cache[l.file]) {
-    const gj = await (await fetch('layers/' + l.file)).json();
-    cache[l.file] = L.geoJSON(gj, { style: f => style(l.colour, f.properties), onEachFeature: (f, lay) => lay.bindPopup(popup(f.properties)) });
+// The viewer draws light copies as you zoom in (web/lo, web/mid, web/hi; made by src/build-web.js) and, from zoom 12, the
+// full-detail data in layers/, which every popup also links to.
+const level = () => { const z = map.getZoom(); return z <= 7 ? 'lo' : z <= 9 ? 'mid' : z <= 11 ? 'hi' : 'full'; };
+const cache = {}, active = new Map();   // cache['lo/file'] = L.GeoJSON; active: file -> {l, shown}
+const busy = document.getElementById('busy'); let pending = 0;
+async function load(l, lv) {
+  const key = lv + '/' + l.file;
+  if (!cache[key]) {
+    pending++; busy.hidden = false;
+    try {
+      const res = await fetch(lv === 'full' ? 'layers/' + l.file : 'web/' + key.replace(/\.geojson$/, '.json'));
+      if (!res.ok) throw new Error(key + ': HTTP ' + res.status);
+      const gj = await res.json();
+      const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;   // see src/build-web.js
+      cache[key] = L.geoJSON(gj, { style: f => style(l.colour, props(f)), smoothFactor: 1.5,
+        onEachFeature: (f, lay) => lay.bindPopup(() => popup(props(f)) + `<p class="dl"><a href="layers/${esc(l.file)}" target="_blank" rel="noopener">Full-detail data (GeoJSON)</a></p>`) });
+    } finally { if (!--pending) busy.hidden = true; }
   }
-  cache[l.file].addTo(map);
+  return cache[key];
 }
+async function show(file) {
+  const a = active.get(file); if (!a) return;
+  let lay; try { lay = await load(a.l, level()); } catch (e) { console.error(e); return; }
+  if (active.get(file) !== a) return;          // switched off while loading
+  if (a.shown !== lay) { if (a.shown) map.removeLayer(a.shown); a.shown = lay.addTo(map); }
+}
+function toggle(l, on) {
+  const a = active.get(l.file);
+  if (!on) { if (a && a.shown) map.removeLayer(a.shown); active.delete(l.file); return; }
+  if (!a) { active.set(l.file, { l, shown: null }); show(l.file); }
+}
+map.on('zoomend', () => { for (const f of active.keys()) show(f); });
 (async () => {
   const idx = await (await fetch('layers/index.json')).json();
   const box = document.getElementById('layers');
