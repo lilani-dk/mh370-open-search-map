@@ -1,0 +1,220 @@
+{
+ "built": "2026-12-01",
+ "drift": {
+  "start": "2014-03-08T00:19:00Z",
+  "end": "2014-04-29T00:00:00Z",
+  "dt_h": 3,
+  "lat_from": -40,
+  "lat_to": -20,
+  "lat_step": 0.25,
+  "offsets_km": [
+   -30,
+   0,
+   30
+  ],
+  "per_start": 100,
+  "windage": [
+   0.005,
+   0.01,
+   0.015,
+   0.025
+  ],
+  "K_m2s": 1000,
+  "seed": 314
+ },
+ "sources": "research_notes/satellite-sightings-2014.json (Geoscience Australia 2017 object tables; SASTIND via Huanqiu; AMSA; ATSB Operational Search 2017)",
+ "tests": [
+  {
+   "id": "AU-DG-2014-03-16",
+   "what": "Australia (DigitalGlobe), 16 Mar: two objects, ~24 m and ~5 m (position derived, ±50 km)",
+   "day": 8.17,
+   "radius_km": 100,
+   "reachable": false,
+   "best_lat": null,
+   "best_share": 0,
+   "weighted_mean_lat": null,
+   "lat_range": null,
+   "by_lat": []
+  },
+  {
+   "id": "CN-GF1-2014-03-18",
+   "what": "China (Gaofen-1), 18 Mar ~04Z: one object ~22 x 13 m at 44°57'S 90°13'E",
+   "day": 10.17,
+   "radius_km": 50,
+   "reachable": false,
+   "best_lat": null,
+   "best_share": 0,
+   "weighted_mean_lat": null,
+   "lat_range": null,
+   "by_lat": []
+  },
+  {
+   "id": "FR-RADAR-2014-03-21",
+   "what": "France (radar), ~21 Mar: detections in 34-35.5°S, 90-92°E (area only)",
+   "day": 13.17,
+   "radius_km": null,
+   "reachable": true,
+   "best_lat": -35.5,
+   "best_share": 0.3608,
+   "weighted_mean_lat": -35.36,
+   "lat_range": [
+    -34.5,
+    -36.75
+   ],
+   "by_lat": [
+    {
+     "lat": -36.75,
+     "share": 0.0017
+    },
+    {
+     "lat": -36.5,
+     "share": 0.0025
+    },
+    {
+     "lat": -36.25,
+     "share": 0.0017
+    },
+    {
+     "lat": -36,
+     "share": 0.0333
+    },
+    {
+     "lat": -35.75,
+     "share": 0.2092
+    },
+    {
+     "lat": -35.5,
+     "share": 0.3608
+    },
+    {
+     "lat": -35.25,
+     "share": 0.3558
+    },
+    {
+     "lat": -35,
+     "share": 0.195
+    },
+    {
+     "lat": -34.75,
+     "share": 0.065
+    },
+    {
+     "lat": -34.5,
+     "share": 0.0158
+    }
+   ]
+  },
+  {
+   "id": "FR-PHR-probable",
+   "what": "France (Pléiades), 23 Mar ~04Z: the 12 objects Geoscience Australia rated \"probably man-made\"",
+   "day": 15.17,
+   "radius_km": 50,
+   "reachable": true,
+   "best_lat": -35.25,
+   "best_share": 0.2417,
+   "weighted_mean_lat": -35.33,
+   "lat_range": [
+    -34.5,
+    -36.5
+   ],
+   "by_lat": [
+    {
+     "lat": -36.5,
+     "share": 0.0008
+    },
+    {
+     "lat": -36.25,
+     "share": 0.0033
+    },
+    {
+     "lat": -36,
+     "share": 0.0233
+    },
+    {
+     "lat": -35.75,
+     "share": 0.1408
+    },
+    {
+     "lat": -35.5,
+     "share": 0.2092
+    },
+    {
+     "lat": -35.25,
+     "share": 0.2417
+    },
+    {
+     "lat": -35,
+     "share": 0.135
+    },
+    {
+     "lat": -34.75,
+     "share": 0.0583
+    },
+    {
+     "lat": -34.5,
+     "share": 0.0158
+    }
+   ]
+  },
+  {
+   "id": "FR-PHR-all",
+   "what": "France (Pléiades), 23 Mar ~04Z: all 70 objects (sensitivity)",
+   "day": 15.17,
+   "radius_km": 50,
+   "reachable": true,
+   "best_lat": -35.5,
+   "best_share": 0.5125,
+   "weighted_mean_lat": -35.38,
+   "lat_range": [
+    -34.5,
+    -37
+   ],
+   "by_lat": [
+    {
+     "lat": -37,
+     "share": 0.0008
+    },
+    {
+     "lat": -36.75,
+     "share": 0.0008
+    },
+    {
+     "lat": -36.5,
+     "share": 0.005
+    },
+    {
+     "lat": -36.25,
+     "share": 0.02
+    },
+    {
+     "lat": -36,
+     "share": 0.0675
+    },
+    {
+     "lat": -35.75,
+     "share": 0.3425
+    },
+    {
+     "lat": -35.5,
+     "share": 0.5125
+    },
+    {
+     "lat": -35.25,
+     "share": 0.4725
+    },
+    {
+     "lat": -35,
+     "share": 0.2967
+    },
+    {
+     "lat": -34.75,
+     "share": 0.0967
+    },
+    {
+     "lat": -34.5,
+     "share": 0.0217
+    }
+   ]
+  }
+ ]
+}
