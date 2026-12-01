@@ -572,6 +572,10 @@ function style(colour, p) {
   if (p.kind === 'cat-area') return { color: '#e5e7eb', weight: 1, opacity: .7, dashArray: '3 5', fill: false };
   if (p.kind === 'cat-optical') return { color: p.colour, weight: 1.2, fillColor: p.colour, fillOpacity: .08 };
   if (p.kind === 'cat-radar') return { color: p.colour, weight: 1.2, dashArray: '5 4', fillColor: p.colour, fillOpacity: .05 };
+  // sonar re-scan: tiles by flag density, flags by what they turned out to be (src/sonar-scan-layer.js)
+  if (p.kind === 'sonar-tile') return { color: p.flags ? '#f59e0b' : '#2dd4bf', weight: .6, opacity: .5, fillColor: p.flags ? '#f59e0b' : '#2dd4bf', fillOpacity: p.flags ? Math.min(.35, .08 + p.flags / Math.max(1, p.sonar_km2) * 4) : .07 };
+  if (p.kind === 'sonar-wreck') return { radius: 8, color: '#fff', weight: 2.5, fillColor: '#64748b', fillOpacity: 1 };
+  if (p.kind === 'sonar-flag') { const c = { 'unexplained': '#e879f9', 'rock/geology': '#a8a29e', 'mosaic artefact': '#94a3b8' }[p.label] || '#60a5fa'; return { radius: p.label === 'unexplained' ? 7 : 5, color: '#fff', weight: 1.5, fillColor: c, fillOpacity: 1 }; }
   if (p.kind === 'band-cell') return { color: colour, weight: .5, opacity: .5, fillColor: '#e9ecef', fillOpacity: p.cloud == null ? 0 : .08 + .62 * p.cloud };   // cloud at 00:22 UTC
   if (p.kind === 'path') return { color: colour, weight: 3.5, opacity: .95, dashArray: p.method === 'published' ? null : '2 7', lineCap: 'round' };
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
@@ -612,7 +616,7 @@ async function loadFile(file, colour, lv) {
   if (!cache[key]) {
     pending++; busy.hidden = false;
     try {
-      const res = await fetch(lv === 'full' ? 'layers/' + file : 'web/' + key.replace(/\.geojson$/, '.json'));
+      const res = await fetch(lv === 'full' ? 'layers/' + file : 'web/' + key.replace(/\.geojson$/, '.json'), FRESH);
       if (!res.ok) throw new Error(key + ': HTTP ' + res.status);
       const gj = await res.json();
       const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
@@ -626,6 +630,9 @@ async function loadFile(file, colour, lv) {
 // a layer can bring extra files along (index.json "with"), drawn together
 // NASA GIBS MODIS tiles (true colour, 250 m at zoom 9; the map zooms further by enlarging them): the day and satellite
 // come from the layer row's picker
+// GitHub Pages lets browsers reuse files for 10 minutes; 'no-cache' makes them ask first (a 304 when unchanged), so every
+// zoom level shows the same, newest data right after an update (owner 2026-12-01: lines missing on some zoom levels)
+const FRESH = { cache: 'no-cache' };
 const gibs = () => { const g = json('gibs', null) || {}; return { d: g.d || '2014-03-08', s: g.s || 'Aqua' }; };
 // black stripes are orbit gaps: the satellite recorded nothing there that day, so nothing is shown (owner 2026-12-01: no filling in)
 const gibsUrl = (sat, d) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_${sat}_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;
@@ -638,7 +645,7 @@ async function load(l, lv) {
   if (l.image) {                     // raster overlay (bounds in its meta file) plus the layer's own GeoJSON
     const key = 'img/' + l.image + '/' + lv;
     if (!cache[key]) {
-      if (!cache['img/' + l.image]) { const m = await (await fetch(l.meta)).json(); cache['img/' + l.image] = L.imageOverlay(l.image, m.bounds, { opacity: .85, className: 'raster' }); }
+      if (!cache['img/' + l.image]) { const m = await (await fetch(l.meta, FRESH)).json(); cache['img/' + l.image] = L.imageOverlay(l.image, m.bounds, { opacity: .85, className: 'raster' }); }
       cache[key] = L.layerGroup([cache['img/' + l.image], await loadFile(l.file, l.colour, lv)]);
     }
     return cache[key];
@@ -780,7 +787,7 @@ $('#lfind').addEventListener('input', e => {
   $('#lempty').hidden = any;
 });
 (async () => {
-  const idx = await (await fetch('layers/index.json')).json();
+  const idx = await (await fetch('layers/index.json', FRESH)).json();
   VIEWS = idx.views || {};
   $('#views').innerHTML = Object.keys(VIEWS).map(v => `<button type="button" class="vchip" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('');
   const box = $('#layers');
@@ -800,7 +807,7 @@ $('#lfind').addEventListener('input', e => {
 })();
 // ---- Evidence tab (src/evidence.js -> web/evidence.json)
 (async () => {
-  let E; try { E = await (await fetch('web/evidence.json')).json(); } catch { return; }
+  let E; try { E = await (await fetch('web/evidence.json', FRESH)).json(); } catch { return; }
   const on = new Set(json('factors', null) || E.factors.filter(f => f.on).map(f => f.id));
   const spark = f => { const n = f.v.length; return `<svg class="fspark" viewBox="0 0 ${n} 20" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${f.v.map((v, i) => `${i},${(19 - v * 18).toFixed(1)}`).join(' ')}"/></svg>`; };
   $('#factors').innerHTML = E.factors.map(f => `<div class="factor"><div><b>${esc(f.title)}</b><span>${esc(f.sub)}</span>${spark(f)}<span class="feff" data-eff="${esc(f.id)}"></span><span>${esc(f.assumption)} <a href="${GH + esc(f.doc)}" target="_blank" rel="noopener">Source ↗</a></span></div><span class="sw"><input type="checkbox" data-f="${esc(f.id)}"${on.has(f.id) ? ' checked' : ''} aria-label="${esc(f.title)}"><i></i></span></div>`).join('');

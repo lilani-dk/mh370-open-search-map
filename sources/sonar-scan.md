@@ -1,0 +1,194 @@
+# Automated anomaly re-scan of the public MH370 sonar mosaics
+
+*Frederik Lilani and Claude, 1 December 2026. Script: `src/sonar-scan.js` (pilot and full run). Data inventory:
+`sources/sonar-inventory.md`. Full-run results: `sources/sonar-scan.json`; hand triage of the top 40:
+`sources/sonar-scan-triage.json`; map layer draft `data/sonar-scan-layer-draft.geojson` (built into
+`layers/sonar-scan.geojson` by `src/sonar-scan-layer.js`, not yet on the map). Crops: `data/sonar-scan/`.*
+
+## In short
+
+As far as we know, nobody had run an automated search for anomalous objects on Geoscience Australia's public sonar
+imagery of the 2014-17 search; GA's 2022 review was a visual, expert review of about 4,900 km² of the **full-resolution**
+data. We ran a simple, documented detector over **all of the public 5 m mosaics: 104,000 km² of deep-tow side-scan, 16,000
+km² of AUV side-scan and 17,800 km² of synthetic aperture sonar**, calibrated on the two shipwrecks the search found.
+
+- It finds both wrecks, but ranks them about 3,600th and 3,850th of 4,341 flags: **a ranked list does not put real
+  objects first.**
+- It flags 0.02-0.06 features per km². **By eye, the top 40 are rocks and knolls (19), spots the AUV already imaged in
+  2015-17 (10), a mosaic artefact (1), and 10 isolated strong echoes on smooth seabed that a 5 m picture cannot explain
+  (at 8 sites).** "Unexplained" means only that: not "possible aircraft".
+- **Near our route-fit end (7th arc, 37.5-39.5°S) the flag rate is lower than elsewhere**, not higher: no cluster.
+- **Nothing flagged looks like an aircraft debris field.** A 5 m mosaic cannot show, or rule out, the small pieces an
+  aircraft breaks into; every flag needs expert review of the full-resolution data.
+
+## Data
+
+- GA's "MH370 Phase 2 5 m resolution sonar images" (ga/120969, CC BY 4.0, Governments of Australia, Malaysia and the PRC,
+  2018): four Cloud-Optimised GeoTIFFs streamed out of the 5.7 GB AusSeabed zip (`node src/sonar-scan.js fetch`; 5.74 GB
+  downloaded, 5.87 GB on disk in `data/sonar-raw/`, git-ignored). **In the 8-bit side-scan mosaics low values are strong
+  echoes**; the script converts everything to echo strength first (`sources/sonar-inventory.md`).
+- Slope: ETOPO 2022 15" (about 450 m) from `src/slope.js`.
+- Positive controls (WA Museum Report 322): **IOS-001** 37°40'18"S 89°23'05"E, wooden sailing ship, debris "scattered
+  over a wide area"; **IOS-002** 37°53'28"S 88°59'14"E, iron sailing ship, 75 m, upright.
+- Nothing was downloaded for the full run; the total stays at about 5.9 GB.
+
+## Method (per 0.1° x 0.1° tile, about 9 x 11 km; unchanged from the pilot)
+
+1. **Normalise.** Echo strength minus a local mean, divided by a local standard deviation, both from a 41 x 41 pixel
+   (about 200 m) box that ignores no-data; a second pass leaves out pixels more than 2.5 sd from the first-pass mean so a
+   target does not raise its own background. This removes the range/gain banding and most swath-to-swath level jumps.
+2. **Compact targets.** Connected strong-echo pixels (seed z ≥ 4.5, grown over z ≥ 2.5), largest size 3-100 m (one-pixel
+   targets need z ≥ 7); over 60 m is marked "large".
+3. **Acoustic shadow.** Weak echoes (z ≤ -1 in at least 40%) in a 30 m strip beyond the target on either across-track
+   side (track direction from the tile's stripe orientation).
+4. **Patches.** Raised mean echo over 45 m against a 600 m background, 60-600 m long, aspect ≤ 3 (what a debris field
+   looks like at 5 m).
+5. **Context.** Clutter (strong targets 100-250 m away), texture, ETOPO slope, and AUV coverage at the spot.
+6. **Score** (formula in the script) and **flag threshold 12**: the lowest score at which both controls are flagged.
+
+## Full run
+
+All 0.1° tiles holding data in any of the four mosaics (found from each mosaic's coarsest overview): **1,445 tiles,
+2,202 tile-sonar scans, 43 minutes** on this PC.
+
+| Sonar | km² scanned | Flags (score ≥ 12) | per km² ≥ 12 | ≥ 15 | ≥ 20 | ≥ 25 |
+|---|---|---|---|---|---|---|
+| Deep-tow side-scan | 103,914 | 3,161 | 0.030 | 0.012 | 0.0032 | 0.0008 |
+| AUV side-scan | 16,161 | 909 | 0.056 | 0.023 | 0.0055 | 0.0009 |
+| Go Phoenix SAS | 14,626 | 261 | 0.018 | 0.005 | 0.0004 | 0 |
+| DHJ SAS | 3,165 | 10 | 0.003 | 0.0006 | 0 | 0 |
+| **All** | 137,866 (sonars overlap) | **4,341** | | | | |
+
+505 of the 1,445 tiles have no flag.
+
+**Deep-tow, by AUV coverage and by area** (flags per km², score ≥ 12; ≥ 15 in brackets):
+
+| Deep-tow area | km² | Inside AUV coverage | Outside AUV coverage | All |
+|---|---|---|---|---|
+| Route-fit end (within 15 km of the 7th arc, 37.5-39.5°S) | 11,088 | 0.040 (0.013) | **0.017 (0.005)** | 0.024 |
+| Rest of the search | 92,826 | 0.058 (0.021) | 0.028 (0.011) | 0.031 |
+| All | 103,914 | 0.054 (0.019) | 0.027 (0.010) | 0.030 |
+| Random negative tiles (24 tiles, gentle seabed) | 2,182 | | | 0.021 (0.008) |
+
+- **Flags are twice as dense inside AUV coverage.** The 2015-17 search sent the AUV to steep, rough ground and to
+  contacts, so this is expected, and those spots were imaged at high resolution.
+- **The route-fit end is quieter than the rest** (0.017 per km² outside AUV coverage against 0.028), and below the
+  random negative tiles. Whatever is flagged there is ordinary background.
+- **Synthetic aperture sonar flags least**, but it has no control, so its scores are uncalibrated.
+- In AUV tiles the "AUV coverage" split is trivial (the AUV mosaic is all AUV).
+
+### Controls and false alarms
+
+| Control | Found as (deep-tow) | Score | Rank among all candidates |
+|---|---|---|---|
+| IOS-002, 75 m iron ship | an 88 m strong echo, 0.03 km from the published position | 12.55 | about 3,600th |
+| IOS-001, scattered wooden wreck | a 260 x 160 m raised-echo patch with 3 strong targets, 0.12 km away | 12.36 | about 3,850th |
+
+- **2 of 2 in deep-tow, 0 of 2 in the AUV mosaic** at the threshold (the AUV mosaic misses the ship among its line
+  jumps). The threshold was set from these two, so this is a calibration, not an independent test, and both wrecks are
+  far bigger than aircraft pieces.
+- **False alarms** on 24 random background tiles (2,182 km² of deep-tow): 0.021 per km² at score ≥ 12, 0.008 at ≥ 15,
+  0.002 at ≥ 20. For scale, the ATSB fact sheet (2016) counts over 400 category-3, over 20 category-2 and two category-1
+  contacts for the whole search: of the order of 0.004 per km² over about 120,000 km².
+
+### Triage of the top 40 (by eye)
+
+Ranks are from the top list in `sources/sonar-scan.json`; the same object seen twice within 100 m (e.g. in AUV and
+deep-tow) is listed once. Each flag was looked at in a 1 km crop and a 3 km context crop. The triage was done by eye, by
+non-experts, and is strict:
+
+| Label | Count | Ranks |
+|---|---|---|
+| rock/geology | 19 | 2, 5, 7, 11, 12, 13, 19, 20, 22, 23, 24, 25, 26, 29, 31, 34, 35, 38, 40 |
+| inside AUV coverage (probably already logged) | 10 | 3, 6, 8, 9, 14, 16, 21, 27, 37, 39 |
+| mosaic artefact | 1 | 33 |
+| known wreck | 0 | (the two wrecks rank about 3,600th and 3,850th) |
+| unexplained | 10 | 1, 4, 10, 15, 17, 18, 28, 30, 32, 36 |
+
+Notes:
+
+- #16 sits at the centre of a star-shaped AUV pattern, the shape the search used to investigate a contact: the search
+  saw it.
+- Two random negative tiles reach the top 40 (#7, #19), both geology: the score does not separate objects from rocks.
+- **None of the top 40 lies in the route-fit end.** The highest-scoring flags there are #43 (rock outcrop field, inside
+  AUV coverage) and **#47, 37.517°S 89.342°E**: an isolated 31 m echo with a shadow on smooth sediment, no AUV coverage,
+  17.5 km N of the IOS-001 wreck (the pilot's #9).
+
+**The "unexplained" ones**, isolated strong echoes on smooth seabed (8 sites; positions in the layer draft):
+
+| Ranks | Position | Size | Note |
+|---|---|---|---|
+| 1, 17 | 35.445°S 92.164°E | 67 m and 45 m, 340 m apart | strongest score of the run; shadow on #1 |
+| 4 | 35.634°S 91.513°E | 40 m | shadow; nothing similar nearby |
+| 10 | 37.013°S 89.504°E | 52 m | between swath seams |
+| 15 | 35.727°S 92.066°E | 45 m | ~200 m from a seam |
+| 18 | 35.136°S 92.286°E | 34 m | shadow; near a swath edge |
+| 28 | 35.415°S 93.167°E | 67 m | outcrops 1 km away |
+| 30, 36 | 36.389°S 90.181°E | 37 m and 45 m, 390 m apart | shadows; outcrops 1 km east |
+| 32 | 34.767°S 93.302°E | 41 m | shadow; near the data edge |
+
+All are deep-tow only, outside AUV coverage, 34-67 m across in the mosaic. At 5 m a small knoll or a rock block with its
+shadow looks exactly like this (compare #7 and #12). They are the places where a look at the full-resolution line
+and at the original search's contact list would settle what they are. All but #10 lie at 34.8-36.4°S, north of our route-fit end; that is
+where most of the deep-tow coverage is, so it says nothing about where MH370 is.
+
+## Pilot (first pass, same method)
+
+The pilot scanned 282 tiles first: the route-fit end, the repo's steep patches, the GA 2022 review circle, the two
+control tiles and the 24 negatives (31,000 km² of sonar; outputs kept in `data/sonar-scan/pilot/`). It gave the same
+rates as the full run for the same areas. In the GA 2022 review circle (10 NM around 33.177°S 95.3°E), the three
+highest flags checked were a SAS nadir artefact, sediment texture and a point on the edge of a rough patch. GA lists its
+11 contacts by sonar line name only, so they cannot be matched to our flags; nothing contradicts GA's conclusion.
+
+## What a 5 m pixel can and cannot show
+
+- **Can:** large or strongly reflecting objects (an 80 m ship), dense debris fields of a few hundred metres (IOS-001),
+  rock outcrops, knolls and scarps, swath geometry, holidays and in-swath shadow.
+- **Cannot:** pieces of 1-5 m are one pixel at most, averaged with 25 m² of seabed and resampled from 0.1-1 m data. They
+  show only if far stronger than the seabed around them, and then look like a speckle spike or a small rock. Shadows of
+  objects a few metres high are one to a few pixels long. An AF447-like debris field might appear as a patch like
+  IOS-001; a sparse field of small pieces probably would not.
+- **So:** this scan can neither find nor rule out MH370's debris. It points at places where the 5 m picture has something
+  isolated and strong on smooth seabed; every such flag needs an expert look at the full-resolution data (on request
+  from GA) and at the original search's contact list (not public).
+
+## Limits
+
+- Two controls only, both much larger than aircraft pieces, both deep-tow; the threshold is tuned on them.
+- SAS (Go Phoenix, DHJ) has no control; its scores are uncalibrated. The AUV mosaic fails the ship control.
+- Mosaic artefacts (nadir strips, seams, swath ends) are only partly suppressed.
+- Slope is from a 450 m grid, so small outcrops on flat ground are not suppressed by it.
+- The triage is by eye, by non-experts, on 5 m pictures.
+- The detector does not know what the 2014-17 search logged; the original contact list is not public.
+
+## Next steps (if wanted)
+
+- Ask GA (clientservices@ga.gov.au, cc ausseabed@ga.gov.au) for the full-resolution lines under the 8 unexplained sites
+  and #47, and ask the ATSB/GA whether they were logged as contacts.
+- A detector trained on real aircraft debris examples would need the full-resolution data (about 3 TB for 4,900 km² in
+  2022, so tens of TB for the whole search).
+
+## Reproduce
+
+```
+node src/slope.js                  # once, if data/bathy/slope.f32 is missing
+node src/sonar-scan.js fetch       # once: streams the four GeoTIFFs (5.7 GB) into data/sonar-raw/
+node src/sonar-scan.js full        # ~45 min, resumable (data/sonar-scan/full-progress.jsonl): sources/sonar-scan.json,
+                                   # data/sonar-scan/flags-full.json, top-40 crops and contact-sheet.png
+node src/sonar-scan.js             # the pilot (282 tiles, ~10 min)
+node src/sonar-scan.js debug <lat> <lon> [deeptow|auv|gophoenix|dhj] [half-km]   # inspect one spot
+node src/sonar-scan-layer.js draft # layer draft from sonar-scan.json + sonar-scan-triage.json
+node src/sonar-scan-layer.js       # layers/sonar-scan.geojson from the draft
+```
+
+## Sources
+
+- Geoscience Australia, MH370 Phase 2 5 m sonar mosaics, ga/120969, CC BY 4.0:
+  https://files.ausseabed.gov.au/survey/MH370-Phase2-SOnarImagery-Backscatter-5m-2018.zip
+- ATSB and Geoscience Australia, *MH370 Data Review – Final Report*, 8 March 2022:
+  https://www.atsb.gov.au/sites/default/files/2024-02/mh370-data-review-2022-final-report-v2.pdf (read from the Wayback
+  Machine copy)
+- R. Anderson, WA Museum Report No. 322, *Maritime archaeological analysis of two historic shipwrecks located during the
+  MH370 aircraft search* (2018): https://museum.wa.gov.au/maritime-archaeology-db/sites/default/files/no-322-mh370-shipwreck-analysis.pdf
+- ATSB fact sheet *MH370: Sonar contacts* (2016), Chinese edition `cn_sonar_contacts_sept_2016.pdf` (Wayback Machine).
+- ETOPO 2022 15", NOAA NCEI, via `src/slope.js`.

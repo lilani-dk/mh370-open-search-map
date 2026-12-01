@@ -42,7 +42,7 @@ async function events(id, from, to) {
   pts.sort((a, b) => a.t < b.t ? -1 : 1); return pts;
 }
 (async () => {
-  const now = new Date(), from = iso(new Date(now - DAYS * 864e5)), to = iso(now), features = [];
+  const now = new Date(), from = iso(new Date(now - DAYS * 864e5)), to = iso(now), features = [], enroute = [];   // enroute: its own layer (owner: own toggle)
   const licence = 'AIS data: Global Fishing Watch (globalfishingwatch.org), non-commercial use with attribution; this layer CC BY 4.0';
   for (const [name, id] of Object.entries(SHIPS)) {
     let pts, source, note;
@@ -87,7 +87,7 @@ async function events(id, from, to) {
       const etaMs = Date.parse(voy.eta.replace(' ', 'T') + ':00Z'), here = [last.x, last.y];
       if (now < etaMs + 864e5 && !inside(here, ZONE.ring)) {
         const to = ZONE.centre, sea = seaLine([here.map(v => +v.toFixed(3)), to]);
-        features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: sea.coords }, properties: { ...common, kind: 'ship-enroute', method: 'estimated',
+        enroute.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: sea.coords }, properties: { ...common, layer: 'oi-ship-enroute', kind: 'ship-enroute', method: 'estimated',
           what: `${name}: en route (estimated)`, destination: voy.destination + ' (AIS, typed by the crew)', eta_utc: voy.eta, speed_kn: voy.speed_kn,
           note: `The ship reports its destination as "${voy.destination}", due ${voy.eta}. That is not a published position, so this line is an assumption: from the last known position to the middle of the 2025-26 search zone. ${voy.why_assumed} About ${Math.round(sea.route_km).toLocaleString('en')} km, ${Math.round(sea.route_km / 1.852 / voy.speed_kn / 24 * 10) / 10} days at ${voy.speed_kn} kn.`,
           source: voy.sources.join(' | ') } });
@@ -96,4 +96,6 @@ async function events(id, from, to) {
     }
   }
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-ship-live.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
+  // always written (empty once the ship is in the zone or the ETA has passed), so the daily Action can commit it
+  fs.writeFileSync(path.join(ROOT, 'layers', 'oi-ship-enroute.geojson'), JSON.stringify({ type: 'FeatureCollection', features: enroute }) + '\n');
 })().catch(e => { console.error(e.message); process.exit(1); });

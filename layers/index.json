@@ -5,7 +5,8 @@
           "flight-path.geojson",
           "arc7.geojson",
           "atsb-2014-2017-all-coverage.geojson",
-          "oi-ship-live.geojson"
+          "oi-ship-live.geojson",
+          "oi-ship-enroute.geojson"
       ],
       "The flight": [
           "flight-path.geojson",
@@ -22,6 +23,7 @@
       "Live": [
           "arc7.geojson",
           "oi-ship-live.geojson",
+          "oi-ship-enroute.geojson",
           "oi-2025-ship.geojson",
           "oi-2025-zone.geojson"
       ],
@@ -60,6 +62,7 @@
         { "file": "oi-2025-zone.geojson", "title": "2025-27 target zone (as described)", "colour": "#be4bdb", "on": false, "note": "Boundary only: no map of the 2025-26 search is published", "badge": "tr", "swatch": "box", "doc": "SOURCES.md" },
         { "file": "atsb-2014-2017-gaps.geojson", "title": "Gaps inside the search (derived)", "colour": "#e03131", "on": false, "note": "Uncovered strips up to ~6 km wide between pieces of coverage", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
         { "file": "steep-patches.geojson", "title": "Steep seabed where wreckage could have been missed", "colour": "#ff922b", "on": false, "note": "The 40 steep patches inside the 2014-17 search that hold the most of what is left; #1 is the known unscanned slope at 34.53°S 93.84°E", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "sonar-scan.geojson", "title": "Sonar re-scan: automated check of the 2014-17 images", "colour": "#2dd4bf", "on": false, "note": "Our automated scan of the public 5 m sonar mosaics (138,000 km2). Finds both known shipwrecks; the flags are mostly rock or already surveyed. Pink: 10 unexplained echoes the 5 m picture cannot settle", "badge": "ours", "swatch": "dots", "doc": "sources/sonar-scan.md" },
         { "file": "aerial-2014-traced.geojson", "title": "2014 aerial search areas (traced)", "colour": "#94d82d", "on": false, "note": "AMSA daily surface-search areas, 14 days 18 Mar-6 Apr, traced from the archived charts (~5 km)", "badge": "tr", "swatch": "box", "doc": "sources/aerial-2014.md" },
         { "file": "atsb-2014-2017-deeptow-sss.geojson", "title": "Deep-tow side-scan", "colour": "#0b7285", "on": false, "note": "Towed sonar swaths, official outline", "badge": "obs", "swatch": "area", "doc": "SOURCES.md", "details": true },
         { "file": "atsb-2014-2017-auv-sss-traced.geojson", "title": "AUV side-scan (traced)", "colour": "#e8590c", "on": false, "note": "Underwater drone, gap filling in steep terrain", "badge": "tr", "swatch": "area", "doc": "SOURCES.md", "details": true },
@@ -75,6 +78,7 @@
       "id": "now", "icon": "ship", "title": "Search now", "sub": "Ocean Infinity 2025-26",
       "layers": [
         { "file": "oi-ship-live.geojson", "title": "Search ship now: last position and route (AIS)", "colour": "#fab005", "on": true, "note": "Global Fishing Watch AIS, updated daily, about 4 days behind. Dashed = only events known (GFW positions service paused)", "badge": "live", "swatch": "ship", "doc": "SOURCES.md" },
+        { "file": "oi-ship-enroute.geojson", "title": "Search ship: predicted sail path (estimated)", "colour": "#fab005", "on": true, "note": "From the last known position to the 2025-26 search zone, from the ship's reported destination and ETA. The end point is our assumption", "badge": "mod", "swatch": "dash", "doc": "sources/ship-voyage.json" },
         { "file": "oi-2025-ship.geojson", "title": "Search ships 2025-26: where they worked (AIS)", "colour": "#fab005", "on": false, "note": "Global Fishing Watch AIS, updated daily, ~4 days delay. Shaded = probably searched (ship track + 5 km, matched to the 7,571 km² reported)", "badge": "obs", "swatch": "area", "doc": "SOURCES.md" },
         { "file": "vbd-search-ships.geojson", "title": "Ship lights seen from space during the 2025-26 search", "colour": "#22b8cf", "on": false, "note": "Night-time satellite (VIIRS) boat detections in the search windows; the circle is probably where Ocean Infinity searched in January 2026. Not confirmed", "badge": "obs", "swatch": "dots", "doc": "sources/satellite-tests.md" }
       ]
