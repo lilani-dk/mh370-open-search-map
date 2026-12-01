@@ -1,0 +1,8023 @@
+{
+ "built": "2026-12-01",
+ "receiver": [
+  115.00743333333332,
+  -31.854691666666668
+ ],
+ "speeds_km_s": [
+  1.475,
+  1.495
+ ],
+ "coupling_rule": "shallowest water within 20 km < 2000 m and seabed deepening towards Perth Canyon over the first 100 km (Curtin 2014-30 p.27)",
+ "kadri_2024": {
+  "source_lat": -25.82,
+  "source_lon": 101.35,
+  "source_time": "00:33:54-00:37:12",
+  "km_to_perth_canyon": 1488,
+  "arrival_at_perth_canyon": "00:50:29-00:54:01",
+  "recorded": 1,
+  "heard": []
+ },
+ "rows": [
+  {
+   "lat": -20.05,
+   "lon": 104.559,
+   "depth_m": 5157,
+   "shallowest_within_20km_m": 4870,
+   "slope_to_receiver_m_per_km": 1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1675,
+   "bearing_to_receiver": 144,
+   "fast": {
+    "arrive": "00:38:10-00:40:55",
+    "recorded": 0.72,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:10-00:53:55",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.1,
+   "lon": 104.537,
+   "depth_m": 4918,
+   "shallowest_within_20km_m": 4863,
+   "slope_to_receiver_m_per_km": 4.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1672,
+   "bearing_to_receiver": 143,
+   "fast": {
+    "arrive": "00:38:08-00:40:53",
+    "recorded": 0.73,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:08-00:53:53",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.15,
+   "lon": 104.514,
+   "depth_m": 5050,
+   "shallowest_within_20km_m": 4877,
+   "slope_to_receiver_m_per_km": 2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1669,
+   "bearing_to_receiver": 143,
+   "fast": {
+    "arrive": "00:38:06-00:40:51",
+    "recorded": 0.74,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:06-00:53:51",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.2,
+   "lon": 104.492,
+   "depth_m": 5157,
+   "shallowest_within_20km_m": 4861,
+   "slope_to_receiver_m_per_km": 0.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1666,
+   "bearing_to_receiver": 143,
+   "fast": {
+    "arrive": "00:38:04-00:40:49",
+    "recorded": 0.75,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:04-00:53:49",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.25,
+   "lon": 104.469,
+   "depth_m": 5358,
+   "shallowest_within_20km_m": 4950,
+   "slope_to_receiver_m_per_km": -1.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1663,
+   "bearing_to_receiver": 143,
+   "fast": {
+    "arrive": "00:38:02-00:40:47",
+    "recorded": 0.77,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:02-00:53:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.3,
+   "lon": 104.447,
+   "depth_m": 5490,
+   "shallowest_within_20km_m": 4968,
+   "slope_to_receiver_m_per_km": -6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1660,
+   "bearing_to_receiver": 143,
+   "fast": {
+    "arrive": "00:38:00-00:40:45",
+    "recorded": 0.78,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:00-00:53:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.35,
+   "lon": 104.424,
+   "depth_m": 5330,
+   "shallowest_within_20km_m": 4990,
+   "slope_to_receiver_m_per_km": -8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1657,
+   "bearing_to_receiver": 143,
+   "fast": {
+    "arrive": "00:37:58-00:40:43",
+    "recorded": 0.79,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:58-00:53:43",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.4,
+   "lon": 104.401,
+   "depth_m": 5425,
+   "shallowest_within_20km_m": 5028,
+   "slope_to_receiver_m_per_km": -12.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1654,
+   "bearing_to_receiver": 142,
+   "fast": {
+    "arrive": "00:37:56-00:40:41",
+    "recorded": 0.8,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:56-00:53:41",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.45,
+   "lon": 104.379,
+   "depth_m": 5504,
+   "shallowest_within_20km_m": 4996,
+   "slope_to_receiver_m_per_km": -13.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1651,
+   "bearing_to_receiver": 142,
+   "fast": {
+    "arrive": "00:37:54-00:40:39",
+    "recorded": 0.82,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:54-00:53:39",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.5,
+   "lon": 104.356,
+   "depth_m": 5168,
+   "shallowest_within_20km_m": 4975,
+   "slope_to_receiver_m_per_km": -11.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1648,
+   "bearing_to_receiver": 142,
+   "fast": {
+    "arrive": "00:37:52-00:40:37",
+    "recorded": 0.83,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:52-00:53:37",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.55,
+   "lon": 104.333,
+   "depth_m": 4984,
+   "shallowest_within_20km_m": 4982,
+   "slope_to_receiver_m_per_km": -12.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1645,
+   "bearing_to_receiver": 142,
+   "fast": {
+    "arrive": "00:37:50-00:40:35",
+    "recorded": 0.84,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:50-00:53:35",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.6,
+   "lon": 104.31,
+   "depth_m": 5030,
+   "shallowest_within_20km_m": 4953,
+   "slope_to_receiver_m_per_km": -13.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1643,
+   "bearing_to_receiver": 142,
+   "fast": {
+    "arrive": "00:37:48-00:40:33",
+    "recorded": 0.85,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:48-00:53:33",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.65,
+   "lon": 104.287,
+   "depth_m": 5147,
+   "shallowest_within_20km_m": 4970,
+   "slope_to_receiver_m_per_km": -16.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1640,
+   "bearing_to_receiver": 142,
+   "fast": {
+    "arrive": "00:37:46-00:40:31",
+    "recorded": 0.87,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:46-00:53:31",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.7,
+   "lon": 104.263,
+   "depth_m": 5090,
+   "shallowest_within_20km_m": 4975,
+   "slope_to_receiver_m_per_km": -17.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1637,
+   "bearing_to_receiver": 141,
+   "fast": {
+    "arrive": "00:37:44-00:40:29",
+    "recorded": 0.88,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:44-00:53:29",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.75,
+   "lon": 104.24,
+   "depth_m": 5002,
+   "shallowest_within_20km_m": 5002,
+   "slope_to_receiver_m_per_km": -18.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1634,
+   "bearing_to_receiver": 141,
+   "fast": {
+    "arrive": "00:37:42-00:40:27",
+    "recorded": 0.89,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:42-00:53:27",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.8,
+   "lon": 104.217,
+   "depth_m": 5124,
+   "shallowest_within_20km_m": 4820,
+   "slope_to_receiver_m_per_km": -19.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1631,
+   "bearing_to_receiver": 141,
+   "fast": {
+    "arrive": "00:37:41-00:40:25",
+    "recorded": 0.9,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:41-00:53:25",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.85,
+   "lon": 104.193,
+   "depth_m": 5278,
+   "shallowest_within_20km_m": 4541,
+   "slope_to_receiver_m_per_km": -21.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1628,
+   "bearing_to_receiver": 141,
+   "fast": {
+    "arrive": "00:37:39-00:40:23",
+    "recorded": 0.91,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:39-00:53:23",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.9,
+   "lon": 104.17,
+   "depth_m": 5383,
+   "shallowest_within_20km_m": 4534,
+   "slope_to_receiver_m_per_km": -22.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1626,
+   "bearing_to_receiver": 141,
+   "fast": {
+    "arrive": "00:37:37-00:40:22",
+    "recorded": 0.92,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:37-00:53:22",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -20.95,
+   "lon": 104.146,
+   "depth_m": 5120,
+   "shallowest_within_20km_m": 4194,
+   "slope_to_receiver_m_per_km": -20.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1623,
+   "bearing_to_receiver": 141,
+   "fast": {
+    "arrive": "00:37:35-00:40:20",
+    "recorded": 0.93,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:35-00:53:20",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21,
+   "lon": 104.123,
+   "depth_m": 4489,
+   "shallowest_within_20km_m": 3755,
+   "slope_to_receiver_m_per_km": -16.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1620,
+   "bearing_to_receiver": 140,
+   "fast": {
+    "arrive": "00:37:33-00:40:18",
+    "recorded": 0.95,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:33-00:53:18",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.05,
+   "lon": 104.099,
+   "depth_m": 4546,
+   "shallowest_within_20km_m": 3551,
+   "slope_to_receiver_m_per_km": -17,
+   "couples_well": false,
+   "km_to_perth_canyon": 1617,
+   "bearing_to_receiver": 140,
+   "fast": {
+    "arrive": "00:37:31-00:40:16",
+    "recorded": 0.96,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:31-00:53:16",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.1,
+   "lon": 104.075,
+   "depth_m": 4256,
+   "shallowest_within_20km_m": 3502,
+   "slope_to_receiver_m_per_km": -14.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1615,
+   "bearing_to_receiver": 140,
+   "fast": {
+    "arrive": "00:37:30-00:40:14",
+    "recorded": 0.96,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:30-00:53:14",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.15,
+   "lon": 104.051,
+   "depth_m": 3954,
+   "shallowest_within_20km_m": 3492,
+   "slope_to_receiver_m_per_km": -12.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1612,
+   "bearing_to_receiver": 140,
+   "fast": {
+    "arrive": "00:37:28-00:40:12",
+    "recorded": 0.98,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:28-00:53:12",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.2,
+   "lon": 104.027,
+   "depth_m": 3671,
+   "shallowest_within_20km_m": 3345,
+   "slope_to_receiver_m_per_km": -11.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1609,
+   "bearing_to_receiver": 140,
+   "fast": {
+    "arrive": "00:37:26-00:40:11",
+    "recorded": 0.99,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:26-00:53:11",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.25,
+   "lon": 104.003,
+   "depth_m": 3580,
+   "shallowest_within_20km_m": 3270,
+   "slope_to_receiver_m_per_km": -11.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1607,
+   "bearing_to_receiver": 139,
+   "fast": {
+    "arrive": "00:37:24-00:40:09",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:24-00:53:09",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.3,
+   "lon": 103.979,
+   "depth_m": 3532,
+   "shallowest_within_20km_m": 3088,
+   "slope_to_receiver_m_per_km": -12.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1604,
+   "bearing_to_receiver": 139,
+   "fast": {
+    "arrive": "00:37:23-00:40:07",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:23-00:53:07",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.35,
+   "lon": 103.955,
+   "depth_m": 3507,
+   "shallowest_within_20km_m": 2986,
+   "slope_to_receiver_m_per_km": -13.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1602,
+   "bearing_to_receiver": 139,
+   "fast": {
+    "arrive": "00:37:21-00:40:05",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:21-00:53:05",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.4,
+   "lon": 103.93,
+   "depth_m": 3454,
+   "shallowest_within_20km_m": 2946,
+   "slope_to_receiver_m_per_km": -14,
+   "couples_well": false,
+   "km_to_perth_canyon": 1599,
+   "bearing_to_receiver": 139,
+   "fast": {
+    "arrive": "00:37:19-00:40:04",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:19-00:53:04",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.45,
+   "lon": 103.906,
+   "depth_m": 3380,
+   "shallowest_within_20km_m": 2761,
+   "slope_to_receiver_m_per_km": -13.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1597,
+   "bearing_to_receiver": 139,
+   "fast": {
+    "arrive": "00:37:17-00:40:02",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:17-00:53:02",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.5,
+   "lon": 103.881,
+   "depth_m": 3210,
+   "shallowest_within_20km_m": 2668,
+   "slope_to_receiver_m_per_km": -11.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1594,
+   "bearing_to_receiver": 139,
+   "fast": {
+    "arrive": "00:37:16-00:40:00",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:16-00:53:00",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.55,
+   "lon": 103.857,
+   "depth_m": 2975,
+   "shallowest_within_20km_m": 2488,
+   "slope_to_receiver_m_per_km": -8.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1592,
+   "bearing_to_receiver": 138,
+   "fast": {
+    "arrive": "00:37:14-00:39:59",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:14-00:52:59",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.6,
+   "lon": 103.832,
+   "depth_m": 2873,
+   "shallowest_within_20km_m": 2496,
+   "slope_to_receiver_m_per_km": -7.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1589,
+   "bearing_to_receiver": 138,
+   "fast": {
+    "arrive": "00:37:12-00:39:57",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:12-00:52:57",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.65,
+   "lon": 103.807,
+   "depth_m": 2986,
+   "shallowest_within_20km_m": 2195,
+   "slope_to_receiver_m_per_km": -6.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1587,
+   "bearing_to_receiver": 138,
+   "fast": {
+    "arrive": "00:37:11-00:39:55",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:11-00:52:55",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.7,
+   "lon": 103.783,
+   "depth_m": 2996,
+   "shallowest_within_20km_m": 1878,
+   "slope_to_receiver_m_per_km": -5.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1584,
+   "bearing_to_receiver": 138,
+   "fast": {
+    "arrive": "00:37:09-00:39:54",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:09-00:52:54",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.75,
+   "lon": 103.758,
+   "depth_m": 2845,
+   "shallowest_within_20km_m": 1948,
+   "slope_to_receiver_m_per_km": -3.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1582,
+   "bearing_to_receiver": 138,
+   "fast": {
+    "arrive": "00:37:08-00:39:52",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:08-00:52:52",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.8,
+   "lon": 103.733,
+   "depth_m": 2643,
+   "shallowest_within_20km_m": 1849,
+   "slope_to_receiver_m_per_km": 0.9,
+   "couples_well": true,
+   "km_to_perth_canyon": 1580,
+   "bearing_to_receiver": 137,
+   "fast": {
+    "arrive": "00:37:06-00:39:50",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:06-00:52:50",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.85,
+   "lon": 103.708,
+   "depth_m": 2379,
+   "shallowest_within_20km_m": 1940,
+   "slope_to_receiver_m_per_km": 6.7,
+   "couples_well": true,
+   "km_to_perth_canyon": 1577,
+   "bearing_to_receiver": 137,
+   "fast": {
+    "arrive": "00:37:05-00:39:49",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:05-00:52:49",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.9,
+   "lon": 103.682,
+   "depth_m": 2358,
+   "shallowest_within_20km_m": 1886,
+   "slope_to_receiver_m_per_km": 9.1,
+   "couples_well": true,
+   "km_to_perth_canyon": 1575,
+   "bearing_to_receiver": 137,
+   "fast": {
+    "arrive": "00:37:03-00:39:47",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:03-00:52:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -21.95,
+   "lon": 103.657,
+   "depth_m": 2393,
+   "shallowest_within_20km_m": 1899,
+   "slope_to_receiver_m_per_km": 11.6,
+   "couples_well": true,
+   "km_to_perth_canyon": 1573,
+   "bearing_to_receiver": 137,
+   "fast": {
+    "arrive": "00:37:01-00:39:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:01-00:52:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22,
+   "lon": 103.632,
+   "depth_m": 2442,
+   "shallowest_within_20km_m": 2153,
+   "slope_to_receiver_m_per_km": 13.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1570,
+   "bearing_to_receiver": 137,
+   "fast": {
+    "arrive": "00:37:00-00:39:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:00-00:52:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.05,
+   "lon": 103.607,
+   "depth_m": 2409.40625,
+   "shallowest_within_20km_m": 2250,
+   "slope_to_receiver_m_per_km": 16.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1568,
+   "bearing_to_receiver": 136,
+   "fast": {
+    "arrive": "00:36:58-00:39:43",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:58-00:52:43",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.1,
+   "lon": 103.581,
+   "depth_m": 2322.462158203125,
+   "shallowest_within_20km_m": 2248,
+   "slope_to_receiver_m_per_km": 19.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1566,
+   "bearing_to_receiver": 136,
+   "fast": {
+    "arrive": "00:36:57-00:39:41",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:57-00:52:41",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.15,
+   "lon": 103.555,
+   "depth_m": 2478.044677734375,
+   "shallowest_within_20km_m": 2308,
+   "slope_to_receiver_m_per_km": 20.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1564,
+   "bearing_to_receiver": 136,
+   "fast": {
+    "arrive": "00:36:56-00:39:40",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:56-00:52:40",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.2,
+   "lon": 103.53,
+   "depth_m": 2725.6875,
+   "shallowest_within_20km_m": 2263,
+   "slope_to_receiver_m_per_km": 20.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1562,
+   "bearing_to_receiver": 136,
+   "fast": {
+    "arrive": "00:36:54-00:39:38",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:54-00:52:38",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.25,
+   "lon": 103.504,
+   "depth_m": 4575.17822265625,
+   "shallowest_within_20km_m": 2278,
+   "slope_to_receiver_m_per_km": 2.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1559,
+   "bearing_to_receiver": 136,
+   "fast": {
+    "arrive": "00:36:53-00:39:37",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:53-00:52:37",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.3,
+   "lon": 103.478,
+   "depth_m": 5410.7138671875,
+   "shallowest_within_20km_m": 2451,
+   "slope_to_receiver_m_per_km": -6.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1557,
+   "bearing_to_receiver": 135,
+   "fast": {
+    "arrive": "00:36:51-00:39:35",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:51-00:52:35",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.35,
+   "lon": 103.452,
+   "depth_m": 5085,
+   "shallowest_within_20km_m": 2692,
+   "slope_to_receiver_m_per_km": -2.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1555,
+   "bearing_to_receiver": 135,
+   "fast": {
+    "arrive": "00:36:50-00:39:34",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:50-00:52:34",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.4,
+   "lon": 103.426,
+   "depth_m": 5616,
+   "shallowest_within_20km_m": 3393,
+   "slope_to_receiver_m_per_km": -4.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1553,
+   "bearing_to_receiver": 135,
+   "fast": {
+    "arrive": "00:36:48-00:39:33",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:48-00:52:33",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.45,
+   "lon": 103.4,
+   "depth_m": 5590,
+   "shallowest_within_20km_m": 4934,
+   "slope_to_receiver_m_per_km": -2.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1551,
+   "bearing_to_receiver": 135,
+   "fast": {
+    "arrive": "00:36:47-00:39:31",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:47-00:52:31",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.5,
+   "lon": 103.374,
+   "depth_m": 5637,
+   "shallowest_within_20km_m": 5084,
+   "slope_to_receiver_m_per_km": -7.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1549,
+   "bearing_to_receiver": 135,
+   "fast": {
+    "arrive": "00:36:46-00:39:30",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:46-00:52:30",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.55,
+   "lon": 103.348,
+   "depth_m": 5669,
+   "shallowest_within_20km_m": 4824,
+   "slope_to_receiver_m_per_km": -16,
+   "couples_well": false,
+   "km_to_perth_canyon": 1547,
+   "bearing_to_receiver": 134,
+   "fast": {
+    "arrive": "00:36:44-00:39:28",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:44-00:52:28",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.6,
+   "lon": 103.321,
+   "depth_m": 5744,
+   "shallowest_within_20km_m": 4056,
+   "slope_to_receiver_m_per_km": -17.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1545,
+   "bearing_to_receiver": 134,
+   "fast": {
+    "arrive": "00:36:43-00:39:27",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:43-00:52:27",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.65,
+   "lon": 103.295,
+   "depth_m": 5666,
+   "shallowest_within_20km_m": 2706,
+   "slope_to_receiver_m_per_km": -10.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1543,
+   "bearing_to_receiver": 134,
+   "fast": {
+    "arrive": "00:36:42-00:39:26",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:42-00:52:26",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.7,
+   "lon": 103.268,
+   "depth_m": 5050,
+   "shallowest_within_20km_m": 2756,
+   "slope_to_receiver_m_per_km": 5.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1541,
+   "bearing_to_receiver": 134,
+   "fast": {
+    "arrive": "00:36:41-00:39:25",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:41-00:52:25",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.75,
+   "lon": 103.242,
+   "depth_m": 4076,
+   "shallowest_within_20km_m": 2686,
+   "slope_to_receiver_m_per_km": 16.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1540,
+   "bearing_to_receiver": 134,
+   "fast": {
+    "arrive": "00:36:39-00:39:23",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:39-00:52:23",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.8,
+   "lon": 103.215,
+   "depth_m": 2954,
+   "shallowest_within_20km_m": 2883,
+   "slope_to_receiver_m_per_km": 26.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1538,
+   "bearing_to_receiver": 133,
+   "fast": {
+    "arrive": "00:36:38-00:39:22",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:38-00:52:22",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.85,
+   "lon": 103.188,
+   "depth_m": 3709,
+   "shallowest_within_20km_m": 2807,
+   "slope_to_receiver_m_per_km": 17.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1536,
+   "bearing_to_receiver": 133,
+   "fast": {
+    "arrive": "00:36:37-00:39:21",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:37-00:52:21",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.9,
+   "lon": 103.161,
+   "depth_m": 4569,
+   "shallowest_within_20km_m": 3070,
+   "slope_to_receiver_m_per_km": 12.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1534,
+   "bearing_to_receiver": 133,
+   "fast": {
+    "arrive": "00:36:36-00:39:20",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:36-00:52:20",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -22.95,
+   "lon": 103.135,
+   "depth_m": 5830,
+   "shallowest_within_20km_m": 2728,
+   "slope_to_receiver_m_per_km": 0.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1532,
+   "bearing_to_receiver": 133,
+   "fast": {
+    "arrive": "00:36:34-00:39:18",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:34-00:52:18",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23,
+   "lon": 103.107,
+   "depth_m": 5814,
+   "shallowest_within_20km_m": 3491,
+   "slope_to_receiver_m_per_km": 1.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1531,
+   "bearing_to_receiver": 133,
+   "fast": {
+    "arrive": "00:36:33-00:39:17",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:33-00:52:17",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.05,
+   "lon": 103.08,
+   "depth_m": 5549,
+   "shallowest_within_20km_m": 4819,
+   "slope_to_receiver_m_per_km": 4.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1529,
+   "bearing_to_receiver": 132,
+   "fast": {
+    "arrive": "00:36:32-00:39:16",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:32-00:52:16",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.1,
+   "lon": 103.053,
+   "depth_m": 5590,
+   "shallowest_within_20km_m": 5426,
+   "slope_to_receiver_m_per_km": 3.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1527,
+   "bearing_to_receiver": 132,
+   "fast": {
+    "arrive": "00:36:31-00:39:15",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:31-00:52:15",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.15,
+   "lon": 103.026,
+   "depth_m": 5670,
+   "shallowest_within_20km_m": 5199,
+   "slope_to_receiver_m_per_km": 0.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1526,
+   "bearing_to_receiver": 132,
+   "fast": {
+    "arrive": "00:36:30-00:39:14",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:30-00:52:14",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.2,
+   "lon": 102.998,
+   "depth_m": 5537,
+   "shallowest_within_20km_m": 5227,
+   "slope_to_receiver_m_per_km": 0.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1524,
+   "bearing_to_receiver": 132,
+   "fast": {
+    "arrive": "00:36:29-00:39:13",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:29-00:52:13",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.25,
+   "lon": 102.971,
+   "depth_m": 5586,
+   "shallowest_within_20km_m": 5243,
+   "slope_to_receiver_m_per_km": 0,
+   "couples_well": false,
+   "km_to_perth_canyon": 1522,
+   "bearing_to_receiver": 132,
+   "fast": {
+    "arrive": "00:36:28-00:39:12",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:28-00:52:12",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.3,
+   "lon": 102.943,
+   "depth_m": 5568,
+   "shallowest_within_20km_m": 5222,
+   "slope_to_receiver_m_per_km": -0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1521,
+   "bearing_to_receiver": 131,
+   "fast": {
+    "arrive": "00:36:27-00:39:11",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:27-00:52:11",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.35,
+   "lon": 102.915,
+   "depth_m": 5592,
+   "shallowest_within_20km_m": 5169,
+   "slope_to_receiver_m_per_km": -1.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1519,
+   "bearing_to_receiver": 131,
+   "fast": {
+    "arrive": "00:36:26-00:39:10",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:26-00:52:10",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.4,
+   "lon": 102.888,
+   "depth_m": 5559,
+   "shallowest_within_20km_m": 5229,
+   "slope_to_receiver_m_per_km": -1.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1518,
+   "bearing_to_receiver": 131,
+   "fast": {
+    "arrive": "00:36:25-00:39:08",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:25-00:52:08",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.45,
+   "lon": 102.86,
+   "depth_m": 5483,
+   "shallowest_within_20km_m": 5134,
+   "slope_to_receiver_m_per_km": -1.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1516,
+   "bearing_to_receiver": 131,
+   "fast": {
+    "arrive": "00:36:24-00:39:07",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:24-00:52:07",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.5,
+   "lon": 102.832,
+   "depth_m": 5322,
+   "shallowest_within_20km_m": 5106,
+   "slope_to_receiver_m_per_km": 0.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1515,
+   "bearing_to_receiver": 130,
+   "fast": {
+    "arrive": "00:36:23-00:39:07",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:23-00:52:07",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.55,
+   "lon": 102.804,
+   "depth_m": 5248,
+   "shallowest_within_20km_m": 5089,
+   "slope_to_receiver_m_per_km": 1.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1513,
+   "bearing_to_receiver": 130,
+   "fast": {
+    "arrive": "00:36:22-00:39:06",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:22-00:52:06",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.6,
+   "lon": 102.776,
+   "depth_m": 5222,
+   "shallowest_within_20km_m": 5073,
+   "slope_to_receiver_m_per_km": 1.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1512,
+   "bearing_to_receiver": 130,
+   "fast": {
+    "arrive": "00:36:21-00:39:05",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:21-00:52:05",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.65,
+   "lon": 102.747,
+   "depth_m": 5156,
+   "shallowest_within_20km_m": 5046,
+   "slope_to_receiver_m_per_km": 2.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1511,
+   "bearing_to_receiver": 130,
+   "fast": {
+    "arrive": "00:36:20-00:39:04",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:20-00:52:04",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.7,
+   "lon": 102.719,
+   "depth_m": 5139,
+   "shallowest_within_20km_m": 5059,
+   "slope_to_receiver_m_per_km": 2.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1509,
+   "bearing_to_receiver": 130,
+   "fast": {
+    "arrive": "00:36:19-00:39:03",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:19-00:52:03",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.75,
+   "lon": 102.691,
+   "depth_m": 5139,
+   "shallowest_within_20km_m": 5005,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1508,
+   "bearing_to_receiver": 129,
+   "fast": {
+    "arrive": "00:36:18-00:39:02",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:18-00:52:02",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.8,
+   "lon": 102.662,
+   "depth_m": 5115,
+   "shallowest_within_20km_m": 4960,
+   "slope_to_receiver_m_per_km": 3.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1507,
+   "bearing_to_receiver": 129,
+   "fast": {
+    "arrive": "00:36:17-00:39:01",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:17-00:52:01",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.85,
+   "lon": 102.633,
+   "depth_m": 5092,
+   "shallowest_within_20km_m": 4936,
+   "slope_to_receiver_m_per_km": 3.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1505,
+   "bearing_to_receiver": 129,
+   "fast": {
+    "arrive": "00:36:17-00:39:00",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:17-00:52:00",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.9,
+   "lon": 102.605,
+   "depth_m": 5089,
+   "shallowest_within_20km_m": 4929,
+   "slope_to_receiver_m_per_km": 3.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1504,
+   "bearing_to_receiver": 129,
+   "fast": {
+    "arrive": "00:36:16-00:38:59",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:16-00:51:59",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -23.95,
+   "lon": 102.576,
+   "depth_m": 5117,
+   "shallowest_within_20km_m": 4954,
+   "slope_to_receiver_m_per_km": 3.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1503,
+   "bearing_to_receiver": 129,
+   "fast": {
+    "arrive": "00:36:15-00:38:59",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:15-00:51:59",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24,
+   "lon": 102.547,
+   "depth_m": 5125,
+   "shallowest_within_20km_m": 4934,
+   "slope_to_receiver_m_per_km": 2.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1502,
+   "bearing_to_receiver": 128,
+   "fast": {
+    "arrive": "00:36:14-00:38:58",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:14-00:51:58",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.05,
+   "lon": 102.518,
+   "depth_m": 5094,
+   "shallowest_within_20km_m": 4970,
+   "slope_to_receiver_m_per_km": 3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1501,
+   "bearing_to_receiver": 128,
+   "fast": {
+    "arrive": "00:36:13-00:38:57",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:13-00:51:57",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.1,
+   "lon": 102.489,
+   "depth_m": 5071,
+   "shallowest_within_20km_m": 4952,
+   "slope_to_receiver_m_per_km": 2.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1500,
+   "bearing_to_receiver": 128,
+   "fast": {
+    "arrive": "00:36:13-00:38:56",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:13-00:51:56",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.15,
+   "lon": 102.46,
+   "depth_m": 5083,
+   "shallowest_within_20km_m": 4977,
+   "slope_to_receiver_m_per_km": 3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1499,
+   "bearing_to_receiver": 128,
+   "fast": {
+    "arrive": "00:36:12-00:38:56",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:12-00:51:56",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.2,
+   "lon": 102.43,
+   "depth_m": 5091,
+   "shallowest_within_20km_m": 4960,
+   "slope_to_receiver_m_per_km": 2.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1498,
+   "bearing_to_receiver": 127,
+   "fast": {
+    "arrive": "00:36:11-00:38:55",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:11-00:51:55",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.25,
+   "lon": 102.401,
+   "depth_m": 5115,
+   "shallowest_within_20km_m": 4938,
+   "slope_to_receiver_m_per_km": 1.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1497,
+   "bearing_to_receiver": 127,
+   "fast": {
+    "arrive": "00:36:11-00:38:54",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:11-00:51:54",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.3,
+   "lon": 102.371,
+   "depth_m": 5119,
+   "shallowest_within_20km_m": 4878,
+   "slope_to_receiver_m_per_km": 2.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1496,
+   "bearing_to_receiver": 127,
+   "fast": {
+    "arrive": "00:36:10-00:38:54",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:10-00:51:54",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.35,
+   "lon": 102.342,
+   "depth_m": 5108,
+   "shallowest_within_20km_m": 4880,
+   "slope_to_receiver_m_per_km": 2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1495,
+   "bearing_to_receiver": 127,
+   "fast": {
+    "arrive": "00:36:09-00:38:53",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:09-00:51:53",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.4,
+   "lon": 102.312,
+   "depth_m": 5061,
+   "shallowest_within_20km_m": 4792,
+   "slope_to_receiver_m_per_km": 2.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1494,
+   "bearing_to_receiver": 127,
+   "fast": {
+    "arrive": "00:36:09-00:38:52",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:09-00:51:52",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.45,
+   "lon": 102.282,
+   "depth_m": 4974,
+   "shallowest_within_20km_m": 4714,
+   "slope_to_receiver_m_per_km": 3.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1493,
+   "bearing_to_receiver": 126,
+   "fast": {
+    "arrive": "00:36:08-00:38:52",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:08-00:51:52",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.5,
+   "lon": 102.252,
+   "depth_m": 4893,
+   "shallowest_within_20km_m": 4721,
+   "slope_to_receiver_m_per_km": 4.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1492,
+   "bearing_to_receiver": 126,
+   "fast": {
+    "arrive": "00:36:08-00:38:51",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:08-00:51:51",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.55,
+   "lon": 102.222,
+   "depth_m": 4839,
+   "shallowest_within_20km_m": 4669,
+   "slope_to_receiver_m_per_km": 4.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1491,
+   "bearing_to_receiver": 126,
+   "fast": {
+    "arrive": "00:36:07-00:38:51",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:07-00:51:51",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.6,
+   "lon": 102.192,
+   "depth_m": 4789,
+   "shallowest_within_20km_m": 4625,
+   "slope_to_receiver_m_per_km": 4.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1491,
+   "bearing_to_receiver": 126,
+   "fast": {
+    "arrive": "00:36:07-00:38:50",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:07-00:51:50",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.65,
+   "lon": 102.162,
+   "depth_m": 4770,
+   "shallowest_within_20km_m": 4593,
+   "slope_to_receiver_m_per_km": 4.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1490,
+   "bearing_to_receiver": 125,
+   "fast": {
+    "arrive": "00:36:06-00:38:50",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:06-00:51:50",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.7,
+   "lon": 102.132,
+   "depth_m": 4797,
+   "shallowest_within_20km_m": 4636,
+   "slope_to_receiver_m_per_km": 4.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1489,
+   "bearing_to_receiver": 125,
+   "fast": {
+    "arrive": "00:36:06-00:38:49",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:06-00:51:49",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.75,
+   "lon": 102.101,
+   "depth_m": 4840,
+   "shallowest_within_20km_m": 4562,
+   "slope_to_receiver_m_per_km": 3.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1488,
+   "bearing_to_receiver": 125,
+   "fast": {
+    "arrive": "00:36:05-00:38:49",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:05-00:51:49",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.8,
+   "lon": 102.071,
+   "depth_m": 4821,
+   "shallowest_within_20km_m": 4615,
+   "slope_to_receiver_m_per_km": 4.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1488,
+   "bearing_to_receiver": 125,
+   "fast": {
+    "arrive": "00:36:05-00:38:48",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:05-00:51:48",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.85,
+   "lon": 102.04,
+   "depth_m": 4767,
+   "shallowest_within_20km_m": 4621,
+   "slope_to_receiver_m_per_km": 5.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1487,
+   "bearing_to_receiver": 125,
+   "fast": {
+    "arrive": "00:36:04-00:38:48",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:04-00:51:48",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.9,
+   "lon": 102.01,
+   "depth_m": 4834,
+   "shallowest_within_20km_m": 4562,
+   "slope_to_receiver_m_per_km": 3.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1487,
+   "bearing_to_receiver": 124,
+   "fast": {
+    "arrive": "00:36:04-00:38:47",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:04-00:51:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -24.95,
+   "lon": 101.979,
+   "depth_m": 4839,
+   "shallowest_within_20km_m": 4541,
+   "slope_to_receiver_m_per_km": 3.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1486,
+   "bearing_to_receiver": 124,
+   "fast": {
+    "arrive": "00:36:03-00:38:47",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:03-00:51:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25,
+   "lon": 101.948,
+   "depth_m": 4828,
+   "shallowest_within_20km_m": 4572,
+   "slope_to_receiver_m_per_km": 3.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1485,
+   "bearing_to_receiver": 124,
+   "fast": {
+    "arrive": "00:36:03-00:38:47",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:03-00:51:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.05,
+   "lon": 101.917,
+   "depth_m": 4790,
+   "shallowest_within_20km_m": 4519,
+   "slope_to_receiver_m_per_km": 3.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1485,
+   "bearing_to_receiver": 124,
+   "fast": {
+    "arrive": "00:36:03-00:38:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:03-00:51:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.1,
+   "lon": 101.886,
+   "depth_m": 4712,
+   "shallowest_within_20km_m": 4567,
+   "slope_to_receiver_m_per_km": 3.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1485,
+   "bearing_to_receiver": 123,
+   "fast": {
+    "arrive": "00:36:02-00:38:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:02-00:51:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.15,
+   "lon": 101.854,
+   "depth_m": 4674,
+   "shallowest_within_20km_m": 4506,
+   "slope_to_receiver_m_per_km": 5.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1484,
+   "bearing_to_receiver": 123,
+   "fast": {
+    "arrive": "00:36:02-00:38:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:02-00:51:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.2,
+   "lon": 101.823,
+   "depth_m": 4676.921875,
+   "shallowest_within_20km_m": 4485,
+   "slope_to_receiver_m_per_km": 5.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1484,
+   "bearing_to_receiver": 123,
+   "fast": {
+    "arrive": "00:36:02-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:02-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.25,
+   "lon": 101.792,
+   "depth_m": 4622.63525390625,
+   "shallowest_within_20km_m": 4534,
+   "slope_to_receiver_m_per_km": 6.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1483,
+   "bearing_to_receiver": 123,
+   "fast": {
+    "arrive": "00:36:02-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:02-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.3,
+   "lon": 101.76,
+   "depth_m": 4691,
+   "shallowest_within_20km_m": 4467,
+   "slope_to_receiver_m_per_km": 5.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1483,
+   "bearing_to_receiver": 122,
+   "fast": {
+    "arrive": "00:36:01-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.35,
+   "lon": 101.729,
+   "depth_m": 4664,
+   "shallowest_within_20km_m": 4453,
+   "slope_to_receiver_m_per_km": 5.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1483,
+   "bearing_to_receiver": 122,
+   "fast": {
+    "arrive": "00:36:01-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.4,
+   "lon": 101.697,
+   "depth_m": 4667,
+   "shallowest_within_20km_m": 4428,
+   "slope_to_receiver_m_per_km": 5.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 122,
+   "fast": {
+    "arrive": "00:36:01-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.45,
+   "lon": 101.665,
+   "depth_m": 4648,
+   "shallowest_within_20km_m": 4433,
+   "slope_to_receiver_m_per_km": 5.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 122,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.5,
+   "lon": 101.633,
+   "depth_m": 4623,
+   "shallowest_within_20km_m": 4401,
+   "slope_to_receiver_m_per_km": 4.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 122,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.55,
+   "lon": 101.601,
+   "depth_m": 4619,
+   "shallowest_within_20km_m": 4417,
+   "slope_to_receiver_m_per_km": 5.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 121,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.6,
+   "lon": 101.569,
+   "depth_m": 4591,
+   "shallowest_within_20km_m": 4435,
+   "slope_to_receiver_m_per_km": 7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 121,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.65,
+   "lon": 101.536,
+   "depth_m": 4530,
+   "shallowest_within_20km_m": 4414,
+   "slope_to_receiver_m_per_km": 7.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 121,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.7,
+   "lon": 101.504,
+   "depth_m": 4496,
+   "shallowest_within_20km_m": 4401,
+   "slope_to_receiver_m_per_km": 7.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 121,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.75,
+   "lon": 101.472,
+   "depth_m": 4524,
+   "shallowest_within_20km_m": 4352,
+   "slope_to_receiver_m_per_km": 7.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 120,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.8,
+   "lon": 101.439,
+   "depth_m": 4515,
+   "shallowest_within_20km_m": 4344,
+   "slope_to_receiver_m_per_km": 7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 120,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.85,
+   "lon": 101.406,
+   "depth_m": 4487,
+   "shallowest_within_20km_m": 4330,
+   "slope_to_receiver_m_per_km": 6.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 120,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.9,
+   "lon": 101.373,
+   "depth_m": 4501,
+   "shallowest_within_20km_m": 4308,
+   "slope_to_receiver_m_per_km": 6.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 120,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -25.95,
+   "lon": 101.34,
+   "depth_m": 4510.69970703125,
+   "shallowest_within_20km_m": 4315,
+   "slope_to_receiver_m_per_km": 6.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 119,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26,
+   "lon": 101.307,
+   "depth_m": 4536.89306640625,
+   "shallowest_within_20km_m": 4280,
+   "slope_to_receiver_m_per_km": 6.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 119,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.05,
+   "lon": 101.274,
+   "depth_m": 4393.42333984375,
+   "shallowest_within_20km_m": 4165,
+   "slope_to_receiver_m_per_km": 7.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 119,
+   "fast": {
+    "arrive": "00:36:01-00:38:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.1,
+   "lon": 101.241,
+   "depth_m": 4422.59326171875,
+   "shallowest_within_20km_m": 4021,
+   "slope_to_receiver_m_per_km": 6.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1482,
+   "bearing_to_receiver": 119,
+   "fast": {
+    "arrive": "00:36:01-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.15,
+   "lon": 101.208,
+   "depth_m": 4394.6962890625,
+   "shallowest_within_20km_m": 4074,
+   "slope_to_receiver_m_per_km": 7.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1483,
+   "bearing_to_receiver": 119,
+   "fast": {
+    "arrive": "00:36:01-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:01-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.2,
+   "lon": 101.174,
+   "depth_m": 4311.26318359375,
+   "shallowest_within_20km_m": 4016,
+   "slope_to_receiver_m_per_km": 8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1483,
+   "bearing_to_receiver": 118,
+   "fast": {
+    "arrive": "00:36:02-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:02-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.25,
+   "lon": 101.14,
+   "depth_m": 4343.95654296875,
+   "shallowest_within_20km_m": 4017,
+   "slope_to_receiver_m_per_km": 7.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1483,
+   "bearing_to_receiver": 118,
+   "fast": {
+    "arrive": "00:36:02-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:02-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.3,
+   "lon": 101.107,
+   "depth_m": 4310.359375,
+   "shallowest_within_20km_m": 4231,
+   "slope_to_receiver_m_per_km": 7.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1484,
+   "bearing_to_receiver": 118,
+   "fast": {
+    "arrive": "00:36:02-00:38:45",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:02-00:51:45",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.35,
+   "lon": 101.073,
+   "depth_m": 4613.74462890625,
+   "shallowest_within_20km_m": 4133,
+   "slope_to_receiver_m_per_km": 4.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1484,
+   "bearing_to_receiver": 118,
+   "fast": {
+    "arrive": "00:36:02-00:38:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:02-00:51:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.4,
+   "lon": 101.039,
+   "depth_m": 4615.47216796875,
+   "shallowest_within_20km_m": 4278,
+   "slope_to_receiver_m_per_km": 4.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1485,
+   "bearing_to_receiver": 117,
+   "fast": {
+    "arrive": "00:36:03-00:38:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:03-00:51:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.45,
+   "lon": 101.005,
+   "depth_m": 4614.798828125,
+   "shallowest_within_20km_m": 4524,
+   "slope_to_receiver_m_per_km": 4.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1485,
+   "bearing_to_receiver": 117,
+   "fast": {
+    "arrive": "00:36:03-00:38:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:03-00:51:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.5,
+   "lon": 100.971,
+   "depth_m": 4599.5439453125,
+   "shallowest_within_20km_m": 4553,
+   "slope_to_receiver_m_per_km": 4.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1486,
+   "bearing_to_receiver": 117,
+   "fast": {
+    "arrive": "00:36:03-00:38:47",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:03-00:51:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.55,
+   "lon": 100.936,
+   "depth_m": 4577.41015625,
+   "shallowest_within_20km_m": 4541,
+   "slope_to_receiver_m_per_km": 4.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1486,
+   "bearing_to_receiver": 117,
+   "fast": {
+    "arrive": "00:36:04-00:38:47",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:04-00:51:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.6,
+   "lon": 100.902,
+   "depth_m": 4536.7724609375,
+   "shallowest_within_20km_m": 4537,
+   "slope_to_receiver_m_per_km": 4.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1487,
+   "bearing_to_receiver": 116,
+   "fast": {
+    "arrive": "00:36:04-00:38:47",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:04-00:51:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.65,
+   "lon": 100.867,
+   "depth_m": 4548.8310546875,
+   "shallowest_within_20km_m": 4537,
+   "slope_to_receiver_m_per_km": 4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1487,
+   "bearing_to_receiver": 116,
+   "fast": {
+    "arrive": "00:36:04-00:38:48",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:04-00:51:48",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.7,
+   "lon": 100.833,
+   "depth_m": 4569.88330078125,
+   "shallowest_within_20km_m": 4537,
+   "slope_to_receiver_m_per_km": 4.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1488,
+   "bearing_to_receiver": 116,
+   "fast": {
+    "arrive": "00:36:05-00:38:48",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:05-00:51:48",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.75,
+   "lon": 100.798,
+   "depth_m": 4574.9892578125,
+   "shallowest_within_20km_m": 4544,
+   "slope_to_receiver_m_per_km": 4.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1489,
+   "bearing_to_receiver": 116,
+   "fast": {
+    "arrive": "00:36:05-00:38:49",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:05-00:51:49",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.8,
+   "lon": 100.763,
+   "depth_m": 4576.67724609375,
+   "shallowest_within_20km_m": 4547,
+   "slope_to_receiver_m_per_km": 3.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1489,
+   "bearing_to_receiver": 116,
+   "fast": {
+    "arrive": "00:36:06-00:38:49",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:06-00:51:49",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.85,
+   "lon": 100.728,
+   "depth_m": 4579.09521484375,
+   "shallowest_within_20km_m": 4545,
+   "slope_to_receiver_m_per_km": 2.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1490,
+   "bearing_to_receiver": 115,
+   "fast": {
+    "arrive": "00:36:06-00:38:50",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:06-00:51:50",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.9,
+   "lon": 100.693,
+   "depth_m": 4578.92041015625,
+   "shallowest_within_20km_m": 4541,
+   "slope_to_receiver_m_per_km": 3.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1491,
+   "bearing_to_receiver": 115,
+   "fast": {
+    "arrive": "00:36:07-00:38:50",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:07-00:51:50",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -26.95,
+   "lon": 100.658,
+   "depth_m": 4576.611328125,
+   "shallowest_within_20km_m": 4540,
+   "slope_to_receiver_m_per_km": 4.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1492,
+   "bearing_to_receiver": 115,
+   "fast": {
+    "arrive": "00:36:07-00:38:51",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:07-00:51:51",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27,
+   "lon": 100.622,
+   "depth_m": 4575.53515625,
+   "shallowest_within_20km_m": 4540,
+   "slope_to_receiver_m_per_km": 3.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1493,
+   "bearing_to_receiver": 115,
+   "fast": {
+    "arrive": "00:36:08-00:38:51",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:08-00:51:51",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.05,
+   "lon": 100.587,
+   "depth_m": 4570.26953125,
+   "shallowest_within_20km_m": 4542,
+   "slope_to_receiver_m_per_km": 3.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1493,
+   "bearing_to_receiver": 114,
+   "fast": {
+    "arrive": "00:36:08-00:38:52",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:08-00:51:52",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.1,
+   "lon": 100.551,
+   "depth_m": 4552.52197265625,
+   "shallowest_within_20km_m": 4529,
+   "slope_to_receiver_m_per_km": 3.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1494,
+   "bearing_to_receiver": 114,
+   "fast": {
+    "arrive": "00:36:09-00:38:53",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:09-00:51:53",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.15,
+   "lon": 100.516,
+   "depth_m": 4534.08642578125,
+   "shallowest_within_20km_m": 4511,
+   "slope_to_receiver_m_per_km": 2.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1495,
+   "bearing_to_receiver": 114,
+   "fast": {
+    "arrive": "00:36:10-00:38:53",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:10-00:51:53",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.2,
+   "lon": 100.48,
+   "depth_m": 4510.568359375,
+   "shallowest_within_20km_m": 4508,
+   "slope_to_receiver_m_per_km": 3.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1496,
+   "bearing_to_receiver": 114,
+   "fast": {
+    "arrive": "00:36:10-00:38:54",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:10-00:51:54",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.25,
+   "lon": 100.444,
+   "depth_m": 4520.75244140625,
+   "shallowest_within_20km_m": 4513,
+   "slope_to_receiver_m_per_km": 3.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1497,
+   "bearing_to_receiver": 113,
+   "fast": {
+    "arrive": "00:36:11-00:38:55",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:11-00:51:55",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.3,
+   "lon": 100.408,
+   "depth_m": 4533.09326171875,
+   "shallowest_within_20km_m": 4508,
+   "slope_to_receiver_m_per_km": 2.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1498,
+   "bearing_to_receiver": 113,
+   "fast": {
+    "arrive": "00:36:12-00:38:55",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:12-00:51:55",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.35,
+   "lon": 100.371,
+   "depth_m": 4538.65234375,
+   "shallowest_within_20km_m": 4503,
+   "slope_to_receiver_m_per_km": 1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1500,
+   "bearing_to_receiver": 113,
+   "fast": {
+    "arrive": "00:36:13-00:38:56",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:13-00:51:56",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.4,
+   "lon": 100.335,
+   "depth_m": 4541.041015625,
+   "shallowest_within_20km_m": 4486,
+   "slope_to_receiver_m_per_km": 2.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1501,
+   "bearing_to_receiver": 113,
+   "fast": {
+    "arrive": "00:36:13-00:38:57",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:13-00:51:57",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.45,
+   "lon": 100.299,
+   "depth_m": 4549.53271484375,
+   "shallowest_within_20km_m": 4481,
+   "slope_to_receiver_m_per_km": 2.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1502,
+   "bearing_to_receiver": 113,
+   "fast": {
+    "arrive": "00:36:14-00:38:58",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:14-00:51:58",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.5,
+   "lon": 100.262,
+   "depth_m": 4548.4091796875,
+   "shallowest_within_20km_m": 4488,
+   "slope_to_receiver_m_per_km": 2.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1503,
+   "bearing_to_receiver": 112,
+   "fast": {
+    "arrive": "00:36:15-00:38:59",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:15-00:51:59",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.55,
+   "lon": 100.225,
+   "depth_m": 4621.552734375,
+   "shallowest_within_20km_m": 4484,
+   "slope_to_receiver_m_per_km": 2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1504,
+   "bearing_to_receiver": 112,
+   "fast": {
+    "arrive": "00:36:16-00:38:59",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:16-00:51:59",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.6,
+   "lon": 100.188,
+   "depth_m": 4606.611328125,
+   "shallowest_within_20km_m": 4486,
+   "slope_to_receiver_m_per_km": 1.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1506,
+   "bearing_to_receiver": 112,
+   "fast": {
+    "arrive": "00:36:17-00:39:00",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:17-00:52:00",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.65,
+   "lon": 100.151,
+   "depth_m": 4605.67529296875,
+   "shallowest_within_20km_m": 4463,
+   "slope_to_receiver_m_per_km": 1.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1507,
+   "bearing_to_receiver": 112,
+   "fast": {
+    "arrive": "00:36:17-00:39:01",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:17-00:52:01",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.7,
+   "lon": 100.114,
+   "depth_m": 4580.228515625,
+   "shallowest_within_20km_m": 4465,
+   "slope_to_receiver_m_per_km": 2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1508,
+   "bearing_to_receiver": 111,
+   "fast": {
+    "arrive": "00:36:18-00:39:02",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:18-00:52:02",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.75,
+   "lon": 100.077,
+   "depth_m": 4532.9140625,
+   "shallowest_within_20km_m": 4464,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1510,
+   "bearing_to_receiver": 111,
+   "fast": {
+    "arrive": "00:36:19-00:39:03",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:19-00:52:03",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.8,
+   "lon": 100.04,
+   "depth_m": 4531.2705078125,
+   "shallowest_within_20km_m": 4457,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1511,
+   "bearing_to_receiver": 111,
+   "fast": {
+    "arrive": "00:36:20-00:39:04",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:20-00:52:04",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.85,
+   "lon": 100.002,
+   "depth_m": 4481.55517578125,
+   "shallowest_within_20km_m": 4441,
+   "slope_to_receiver_m_per_km": 2.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1513,
+   "bearing_to_receiver": 111,
+   "fast": {
+    "arrive": "00:36:21-00:39:05",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:21-00:52:05",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.9,
+   "lon": 99.965,
+   "depth_m": 4472.15185546875,
+   "shallowest_within_20km_m": 4411,
+   "slope_to_receiver_m_per_km": 2.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1514,
+   "bearing_to_receiver": 111,
+   "fast": {
+    "arrive": "00:36:22-00:39:06",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:22-00:52:06",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -27.95,
+   "lon": 99.927,
+   "depth_m": 4476.10107421875,
+   "shallowest_within_20km_m": 4395,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1516,
+   "bearing_to_receiver": 110,
+   "fast": {
+    "arrive": "00:36:23-00:39:07",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:23-00:52:07",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28,
+   "lon": 99.889,
+   "depth_m": 4427.49609375,
+   "shallowest_within_20km_m": 4242,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1517,
+   "bearing_to_receiver": 110,
+   "fast": {
+    "arrive": "00:36:24-00:39:08",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:24-00:52:08",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.05,
+   "lon": 99.851,
+   "depth_m": 4395.78125,
+   "shallowest_within_20km_m": 4273,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1519,
+   "bearing_to_receiver": 110,
+   "fast": {
+    "arrive": "00:36:25-00:39:09",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:25-00:52:09",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.1,
+   "lon": 99.813,
+   "depth_m": 4385.037109375,
+   "shallowest_within_20km_m": 4271,
+   "slope_to_receiver_m_per_km": 2.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1520,
+   "bearing_to_receiver": 110,
+   "fast": {
+    "arrive": "00:36:26-00:39:10",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:26-00:52:10",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.15,
+   "lon": 99.775,
+   "depth_m": 4364.82373046875,
+   "shallowest_within_20km_m": 4242,
+   "slope_to_receiver_m_per_km": 2.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1522,
+   "bearing_to_receiver": 109,
+   "fast": {
+    "arrive": "00:36:28-00:39:11",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:28-00:52:11",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.2,
+   "lon": 99.736,
+   "depth_m": 4350.8984375,
+   "shallowest_within_20km_m": 4153,
+   "slope_to_receiver_m_per_km": 2.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1524,
+   "bearing_to_receiver": 109,
+   "fast": {
+    "arrive": "00:36:29-00:39:13",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:29-00:52:13",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.25,
+   "lon": 99.698,
+   "depth_m": 4332.87890625,
+   "shallowest_within_20km_m": 3953,
+   "slope_to_receiver_m_per_km": 2.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1526,
+   "bearing_to_receiver": 109,
+   "fast": {
+    "arrive": "00:36:30-00:39:14",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:30-00:52:14",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.3,
+   "lon": 99.659,
+   "depth_m": 4250.10107421875,
+   "shallowest_within_20km_m": 3816,
+   "slope_to_receiver_m_per_km": 3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1527,
+   "bearing_to_receiver": 109,
+   "fast": {
+    "arrive": "00:36:31-00:39:15",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:31-00:52:15",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.35,
+   "lon": 99.62,
+   "depth_m": 4157.35791015625,
+   "shallowest_within_20km_m": 3573,
+   "slope_to_receiver_m_per_km": 3.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1529,
+   "bearing_to_receiver": 109,
+   "fast": {
+    "arrive": "00:36:32-00:39:16",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:32-00:52:16",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.4,
+   "lon": 99.581,
+   "depth_m": 3973.333251953125,
+   "shallowest_within_20km_m": 3393,
+   "slope_to_receiver_m_per_km": 4.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1531,
+   "bearing_to_receiver": 108,
+   "fast": {
+    "arrive": "00:36:34-00:39:17",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:34-00:52:17",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.45,
+   "lon": 99.542,
+   "depth_m": 3796.369384765625,
+   "shallowest_within_20km_m": 2971,
+   "slope_to_receiver_m_per_km": 6.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1533,
+   "bearing_to_receiver": 108,
+   "fast": {
+    "arrive": "00:36:35-00:39:19",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:35-00:52:19",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.5,
+   "lon": 99.503,
+   "depth_m": 3573.57666015625,
+   "shallowest_within_20km_m": 2666,
+   "slope_to_receiver_m_per_km": 8.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1535,
+   "bearing_to_receiver": 108,
+   "fast": {
+    "arrive": "00:36:36-00:39:20",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:36-00:52:20",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.55,
+   "lon": 99.464,
+   "depth_m": 3384.178466796875,
+   "shallowest_within_20km_m": 2422,
+   "slope_to_receiver_m_per_km": 9.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1537,
+   "bearing_to_receiver": 108,
+   "fast": {
+    "arrive": "00:36:37-00:39:21",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:37-00:52:21",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.6,
+   "lon": 99.424,
+   "depth_m": 3177.8681640625,
+   "shallowest_within_20km_m": 2154,
+   "slope_to_receiver_m_per_km": 10.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1539,
+   "bearing_to_receiver": 107,
+   "fast": {
+    "arrive": "00:36:39-00:39:23",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:39-00:52:23",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.65,
+   "lon": 99.385,
+   "depth_m": 2902.995849609375,
+   "shallowest_within_20km_m": 1986,
+   "slope_to_receiver_m_per_km": 12.8,
+   "couples_well": true,
+   "km_to_perth_canyon": 1541,
+   "bearing_to_receiver": 107,
+   "fast": {
+    "arrive": "00:36:40-00:39:24",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:40-00:52:24",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.7,
+   "lon": 99.345,
+   "depth_m": 2679.285888671875,
+   "shallowest_within_20km_m": 1892,
+   "slope_to_receiver_m_per_km": 14.2,
+   "couples_well": true,
+   "km_to_perth_canyon": 1543,
+   "bearing_to_receiver": 107,
+   "fast": {
+    "arrive": "00:36:42-00:39:26",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:42-00:52:26",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.75,
+   "lon": 99.305,
+   "depth_m": 2528.1640625,
+   "shallowest_within_20km_m": 1807,
+   "slope_to_receiver_m_per_km": 15.1,
+   "couples_well": true,
+   "km_to_perth_canyon": 1545,
+   "bearing_to_receiver": 107,
+   "fast": {
+    "arrive": "00:36:43-00:39:27",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:43-00:52:27",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.8,
+   "lon": 99.265,
+   "depth_m": 2403.928955078125,
+   "shallowest_within_20km_m": 1741,
+   "slope_to_receiver_m_per_km": 16.5,
+   "couples_well": true,
+   "km_to_perth_canyon": 1547,
+   "bearing_to_receiver": 107,
+   "fast": {
+    "arrive": "00:36:44-00:39:28",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:44-00:52:28",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.85,
+   "lon": 99.225,
+   "depth_m": 2271.91748046875,
+   "shallowest_within_20km_m": 1716,
+   "slope_to_receiver_m_per_km": 18.7,
+   "couples_well": true,
+   "km_to_perth_canyon": 1549,
+   "bearing_to_receiver": 106,
+   "fast": {
+    "arrive": "00:36:46-00:39:30",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:46-00:52:30",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.9,
+   "lon": 99.184,
+   "depth_m": 2269.095703125,
+   "shallowest_within_20km_m": 1687,
+   "slope_to_receiver_m_per_km": 16.7,
+   "couples_well": true,
+   "km_to_perth_canyon": 1552,
+   "bearing_to_receiver": 106,
+   "fast": {
+    "arrive": "00:36:47-00:39:31",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:47-00:52:31",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -28.95,
+   "lon": 99.144,
+   "depth_m": 2307.265869140625,
+   "shallowest_within_20km_m": 1654,
+   "slope_to_receiver_m_per_km": 16.1,
+   "couples_well": true,
+   "km_to_perth_canyon": 1554,
+   "bearing_to_receiver": 106,
+   "fast": {
+    "arrive": "00:36:49-00:39:33",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:49-00:52:33",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29,
+   "lon": 99.103,
+   "depth_m": 2273.676025390625,
+   "shallowest_within_20km_m": 1753,
+   "slope_to_receiver_m_per_km": 16,
+   "couples_well": true,
+   "km_to_perth_canyon": 1556,
+   "bearing_to_receiver": 106,
+   "fast": {
+    "arrive": "00:36:50-00:39:34",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:50-00:52:34",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.05,
+   "lon": 99.063,
+   "depth_m": 2318.562744140625,
+   "shallowest_within_20km_m": 1796,
+   "slope_to_receiver_m_per_km": 16,
+   "couples_well": true,
+   "km_to_perth_canyon": 1558,
+   "bearing_to_receiver": 106,
+   "fast": {
+    "arrive": "00:36:52-00:39:36",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:52-00:52:36",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.1,
+   "lon": 99.022,
+   "depth_m": 2482,
+   "shallowest_within_20km_m": 1896,
+   "slope_to_receiver_m_per_km": 14.5,
+   "couples_well": true,
+   "km_to_perth_canyon": 1561,
+   "bearing_to_receiver": 105,
+   "fast": {
+    "arrive": "00:36:53-00:39:38",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:53-00:52:38",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.15,
+   "lon": 98.981,
+   "depth_m": 2468,
+   "shallowest_within_20km_m": 2055,
+   "slope_to_receiver_m_per_km": 14.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1563,
+   "bearing_to_receiver": 105,
+   "fast": {
+    "arrive": "00:36:55-00:39:39",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:55-00:52:39",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.2,
+   "lon": 98.939,
+   "depth_m": 2455,
+   "shallowest_within_20km_m": 2036,
+   "slope_to_receiver_m_per_km": 14,
+   "couples_well": false,
+   "km_to_perth_canyon": 1566,
+   "bearing_to_receiver": 105,
+   "fast": {
+    "arrive": "00:36:57-00:39:41",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:57-00:52:41",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.25,
+   "lon": 98.898,
+   "depth_m": 2408,
+   "shallowest_within_20km_m": 2083,
+   "slope_to_receiver_m_per_km": 15.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1568,
+   "bearing_to_receiver": 105,
+   "fast": {
+    "arrive": "00:36:58-00:39:43",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:36:58-00:52:43",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.3,
+   "lon": 98.857,
+   "depth_m": 2467,
+   "shallowest_within_20km_m": 2162,
+   "slope_to_receiver_m_per_km": 14.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1570,
+   "bearing_to_receiver": 104,
+   "fast": {
+    "arrive": "00:37:00-00:39:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:00-00:52:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.35,
+   "lon": 98.815,
+   "depth_m": 2440,
+   "shallowest_within_20km_m": 2165,
+   "slope_to_receiver_m_per_km": 14,
+   "couples_well": false,
+   "km_to_perth_canyon": 1573,
+   "bearing_to_receiver": 104,
+   "fast": {
+    "arrive": "00:37:02-00:39:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:02-00:52:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.4,
+   "lon": 98.773,
+   "depth_m": 2409,
+   "shallowest_within_20km_m": 2249,
+   "slope_to_receiver_m_per_km": 12.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1576,
+   "bearing_to_receiver": 104,
+   "fast": {
+    "arrive": "00:37:03-00:39:48",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:03-00:52:48",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.45,
+   "lon": 98.731,
+   "depth_m": 2454,
+   "shallowest_within_20km_m": 2296,
+   "slope_to_receiver_m_per_km": 11.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1578,
+   "bearing_to_receiver": 104,
+   "fast": {
+    "arrive": "00:37:05-00:39:49",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:05-00:52:49",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.5,
+   "lon": 98.689,
+   "depth_m": 2486,
+   "shallowest_within_20km_m": 2218,
+   "slope_to_receiver_m_per_km": 11.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1581,
+   "bearing_to_receiver": 104,
+   "fast": {
+    "arrive": "00:37:07-00:39:51",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:07-00:52:51",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.55,
+   "lon": 98.647,
+   "depth_m": 2526,
+   "shallowest_within_20km_m": 2297,
+   "slope_to_receiver_m_per_km": 10.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1583,
+   "bearing_to_receiver": 103,
+   "fast": {
+    "arrive": "00:37:09-00:39:53",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:09-00:52:53",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.6,
+   "lon": 98.605,
+   "depth_m": 2556,
+   "shallowest_within_20km_m": 2308,
+   "slope_to_receiver_m_per_km": 8.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1586,
+   "bearing_to_receiver": 103,
+   "fast": {
+    "arrive": "00:37:10-00:39:55",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:10-00:52:55",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.65,
+   "lon": 98.562,
+   "depth_m": 2606,
+   "shallowest_within_20km_m": 1976,
+   "slope_to_receiver_m_per_km": 6.7,
+   "couples_well": true,
+   "km_to_perth_canyon": 1589,
+   "bearing_to_receiver": 103,
+   "fast": {
+    "arrive": "00:37:12-00:39:57",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:12-00:52:57",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.7,
+   "lon": 98.519,
+   "depth_m": 2574,
+   "shallowest_within_20km_m": 2137,
+   "slope_to_receiver_m_per_km": 5.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1592,
+   "bearing_to_receiver": 103,
+   "fast": {
+    "arrive": "00:37:14-00:39:59",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:14-00:52:59",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.75,
+   "lon": 98.476,
+   "depth_m": 2580,
+   "shallowest_within_20km_m": 1894,
+   "slope_to_receiver_m_per_km": 4.9,
+   "couples_well": true,
+   "km_to_perth_canyon": 1595,
+   "bearing_to_receiver": 103,
+   "fast": {
+    "arrive": "00:37:16-00:40:01",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:16-00:53:01",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.8,
+   "lon": 98.433,
+   "depth_m": 2539,
+   "shallowest_within_20km_m": 1887,
+   "slope_to_receiver_m_per_km": 3.7,
+   "couples_well": true,
+   "km_to_perth_canyon": 1597,
+   "bearing_to_receiver": 102,
+   "fast": {
+    "arrive": "00:37:18-00:40:02",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:18-00:53:02",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.85,
+   "lon": 98.39,
+   "depth_m": 2543,
+   "shallowest_within_20km_m": 2104,
+   "slope_to_receiver_m_per_km": 1.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1600,
+   "bearing_to_receiver": 102,
+   "fast": {
+    "arrive": "00:37:20-00:40:04",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:20-00:53:04",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.9,
+   "lon": 98.347,
+   "depth_m": 2595,
+   "shallowest_within_20km_m": 2282,
+   "slope_to_receiver_m_per_km": 0,
+   "couples_well": false,
+   "km_to_perth_canyon": 1603,
+   "bearing_to_receiver": 102,
+   "fast": {
+    "arrive": "00:37:22-00:40:06",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:22-00:53:06",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -29.95,
+   "lon": 98.304,
+   "depth_m": 2566.53955078125,
+   "shallowest_within_20km_m": 2202,
+   "slope_to_receiver_m_per_km": -0.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1606,
+   "bearing_to_receiver": 102,
+   "fast": {
+    "arrive": "00:37:24-00:40:08",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:24-00:53:08",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30,
+   "lon": 98.26,
+   "depth_m": 2683.25,
+   "shallowest_within_20km_m": 2297,
+   "slope_to_receiver_m_per_km": -2.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1609,
+   "bearing_to_receiver": 102,
+   "fast": {
+    "arrive": "00:37:26-00:40:10",
+    "recorded": 0.99,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:26-00:53:10",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.05,
+   "lon": 98.216,
+   "depth_m": 2768.810791015625,
+   "shallowest_within_20km_m": 2425,
+   "slope_to_receiver_m_per_km": -4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1612,
+   "bearing_to_receiver": 101,
+   "fast": {
+    "arrive": "00:37:28-00:40:12",
+    "recorded": 0.98,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:28-00:53:12",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.1,
+   "lon": 98.172,
+   "depth_m": 2783.263916015625,
+   "shallowest_within_20km_m": 2363,
+   "slope_to_receiver_m_per_km": -3.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1615,
+   "bearing_to_receiver": 101,
+   "fast": {
+    "arrive": "00:37:30-00:40:15",
+    "recorded": 0.96,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:30-00:53:15",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.15,
+   "lon": 98.128,
+   "depth_m": 2735.92724609375,
+   "shallowest_within_20km_m": 2225,
+   "slope_to_receiver_m_per_km": -2.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1618,
+   "bearing_to_receiver": 101,
+   "fast": {
+    "arrive": "00:37:32-00:40:17",
+    "recorded": 0.95,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:32-00:53:17",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.2,
+   "lon": 98.084,
+   "depth_m": 2655.86669921875,
+   "shallowest_within_20km_m": 2174,
+   "slope_to_receiver_m_per_km": -3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1621,
+   "bearing_to_receiver": 101,
+   "fast": {
+    "arrive": "00:37:34-00:40:19",
+    "recorded": 0.94,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:34-00:53:19",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.25,
+   "lon": 98.039,
+   "depth_m": 2637.074951171875,
+   "shallowest_within_20km_m": 2071,
+   "slope_to_receiver_m_per_km": -2.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1625,
+   "bearing_to_receiver": 101,
+   "fast": {
+    "arrive": "00:37:36-00:40:21",
+    "recorded": 0.93,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:36-00:53:21",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.3,
+   "lon": 97.995,
+   "depth_m": 2669.931396484375,
+   "shallowest_within_20km_m": 1976,
+   "slope_to_receiver_m_per_km": -2.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1628,
+   "bearing_to_receiver": 100,
+   "fast": {
+    "arrive": "00:37:38-00:40:23",
+    "recorded": 0.92,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:38-00:53:23",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.35,
+   "lon": 97.95,
+   "depth_m": 2742.828857421875,
+   "shallowest_within_20km_m": 1950,
+   "slope_to_receiver_m_per_km": -2.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1631,
+   "bearing_to_receiver": 100,
+   "fast": {
+    "arrive": "00:37:40-00:40:25",
+    "recorded": 0.9,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:40-00:53:25",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.4,
+   "lon": 97.905,
+   "depth_m": 2727.1318359375,
+   "shallowest_within_20km_m": 2005,
+   "slope_to_receiver_m_per_km": -1.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1634,
+   "bearing_to_receiver": 100,
+   "fast": {
+    "arrive": "00:37:43-00:40:27",
+    "recorded": 0.88,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:43-00:53:27",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.45,
+   "lon": 97.86,
+   "depth_m": 2706.19970703125,
+   "shallowest_within_20km_m": 2085,
+   "slope_to_receiver_m_per_km": -1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1637,
+   "bearing_to_receiver": 100,
+   "fast": {
+    "arrive": "00:37:45-00:40:30",
+    "recorded": 0.87,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:45-00:53:30",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.5,
+   "lon": 97.815,
+   "depth_m": 2914.94677734375,
+   "shallowest_within_20km_m": 2164,
+   "slope_to_receiver_m_per_km": -4.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1641,
+   "bearing_to_receiver": 100,
+   "fast": {
+    "arrive": "00:37:47-00:40:32",
+    "recorded": 0.86,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:47-00:53:32",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.55,
+   "lon": 97.769,
+   "depth_m": 3041.531494140625,
+   "shallowest_within_20km_m": 2313,
+   "slope_to_receiver_m_per_km": -6.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1644,
+   "bearing_to_receiver": 100,
+   "fast": {
+    "arrive": "00:37:49-00:40:34",
+    "recorded": 0.85,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:49-00:53:34",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.6,
+   "lon": 97.724,
+   "depth_m": 3003.846923828125,
+   "shallowest_within_20km_m": 2388,
+   "slope_to_receiver_m_per_km": -7.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1648,
+   "bearing_to_receiver": 99,
+   "fast": {
+    "arrive": "00:37:52-00:40:36",
+    "recorded": 0.83,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:52-00:53:36",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.65,
+   "lon": 97.678,
+   "depth_m": 2931.243408203125,
+   "shallowest_within_20km_m": 2430,
+   "slope_to_receiver_m_per_km": -5.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1651,
+   "bearing_to_receiver": 99,
+   "fast": {
+    "arrive": "00:37:54-00:40:39",
+    "recorded": 0.82,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:54-00:53:39",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.7,
+   "lon": 97.632,
+   "depth_m": 2870.960205078125,
+   "shallowest_within_20km_m": 2436,
+   "slope_to_receiver_m_per_km": -4.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1654,
+   "bearing_to_receiver": 99,
+   "fast": {
+    "arrive": "00:37:56-00:40:41",
+    "recorded": 0.8,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:56-00:53:41",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.75,
+   "lon": 97.586,
+   "depth_m": 2802.41455078125,
+   "shallowest_within_20km_m": 2422,
+   "slope_to_receiver_m_per_km": -4.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1658,
+   "bearing_to_receiver": 99,
+   "fast": {
+    "arrive": "00:37:59-00:40:44",
+    "recorded": 0.78,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:37:59-00:53:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.8,
+   "lon": 97.54,
+   "depth_m": 2701.556640625,
+   "shallowest_within_20km_m": 2364,
+   "slope_to_receiver_m_per_km": -3.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1661,
+   "bearing_to_receiver": 99,
+   "fast": {
+    "arrive": "00:38:01-00:40:46",
+    "recorded": 0.77,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:01-00:53:46",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.85,
+   "lon": 97.493,
+   "depth_m": 2702.669189453125,
+   "shallowest_within_20km_m": 2437,
+   "slope_to_receiver_m_per_km": -3.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1665,
+   "bearing_to_receiver": 98,
+   "fast": {
+    "arrive": "00:38:03-00:40:48",
+    "recorded": 0.76,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:03-00:53:48",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.9,
+   "lon": 97.447,
+   "depth_m": 2756.560302734375,
+   "shallowest_within_20km_m": 2450,
+   "slope_to_receiver_m_per_km": -5.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1669,
+   "bearing_to_receiver": 98,
+   "fast": {
+    "arrive": "00:38:06-00:40:51",
+    "recorded": 0.74,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:06-00:53:51",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -30.95,
+   "lon": 97.4,
+   "depth_m": 2801.12890625,
+   "shallowest_within_20km_m": 2487,
+   "slope_to_receiver_m_per_km": -6.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1672,
+   "bearing_to_receiver": 98,
+   "fast": {
+    "arrive": "00:38:08-00:40:53",
+    "recorded": 0.73,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:08-00:53:53",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31,
+   "lon": 97.353,
+   "depth_m": 2813.77001953125,
+   "shallowest_within_20km_m": 2524,
+   "slope_to_receiver_m_per_km": -7.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1676,
+   "bearing_to_receiver": 98,
+   "fast": {
+    "arrive": "00:38:11-00:40:56",
+    "recorded": 0.71,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:11-00:53:56",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.05,
+   "lon": 97.306,
+   "depth_m": 2792.005615234375,
+   "shallowest_within_20km_m": 2563,
+   "slope_to_receiver_m_per_km": -7.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1680,
+   "bearing_to_receiver": 98,
+   "fast": {
+    "arrive": "00:38:13-00:40:58",
+    "recorded": 0.7,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:13-00:53:58",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.1,
+   "lon": 97.259,
+   "depth_m": 2754.966552734375,
+   "shallowest_within_20km_m": 2609,
+   "slope_to_receiver_m_per_km": -8.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1683,
+   "bearing_to_receiver": 97,
+   "fast": {
+    "arrive": "00:38:16-00:41:01",
+    "recorded": 0.68,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:16-00:54:01",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.15,
+   "lon": 97.211,
+   "depth_m": 2718.60302734375,
+   "shallowest_within_20km_m": 2586,
+   "slope_to_receiver_m_per_km": -7.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1687,
+   "bearing_to_receiver": 97,
+   "fast": {
+    "arrive": "00:38:18-00:41:03",
+    "recorded": 0.67,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:18-00:54:03",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.2,
+   "lon": 97.164,
+   "depth_m": 2692.603271484375,
+   "shallowest_within_20km_m": 2464,
+   "slope_to_receiver_m_per_km": -8.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1691,
+   "bearing_to_receiver": 97,
+   "fast": {
+    "arrive": "00:38:21-00:41:06",
+    "recorded": 0.65,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:21-00:54:06",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.25,
+   "lon": 97.116,
+   "depth_m": 2677.78955078125,
+   "shallowest_within_20km_m": 2393,
+   "slope_to_receiver_m_per_km": -6.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1695,
+   "bearing_to_receiver": 97,
+   "fast": {
+    "arrive": "00:38:23-00:41:08",
+    "recorded": 0.64,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:23-00:54:08",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.3,
+   "lon": 97.068,
+   "depth_m": 2651.911376953125,
+   "shallowest_within_20km_m": 2402,
+   "slope_to_receiver_m_per_km": -6.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1699,
+   "bearing_to_receiver": 97,
+   "fast": {
+    "arrive": "00:38:26-00:41:11",
+    "recorded": 0.62,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:26-00:54:11",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.35,
+   "lon": 97.019,
+   "depth_m": 2608.531494140625,
+   "shallowest_within_20km_m": 2282,
+   "slope_to_receiver_m_per_km": -5.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1703,
+   "bearing_to_receiver": 97,
+   "fast": {
+    "arrive": "00:38:28-00:41:14",
+    "recorded": 0.61,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:28-00:54:14",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.4,
+   "lon": 96.971,
+   "depth_m": 2569.863037109375,
+   "shallowest_within_20km_m": 2157,
+   "slope_to_receiver_m_per_km": -4.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1706,
+   "bearing_to_receiver": 96,
+   "fast": {
+    "arrive": "00:38:31-00:41:16",
+    "recorded": 0.59,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:31-00:54:16",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.45,
+   "lon": 96.923,
+   "depth_m": 2518.609130859375,
+   "shallowest_within_20km_m": 1984,
+   "slope_to_receiver_m_per_km": -3.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1710,
+   "bearing_to_receiver": 96,
+   "fast": {
+    "arrive": "00:38:34-00:41:19",
+    "recorded": 0.57,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:34-00:54:19",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.5,
+   "lon": 96.874,
+   "depth_m": 2422.07666015625,
+   "shallowest_within_20km_m": 1875,
+   "slope_to_receiver_m_per_km": -1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1714,
+   "bearing_to_receiver": 96,
+   "fast": {
+    "arrive": "00:38:36-00:41:22",
+    "recorded": 0.56,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:36-00:54:22",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.55,
+   "lon": 96.825,
+   "depth_m": 2167.126220703125,
+   "shallowest_within_20km_m": 1873,
+   "slope_to_receiver_m_per_km": 0.8,
+   "couples_well": true,
+   "km_to_perth_canyon": 1718,
+   "bearing_to_receiver": 96,
+   "fast": {
+    "arrive": "00:38:39-00:41:25",
+    "recorded": 0.54,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:39-00:54:25",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.6,
+   "lon": 96.776,
+   "depth_m": 1951.4700927734375,
+   "shallowest_within_20km_m": 1870,
+   "slope_to_receiver_m_per_km": 2,
+   "couples_well": true,
+   "km_to_perth_canyon": 1723,
+   "bearing_to_receiver": 96,
+   "fast": {
+    "arrive": "00:38:42-00:41:27",
+    "recorded": 0.52,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:42-00:54:27",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.65,
+   "lon": 96.726,
+   "depth_m": 1890.654541015625,
+   "shallowest_within_20km_m": 1848,
+   "slope_to_receiver_m_per_km": 3.2,
+   "couples_well": true,
+   "km_to_perth_canyon": 1727,
+   "bearing_to_receiver": 96,
+   "fast": {
+    "arrive": "00:38:44-00:41:30",
+    "recorded": 0.51,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:44-00:54:30",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.7,
+   "lon": 96.677,
+   "depth_m": 1911.0494384765625,
+   "shallowest_within_20km_m": 1655,
+   "slope_to_receiver_m_per_km": 2.4,
+   "couples_well": true,
+   "km_to_perth_canyon": 1731,
+   "bearing_to_receiver": 95,
+   "fast": {
+    "arrive": "00:38:47-00:41:33",
+    "recorded": 0.49,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:47-00:54:33",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.75,
+   "lon": 96.627,
+   "depth_m": 1953.655029296875,
+   "shallowest_within_20km_m": 1487,
+   "slope_to_receiver_m_per_km": 0.8,
+   "couples_well": true,
+   "km_to_perth_canyon": 1735,
+   "bearing_to_receiver": 95,
+   "fast": {
+    "arrive": "00:38:50-00:41:36",
+    "recorded": 0.48,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:50-00:54:36",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.8,
+   "lon": 96.577,
+   "depth_m": 1840.4796142578125,
+   "shallowest_within_20km_m": 1364,
+   "slope_to_receiver_m_per_km": -0.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1739,
+   "bearing_to_receiver": 95,
+   "fast": {
+    "arrive": "00:38:53-00:41:39",
+    "recorded": 0.46,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:53-00:54:39",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.85,
+   "lon": 96.527,
+   "depth_m": 1645.4371337890625,
+   "shallowest_within_20km_m": 1143,
+   "slope_to_receiver_m_per_km": 1.1,
+   "couples_well": true,
+   "km_to_perth_canyon": 1743,
+   "bearing_to_receiver": 95,
+   "fast": {
+    "arrive": "00:38:56-00:41:41",
+    "recorded": 0.44,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:56-00:54:41",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.9,
+   "lon": 96.477,
+   "depth_m": 1501.437744140625,
+   "shallowest_within_20km_m": 764,
+   "slope_to_receiver_m_per_km": 1,
+   "couples_well": true,
+   "km_to_perth_canyon": 1748,
+   "bearing_to_receiver": 95,
+   "fast": {
+    "arrive": "00:38:58-00:41:44",
+    "recorded": 0.43,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:38:58-00:54:44",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -31.95,
+   "lon": 96.427,
+   "depth_m": 1363.0626220703125,
+   "shallowest_within_20km_m": 774,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": true,
+   "km_to_perth_canyon": 1752,
+   "bearing_to_receiver": 95,
+   "fast": {
+    "arrive": "00:39:01-00:41:47",
+    "recorded": 0.41,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:01-00:54:47",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32,
+   "lon": 96.376,
+   "depth_m": 1035.905029296875,
+   "shallowest_within_20km_m": 759,
+   "slope_to_receiver_m_per_km": 3.4,
+   "couples_well": true,
+   "km_to_perth_canyon": 1756,
+   "bearing_to_receiver": 94,
+   "fast": {
+    "arrive": "00:39:04-00:41:50",
+    "recorded": 0.39,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:04-00:54:50",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.05,
+   "lon": 96.325,
+   "depth_m": 1187.712158203125,
+   "shallowest_within_20km_m": 807,
+   "slope_to_receiver_m_per_km": 0.7,
+   "couples_well": true,
+   "km_to_perth_canyon": 1761,
+   "bearing_to_receiver": 94,
+   "fast": {
+    "arrive": "00:39:07-00:41:53",
+    "recorded": 0.37,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:07-00:54:53",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.1,
+   "lon": 96.274,
+   "depth_m": 2425.589111328125,
+   "shallowest_within_20km_m": 831,
+   "slope_to_receiver_m_per_km": -10.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1765,
+   "bearing_to_receiver": 94,
+   "fast": {
+    "arrive": "00:39:10-00:41:56",
+    "recorded": 0.35,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:10-00:54:56",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.15,
+   "lon": 96.223,
+   "depth_m": 2493.10986328125,
+   "shallowest_within_20km_m": 872,
+   "slope_to_receiver_m_per_km": -12.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1769,
+   "bearing_to_receiver": 94,
+   "fast": {
+    "arrive": "00:39:13-00:41:59",
+    "recorded": 0.34,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:13-00:54:59",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.2,
+   "lon": 96.171,
+   "depth_m": 2484.902587890625,
+   "shallowest_within_20km_m": 2021,
+   "slope_to_receiver_m_per_km": -11.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1774,
+   "bearing_to_receiver": 94,
+   "fast": {
+    "arrive": "00:39:16-00:42:02",
+    "recorded": 0.32,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:16-00:55:02",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.25,
+   "lon": 96.12,
+   "depth_m": 2099.5615234375,
+   "shallowest_within_20km_m": 2007,
+   "slope_to_receiver_m_per_km": -9.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1778,
+   "bearing_to_receiver": 94,
+   "fast": {
+    "arrive": "00:39:19-00:42:05",
+    "recorded": 0.3,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:19-00:55:05",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.3,
+   "lon": 96.068,
+   "depth_m": 2341.262451171875,
+   "shallowest_within_20km_m": 2153,
+   "slope_to_receiver_m_per_km": 11.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1783,
+   "bearing_to_receiver": 93,
+   "fast": {
+    "arrive": "00:39:22-00:42:08",
+    "recorded": 0.28,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:22-00:55:08",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.35,
+   "lon": 96.016,
+   "depth_m": 2860.793212890625,
+   "shallowest_within_20km_m": 2120,
+   "slope_to_receiver_m_per_km": 12.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1787,
+   "bearing_to_receiver": 93,
+   "fast": {
+    "arrive": "00:39:25-00:42:11",
+    "recorded": 0.26,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:25-00:55:11",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.4,
+   "lon": 95.963,
+   "depth_m": 3087.874267578125,
+   "shallowest_within_20km_m": 2349,
+   "slope_to_receiver_m_per_km": 8.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1792,
+   "bearing_to_receiver": 93,
+   "fast": {
+    "arrive": "00:39:28-00:42:14",
+    "recorded": 0.25,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:28-00:55:14",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.45,
+   "lon": 95.911,
+   "depth_m": 4111.78515625,
+   "shallowest_within_20km_m": 2557,
+   "slope_to_receiver_m_per_km": -12.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1797,
+   "bearing_to_receiver": 93,
+   "fast": {
+    "arrive": "00:39:31-00:42:18",
+    "recorded": 0.23,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:31-00:55:18",
+    "recorded": 0.68,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.5,
+   "lon": 95.858,
+   "depth_m": 4390.279296875,
+   "shallowest_within_20km_m": 2854,
+   "slope_to_receiver_m_per_km": -20,
+   "couples_well": false,
+   "km_to_perth_canyon": 1801,
+   "bearing_to_receiver": 93,
+   "fast": {
+    "arrive": "00:39:34-00:42:21",
+    "recorded": 0.21,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:34-00:55:21",
+    "recorded": 0.68,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.55,
+   "lon": 95.805,
+   "depth_m": 5167.9677734375,
+   "shallowest_within_20km_m": 3342,
+   "slope_to_receiver_m_per_km": -17.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1806,
+   "bearing_to_receiver": 93,
+   "fast": {
+    "arrive": "00:39:37-00:42:24",
+    "recorded": 0.19,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:37-00:55:24",
+    "recorded": 0.68,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.6,
+   "lon": 95.752,
+   "depth_m": 5168.03271484375,
+   "shallowest_within_20km_m": 3809,
+   "slope_to_receiver_m_per_km": -9.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1811,
+   "bearing_to_receiver": 93,
+   "fast": {
+    "arrive": "00:39:41-00:42:27",
+    "recorded": 0.17,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:41-00:55:27",
+    "recorded": 0.67,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.65,
+   "lon": 95.699,
+   "depth_m": 4984.35107421875,
+   "shallowest_within_20km_m": 3829,
+   "slope_to_receiver_m_per_km": -9.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1815,
+   "bearing_to_receiver": 92,
+   "fast": {
+    "arrive": "00:39:44-00:42:30",
+    "recorded": 0.15,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:44-00:55:30",
+    "recorded": 0.67,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.7,
+   "lon": 95.645,
+   "depth_m": 4900.82861328125,
+   "shallowest_within_20km_m": 3425,
+   "slope_to_receiver_m_per_km": -13.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1820,
+   "bearing_to_receiver": 92,
+   "fast": {
+    "arrive": "00:39:47-00:42:34",
+    "recorded": 0.13,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:47-00:55:34",
+    "recorded": 0.67,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.75,
+   "lon": 95.592,
+   "depth_m": 4353.81982421875,
+   "shallowest_within_20km_m": 3454,
+   "slope_to_receiver_m_per_km": 11.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1825,
+   "bearing_to_receiver": 92,
+   "fast": {
+    "arrive": "00:39:50-00:42:37",
+    "recorded": 0.11,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:50-00:55:37",
+    "recorded": 0.66,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.8,
+   "lon": 95.538,
+   "depth_m": 4172.10400390625,
+   "shallowest_within_20km_m": 3037,
+   "slope_to_receiver_m_per_km": 7.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1830,
+   "bearing_to_receiver": 92,
+   "fast": {
+    "arrive": "00:39:53-00:42:40",
+    "recorded": 0.1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:53-00:55:40",
+    "recorded": 0.66,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.85,
+   "lon": 95.484,
+   "depth_m": 3892.29736328125,
+   "shallowest_within_20km_m": 3532,
+   "slope_to_receiver_m_per_km": 6.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1835,
+   "bearing_to_receiver": 92,
+   "fast": {
+    "arrive": "00:39:57-00:42:43",
+    "recorded": 0.07,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:39:57-00:55:43",
+    "recorded": 0.66,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.9,
+   "lon": 95.429,
+   "depth_m": 3152.26123046875,
+   "shallowest_within_20km_m": 3152,
+   "slope_to_receiver_m_per_km": 11.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 1840,
+   "bearing_to_receiver": 92,
+   "fast": {
+    "arrive": "00:40:00-00:42:47",
+    "recorded": 0.05,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:00-00:55:47",
+    "recorded": 0.65,
+    "heard": []
+   }
+  },
+  {
+   "lat": -32.95,
+   "lon": 95.375,
+   "depth_m": 4042.03662109375,
+   "shallowest_within_20km_m": 3342,
+   "slope_to_receiver_m_per_km": 0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1845,
+   "bearing_to_receiver": 92,
+   "fast": {
+    "arrive": "00:40:03-00:42:50",
+    "recorded": 0.04,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:03-00:55:50",
+    "recorded": 0.65,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33,
+   "lon": 95.32,
+   "depth_m": 4319.224609375,
+   "shallowest_within_20km_m": 3296,
+   "slope_to_receiver_m_per_km": -3.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1850,
+   "bearing_to_receiver": 91,
+   "fast": {
+    "arrive": "00:40:07-00:42:53",
+    "recorded": 0.01,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:07-00:55:53",
+    "recorded": 0.65,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.05,
+   "lon": 95.265,
+   "depth_m": 4249.68310546875,
+   "shallowest_within_20km_m": 3590,
+   "slope_to_receiver_m_per_km": 0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1855,
+   "bearing_to_receiver": 91,
+   "fast": {
+    "arrive": "00:40:10-00:42:57",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:10-00:55:57",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.1,
+   "lon": 95.209,
+   "depth_m": 3804.086669921875,
+   "shallowest_within_20km_m": 3804,
+   "slope_to_receiver_m_per_km": 6.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1860,
+   "bearing_to_receiver": 91,
+   "fast": {
+    "arrive": "00:40:13-00:43:00",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:13-00:56:00",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.15,
+   "lon": 95.154,
+   "depth_m": 4164.65576171875,
+   "shallowest_within_20km_m": 4004,
+   "slope_to_receiver_m_per_km": 1.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1865,
+   "bearing_to_receiver": 91,
+   "fast": {
+    "arrive": "00:40:17-00:43:04",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:17-00:56:04",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.2,
+   "lon": 95.098,
+   "depth_m": 4239.22509765625,
+   "shallowest_within_20km_m": 3839,
+   "slope_to_receiver_m_per_km": -1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1870,
+   "bearing_to_receiver": 91,
+   "fast": {
+    "arrive": "00:40:20-00:43:07",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:20-00:56:07",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.25,
+   "lon": 95.042,
+   "depth_m": 4221.11181640625,
+   "shallowest_within_20km_m": 4139,
+   "slope_to_receiver_m_per_km": 0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1875,
+   "bearing_to_receiver": 91,
+   "fast": {
+    "arrive": "00:40:24-00:43:11",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:24-00:56:11",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.3,
+   "lon": 94.986,
+   "depth_m": 4275.79150390625,
+   "shallowest_within_20km_m": 4163,
+   "slope_to_receiver_m_per_km": -2.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1880,
+   "bearing_to_receiver": 91,
+   "fast": {
+    "arrive": "00:40:27-00:43:14",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:27-00:56:14",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.35,
+   "lon": 94.93,
+   "depth_m": 4290.77294921875,
+   "shallowest_within_20km_m": 4108,
+   "slope_to_receiver_m_per_km": -0.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1885,
+   "bearing_to_receiver": 90,
+   "fast": {
+    "arrive": "00:40:30-00:43:18",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:30-00:56:18",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.4,
+   "lon": 94.873,
+   "depth_m": 4353.32666015625,
+   "shallowest_within_20km_m": 4054,
+   "slope_to_receiver_m_per_km": 0.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1890,
+   "bearing_to_receiver": 90,
+   "fast": {
+    "arrive": "00:40:34-00:43:21",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:34-00:56:21",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.45,
+   "lon": 94.816,
+   "depth_m": 4186.18896484375,
+   "shallowest_within_20km_m": 4087,
+   "slope_to_receiver_m_per_km": 3,
+   "couples_well": false,
+   "km_to_perth_canyon": 1896,
+   "bearing_to_receiver": 90,
+   "fast": {
+    "arrive": "00:40:38-00:43:25",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:38-00:56:25",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.5,
+   "lon": 94.759,
+   "depth_m": 4157.94970703125,
+   "shallowest_within_20km_m": 4072,
+   "slope_to_receiver_m_per_km": 4.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1901,
+   "bearing_to_receiver": 90,
+   "fast": {
+    "arrive": "00:40:41-00:43:28",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:41-00:56:28",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.55,
+   "lon": 94.701,
+   "depth_m": 4422.2587890625,
+   "shallowest_within_20km_m": 4057,
+   "slope_to_receiver_m_per_km": -1.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1906,
+   "bearing_to_receiver": 90,
+   "fast": {
+    "arrive": "00:40:45-00:43:32",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:45-00:56:32",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.6,
+   "lon": 94.644,
+   "depth_m": 4723.5302734375,
+   "shallowest_within_20km_m": 4050,
+   "slope_to_receiver_m_per_km": -4.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1912,
+   "bearing_to_receiver": 90,
+   "fast": {
+    "arrive": "00:40:48-00:43:36",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:48-00:56:36",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.65,
+   "lon": 94.586,
+   "depth_m": 4450.93359375,
+   "shallowest_within_20km_m": 4084,
+   "slope_to_receiver_m_per_km": -0.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 1917,
+   "bearing_to_receiver": 90,
+   "fast": {
+    "arrive": "00:40:52-00:43:39",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:52-00:56:39",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.7,
+   "lon": 94.528,
+   "depth_m": 4365.287109375,
+   "shallowest_within_20km_m": 4058,
+   "slope_to_receiver_m_per_km": 0,
+   "couples_well": false,
+   "km_to_perth_canyon": 1922,
+   "bearing_to_receiver": 90,
+   "fast": {
+    "arrive": "00:40:55-00:43:43",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:55-00:56:43",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.75,
+   "lon": 94.47,
+   "depth_m": 4547.84423828125,
+   "shallowest_within_20km_m": 4033,
+   "slope_to_receiver_m_per_km": -1.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1928,
+   "bearing_to_receiver": 89,
+   "fast": {
+    "arrive": "00:40:59-00:43:47",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:40:59-00:56:47",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.8,
+   "lon": 94.411,
+   "depth_m": 4581.2939453125,
+   "shallowest_within_20km_m": 3983,
+   "slope_to_receiver_m_per_km": -2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1933,
+   "bearing_to_receiver": 89,
+   "fast": {
+    "arrive": "00:41:03-00:43:50",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:03-00:56:50",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.85,
+   "lon": 94.352,
+   "depth_m": 4561.9501953125,
+   "shallowest_within_20km_m": 3843,
+   "slope_to_receiver_m_per_km": -0.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 1939,
+   "bearing_to_receiver": 89,
+   "fast": {
+    "arrive": "00:41:06-00:43:54",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:06-00:56:54",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.9,
+   "lon": 94.293,
+   "depth_m": 4375.9443359375,
+   "shallowest_within_20km_m": 3925,
+   "slope_to_receiver_m_per_km": 1.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 1944,
+   "bearing_to_receiver": 89,
+   "fast": {
+    "arrive": "00:41:10-00:43:58",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:10-00:56:58",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -33.95,
+   "lon": 94.234,
+   "depth_m": 4307.09765625,
+   "shallowest_within_20km_m": 4036,
+   "slope_to_receiver_m_per_km": -0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1950,
+   "bearing_to_receiver": 89,
+   "fast": {
+    "arrive": "00:41:14-00:44:02",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:14-00:57:02",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34,
+   "lon": 94.174,
+   "depth_m": 4238.8232421875,
+   "shallowest_within_20km_m": 4068,
+   "slope_to_receiver_m_per_km": 0,
+   "couples_well": false,
+   "km_to_perth_canyon": 1956,
+   "bearing_to_receiver": 89,
+   "fast": {
+    "arrive": "00:41:18-00:44:05",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:18-00:57:05",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.05,
+   "lon": 94.114,
+   "depth_m": 4270.9794921875,
+   "shallowest_within_20km_m": 4049,
+   "slope_to_receiver_m_per_km": 3.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1961,
+   "bearing_to_receiver": 89,
+   "fast": {
+    "arrive": "00:41:21-00:44:09",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:21-00:57:09",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.1,
+   "lon": 94.054,
+   "depth_m": 4215.708984375,
+   "shallowest_within_20km_m": 4088,
+   "slope_to_receiver_m_per_km": 2,
+   "couples_well": false,
+   "km_to_perth_canyon": 1967,
+   "bearing_to_receiver": 89,
+   "fast": {
+    "arrive": "00:41:25-00:44:13",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:25-00:57:13",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.15,
+   "lon": 93.994,
+   "depth_m": 4405.65185546875,
+   "shallowest_within_20km_m": 4051,
+   "slope_to_receiver_m_per_km": 2.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 1973,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:41:29-00:44:17",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:29-00:57:17",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.2,
+   "lon": 93.933,
+   "depth_m": 4414.4306640625,
+   "shallowest_within_20km_m": 4003,
+   "slope_to_receiver_m_per_km": -1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1978,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:41:33-00:44:21",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:33-00:57:21",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.25,
+   "lon": 93.872,
+   "depth_m": 4225.5908203125,
+   "shallowest_within_20km_m": 4002,
+   "slope_to_receiver_m_per_km": 1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1984,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:41:37-00:44:25",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:37-00:57:25",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.3,
+   "lon": 93.811,
+   "depth_m": 4241.63330078125,
+   "shallowest_within_20km_m": 3957,
+   "slope_to_receiver_m_per_km": 2.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 1990,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:41:41-00:44:29",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:41-00:57:29",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.35,
+   "lon": 93.75,
+   "depth_m": 4207.7958984375,
+   "shallowest_within_20km_m": 3874,
+   "slope_to_receiver_m_per_km": 2.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 1996,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:41:44-00:44:33",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:44-00:57:33",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.4,
+   "lon": 93.688,
+   "depth_m": 4159.84423828125,
+   "shallowest_within_20km_m": 3858,
+   "slope_to_receiver_m_per_km": -0.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2002,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:41:48-00:44:36",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:48-00:57:36",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.45,
+   "lon": 93.626,
+   "depth_m": 3998.52001953125,
+   "shallowest_within_20km_m": 3982,
+   "slope_to_receiver_m_per_km": 2.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2007,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:41:52-00:44:40",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:52-00:57:40",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.5,
+   "lon": 93.564,
+   "depth_m": 4104.6435546875,
+   "shallowest_within_20km_m": 3915,
+   "slope_to_receiver_m_per_km": 0.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2013,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:41:56-00:44:44",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:41:56-00:57:44",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.55,
+   "lon": 93.502,
+   "depth_m": 4368.13671875,
+   "shallowest_within_20km_m": 3918,
+   "slope_to_receiver_m_per_km": -0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2019,
+   "bearing_to_receiver": 88,
+   "fast": {
+    "arrive": "00:42:00-00:44:49",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:00-00:57:49",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.6,
+   "lon": 93.439,
+   "depth_m": 4072.0849609375,
+   "shallowest_within_20km_m": 4034,
+   "slope_to_receiver_m_per_km": 3.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2025,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:04-00:44:53",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:04-00:57:53",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.65,
+   "lon": 93.376,
+   "depth_m": 4303.12353515625,
+   "shallowest_within_20km_m": 3892,
+   "slope_to_receiver_m_per_km": 0.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2031,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:08-00:44:57",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:08-00:57:57",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.7,
+   "lon": 93.312,
+   "depth_m": 4223.685546875,
+   "shallowest_within_20km_m": 3985,
+   "slope_to_receiver_m_per_km": 1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2037,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:12-00:45:01",
+    "recorded": 0,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:12-00:58:01",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.75,
+   "lon": 93.249,
+   "depth_m": 4325.69482421875,
+   "shallowest_within_20km_m": 4097,
+   "slope_to_receiver_m_per_km": 0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2043,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:16-00:45:05",
+    "recorded": 0.02,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:16-00:58:05",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.8,
+   "lon": 93.185,
+   "depth_m": 4260.23974609375,
+   "shallowest_within_20km_m": 3999,
+   "slope_to_receiver_m_per_km": 1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2050,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:20-00:45:09",
+    "recorded": 0.05,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:20-00:58:09",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.85,
+   "lon": 93.121,
+   "depth_m": 4346.5068359375,
+   "shallowest_within_20km_m": 4075,
+   "slope_to_receiver_m_per_km": -0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2056,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:25-00:45:13",
+    "recorded": 0.08,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:25-00:58:13",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.9,
+   "lon": 93.056,
+   "depth_m": 4268.86474609375,
+   "shallowest_within_20km_m": 4042,
+   "slope_to_receiver_m_per_km": 0.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2062,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:29-00:45:17",
+    "recorded": 0.1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:29-00:58:17",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -34.95,
+   "lon": 92.991,
+   "depth_m": 4267.96240234375,
+   "shallowest_within_20km_m": 4028,
+   "slope_to_receiver_m_per_km": 1.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2068,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:33-00:45:22",
+    "recorded": 0.12,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:33-00:58:22",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35,
+   "lon": 92.926,
+   "depth_m": 4348.97998046875,
+   "shallowest_within_20km_m": 3904,
+   "slope_to_receiver_m_per_km": -0.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2074,
+   "bearing_to_receiver": 87,
+   "fast": {
+    "arrive": "00:42:37-00:45:26",
+    "recorded": 0.15,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:37-00:58:26",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.05,
+   "lon": 92.861,
+   "depth_m": 4428.9990234375,
+   "shallowest_within_20km_m": 3827,
+   "slope_to_receiver_m_per_km": -2.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2081,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:42:41-00:45:30",
+    "recorded": 0.17,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:41-00:58:30",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.1,
+   "lon": 92.795,
+   "depth_m": 4191.123046875,
+   "shallowest_within_20km_m": 3937,
+   "slope_to_receiver_m_per_km": 1.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2087,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:42:45-00:45:34",
+    "recorded": 0.2,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:45-00:58:34",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.15,
+   "lon": 92.729,
+   "depth_m": 3689.814453125,
+   "shallowest_within_20km_m": 3690,
+   "slope_to_receiver_m_per_km": 6.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2093,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:42:50-00:45:39",
+    "recorded": 0.22,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:50-00:58:39",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.2,
+   "lon": 92.663,
+   "depth_m": 4521.4169921875,
+   "shallowest_within_20km_m": 3797,
+   "slope_to_receiver_m_per_km": -2.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2100,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:42:54-00:45:43",
+    "recorded": 0.25,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:54-00:58:43",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.25,
+   "lon": 92.597,
+   "depth_m": 4353.88916015625,
+   "shallowest_within_20km_m": 3457,
+   "slope_to_receiver_m_per_km": -0.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2106,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:42:58-00:45:47",
+    "recorded": 0.28,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:42:58-00:58:47",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.3,
+   "lon": 92.53,
+   "depth_m": 4273.0556640625,
+   "shallowest_within_20km_m": 3691,
+   "slope_to_receiver_m_per_km": -1.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2113,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:43:03-00:45:52",
+    "recorded": 0.31,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:03-00:58:52",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.35,
+   "lon": 92.463,
+   "depth_m": 3995.1611328125,
+   "shallowest_within_20km_m": 3623,
+   "slope_to_receiver_m_per_km": 3.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2119,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:43:07-00:45:56",
+    "recorded": 0.33,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:07-00:58:56",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.4,
+   "lon": 92.395,
+   "depth_m": 3756.60791015625,
+   "shallowest_within_20km_m": 3437,
+   "slope_to_receiver_m_per_km": 10.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2126,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:43:11-00:46:01",
+    "recorded": 0.35,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:11-00:59:01",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.45,
+   "lon": 92.327,
+   "depth_m": 4064.69677734375,
+   "shallowest_within_20km_m": 3683,
+   "slope_to_receiver_m_per_km": 3.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2132,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:43:16-00:46:05",
+    "recorded": 0.38,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:16-00:59:05",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.5,
+   "lon": 92.259,
+   "depth_m": 3668.9462890625,
+   "shallowest_within_20km_m": 3669,
+   "slope_to_receiver_m_per_km": 4.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2139,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:43:20-00:46:09",
+    "recorded": 0.41,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:20-00:59:09",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.55,
+   "lon": 92.191,
+   "depth_m": 3810.892333984375,
+   "shallowest_within_20km_m": 3693,
+   "slope_to_receiver_m_per_km": 2.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2145,
+   "bearing_to_receiver": 86,
+   "fast": {
+    "arrive": "00:43:24-00:46:14",
+    "recorded": 0.43,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:24-00:59:14",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.6,
+   "lon": 92.122,
+   "depth_m": 4019.823486328125,
+   "shallowest_within_20km_m": 3631,
+   "slope_to_receiver_m_per_km": 2.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2152,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:43:29-00:46:18",
+    "recorded": 0.46,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:29-00:59:18",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.65,
+   "lon": 92.053,
+   "depth_m": 3893.588134765625,
+   "shallowest_within_20km_m": 3683,
+   "slope_to_receiver_m_per_km": 3.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2159,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:43:33-00:46:23",
+    "recorded": 0.48,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:33-00:59:23",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.7,
+   "lon": 91.983,
+   "depth_m": 3806.1376953125,
+   "shallowest_within_20km_m": 3394,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2165,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:43:38-00:46:27",
+    "recorded": 0.51,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:38-00:59:27",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.75,
+   "lon": 91.914,
+   "depth_m": 3670.156494140625,
+   "shallowest_within_20km_m": 3508,
+   "slope_to_receiver_m_per_km": 4.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2172,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:43:42-00:46:32",
+    "recorded": 0.54,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:42-00:59:32",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.8,
+   "lon": 91.844,
+   "depth_m": 3799.80419921875,
+   "shallowest_within_20km_m": 3552,
+   "slope_to_receiver_m_per_km": 2.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2179,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:43:47-00:46:37",
+    "recorded": 0.56,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:47-00:59:37",
+    "recorded": 0.64,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.85,
+   "lon": 91.773,
+   "depth_m": 3824.2685546875,
+   "shallowest_within_20km_m": 3617,
+   "slope_to_receiver_m_per_km": 2.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2186,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:43:51-00:46:41",
+    "recorded": 0.59,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:51-00:59:41",
+    "recorded": 0.65,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.9,
+   "lon": 91.702,
+   "depth_m": 3914.88623046875,
+   "shallowest_within_20km_m": 3681,
+   "slope_to_receiver_m_per_km": 2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2192,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:43:56-00:46:46",
+    "recorded": 0.62,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:43:56-00:59:46",
+    "recorded": 0.65,
+    "heard": []
+   }
+  },
+  {
+   "lat": -35.95,
+   "lon": 91.631,
+   "depth_m": 4000.4248046875,
+   "shallowest_within_20km_m": 3722,
+   "slope_to_receiver_m_per_km": 0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2199,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:44:01-00:46:51",
+    "recorded": 0.65,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:01-00:59:51",
+    "recorded": 0.66,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36,
+   "lon": 91.56,
+   "depth_m": 4039.1953125,
+   "shallowest_within_20km_m": 3695,
+   "slope_to_receiver_m_per_km": 0.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2206,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:44:05-00:46:55",
+    "recorded": 0.67,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:05-00:59:55",
+    "recorded": 0.66,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.05,
+   "lon": 91.488,
+   "depth_m": 3793.918701171875,
+   "shallowest_within_20km_m": 3673,
+   "slope_to_receiver_m_per_km": 1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2213,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:44:10-00:47:00",
+    "recorded": 0.7,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:10-01:00:00",
+    "recorded": 0.67,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.1,
+   "lon": 91.416,
+   "depth_m": 3765.319091796875,
+   "shallowest_within_20km_m": 3652,
+   "slope_to_receiver_m_per_km": 2.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2220,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:44:15-00:47:05",
+    "recorded": 0.73,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:15-01:00:05",
+    "recorded": 0.67,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.15,
+   "lon": 91.343,
+   "depth_m": 4000.4013671875,
+   "shallowest_within_20km_m": 3668,
+   "slope_to_receiver_m_per_km": -0.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2227,
+   "bearing_to_receiver": 85,
+   "fast": {
+    "arrive": "00:44:19-00:47:09",
+    "recorded": 0.75,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:19-01:00:09",
+    "recorded": 0.68,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.2,
+   "lon": 91.27,
+   "depth_m": 3983.659423828125,
+   "shallowest_within_20km_m": 3661,
+   "slope_to_receiver_m_per_km": -0.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2234,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:44:24-00:47:14",
+    "recorded": 0.78,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:24-01:00:14",
+    "recorded": 0.68,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.25,
+   "lon": 91.197,
+   "depth_m": 3917.3134765625,
+   "shallowest_within_20km_m": 3873,
+   "slope_to_receiver_m_per_km": -1.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2241,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:44:29-00:47:19",
+    "recorded": 0.81,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:29-01:00:19",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.3,
+   "lon": 91.123,
+   "depth_m": 4011.827392578125,
+   "shallowest_within_20km_m": 3898,
+   "slope_to_receiver_m_per_km": -1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2248,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:44:33-00:47:24",
+    "recorded": 0.84,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:33-01:00:24",
+    "recorded": 0.69,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.35,
+   "lon": 91.049,
+   "depth_m": 4011.669921875,
+   "shallowest_within_20km_m": 3879,
+   "slope_to_receiver_m_per_km": -1.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2256,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:44:38-00:47:29",
+    "recorded": 0.87,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:38-01:00:29",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.4,
+   "lon": 90.975,
+   "depth_m": 3920.515869140625,
+   "shallowest_within_20km_m": 3906,
+   "slope_to_receiver_m_per_km": -0.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2263,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:44:43-00:47:34",
+    "recorded": 0.89,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:43-01:00:34",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.45,
+   "lon": 90.9,
+   "depth_m": 4100.81396484375,
+   "shallowest_within_20km_m": 3931,
+   "slope_to_receiver_m_per_km": -1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2270,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:44:48-00:47:38",
+    "recorded": 0.92,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:48-01:00:38",
+    "recorded": 0.71,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.5,
+   "lon": 90.825,
+   "depth_m": 4020.810791015625,
+   "shallowest_within_20km_m": 3911,
+   "slope_to_receiver_m_per_km": -2.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2277,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:44:53-00:47:43",
+    "recorded": 0.95,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:53-01:00:43",
+    "recorded": 0.71,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.55,
+   "lon": 90.75,
+   "depth_m": 4005.0322265625,
+   "shallowest_within_20km_m": 3818,
+   "slope_to_receiver_m_per_km": -0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2284,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:44:58-00:47:48",
+    "recorded": 0.98,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:44:58-01:00:48",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.6,
+   "lon": 90.674,
+   "depth_m": 3956.89453125,
+   "shallowest_within_20km_m": 3808,
+   "slope_to_receiver_m_per_km": 0.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2292,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:45:02-00:47:53",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:02-01:00:53",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.65,
+   "lon": 90.597,
+   "depth_m": 3850.81201171875,
+   "shallowest_within_20km_m": 3800,
+   "slope_to_receiver_m_per_km": 1.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2299,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:45:07-00:47:58",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:07-01:00:58",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.7,
+   "lon": 90.521,
+   "depth_m": 3832.23828125,
+   "shallowest_within_20km_m": 3808,
+   "slope_to_receiver_m_per_km": 2.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2307,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:45:12-00:48:03",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:12-01:01:03",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.75,
+   "lon": 90.444,
+   "depth_m": 3851.12451171875,
+   "shallowest_within_20km_m": 3795,
+   "slope_to_receiver_m_per_km": 1.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2314,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:45:17-00:48:08",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:17-01:01:08",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.8,
+   "lon": 90.366,
+   "depth_m": 4003.77099609375,
+   "shallowest_within_20km_m": 3821,
+   "slope_to_receiver_m_per_km": 0.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2322,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:45:22-00:48:13",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:22-01:01:13",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.85,
+   "lon": 90.288,
+   "depth_m": 3929.938232421875,
+   "shallowest_within_20km_m": 3802,
+   "slope_to_receiver_m_per_km": 1.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2329,
+   "bearing_to_receiver": 84,
+   "fast": {
+    "arrive": "00:45:27-00:48:19",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:27-01:01:19",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.9,
+   "lon": 90.21,
+   "depth_m": 4087.664794921875,
+   "shallowest_within_20km_m": 3761,
+   "slope_to_receiver_m_per_km": -0.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2337,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:45:32-00:48:24",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:32-01:01:24",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -36.95,
+   "lon": 90.131,
+   "depth_m": 3786.671875,
+   "shallowest_within_20km_m": 3667,
+   "slope_to_receiver_m_per_km": 2.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2344,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:45:38-00:48:29",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:38-01:01:29",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37,
+   "lon": 90.052,
+   "depth_m": 3849.95654296875,
+   "shallowest_within_20km_m": 3735,
+   "slope_to_receiver_m_per_km": 1.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2352,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:45:43-00:48:34",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:43-01:01:34",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.05,
+   "lon": 89.973,
+   "depth_m": 4072.023681640625,
+   "shallowest_within_20km_m": 3742,
+   "slope_to_receiver_m_per_km": -0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2359,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:45:48-00:48:39",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:48-01:01:39",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.1,
+   "lon": 89.893,
+   "depth_m": 3869.01318359375,
+   "shallowest_within_20km_m": 3715,
+   "slope_to_receiver_m_per_km": 1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2367,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:45:53-00:48:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:53-01:01:44",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.15,
+   "lon": 89.812,
+   "depth_m": 3914.389404296875,
+   "shallowest_within_20km_m": 3689,
+   "slope_to_receiver_m_per_km": -0.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2375,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:45:58-00:48:50",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:45:58-01:01:50",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.2,
+   "lon": 89.731,
+   "depth_m": 3732.364013671875,
+   "shallowest_within_20km_m": 3547,
+   "slope_to_receiver_m_per_km": 1.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2383,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:03-00:48:55",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:03-01:01:55",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.25,
+   "lon": 89.65,
+   "depth_m": 3978.320068359375,
+   "shallowest_within_20km_m": 3596,
+   "slope_to_receiver_m_per_km": -0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2391,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:08-00:49:00",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:08-01:02:00",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.3,
+   "lon": 89.568,
+   "depth_m": 4009,
+   "shallowest_within_20km_m": 3604,
+   "slope_to_receiver_m_per_km": -1.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2398,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:14-00:49:06",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:14-01:02:06",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.35,
+   "lon": 89.486,
+   "depth_m": 3838.786376953125,
+   "shallowest_within_20km_m": 3689,
+   "slope_to_receiver_m_per_km": 0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2406,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:19-00:49:11",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:19-01:02:11",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.4,
+   "lon": 89.403,
+   "depth_m": 3827.20068359375,
+   "shallowest_within_20km_m": 3570,
+   "slope_to_receiver_m_per_km": 0.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2414,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:24-00:49:16",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:24-01:02:16",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.45,
+   "lon": 89.32,
+   "depth_m": 3694.49560546875,
+   "shallowest_within_20km_m": 3403,
+   "slope_to_receiver_m_per_km": 1.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2422,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:30-00:49:22",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:30-01:02:22",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.5,
+   "lon": 89.237,
+   "depth_m": 3717.575927734375,
+   "shallowest_within_20km_m": 2973,
+   "slope_to_receiver_m_per_km": 1.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2430,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:35-00:49:27",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:35-01:02:27",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.55,
+   "lon": 89.153,
+   "depth_m": 3559.590576171875,
+   "shallowest_within_20km_m": 2961,
+   "slope_to_receiver_m_per_km": 4.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2438,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:40-00:49:33",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:40-01:02:33",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.6,
+   "lon": 89.068,
+   "depth_m": 3613.078857421875,
+   "shallowest_within_20km_m": 2894,
+   "slope_to_receiver_m_per_km": 1.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2446,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:46-00:49:38",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:46-01:02:38",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.65,
+   "lon": 88.983,
+   "depth_m": 3587.862060546875,
+   "shallowest_within_20km_m": 3056,
+   "slope_to_receiver_m_per_km": 2.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2454,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:51-00:49:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:51-01:02:44",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.7,
+   "lon": 88.898,
+   "depth_m": 3511.9541015625,
+   "shallowest_within_20km_m": 3200,
+   "slope_to_receiver_m_per_km": 2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2463,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:46:57-00:49:49",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:46:57-01:02:49",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.75,
+   "lon": 88.812,
+   "depth_m": 3435.1455078125,
+   "shallowest_within_20km_m": 3199,
+   "slope_to_receiver_m_per_km": 3.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2471,
+   "bearing_to_receiver": 83,
+   "fast": {
+    "arrive": "00:47:02-00:49:55",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:02-01:02:55",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.8,
+   "lon": 88.725,
+   "depth_m": 3464.953857421875,
+   "shallowest_within_20km_m": 3240,
+   "slope_to_receiver_m_per_km": 4.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2479,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:08-00:50:00",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:08-01:03:00",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.85,
+   "lon": 88.638,
+   "depth_m": 3739.062744140625,
+   "shallowest_within_20km_m": 3138,
+   "slope_to_receiver_m_per_km": 0.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2487,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:13-00:50:06",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:13-01:03:06",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.9,
+   "lon": 88.551,
+   "depth_m": 3533.79541015625,
+   "shallowest_within_20km_m": 3362,
+   "slope_to_receiver_m_per_km": 1.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2496,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:19-00:50:12",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:19-01:03:12",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -37.95,
+   "lon": 88.463,
+   "depth_m": 3698.60693359375,
+   "shallowest_within_20km_m": 3289,
+   "slope_to_receiver_m_per_km": 0.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2504,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:25-00:50:17",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:25-01:03:17",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38,
+   "lon": 88.374,
+   "depth_m": 3790.163818359375,
+   "shallowest_within_20km_m": 3259,
+   "slope_to_receiver_m_per_km": -0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2513,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:30-00:50:23",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:30-01:03:23",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.05,
+   "lon": 88.285,
+   "depth_m": 4025.09619140625,
+   "shallowest_within_20km_m": 3216,
+   "slope_to_receiver_m_per_km": -3.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2521,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:36-00:50:29",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:36-01:03:29",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.1,
+   "lon": 88.195,
+   "depth_m": 4152.78955078125,
+   "shallowest_within_20km_m": 3199,
+   "slope_to_receiver_m_per_km": -4.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2530,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:42-00:50:35",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:42-01:03:35",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.15,
+   "lon": 88.105,
+   "depth_m": 3649.1611328125,
+   "shallowest_within_20km_m": 3137,
+   "slope_to_receiver_m_per_km": 1.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2538,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:47-00:50:40",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:47-01:03:40",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.2,
+   "lon": 88.014,
+   "depth_m": 3434.878662109375,
+   "shallowest_within_20km_m": 3137,
+   "slope_to_receiver_m_per_km": 4.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2547,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:53-00:50:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:53-01:03:46",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.25,
+   "lon": 87.923,
+   "depth_m": 3475.455322265625,
+   "shallowest_within_20km_m": 3255,
+   "slope_to_receiver_m_per_km": 3.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2555,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:47:59-00:50:52",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:47:59-01:03:52",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.3,
+   "lon": 87.831,
+   "depth_m": 3416.76611328125,
+   "shallowest_within_20km_m": 3257,
+   "slope_to_receiver_m_per_km": 1.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2564,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:05-00:50:58",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:05-01:03:58",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.35,
+   "lon": 87.739,
+   "depth_m": 3530.42822265625,
+   "shallowest_within_20km_m": 3196,
+   "slope_to_receiver_m_per_km": -0.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2573,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:11-00:51:04",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:11-01:04:04",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.4,
+   "lon": 87.646,
+   "depth_m": 3496.94189453125,
+   "shallowest_within_20km_m": 3397,
+   "slope_to_receiver_m_per_km": 0.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2582,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:16-00:51:10",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:16-01:04:10",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.45,
+   "lon": 87.552,
+   "depth_m": 3617.44580078125,
+   "shallowest_within_20km_m": 3409,
+   "slope_to_receiver_m_per_km": 0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2591,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:22-00:51:16",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:22-01:04:16",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.5,
+   "lon": 87.458,
+   "depth_m": 3476.099609375,
+   "shallowest_within_20km_m": 3387,
+   "slope_to_receiver_m_per_km": 0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2599,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:28-00:51:22",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:28-01:04:22",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.55,
+   "lon": 87.364,
+   "depth_m": 3619.257080078125,
+   "shallowest_within_20km_m": 3384,
+   "slope_to_receiver_m_per_km": 0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2608,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:34-00:51:28",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:34-01:04:28",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.6,
+   "lon": 87.268,
+   "depth_m": 3570.177490234375,
+   "shallowest_within_20km_m": 3402,
+   "slope_to_receiver_m_per_km": -0.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2617,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:40-00:51:34",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:40-01:04:34",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.65,
+   "lon": 87.172,
+   "depth_m": 3620.760498046875,
+   "shallowest_within_20km_m": 3515,
+   "slope_to_receiver_m_per_km": 1.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2626,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:46-00:51:40",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:46-01:04:40",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.7,
+   "lon": 87.076,
+   "depth_m": 3614.70703125,
+   "shallowest_within_20km_m": 3471,
+   "slope_to_receiver_m_per_km": 1.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2636,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:52-00:51:46",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:52-01:04:46",
+    "recorded": 0.72,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.75,
+   "lon": 86.978,
+   "depth_m": 3595.88134765625,
+   "shallowest_within_20km_m": 3529,
+   "slope_to_receiver_m_per_km": 1.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2645,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:48:59-00:51:53",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:48:59-01:04:53",
+    "recorded": 0.71,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.8,
+   "lon": 86.88,
+   "depth_m": 3552.06591796875,
+   "shallowest_within_20km_m": 3525,
+   "slope_to_receiver_m_per_km": 1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2654,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:05-00:51:59",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:05-01:04:59",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.85,
+   "lon": 86.782,
+   "depth_m": 3566.154052734375,
+   "shallowest_within_20km_m": 3503,
+   "slope_to_receiver_m_per_km": -0.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2663,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:11-00:52:05",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:11-01:05:05",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.9,
+   "lon": 86.683,
+   "depth_m": 3488.900390625,
+   "shallowest_within_20km_m": 3455,
+   "slope_to_receiver_m_per_km": 1.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2672,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:17-00:52:11",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:17-01:05:11",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -38.95,
+   "lon": 86.583,
+   "depth_m": 3658.810546875,
+   "shallowest_within_20km_m": 3454,
+   "slope_to_receiver_m_per_km": -0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2682,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:23-00:52:18",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:23-01:05:18",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39,
+   "lon": 86.482,
+   "depth_m": 3641.434814453125,
+   "shallowest_within_20km_m": 3454,
+   "slope_to_receiver_m_per_km": -2.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2691,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:30-00:52:24",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:30-01:05:24",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.05,
+   "lon": 86.381,
+   "depth_m": 3438.813232421875,
+   "shallowest_within_20km_m": 3439,
+   "slope_to_receiver_m_per_km": 1.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2701,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:36-00:52:30",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:36-01:05:30",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.1,
+   "lon": 86.279,
+   "depth_m": 3529.130859375,
+   "shallowest_within_20km_m": 3440,
+   "slope_to_receiver_m_per_km": -0.5,
+   "couples_well": false,
+   "km_to_perth_canyon": 2710,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:42-00:52:37",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:42-01:05:37",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.15,
+   "lon": 86.177,
+   "depth_m": 3564.813232421875,
+   "shallowest_within_20km_m": 3459,
+   "slope_to_receiver_m_per_km": 0,
+   "couples_well": false,
+   "km_to_perth_canyon": 2720,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:49-00:52:43",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:49-01:05:43",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.2,
+   "lon": 86.073,
+   "depth_m": 3608.52685546875,
+   "shallowest_within_20km_m": 3457,
+   "slope_to_receiver_m_per_km": -1.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2729,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:49:55-00:52:50",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:49:55-01:05:50",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.25,
+   "lon": 85.969,
+   "depth_m": 3515.7509765625,
+   "shallowest_within_20km_m": 3456,
+   "slope_to_receiver_m_per_km": -0.9,
+   "couples_well": false,
+   "km_to_perth_canyon": 2739,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:50:02-00:52:56",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:02-01:05:56",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.3,
+   "lon": 85.864,
+   "depth_m": 3498.853271484375,
+   "shallowest_within_20km_m": 3430,
+   "slope_to_receiver_m_per_km": 0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2749,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:50:08-00:53:03",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:08-01:06:03",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.35,
+   "lon": 85.759,
+   "depth_m": 3443.732177734375,
+   "shallowest_within_20km_m": 3412,
+   "slope_to_receiver_m_per_km": 0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2759,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:50:15-00:53:10",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:15-01:06:10",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.4,
+   "lon": 85.653,
+   "depth_m": 3608.07763671875,
+   "shallowest_within_20km_m": 3406,
+   "slope_to_receiver_m_per_km": -2.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2768,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:50:21-00:53:16",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:21-01:06:16",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.45,
+   "lon": 85.545,
+   "depth_m": 3431.62109375,
+   "shallowest_within_20km_m": 3432,
+   "slope_to_receiver_m_per_km": -0.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2778,
+   "bearing_to_receiver": 82,
+   "fast": {
+    "arrive": "00:50:28-00:53:23",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:28-01:06:23",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.5,
+   "lon": 85.438,
+   "depth_m": 3499.13232421875,
+   "shallowest_within_20km_m": 3419,
+   "slope_to_receiver_m_per_km": 0.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2788,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:50:35-00:53:30",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:35-01:06:30",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.55,
+   "lon": 85.329,
+   "depth_m": 3473.34716796875,
+   "shallowest_within_20km_m": 3373,
+   "slope_to_receiver_m_per_km": -0.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2798,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:50:41-00:53:37",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:41-01:06:37",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.6,
+   "lon": 85.219,
+   "depth_m": 3463,
+   "shallowest_within_20km_m": 3413,
+   "slope_to_receiver_m_per_km": -0.1,
+   "couples_well": false,
+   "km_to_perth_canyon": 2808,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:50:48-00:53:44",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:48-01:06:44",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.65,
+   "lon": 85.109,
+   "depth_m": 3471,
+   "shallowest_within_20km_m": 3401,
+   "slope_to_receiver_m_per_km": -0.8,
+   "couples_well": false,
+   "km_to_perth_canyon": 2819,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:50:55-00:53:50",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:50:55-01:06:50",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.7,
+   "lon": 84.998,
+   "depth_m": 3490,
+   "shallowest_within_20km_m": 3385,
+   "slope_to_receiver_m_per_km": -0.7,
+   "couples_well": false,
+   "km_to_perth_canyon": 2829,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:51:02-00:53:57",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:51:02-01:06:57",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.75,
+   "lon": 84.886,
+   "depth_m": 3467,
+   "shallowest_within_20km_m": 3379,
+   "slope_to_receiver_m_per_km": 0.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2839,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:51:09-00:54:04",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:51:09-01:07:04",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.8,
+   "lon": 84.773,
+   "depth_m": 3448,
+   "shallowest_within_20km_m": 3382,
+   "slope_to_receiver_m_per_km": 1.3,
+   "couples_well": false,
+   "km_to_perth_canyon": 2850,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:51:16-00:54:11",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:51:16-01:07:11",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.85,
+   "lon": 84.659,
+   "depth_m": 3492,
+   "shallowest_within_20km_m": 3385,
+   "slope_to_receiver_m_per_km": 0.2,
+   "couples_well": false,
+   "km_to_perth_canyon": 2860,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:51:23-00:54:18",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:51:23-01:07:18",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.9,
+   "lon": 84.544,
+   "depth_m": 3468,
+   "shallowest_within_20km_m": 3363,
+   "slope_to_receiver_m_per_km": -0.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2871,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:51:30-00:54:26",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:51:30-01:07:26",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -39.95,
+   "lon": 84.429,
+   "depth_m": 3464,
+   "shallowest_within_20km_m": 3379,
+   "slope_to_receiver_m_per_km": -0.6,
+   "couples_well": false,
+   "km_to_perth_canyon": 2881,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:51:37-00:54:33",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:51:37-01:07:33",
+    "recorded": 0.7,
+    "heard": []
+   }
+  },
+  {
+   "lat": -40,
+   "lon": 84.312,
+   "depth_m": 3423,
+   "shallowest_within_20km_m": 3345,
+   "slope_to_receiver_m_per_km": -0.4,
+   "couples_well": false,
+   "km_to_perth_canyon": 2892,
+   "bearing_to_receiver": 81,
+   "fast": {
+    "arrive": "00:51:44-00:54:40",
+    "recorded": 1,
+    "heard": []
+   },
+   "glide": {
+    "arrive": "00:51:44-01:07:40",
+    "recorded": 0.7,
+    "heard": []
+   }
+  }
+ ]
+}
