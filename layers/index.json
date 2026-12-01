@@ -47,7 +47,7 @@
         { "file": "handshake-arcs.geojson", "title": "Satellite handshake arcs 1 to 6", "colour": "#a855f7", "on": false, "note": "Each ring: where the aircraft was at that handshake", "badge": "mod", "swatch": "line", "doc": "sources/flight-events-notes.md" },
         { "file": "arc7.geojson", "title": "The 7th arc, three versions", "colour": "#d6336c", "on": true, "note": "Solid: reference. Dashed: sea level. Dotted: IG 2020", "badge": "mod", "swatch": "line", "doc": "SOURCES.md" },
         { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": false, "note": "Where 99% of the modelled end points fall", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
-        { "file": "modis-2014-03-08.geojson", "tiles": "gibs-modis", "dates": ["2014-03-08", "2014-03-09", "2014-03-10", "2014-03-11", "2014-03-12", "2014-03-13", "2014-03-14"], "title": "Satellite views, 8-14 March 2014 (MODIS)", "colour": "#adb5bd", "on": false, "note": "NASA MODIS true colour, up to 250 m: pick the day and the satellite (Terra ~04 UTC, Aqua ~07 UTC) to find the clearest view", "badge": "obs", "swatch": "raster", "doc": "SOURCES.md" }
+        { "file": "modis-2014-03-08.geojson", "tiles": "gibs-modis", "dates": ["2014-03-08", "2014-03-09", "2014-03-10", "2014-03-11", "2014-03-12", "2014-03-13", "2014-03-14"], "title": "Satellite views, 8-14 March 2014 (MODIS)", "colour": "#adb5bd", "on": false, "note": "NASA MODIS true colour, up to 250 m: pick the day and the satellite (Terra ~04 UTC, Aqua ~07 UTC) to find the clearest view. Black stripes: the satellite recorded nothing there that day", "badge": "obs", "swatch": "raster", "doc": "SOURCES.md" }
       ]
     },
     {
