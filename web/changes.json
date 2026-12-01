@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-01",
+   "text": "Globe view with a 3D seabed (CesiumJS); ERA5 wind check of the route fit; date bar fixed"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-01",
    "text": "Combined model of what is left (areas only); tour card can be hidden"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Hover and click-near also for the flight's event dots and the ship icon"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Dots: click or tap near a dot opens it, hover highlight; sonar zoom in between"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Sonar full-size view: a 500 m close-up (each square one 5 m pixel)"
   }
  ]
 }
