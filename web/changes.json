@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-01",
+   "text": "Combined model of what is left (areas only); tour card can be hidden"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-01",
    "text": "Guided tour, glossary, share links with layers, data ZIP, embed, contact; zoomed-out default view"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Sonar full-size view: a 500 m close-up (each square one 5 m pixel)"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Sonar pictures in the re-scan popups (1 km close-up, 3 km full size)"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Sonar re-scan layer; predicted sail path as its own layer; no stale data"
   }
  ]
 }
