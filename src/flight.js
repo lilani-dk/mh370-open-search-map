@@ -98,6 +98,12 @@ const NM = 1.852, TURN_HDG = 285, KT = 500, minAfter = t => (secs(t) - secs('18:
 const turnStretch = [dest(lastRadar, TURN_HDG, KT * minAfter('18:25:27') / 60 * NM), dest(lastRadar, TURN_HDG, KT * minAfter('18:39:52') / 60 * NM)];
 const turnMid = dest(lastRadar, TURN_HDG, KT * (minAfter('18:25:27') + minAfter('18:39:52')) / 2 / 60 * NM);
 const abtok = SRC.path.find(p => /ABTOK/.test(p.label));
+// The 18:25 log-on marker: where the drawn north-west line crosses arc 1 (the aircraft was on arc 1 then; the line is the
+// continued last radar track), so the dot sits on both instead of on the arc point nearest the last radar contact
+const logonAt = (() => { const ring = arcRuns(1); let best = null;
+  for (let km = 0; km <= 250; km += 0.25) { const p = dest(lastRadar, TURN_HDG, km), q = nearestOn(ring, p), d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (!best || d < best.d) best = { d, p }; }
+  return best.p; })();
 const CALL = [
   { id: 'takeoff', at: RWY32R.end, time: '16:42', title: 'Take-off from Kuala Lumpur', by: 'Air traffic control radar, ACARS', type: 'atc', ids: ['E01', 'E02', 'E03', 'E04'], dx: -150, dy: 30, prio: 2 },
   { id: 'acars', at: [ev('E06').lon, ev('E06').lat], time: '17:07', title: 'Last ACARS report', by: 'ACARS via satellite', type: 'acars', ids: ['E05', 'E06', 'E07', 'E08', 'E09'], dx: 150, dy: 40, prio: 2 },
@@ -107,7 +113,7 @@ const CALL = [
   { id: 'penang', at: [ev('E24').lon, ev('E24').lat], time: '17:52', title: 'Passes Penang; co-pilot\'s phone registers', by: 'Military radar, mobile network', type: 'phone', ids: ['E22', 'E23', 'E24', 'E25', 'E26'], dx: -70, dy: 120, prio: 2 },
   { id: 'perak', at: [ev('E28').lon, ev('E28').lat], time: '18:02', title: 'Near Pulau Perak; satellite link down', by: 'Military radar; ACARS messages go unanswered', type: 'off', ids: ['E27', 'E28', 'E29', 'E30', 'E31'], dx: -150, dy: 90, prio: 2 },
   { id: 'lastradar', at: lastRadar, time: '18:22', title: 'Last radar contact', by: 'Military primary radar', type: 'radar', ids: ['E32'], dx: -110, dy: -110, prio: 1 },
-  { id: 'logon', at: nearestOn(arcRuns(1), lastRadar), time: '18:25', title: 'Satellite unit logs on again (arc 1)', by: 'Inmarsat satellite', type: 'satcom', ids: ['E33', 'E34', 'E35'], dx: -170, dy: 50, prio: 2 },
+  { id: 'logon', at: logonAt, time: '18:25', title: 'Satellite unit logs on again (arc 1)', by: 'Inmarsat satellite', type: 'satcom', ids: ['E33', 'E34', 'E35'], dx: -170, dy: 50, prio: 2 },
   { id: 'turn', at: turnMid, time: '18:25-18:40', title: 'Turns south (somewhere here)', by: 'Satellite frequency: north-west at 18:25, south by the 18:40 phone call', type: 'satcom', ids: ['E36', 'E36T', 'E37'], dx: -160, dy: -40, prio: 1 },
   { id: 'hourly', at: nearestOn(arcRuns(5), [93, -12]), time: '19:41-22:41', title: 'Hourly handshakes (arcs 2 to 5)', by: 'Inmarsat satellite: distance only, not position', type: 'satcom', ids: ['E38', 'E39', 'E40', 'E41', 'E42', 'E43'], dx: -170, dy: 0, prio: 2 },
   { id: 'final', at: nearestOn(arc7, [95.5, -31.5]), time: '00:19', title: 'Last transmission (arcs 6 and 7)', by: 'Inmarsat satellite: final log-on, probably fuel exhaustion', type: 'satcom', ids: ['E44', 'E45', 'E46', 'E47', 'E48'], dx: 150, dy: -60, prio: 1 },
@@ -129,7 +135,7 @@ const callouts = CALL.map(c => {
     layer: 'flight-events', kind: 'event', id: c.id, time: c.time, title: c.title, tracked_by: c.by, type: c.type, dx: c.dx, dy: c.dy, prio: c.prio,
     method: c.id === 'takeoff' ? 'approximate' : anchorEvent && !/^derived|approximate|NOT official/i.test(anchorEvent.position_basis) ? 'published' : 'approximate',
     position: c.id === 'takeoff' ? 'The end of KLIA runway 32R (' + RWY32R.source + '); the exact lift-off point is not published. The first ACARS sample (16:41:43, 103 ft) is printed as 2.667 N 101.715 E, about 9 km south of the runway, so it is not used for the marker'
-      : anchorEvent ? anchorEvent.position_basis : ['logon', 'hourly', 'final'].includes(c.id) ? 'No position published: the marker is placed on the arc only to carry the label' : 'No position published: the marker is placed on the drawn path only to carry the label',
+      : anchorEvent ? anchorEvent.position_basis : c.id === 'logon' ? 'No position published: the marker is where the continued last radar track (heading 285, about 500 kt) crosses arc 1, about 47 km past the last radar contact. Approximate' : ['hourly', 'final'].includes(c.id) ? 'No position published: the marker is placed on the arc only to carry the label' : 'No position published: the marker is placed on the drawn path only to carry the label',
     events, sources: [...new Set(c.ids.map(ev).flatMap(e => e.source.split('; ')))], licence } };
 });
 

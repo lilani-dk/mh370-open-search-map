@@ -677,7 +677,7 @@ function rowFor(l) {
   if (l.tiles) {
     const days = l.dates || [], cur = gibs(), pk = document.createElement('div'); pk.className = 'gpick';
     pk.innerHTML = `<span class="lab">Day (2014) and satellite: pick the clearest view</span>` + days.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === cur.d}">${+d.slice(8)} Mar</button>`).join('') +
-      `<span class="sep"></span><button type="button" data-s="Terra" aria-pressed="${cur.s === 'Terra'}">Terra ~04 UTC</button><button type="button" data-s="Aqua" aria-pressed="${cur.s === 'Aqua'}">Aqua ~07 UTC</button>`;
+      `<span class="sep"></span><button type="button" data-s="Terra" aria-pressed="${cur.s === 'Terra'}">Terra ~03 UTC</button><button type="button" data-s="Aqua" aria-pressed="${cur.s === 'Aqua'}">Aqua ~07 UTC</button>`;
     pk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = gibs();
       if (b.dataset.d) g.d = b.dataset.d; if (b.dataset.s) g.s = b.dataset.s; store.set('gibs', JSON.stringify(g));
       pk.querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === g.d)); pk.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === g.s));
