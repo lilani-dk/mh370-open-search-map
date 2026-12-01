@@ -359,6 +359,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
         cell is reduced by how well it was searched (95% detection for 2014-17, as the ATSB states; 80% assumed for the 2018 boxes).
         The contours hold 50, 80 and 95% of what remains. It is a model, only as good as these choices, which are listed in
         <code>sources/residual-config.json</code> and can be changed and rerun. WSPR claims get no weight.</p>
+      <h3>Why the routes and the remaining probability disagree</h3>
+      <p>The layer "Likely routes through arcs 2-6" asks where a steady autopilot flight would have ended: about 38-39°S. "Remaining probability" asks where the aircraft could still be after the searches: that stretch was searched in 2014-17, so most of its weight is gone and what is left lies 3-4° further north. Either the aircraft is in the searched stretch and was missed (95% detection, lower on steep seabed), or it did not fly steadily after the turn: a late turn, slow-down or height change before 19:41 moves the end north, towards 33-35°S, where the drift studies, the French satellite objects and the 2025-26 search point. The data cannot yet tell these apart.</p>
       <h3>Data and code</h3>
       <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China).
         Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT.</p>

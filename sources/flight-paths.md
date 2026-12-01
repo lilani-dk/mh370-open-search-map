@@ -169,3 +169,15 @@ our result sits with DSTG's rather than the IG's. This is a known split: neither
   `speed_mach`, `score_chi2`, `weight`), `arc7-crossing` points, `arc-position` points (arcs 1-6 per mode), and 40
   `family-path` lines drawn from the weighted set (all CTT or LNAV). Suggestion for the map: show only the CTT and LNAV
   paths and the family; flag the three poorly fitting modes as rejected, or leave them out.
+
+## Why the routes and the map's "Remaining probability" disagree
+
+The routes answer "where did a steady autopilot flight end?" (about 38-39°S). The remaining-probability layer answers
+"where could it still be, after the searches?": it starts from the published estimates and removes what was searched, and
+the 2014-17 search covered 37.5-39°S with about 95 % detection (our survive grid: about 5 % chance a wreck there was
+missed; 39.5°S about 50 %, 40°S not searched). So the two are 3-4° of latitude (about 350-450 km along the arc) apart by
+construction. Either the aircraft is in the searched stretch and was missed (steep seabed lowers detection), or it did not
+fly one steady mode after the turn: a late turn, a slow-down or a height change before 19:41 moves the end north. Our
+free-start test shows such paths ending near 33.0-33.4°S fit the satellite data almost as well (chi-square ~9 against
+5-6), but they cannot be reached from the 18:22 radar point with one turn. That northern stretch is where the drift
+studies, the French satellite objects and the 2025-26 search point. The satellite data alone cannot tell these apart.
