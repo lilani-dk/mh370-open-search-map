@@ -1,0 +1,20 @@
+{
+ "note": "Where the search ship says it is going (AIS voyage data typed by the crew) and what public trackers report. Used by src/gfw-live.js to draw an estimated en-route line from the last known position to the 2025-26 search zone while the ETA has not passed and the ship is not yet in the zone. Update by hand when the destination or ETA changes.",
+ "voyages": [
+  {
+   "ship": "ARMADA 86 05",
+   "destination": "CALIBRATION SITE",
+   "eta": "2026-12-06 01:00",
+   "eta_note": "As typed by the crew in AIS; no time zone stated (AIS ETAs are normally UTC).",
+   "speed_kn": 8.3,
+   "course_deg": 200,
+   "checked_utc": "2026-12-01",
+   "assumed_target": "the 2025-26 search zone (layers/oi-2025-zone.geojson), centre",
+   "why_assumed": "CAPTION reports the ship ran underwater tests near 13 S 103 E on 28 Nov and resumed a 200 degree course on 29 Nov, \"assumed that she is heading toward the search area, with an estimated arrival around December 6\". From 13 S 103 E a 200 degree course points at the zone, and at 8.3 kn the zone is 6-7 days away, which fits the ETA.",
+   "sources": [
+    "VesselFinder, ARMADA 86 05 (IMO 9980772, MMSI 563283200): destination CALIBRATION SITE, ETA Dec 6 01:00, 8.3 kn, last port Singapore Anch. 3, ATD Nov 22 04:37 UTC (read 2026-12-01): https://www.vesselfinder.com/vessels/details/9980772",
+    "MH370-CAPTION, Armada tracking (read 2026-12-01): https://www.mh370-caption.net/index.php/armada-tracking/"
+   ]
+  }
+ ]
+}

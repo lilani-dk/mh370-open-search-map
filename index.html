@@ -578,6 +578,7 @@ function style(colour, p) {
   if (p.kind === 'estimate') { const weak = p.tier === 'disputed' || /^(low|very low)/.test(p.confidence || '');
     return weak ? { radius: 6, color: colour, weight: 2.5, dashArray: '3 3', fillColor: colour, fillOpacity: .25 } : { radius: 7, color: '#fff', weight: 1.5, fillColor: colour, fillOpacity: 1 }; }
   if (p.kind === 'ship-route') return { color: colour, weight: 2.5, opacity: .9, dashArray: p.source && /events only/.test(p.source) ? '6 6' : null };
+  if (p.kind === 'ship-enroute') return { color: colour, weight: 2.5, opacity: .75, dashArray: '2 7', lineCap: 'round' };   // estimated, to the search zone
   if (p.kind === 'ship-footprint') return { color: colour, weight: 1.2, fillColor: colour, fillOpacity: .28 };
   if (p.kind === 'ship-event') return { radius: 3.5, color: '#fff', weight: 1, fillColor: colour, fillOpacity: .95 };
   if (p.kind === 'drift-path') return { color: colour, weight: p.typical ? 2.4 : 1.1, opacity: p.typical ? .95 : .4, dashArray: p.typical ? null : '3 5', lineCap: 'round' };

@@ -17,6 +17,12 @@ const PHOTO = { 'ARMADA 86 05': { image: 'images/ship/armada-86-05.webp', image_
 const { seaLine } = require('./sea-route');
 const MANUAL =JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'manual-positions.json'), 'utf8')).positions;
 const iso = d => d.toISOString().slice(0, 10);
+const VOYAGES = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'ship-voyage.json'), 'utf8')).voyages;
+// the 2025-26 search zone: its outer ring and the centre of its points (the assumed end of the en-route line)
+const ZONE = (() => { try { const z = JSON.parse(fs.readFileSync(path.join(ROOT, 'layers', 'oi-2025-zone.geojson'), 'utf8')).features[0].geometry;
+  const ring = z.type === 'Polygon' ? z.coordinates[0] : z.coordinates[0][0];
+  return { ring, centre: [+(ring.reduce((s, p) => s + p[0], 0) / ring.length).toFixed(3), +(ring.reduce((s, p) => s + p[1], 0) / ring.length).toFixed(3)] }; } catch { return null; } })();
+const inside = ([x, y], ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 const bearing = (a, b) => { const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r), x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r); return (Math.atan2(y, x) / r + 360) % 360; };
 async function presence(id, from, to) {
   const q = new URLSearchParams({ 'spatial-resolution': 'HIGH', 'temporal-resolution': 'HOURLY', 'datasets[0]': 'public-global-presence:latest', 'filters[0]': `vessel_id in ('${id}')`, 'date-range': `${from},${to}`, format: 'JSON' });
@@ -73,6 +79,21 @@ async function events(id, from, to) {
         note: `Global Fishing Watch has nothing newer than ${lastGfw ? lastGfw.slice(0, 10) : 'this'} (its hourly position service is down), so this position was read by hand from MarineTraffic's public page. It could be off by up to ${last.manual.uncertainty_km} km. GFW takes over again as soon as it has a newer position.`, heading_deg: last.manual.course_deg, speed_kn: last.manual.speed_kn, status: last.manual.status,
         departed: last.manual.departed, destination: last.manual.destination, eta_utc: last.manual.eta_utc, uncertainty_km: last.manual.uncertainty_km, position_basis: last.manual.position_basis } : {}) } });
     console.log(`${name}: ${pts.length} points from ${source.split(' (')[0]}; last ${last.t.slice(0, 16)} at ${last.y.toFixed(2)}, ${last.x.toFixed(2)}`);
+    // En route (owner 2026-12-01): where the ship says it is going (sources/ship-voyage.json). The destination is not a
+    // published position, so the line goes to the centre of the 2025-26 search zone and is marked as an assumption; it is
+    // dropped once the ETA has passed or the last position is already inside the zone.
+    const voy = VOYAGES.find(v => v.ship === name);
+    if (voy && ZONE) {
+      const etaMs = Date.parse(voy.eta.replace(' ', 'T') + ':00Z'), here = [last.x, last.y];
+      if (now < etaMs + 864e5 && !inside(here, ZONE.ring)) {
+        const to = ZONE.centre, sea = seaLine([here.map(v => +v.toFixed(3)), to]);
+        features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: sea.coords }, properties: { ...common, kind: 'ship-enroute', method: 'estimated',
+          what: `${name}: en route (estimated)`, destination: voy.destination + ' (AIS, typed by the crew)', eta_utc: voy.eta, speed_kn: voy.speed_kn,
+          note: `The ship reports its destination as "${voy.destination}", due ${voy.eta}. That is not a published position, so this line is an assumption: from the last known position to the middle of the 2025-26 search zone. ${voy.why_assumed} About ${Math.round(sea.route_km).toLocaleString('en')} km, ${Math.round(sea.route_km / 1.852 / voy.speed_kn / 24 * 10) / 10} days at ${voy.speed_kn} kn.`,
+          source: voy.sources.join(' | ') } });
+        console.log(`${name}: en route to the search zone, ${Math.round(sea.route_km)} km, ETA ${voy.eta}`);
+      }
+    }
   }
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-ship-live.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
 })().catch(e => { console.error(e.message); process.exit(1); });
