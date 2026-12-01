@@ -554,12 +554,30 @@ async function loadFile(file, colour, lv) {
 // a layer can bring extra files along (index.json "with"), drawn together
 // NASA GIBS MODIS tiles (true colour, 250 m at zoom 9; the map zooms further by enlarging them): the day and satellite
 // come from the layer row's picker
-const gibs = () => { const g = json('gibs', null) || {}; return { d: g.d || '2014-03-08', s: g.s || 'Aqua' }; };
+const gibs = () => { const g = json('gibs', null) || {}; return { d: g.d || '2014-03-08', s: g.s || 'Aqua', fill: g.fill !== false }; };
+const gibsUrl = (sat, d, c) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_${sat}_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/${c.z}/${c.y}/${c.x}.jpg`;
+const img = src => new Promise(ok => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+// a tile of the chosen satellite whose black orbit gaps (no data) are filled from the other satellite, ~3 hours apart
+const GapFill = L.GridLayer.extend({
+  createTile(c, done) {
+    const t = document.createElement('canvas'); t.width = t.height = 256; const g = this.options;
+    Promise.all([img(gibsUrl(g.sat, g.d, c)), img(gibsUrl(g.sat === 'Aqua' ? 'Terra' : 'Aqua', g.d, c))]).then(([a, b]) => {
+      const x = t.getContext('2d', { willReadFrequently: true });
+      if (a) x.drawImage(a, 0, 0, 256, 256);
+      if (b) { const p = x.getImageData(0, 0, 256, 256), o = document.createElement('canvas'); o.width = o.height = 256; const y = o.getContext('2d'); y.drawImage(b, 0, 0, 256, 256);
+        const q = y.getImageData(0, 0, 256, 256).data, d = p.data;
+        // black gap pixels, and the dark JPEG fringe along a gap's edge where the other satellite is clearly brighter
+        for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (!a || v < 12 || (v < 60 && q[i] + q[i + 1] + q[i + 2] > v + 25)) { d[i] = q[i]; d[i + 1] = q[i + 1]; d[i + 2] = q[i + 2]; d[i + 3] = 255; } }
+        x.putImageData(p, 0, 0); }
+      done(null, t);
+    });
+    return t;
+  } });
 async function load(l, lv) {
   if (l.tiles) {
-    const { d, s: sat } = gibs(), key = 'tiles/' + d + '/' + sat;
-    if (!cache[key]) cache[key] = L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_${sat}_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
-      { maxNativeZoom: 9, maxZoom: 14, opacity: .95, className: 'raster', attribution: 'MODIS imagery: NASA GIBS (Global Imagery Browse Services)' });
+    const { d, s: sat, fill } = gibs(), key = 'tiles/' + d + '/' + sat + (fill ? '/fill' : ''), att = 'MODIS imagery: NASA GIBS (Global Imagery Browse Services)';
+    if (!cache[key]) cache[key] = fill ? new GapFill({ d, sat, maxNativeZoom: 9, maxZoom: 14, opacity: .95, className: 'raster', attribution: att })
+      : L.tileLayer(gibsUrl(sat, d, { z: '{z}', y: '{y}', x: '{x}' }), { maxNativeZoom: 9, maxZoom: 14, opacity: .95, className: 'raster', attribution: att });
     return cache[key];
   }
   if (l.image) {                     // raster overlay (bounds in its meta file) plus the layer's own GeoJSON
@@ -675,9 +693,10 @@ function rowFor(l) {
   if (l.tiles) {
     const days = l.dates || [], cur = gibs(), pk = document.createElement('div'); pk.className = 'gpick';
     pk.innerHTML = `<span class="lab">Day (2014) and satellite: pick the clearest view</span>` + days.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === cur.d}">${+d.slice(8)} Mar</button>`).join('') +
-      `<span class="sep"></span><button type="button" data-s="Terra" aria-pressed="${cur.s === 'Terra'}">Terra ~04 UTC</button><button type="button" data-s="Aqua" aria-pressed="${cur.s === 'Aqua'}">Aqua ~07 UTC</button>`;
+      `<span class="sep"></span><button type="button" data-s="Terra" aria-pressed="${cur.s === 'Terra'}">Terra ~04 UTC</button><button type="button" data-s="Aqua" aria-pressed="${cur.s === 'Aqua'}">Aqua ~07 UTC</button><button type="button" data-fill aria-pressed="${cur.fill}" title="Fill the black orbit gaps with the other satellite (about 3 hours apart)">Fill gaps</button>`;
     pk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = gibs();
-      if (b.dataset.d) g.d = b.dataset.d; if (b.dataset.s) g.s = b.dataset.s; store.set('gibs', JSON.stringify(g));
+      if (b.dataset.d) g.d = b.dataset.d; if (b.dataset.s) g.s = b.dataset.s; if (b.hasAttribute('data-fill')) g.fill = !g.fill; store.set('gibs', JSON.stringify(g));
+      pk.querySelector('[data-fill]').setAttribute('aria-pressed', g.fill);
       pk.querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === g.d)); pk.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === g.s));
       show(l.file); });
     r.append(pk);

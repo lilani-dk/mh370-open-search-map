@@ -58,7 +58,7 @@ const { open, sleep } = require(process.env.CHROME_HELPER || 'C:/Users/Rapand/De
   { const t = 'Satellite views, 8-14 March 2014 (MODIS)', sel = `[...document.querySelectorAll('.lrow input')].find(i => i.getAttribute('aria-label') === ${JSON.stringify(t)})`;
     await p.eval(`${sel}.click(); 0`); await sleep(1500);
     await p.eval(`(() => { const r = ${sel}.closest('.lrow'); r.querySelector('[data-d="2014-03-12"]').click(); r.querySelector('[data-s="Terra"]').click(); })(); 0`); await sleep(1500);
-    const url = await p.eval(`active.get('modis-2014-03-08.geojson').shown._url`);
+    const url = await p.eval(`(l => l._url || (l.options.d + ' ' + l.options.sat))(active.get('modis-2014-03-08.geojson').shown)`);
     /2014-03-12/.test(url) && /Terra/.test(url) ? ok('MODIS picker shows 12 Mar, Terra') : bad('MODIS picker did not switch', url);
     const vis = await p.eval(`getComputedStyle(${sel}.closest('.lrow').querySelector('.gpick')).display`);
     vis !== 'none' ? ok('picker visible while on') : bad('picker hidden while on');
