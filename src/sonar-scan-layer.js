@@ -57,11 +57,11 @@ function build() {
   // the popup's title (index.html shows p.what): what the shape is, in plain words
   for (const f of fc.features) { const p = f.properties;
     p.what = p.kind === 'sonar-tile' ? `Sonar re-scan: ${p.label}` : p.kind === 'sonar-wreck' ? p.label : `Flag #${p.rank}: ${p.label}`;
-    // the sonar picture (src/sonar-images.js): 1 km view in the popup, a 500 m close-up when opened full size
+    // the sonar picture (src/sonar-images.js): 2 km view in the popup, a 1 km close-up when opened full size
     const img = p.kind === 'sonar-flag' ? 'flag-' + p.rank : p.kind === 'sonar-wreck' ? 'wreck-' + String(p.label).split(':')[0].toLowerCase() : null;
     if (img && fs.existsSync(path.join(__dirname, '..', 'images', 'sonar', img + '.webp'))) {
       p.image = 'images/sonar/' + img + '.webp'; p.image_full = 'images/sonar/' + img + '-full.webp';
-      p.image_credit = 'Sonar: Geoscience Australia, MH370 Phase 2 5 m mosaic (CC BY 4.0). 1 km across; full size: a 500 m close-up, each square one 5 m pixel. Bright = strong echo; the ring marks the flag.'; }
+      p.image_credit = 'Sonar: Geoscience Australia, MH370 Phase 2 5 m mosaic (CC BY 4.0). 2 km across; full size: a 1 km close-up, each small square one 5 m pixel. Bright = strong echo; the ring marks the flag.'; }
     if (p.kind === 'sonar-flag' && p.label === 'unexplained') p.caveats = 'Unexplained only means the 5 m picture cannot tell: a small knoll or rock block with its shadow looks the same. It is not a possible aircraft. The full-resolution sonar lines (from Geoscience Australia, on request) and the 2014-17 contact list would settle it.'; }
   fs.writeFileSync(OUT, JSON.stringify(fc) + '\n');
   const kb = fs.statSync(OUT).size / 1024; if (kb > 300) console.warn('warning: layer is', kb.toFixed(0), 'KB');

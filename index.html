@@ -41,6 +41,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
 body { font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
 #map { position: fixed; inset: 0; background: var(--bg); }
+#map.neardot, #map.neardot .leaflet-interactive { cursor: pointer !important; }   /* near a dot: a click opens it */
 
 /* floating glass cards */
 .card { background: var(--panel); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
@@ -456,6 +457,37 @@ const start = fromHash() || saved.view || HOME;
 // never zooms out so far that the region is smaller than the screen
 const REGION = L.latLngBounds([-70, -20], [45, 190]);
 const map = L.map('map', { preferCanvas: true, zoomControl: false, maxBounds: REGION, maxBoundsViscosity: 1, maxZoom: 14 });
+// Dots are small and often sit under filled areas, which would take the click (owner 2026-12-01: hard to hit). A click or
+// tap within NEAR px of a dot opens that dot's popup first, whatever lies on top; the cursor shows it when near. Caught in
+// the capture phase on the map container, before the canvas hands the click to the topmost shape.
+const NEAR = matchMedia('(pointer: coarse)').matches ? 20 : 12;
+const nearestDot = ev => {
+  const r = map.getContainer().getBoundingClientRect(), pt = L.point(ev.clientX - r.left, ev.clientY - r.top);
+  let best = null, bd = NEAR;
+  map.eachLayer(l => { if (!(l instanceof L.CircleMarker) || !l.getPopup || !l.getPopup()) return;
+    const d = map.latLngToContainerPoint(l.getLatLng()).distanceTo(pt); if (d <= bd) { bd = d; best = l; } });
+  return best;
+};
+map.getContainer().addEventListener('click', ev => {
+  if (ev.target.closest('.leaflet-popup, .leaflet-control, .leaflet-marker-icon, .ocallout')) return;   // popups, controls, labels keep their own clicks
+  const dot = nearestDot(ev); if (!dot) return;
+  ev.stopPropagation(); ev.preventDefault(); dot.openPopup(dot.getLatLng());
+}, true);
+// Hover (owner 2026-12-01): the dot a click would open grows and gets a bright ring, so it is clear which one it is
+let hot = null;
+const unhot = () => { if (hot) { hot.setStyle(hot._was); hot.setRadius(hot._was.radius); hot = null; } map.getContainer().classList.remove('neardot'); };
+map.getContainer().addEventListener('mousemove', ev => {
+  if (ev.buttons) return;   // not while dragging the map
+  const dot = nearestDot(ev);
+  if (dot === hot) return;
+  unhot();
+  if (!dot) return;
+  const o = dot.options; dot._was = { radius: o.radius, weight: o.weight, color: o.color };
+  dot.setStyle({ weight: Math.max(3, (o.weight || 1) + 1.5), color: '#ffffff' }); dot.setRadius((o.radius || 6) + 4); dot.bringToFront();
+  hot = dot; map.getContainer().classList.add('neardot');
+}, { passive: true });
+map.getContainer().addEventListener('mouseleave', unhot);
+map.on('zoomstart movestart layerremove', unhot);
 const fitMin = () => map.setMinZoom(Math.ceil(map.getBoundsZoom(REGION, true) * 2) / 2);
 map.options.zoomSnap = .5; fitMin(); map.setView(start[0], Math.max(start[1], map.getMinZoom()));
 window.addEventListener('resize', () => { fitMin(); map.panInsideBounds(REGION, { animate: false }); });

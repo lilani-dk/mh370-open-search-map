@@ -26,7 +26,7 @@ const tmp = path.join(os.tmpdir(), 'mh370-sonar-img.png');
     }
   }
   for (const j of jobs) {
-    for (const [suffix, half, px] of [['', 500, 400], ['-full', 250, 800]]) {
+    for (const [suffix, half, px] of [['', 1000, 400], ['-full', 500, 800]]) {
       await cropPng(j.mosaic, j.lat, j.lon, half, tmp, Math.max(20, j.size));
       await sharp(tmp).resize(px, px, { fit: 'fill', kernel: 'nearest' }).webp({ quality: 70 }).toFile(path.join(OUT, j.id + suffix + '.webp'));
     }
