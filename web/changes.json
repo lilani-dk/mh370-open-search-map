@@ -4,6 +4,18 @@
  "changes": [
   {
    "date": "2026-12-01",
+   "text": "Ocean Infinity 2018: seabed covered, traced from Malaysia's weekly maps; model rerun"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Flight line after IGARI: radar track traced from DSTG Fig. 4.1"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Time slider, measure tool, What's new; licence-clean debris photos; ship hover outline"
+  },
+  {
+   "date": "2026-12-01",
    "text": "Sonar: flag #33 unexplained (far-range edge), seabed check; official 2014-17 contacts layer"
   },
   {
@@ -49,18 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Explain why the routes and the remaining probability disagree"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Open flight path reconstruction: routes through arcs 2-6"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Ship route by sea between AIS positions; on-map pills collapse after 3"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "18:25 log-on dot on the drawn line where it crosses arc 1; Terra ~03 UTC"
   }
  ]
 }
