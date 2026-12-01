@@ -189,8 +189,18 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
   --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; }
 .tabs button { position: relative; white-space: nowrap; padding: 6px 4px; font-size: 12.5px; }
 .tabs .new { position: absolute; top: 4px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.views { display: flex; gap: 6px; overflow-x: auto; padding: 4px 8px 6px; scrollbar-width: none; }
-.views::-webkit-scrollbar { display: none; }
+.views { display: flex; gap: 6px; overflow-x: auto; padding: 4px 8px 8px; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.views::-webkit-scrollbar { height: 6px; } .views::-webkit-scrollbar-track { background: transparent; }
+.views::-webkit-scrollbar-thumb { background: var(--track); border-radius: 6px; } .views::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+.gpick { grid-column: 1 / -1; display: none; gap: 6px; flex-wrap: wrap; padding: 4px 0 2px 40px; cursor: default; }
+.lrow.on .gpick { display: flex; }
+.gpick .lab { width: 100%; font-size: 11.5px; color: var(--muted); }
+.gpick button { border: 1px solid var(--line); background: var(--panel-solid); font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 8px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.gpick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.gpick .sep { width: 100%; height: 0; }
+.fspark { display: block; width: 120px; height: 20px; margin-top: 4px; }
+.feff { display: block; font-size: 11.5px; margin-top: 3px; color: var(--fg); }
+.feff.none { color: var(--faint); }
 .vchip { flex: none; border: 1px solid var(--line); background: var(--panel-solid); font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
 .vchip:hover { border-color: var(--muted); }
 .vchip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
@@ -542,7 +552,16 @@ async function loadFile(file, colour, lv) {
   return cache[key];
 }
 // a layer can bring extra files along (index.json "with"), drawn together
+// NASA GIBS MODIS tiles (true colour, 250 m at zoom 9; the map zooms further by enlarging them): the day and satellite
+// come from the layer row's picker
+const gibs = () => { const g = json('gibs', null) || {}; return { d: g.d || '2014-03-08', s: g.s || 'Aqua' }; };
 async function load(l, lv) {
+  if (l.tiles) {
+    const { d, s: sat } = gibs(), key = 'tiles/' + d + '/' + sat;
+    if (!cache[key]) cache[key] = L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_${sat}_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+      { maxNativeZoom: 9, maxZoom: 14, opacity: .95, className: 'raster', attribution: 'MODIS imagery: NASA GIBS (Global Imagery Browse Services)' });
+    return cache[key];
+  }
   if (l.image) {                     // raster overlay (bounds in its meta file) plus the layer's own GeoJSON
     const key = 'img/' + l.image + '/' + lv;
     if (!cache[key]) {
@@ -631,7 +650,7 @@ const ALL = [], byFile = {}, rowsOf = {};
 let VIEWS = {};
 function setLayer(l, on) { if (!!active.get(l.file) === on) return; toggle(l, on); saved.layers[l.file] = on; store.set('layers', JSON.stringify(saved.layers)); }
 function refresh() {
-  for (const l of ALL) for (const i of rowsOf[l.file] || []) i.checked = active.has(l.file);
+  for (const l of ALL) for (const i of rowsOf[l.file] || []) { i.checked = active.has(l.file); i.closest('.lrow').classList.toggle('on', i.checked); }
   for (const g of $$('.grp')) { const ins = g.querySelectorAll('.lrow input'); g.querySelector('.gc').textContent = `${[...ins].filter(i => i.checked).length}/${ins.length}`; }
   const on = ALL.filter(l => active.has(l.file));
   $('#onmap').innerHTML = on.length ? '<span class="lbl">On the map:</span>' + on.map(l => `<span class="ochip">${esc(l.title)}<button type="button" data-off="${esc(l.file)}" aria-label="Turn off ${esc(l.title)}">×</button></span>`).join('') + '<button type="button" class="oclear" data-clear>Clear</button>'
@@ -653,10 +672,20 @@ function rowFor(l) {
   r.innerHTML = `<svg class="lsw" viewBox="0 0 30 18" aria-hidden="true">${SWATCH(l.swatch, l.colour)}</svg><span class="lname">${esc(l.title)}<span class="lb ${cls}">${name}</span>${l.note ? `<span class="sub">${esc(l.note)}</span>` : ''}</span>` +
     `<button type="button" class="linfo" aria-label="About ${esc(l.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>` +
     `<span class="sw"><input type="checkbox" aria-label="${esc(l.title)}"><i></i></span>`;
+  if (l.tiles) {
+    const days = l.dates || [], cur = gibs(), pk = document.createElement('div'); pk.className = 'gpick';
+    pk.innerHTML = `<span class="lab">Day (2014) and satellite: pick the clearest view</span>` + days.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === cur.d}">${+d.slice(8)} Mar</button>`).join('') +
+      `<span class="sep"></span><button type="button" data-s="Terra" aria-pressed="${cur.s === 'Terra'}">Terra ~04 UTC</button><button type="button" data-s="Aqua" aria-pressed="${cur.s === 'Aqua'}">Aqua ~07 UTC</button>`;
+    pk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = gibs();
+      if (b.dataset.d) g.d = b.dataset.d; if (b.dataset.s) g.s = b.dataset.s; store.set('gibs', JSON.stringify(g));
+      pk.querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === g.d)); pk.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === g.s));
+      show(l.file); });
+    r.append(pk);
+  }
   const input = r.querySelector('input'); (rowsOf[l.file] ||= []).push(input);
   input.addEventListener('change', () => setLayer(l, input.checked));
   r.querySelector('.linfo').addEventListener('click', e => { e.stopPropagation(); openInfo(l); });
-  r.addEventListener('click', e => { if (e.target.closest('.sw, .linfo')) return; input.checked = !input.checked; setLayer(l, input.checked); });
+  r.addEventListener('click', e => { if (e.target.closest('.sw, .linfo, .gpick')) return; input.checked = !input.checked; setLayer(l, input.checked); });
   return r;
 }
 document.addEventListener('click', e => {
@@ -695,7 +724,8 @@ $('#lfind').addEventListener('input', e => {
 (async () => {
   let E; try { E = await (await fetch('web/evidence.json')).json(); } catch { return; }
   const on = new Set(json('factors', null) || E.factors.filter(f => f.on).map(f => f.id));
-  $('#factors').innerHTML = E.factors.map(f => `<div class="factor"><div><b>${esc(f.title)}</b><span>${esc(f.sub)}</span><span>${esc(f.assumption)} <a href="${GH + esc(f.doc)}" target="_blank" rel="noopener">Source ↗</a></span></div><span class="sw"><input type="checkbox" data-f="${esc(f.id)}"${on.has(f.id) ? ' checked' : ''} aria-label="${esc(f.title)}"><i></i></span></div>`).join('');
+  const spark = f => { const n = f.v.length; return `<svg class="fspark" viewBox="0 0 ${n} 20" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${f.v.map((v, i) => `${i},${(19 - v * 18).toFixed(1)}`).join(' ')}"/></svg>`; };
+  $('#factors').innerHTML = E.factors.map(f => `<div class="factor"><div><b>${esc(f.title)}</b><span>${esc(f.sub)}</span>${spark(f)}<span class="feff" data-eff="${esc(f.id)}"></span><span>${esc(f.assumption)} <a href="${GH + esc(f.doc)}" target="_blank" rel="noopener">Source ↗</a></span></div><span class="sw"><input type="checkbox" data-f="${esc(f.id)}"${on.has(f.id) ? ' checked' : ''} aria-label="${esc(f.title)}"><i></i></span></div>`).join('');
   const X = lat => 22 + (-lat - 20) * 14.5;
   function draw() {
     const act = E.factors.filter(f => on.has(f.id)), v = E.lat.map((_, i) => act.reduce((p, f) => p * f.v[i], 1)), mx = Math.max(...v);
@@ -704,8 +734,14 @@ $('#lfind').addEventListener('input', e => {
     const ticks = [20, 25, 30, 35, 40].map(l => `<text x="${X(-l)}" y="137" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--mono)">${l}°S</text>`).join('');
     $('#evsvg').innerHTML = `<text x="20" y="11" font-size="9.5" fill="var(--muted)">relative weight</text>${bars}<line x1="18" y1="122.5" x2="316" y2="122.5" stroke="var(--line)"/>${ticks}`;
     // the shortest stretch holding half the combined weight
-    const tot = v.reduce((a, b) => a + b, 0); let best = null;
-    if (tot > 0) for (let i = 0; i < v.length; i++) { let s = 0; for (let j = i; j < v.length; j++) { s += v[j]; if (s >= tot / 2) { if (!best || j - i < best[1] - best[0]) best = [i, j]; break; } } }
+    const half = ids => { const w = E.lat.map((_, i) => E.factors.filter(f => ids.has(f.id)).reduce((p, f) => p * f.v[i], 1)), t = w.reduce((a, b) => a + b, 0); let b = null;
+      if (t > 0) for (let i = 0; i < w.length; i++) { let s = 0; for (let j = i; j < w.length; j++) { s += w[j]; if (s >= t / 2) { if (!b || j - i < b[1] - b[0]) b = [i, j]; break; } } } return b; };
+    const best = half(on), txt = b => !b ? 'nowhere' : b[0] === b[1] ? `${-E.lat[b[0]]}°S` : `${-E.lat[b[0]]}-${-E.lat[b[1]]}°S`;
+    for (const f of E.factors) { const el = document.querySelector(`[data-eff="${f.id}"]`); if (!el) continue;
+      const other = new Set(on); on.has(f.id) ? other.delete(f.id) : other.add(f.id); const a = txt(best), b = txt(half(other));
+      el.classList.toggle('none', a === b);
+      el.textContent = a === b ? 'No visible effect with the other switches as they are: it acts where they leave little weight.'
+        : on.has(f.id) ? `Effect: half the weight at ${a} (without it: ${b}).` : `Switched on, it would move half the weight to ${b} (now ${a}).`; }
     $('#evread').innerHTML = !act.length ? 'Switch on at least one factor.' : best ? `Half the weight lies between <b>${-E.lat[best[0]]}°S</b> and <b>${-E.lat[best[1]]}°S</b>; the peak is at <b>${-E.lat[v.indexOf(mx)]}°S</b>.` : 'These factors leave no weight anywhere: they contradict each other.';
   }
   $('#factors').addEventListener('change', e => { const i = e.target.closest('[data-f]'); if (!i) return; i.checked ? on.add(i.dataset.f) : on.delete(i.dataset.f); store.set('factors', JSON.stringify([...on])); draw(); });
