@@ -68,6 +68,10 @@ the published work and the search ships' AIS. Our assessment, not an official es
   If the plane came down fast near the arc, as the ATSB concluded, gaps along the arc matter more than this area.
 - **The drift studies disagree.** If the debris-only models (Nesterov, ours) are right, the plane is further north. Then the
   unsearched 25.5–26.3°S end, or gaps in the 2018 sites, become the places to look.
+- **The flaperon barnacle (checked 1 December 2026, `sources/barnacles.md`).** In our drift model, the few routes to Réunion
+  whose sea temperatures match the published barnacle record come from 20–35°S; from 35–40°S, which includes the southern
+  half of this area, almost none do. Weak: no route matches the record well, and the barnacle's age and calibration are
+  disputed. But it leans against the far south, not towards it.
 - **Our assumptions:** the 80% detection rates for 2018 and 2025–26, the placement of the ATSB's lower-detection areas on the
   steepest seabed, and drawing CSIRO's estimate as a circle.
 
