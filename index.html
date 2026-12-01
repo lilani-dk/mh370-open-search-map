@@ -504,6 +504,11 @@ function style(colour, p) {
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
   if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 3 : 1.8, dashArray: p.altitude_ft === 0 ? '7 5' : p.layer === 'arc7-ugib-2020' ? '2 5' : null, lineCap: 'round' };
   if (p.kind === 'band') return { color: colour, weight: 1, fillColor: colour, fillOpacity: 0.12 };
+  // flight path reconstruction (src/flight-paths.js): each mode in its own colour
+  if (p.kind === 'fp-family') return { color: p.colour, weight: 1, opacity: .22 };
+  if (p.kind === 'fp-best') return { color: p.colour, weight: 3, opacity: .95 };
+  if (p.kind === 'fp-arc') return { radius: 5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
+  if (p.kind === 'fp-cross') return { radius: 8, color: '#fff', weight: 2.5, fillColor: p.colour, fillOpacity: 1 };
   if (p.kind === 'band-cell') return { color: colour, weight: .5, opacity: .5, fillColor: '#e9ecef', fillOpacity: p.cloud == null ? 0 : .08 + .62 * p.cloud };   // cloud at 00:22 UTC
   if (p.kind === 'path') return { color: colour, weight: 3.5, opacity: .95, dashArray: p.method === 'published' ? null : '2 7', lineCap: 'round' };
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
