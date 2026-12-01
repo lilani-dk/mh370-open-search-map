@@ -38,11 +38,15 @@ function draft() {
   for (const c of J.controls) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [r4(c.lon), r4(c.lat)] }, properties: {
     layer: LAYER, kind: 'sonar-wreck', label: `${c.id}: 19th-century shipwreck (known)`, note: `${c.what}. The scan finds it in the 5 m deep-tow mosaic${c.best ? ` (score ${c.best.score}, ${c.best.kind === 'patch' ? 'a ' + c.best.maxDim_m + ' m patch' : 'an ' + c.best.maxDim_m + ' m target'})` : ''}.`,
     source: 'Position: WA Museum Report 322 (Anderson 2018); ' + source } });
-  // triaged top flags
+  // triaged top flags; the nearest official 2014-17 contact (src/sonar-contacts.js) is added to the note only within 2 km
+  const CM = path.join(ROOT, 'data', 'sonar-scan', 'contacts-match.json'), match = fs.existsSync(CM) ? JSON.parse(fs.readFileSync(CM)).flags : [];
   for (const t of T.flags) {
     const c = J.candidates.find(x => x.rank === t.rank); if (!c) throw new Error('rank not in top list: ' + t.rank);
+    const m = match.find(x => x.rank === t.rank && x.km <= 2);
+    const nearest = m ? ` Nearest 2014-17 search contact: ${m.nearest.split('_')[0]} (Class ${m.cls}), ${m.km} km away.` : '';
     feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [r4(c.lon), r4(c.lat)] }, properties: {
-      layer: LAYER, kind: 'sonar-flag', label: t.label, rank: c.rank, score: c.score, size_m: c.maxDim_m, sonar: SONAR[c.mosaic] + (c.alsoIn ? ' (also ' + c.alsoIn.join(', ') + ')' : ''), note: t.note } });
+      layer: LAYER, kind: 'sonar-flag', label: t.label, rank: c.rank, score: c.score, size_m: c.maxDim_m, sonar: SONAR[c.mosaic] + (c.alsoIn ? ' (also ' + c.alsoIn.join(', ') + ')' : ''), note: t.note + nearest,
+      ...(m ? { nearest_contact: `${m.nearest} (Class ${m.cls}), ${m.km} km` } : {}) } });
   }
   feats[0].properties = { ...feats[0].properties, method: 'derived', confidence: 'Automated flags on 5 m mosaics, labelled by eye by non-experts. A 5 m pixel cannot show aircraft debris pieces; "unexplained" only means the 5 m picture cannot tell. Nothing here is a detection of MH370.', source, licence };
   const fc = { type: 'FeatureCollection', meta: { layer: LAYER, source, licence, confidence: feats[0].properties.confidence }, features: feats };

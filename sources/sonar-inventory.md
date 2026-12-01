@@ -22,6 +22,9 @@
 | AusSeabed file store | `https://files.ausseabed.gov.au/survey/MH370-Phase2-SOnarImagery-Backscatter-5m-2018.zip`: **5,741,836,074 bytes**, Last-Modified 2 Oct 2025, served by S3/CloudFront, supports HTTP range requests. |
 | data.gov.au `73f4c180-…`, "MH370 Phase 1 Optimal Bathymetry" | `MH370Search_Surveys_GeoCAT_82625_GeoTIFF.zip` (113.7 MB): **rendered RGB map sheets** (8-bit RGB, UTM, about 116 m pixels, 1:1M sheet names such as SJ45, SJ46, SI46), not depth values. Useless for slope; we use ETOPO 2022 (which carries the same survey through GEBCO) instead. Downloaded, checked, deleted. |
 | GA metadata (each GeoTIFF's `metadata.txt`) | Only a link: `http://pid.geoscience.gov.au/dataset/ga/120969`. |
+| "Southern Indian Ocean (MH370) Bathymetry 2017 150m" (data.gov.au fead46bd-… and copies) | `https://files.ausseabed.gov.au/survey/Southern%20Indian%20Ocean%20(MH370)%20Bathymetry%202017%20150m.zip` (202.9 MB, no login): one deflated COG, float32 depths, EPSG:3857, 150 m cells. Can't be range-cropped inside the zip, so it is streamed out once (0.21 GB, `data/bathy-ga150/`). Used by `src/sonar-seabed-check.js`. |
+| "Southern Indian Ocean (MH370) Backscatter 30m 2017" (data.gov.au 94919b28-…, GA ga/150685) | No file on data.gov.au. The download link is only in the AusSeabed WMS layer abstract: `https://files.ausseabed.gov.au/survey/MH370-MultibeamEchoSounder-MBES-SearchPhase-1-BackscatterGrids-30m-2017.zip` (583 MB, no login; one deflated COG). Raw dB values can be read point by point without it from the WMS layer `ausseabed:Southern_Indian_Ocean__MH370__Backscatter__30m_2017_OV` (GetFeatureInfo). Neither MH370 Phase 1 grid is on the AusSeabed WCS. |
+| GA ArcGIS layer "MH370 Phase 2 contacts" | The 43 Class 1/2 contacts of the 2014-17 search, CC BY 4.0: `sources/sonar-contacts.md`. |
 
 Licence: CC BY 4.0. Attribution asked for: "Source: Governments of Australia, Malaysia and the People's Republic of China,
 2018. MH370 Phase 2 data."
@@ -51,6 +54,8 @@ Checked on the two known shipwrecks and the coal field next to IOS-002 (`sources
   old paper-record convention). The iron wreck IOS-002 is a cluster of values 22-100 on a background of about 210; the
   deep-tow nadir seams (weak echo) are thin high-value lines.
 - **SAS (16-bit, values 0-255): normal convention**, high values are strong echoes (rock faces are bright, shadows dark).
+- GA's own AusSeabed WMS names agree: the side-scan layers are called `MH370_Phase_2_Sonar_Imagery_Backscatter_Inverse_…`
+  (deep tow, AUV), the SAS layers `…_Backscatter_Wide_…`.
 
 ### What 5 m means
 

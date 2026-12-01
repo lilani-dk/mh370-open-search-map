@@ -2,7 +2,7 @@
   "what": "The top 40 flags of the full sonar re-scan (sources/sonar-scan.json, ranks after merging the same object seen twice within 100 m), labelled by eye from 1 km crops and 3 km context crops of the 5 m mosaics. Non-expert triage, 1 December 2026.",
   "labels": {
     "rock/geology": "outcrops, knolls with shadows, ridges, rubbly or lineated seabed in the immediate surroundings",
-    "mosaic artefact": "sits on a swath edge, seam or nadir strip of the mosaic",
+    "mosaic artefact": "sits on a seam, nadir strip or line end of the mosaic (none left in the top 40 after the #33 correction)",
     "known wreck": "one of the two published 19th-century wrecks (none in the top 40: they rank about 3,600th)",
     "inside AUV coverage (probably already logged)": "the AUV imaged this spot closely in 2015-17, so the search very likely saw and logged it",
     "unexplained": "an isolated strong echo on smooth seabed that 5 m pixels cannot explain; this does NOT mean possible aircraft"
@@ -40,7 +40,7 @@
     { "rank": 30, "label": "unexplained", "note": "Small 37 m echo with a shadow on smooth sediment; #36 is 390 m away, outcrops 1 km east." },
     { "rank": 31, "label": "rock/geology", "note": "At the edge of a rough, rocky patch." },
     { "rank": 32, "label": "unexplained", "note": "Isolated 41 m echo with a shadow on smooth sediment near the data edge." },
-    { "rank": 33, "label": "mosaic artefact", "note": "Bright blob right at the end of a swath (no-data edge)." },
+    { "rank": 33, "label": "unexplained", "note": "87 m echo at the far-range edge, about 1 km from the towfish, of the outermost deep-tow line here, with no overlapping line; the 2014-17 search relied only on the first 1,000 m of range to find contacts, so this band may never have been assessed, and a shadow would fall into the no-data area, so its absence means nothing. Free seabed check (GA ship multibeam): 4,430 m deep on a gentle 1.7 degree slope that dips away from the sonar, and no bright patch in the 30 m backscatter (-30.6 dB against -28.5 +/- 4.6 dB around), so nothing coarse explains it.", "corrected": "2026-12-01: first labelled 'mosaic artefact' (read as a line end); it is the far-range edge of a single line, not a line end (research note 'MH370 sonar flag 33')." },
     { "rank": 34, "label": "rock/geology", "note": "Next to a rubbly, rough-textured patch." },
     { "rank": 35, "label": "rock/geology", "note": "In a field of knolls with shadows." },
     { "rank": 36, "label": "unexplained", "note": "Second echo at the #30 site, 390 m away." },

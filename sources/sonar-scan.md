@@ -15,8 +15,11 @@ km² of AUV side-scan and 17,800 km² of synthetic aperture sonar**, calibrated 
 - It finds both wrecks, but ranks them about 3,600th and 3,850th of 4,341 flags: **a ranked list does not put real
   objects first.**
 - It flags 0.02-0.06 features per km². **By eye, the top 40 are rocks and knolls (19), spots the AUV already imaged in
-  2015-17 (10), a mosaic artefact (1), and 10 isolated strong echoes on smooth seabed that a 5 m picture cannot explain
-  (at 8 sites).** "Unexplained" means only that: not "possible aircraft".
+  2015-17 (10), and 11 isolated strong echoes that a 5 m picture cannot explain (at 9 sites).** "Unexplained" means only
+  that: not "possible aircraft". One of them, #33, sits at the far-range edge of a single deep-tow line, a band the
+  2014-17 search did not rely on to find contacts (see "Flag #33").
+- **None of the top 40 is within 2 km of the search's own 43 published Class 1/2 contacts**, and the 5 m scan picks up
+  only about one in six of those contacts (`sources/sonar-contacts.md`).
 - **Near our route-fit end (7th arc, 37.5-39.5°S) the flag rate is lower than elsewhere**, not higher: no cluster.
 - **Nothing flagged looks like an aircraft debris field.** A 5 m mosaic cannot show, or rule out, the small pieces an
   aircraft breaks into; every flag needs expert review of the full-resolution data.
@@ -101,9 +104,14 @@ non-experts, and is strict:
 |---|---|---|
 | rock/geology | 19 | 2, 5, 7, 11, 12, 13, 19, 20, 22, 23, 24, 25, 26, 29, 31, 34, 35, 38, 40 |
 | inside AUV coverage (probably already logged) | 10 | 3, 6, 8, 9, 14, 16, 21, 27, 37, 39 |
-| mosaic artefact | 1 | 33 |
+| mosaic artefact | 0 | (#33 was here until the correction below) |
 | known wreck | 0 | (the two wrecks rank about 3,600th and 3,850th) |
-| unexplained | 10 | 1, 4, 10, 15, 17, 18, 28, 30, 32, 36 |
+| unexplained | 11 | 1, 4, 10, 15, 17, 18, 28, 30, 32, **33**, 36 |
+
+**Correction (2026-12-01).** #33 was first labelled "mosaic artefact: bright blob right at the end of a swath". That
+reading was wrong. The echo is not at a line end but at the **far-range edge** of the outermost deep-tow line there,
+about 1 km from the towfish, with no overlapping line. It is now "unexplained" (see "Flag #33" below and the research note
+"MH370 sonar flag 33").
 
 Notes:
 
@@ -114,7 +122,7 @@ Notes:
   AUV coverage) and **#47, 37.517°S 89.342°E**: an isolated 31 m echo with a shadow on smooth sediment, no AUV coverage,
   17.5 km N of the IOS-001 wreck (the pilot's #9).
 
-**The "unexplained" ones**, isolated strong echoes on smooth seabed (8 sites; positions in the layer draft):
+**The "unexplained" ones**, isolated strong echoes (9 sites; positions in the layer):
 
 | Ranks | Position | Size | Note |
 |---|---|---|---|
@@ -126,11 +134,55 @@ Notes:
 | 28 | 35.415°S 93.167°E | 67 m | outcrops 1 km away |
 | 30, 36 | 36.389°S 90.181°E | 37 m and 45 m, 390 m apart | shadows; outcrops 1 km east |
 | 32 | 34.767°S 93.302°E | 41 m | shadow; near the data edge |
+| 33 | 34.357°S 93.317°E | 87 m | far-range edge of the outermost line; see below |
 
-All are deep-tow only, outside AUV coverage, 34-67 m across in the mosaic. At 5 m a small knoll or a rock block with its
-shadow looks exactly like this (compare #7 and #12). They are the places where a look at the full-resolution line
-and at the original search's contact list would settle what they are. All but #10 lie at 34.8-36.4°S, north of our route-fit end; that is
-where most of the deep-tow coverage is, so it says nothing about where MH370 is.
+All are deep-tow only, outside AUV coverage, 34-87 m across in the mosaic, and none is within 2 km of an official
+Class 1/2 contact (nearest 2.98 km). At 5 m a small knoll or a rock block with its shadow looks exactly like this (compare
+#7 and #12). They are the places where a look at the full-resolution line and at the original search's Class 3 contact
+list (not public) would settle what they are. All but #10 lie at 34.4-36.4°S, north of our route-fit end; that is where
+most of the deep-tow coverage is, so it says nothing about where MH370 is.
+
+### Flag #33 (34.357°S 93.317°E)
+
+**Where it sits** (measured in the 5 m mosaic with `src/sonar-seabed-check.js`; history in the research note "MH370
+sonar flag 33"):
+- The line runs 46°/226° (NE-SW, parallel to the arc). The towfish was to the SE and the sonar looked NW (316°).
+- The echo is **65 m from the line's far-range (NW) edge**, about 1 km from the towfish track. There is no overlapping
+  line and no data beyond the edge. The line's NE end is about 3 km away.
+- The ATSB relied only on the first 1,000 m of range for contact detection (Operational Search report 2017, pp. 55, 61,
+  90), so this band may never have been assessed.
+- A raised object's shadow would fall beyond the edge, into the no-data area, so **the missing shadow means nothing here**.
+- It is 17 km NW of the 7th arc, on the edge of the 2014-17 coverage. The nearest official Class 1/2 contact
+  (FE0194) is 61.7 km away. The nearest AUV coverage is 16 km away and the nearest Go Phoenix SAS coverage 13 km.
+
+**Free seabed check** (Geoscience Australia's Phase 1 ship multibeam, CC BY 4.0; `data/sonar-scan/seabed-flag33.json`):
+- **Depth 4,429 m** (GA 150 m bathymetry, cells about 124 m on the ground). The slope is **1.7°** with downslope
+  towards 330°, i.e. dipping *away* from the sonar (angle to the towfish direction 166°; tilt towards the sonar -1.6°).
+  The relief within 2 km is 195 m (abyssal hills).
+  - At this scale the seabed does not face the sonar, so a large sonar-facing slope does not explain the echo.
+  - A knoll or outcrop smaller than about 150-300 m would not show in this grid.
+- **30 m multibeam backscatter:** 1,681 points sampled at 75 m spacing over 3 x 3 km. At the spot it is **-30.6 dB**,
+  against **-28.5 ± 4.6 dB** around it (z -0.45). The brightest value within 150 m is -23.0 dB (z +1.2), and the 95th
+  percentile of the area is -20.0 dB. **There is no bright patch at the spot.** The brighter ground forms NE-SW
+  abyssal-hill lineations about 700 m away (`data/sonar-scan/seabed-flag33.png`).
+  - From a ship at 4.4 km depth the true footprint is about 70-150 m, so an 87 m object would be smeared and could
+    easily not show. The absence of a bright patch does not argue either way about a small object; it only rules out a
+    large reflective area.
+- **Summary:** the coarse public data shows ordinary, gently sloping abyssal seabed with no bright patch, so it does not
+  explain the echo, and it cannot test it either. The full-resolution line and the Class 3 contact list remain the only
+  ways to settle it.
+
+## Comparison with the search's own contacts
+
+GA publishes the 2014-17 search's **43 Class 1 and Class 2 contacts** (2 Class 1, 41 Class 2; the 618 Class 3 are not
+public). We put them in `layers/sonar-contacts-2014-17.geojson`; see `sources/sonar-contacts.md`.
+
+- **Both controls are in the list, 0.04 km from the WA Museum positions:** IOS-001 = FE0019 (Class 1; the analyst's
+  remark was "probably outcropping rocks") and IOS-002 = HH0009 (Class 2).
+- **None of our 40 triaged flags is within 2 km of a Class 1/2 contact** (nearest 2.98 km), so no note was added to them.
+- **Recall on 43 real contacts:** a flag (score ≥ 12) lies within 0.5 km of 7 of them and within 1 km of 12. Chance
+  would give about 2% and 9%. Most contacts are a few metres across and were found in full-resolution data, so the 5 m
+  scan misses most of them. This confirms, on real cases, that the mosaic scan cannot stand in for the original review.
 
 ## Pilot (first pass, same method)
 
@@ -163,8 +215,9 @@ highest flags checked were a SAS nadir artefact, sediment texture and a point on
 
 ## Next steps (if wanted)
 
-- Ask GA (clientservices@ga.gov.au, cc ausseabed@ga.gov.au) for the full-resolution lines under the 8 unexplained sites
-  and #47, and ask the ATSB/GA whether they were logged as contacts.
+- Ask GA (clientservices@ga.gov.au, cc ausseabed@ga.gov.au) for the full-resolution lines under the 9 unexplained sites
+  (#33 first: an unassessed far-range band) and #47, and for the Class 3 contact list, to see whether they were logged.
+- For #33, ask Ocean Infinity or the Malaysian AAIB whether their 2018 AUV coverage overlapped this ATSB edge.
 - A detector trained on real aircraft debris examples would need the full-resolution data (about 3 TB for 4,900 km² in
   2022, so tens of TB for the whole search).
 
@@ -178,7 +231,12 @@ node src/sonar-scan.js full        # ~45 min, resumable (data/sonar-scan/full-pr
 node src/sonar-scan.js             # the pilot (282 tiles, ~10 min)
 node src/sonar-scan.js debug <lat> <lon> [deeptow|auv|gophoenix|dhj] [half-km]   # inspect one spot
 node src/sonar-scan-layer.js draft # layer draft from sonar-scan.json + sonar-scan-triage.json
+node src/sonar-contacts.js         # GA's 43 Class 1/2 contacts -> layers/sonar-contacts-2014-17.geojson + flag matches
+node src/sonar-scan-layer.js draft # layer draft from sonar-scan.json + sonar-scan-triage.json (+ contact matches)
 node src/sonar-scan-layer.js       # layers/sonar-scan.geojson from the draft
+node src/sonar-seabed-check.js -34.3572 93.31691 flag33   # GA ship multibeam depth/slope/backscatter at #33 (~7 min;
+                                   # needs data/bathy-ga150/bathy150.tif, member 0 of the GA 150 m bathymetry zip)
+node src/build-web.js              # web copies
 ```
 
 ## Sources
