@@ -360,6 +360,11 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
 .tourbtn { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 2px 8px 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px;
   background: var(--accent-soft); color: var(--fg); cursor: pointer; text-align: left; }
 .tourbtn:hover { border-color: var(--accent); }
+/* the Layers-tab card has an × (owner 2026-12-01); once hidden it stays hidden (localStorage); About keeps its button */
+.tourcard { position: relative; } .tourcard .tourbtn { padding-right: 38px; }
+.tourx { position: absolute; top: 6px; right: 14px; width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.tourx svg { width: 14px; height: 14px; } .tourx:hover { background: var(--hover); color: var(--fg); }
+.tourx:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tourbtn > svg { flex: none; width: 28px; height: 28px; padding: 7px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); }
 .tourbtn b { display: block; font-size: 13.5px; } .tourbtn > span > span { font-size: 12px; color: var(--muted); }
 .about .tourbtn { width: 100%; margin: 0; }
@@ -458,7 +463,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
   </div>
   <div class="scroll">
     <div data-pane="layers">
-      <button type="button" class="tourbtn" data-tour><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><b>Start here</b><span>A short guided tour of the map</span></span></button>
+      <div class="tourcard" id="tourCard"><button type="button" class="tourbtn" data-tour><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><b>Start here</b><span>A short guided tour of the map</span></span></button><button type="button" class="tourx" id="tourHide" aria-label="Hide the tour card (it stays in About)" title="Hide (the tour stays in About)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="views" id="views" role="group" aria-label="Quick views"></div>
       <label class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="lfind" placeholder="Find a layer: sonar, debris, ship…" aria-label="Find a layer"></label>
       <div class="onmap" id="onmap" aria-live="polite"></div>
@@ -833,6 +838,8 @@ function style(colour, p) {
   // OI 2018: what was covered (traced) vs the Site 4 north end with no published map
   if (p.kind === 'covered' && p.layer === 'oi-2018-coverage-traced') return { color: colour, weight: 1.2, dashArray: '5 4', fillColor: colour, fillOpacity: .3 };
   if (p.kind === 'reported-unmapped') return { color: colour, weight: 1.5, dashArray: '2 6', lineCap: 'round', fillColor: colour, fillOpacity: .06 };
+  // combined model areas (src/combined-layer.js): cyan outlines, light fill, dashed at 95 %
+  if (p.kind === 'combined-hpd') return { color: '#22d3ee', weight: p.level === 0.5 ? 2.5 : p.level === 0.8 ? 1.8 : 1.2, dashArray: p.level === 0.95 ? '5 5' : null, fillColor: '#22d3ee', fillOpacity: p.level === 0.5 ? .16 : p.level === 0.8 ? .08 : .04 };
   if (p.kind === 'band-cell') return { color: colour, weight: .5, opacity: .5, fillColor: '#e9ecef', fillOpacity: p.cloud == null ? 0 : .08 + .62 * p.cloud };   // cloud at 00:22 UTC
   if (p.kind === 'path') return { color: colour, weight: 3.5, opacity: .95, dashArray: p.method === 'published' ? null : '2 7', lineCap: 'round' };
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
@@ -1504,6 +1511,9 @@ const TOUR = [
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && step >= 0 && !$('#lb') && !document.querySelector('dialog[open]') && $('#gpop').hidden) end(); });
   // the offer: once, on a first visit (not in an embed, not when a shared link set the layers)
   $('#tourGo').onclick = () => start($('[data-tour]'));
+  // the Layers-tab card: × hides it for good on this browser (localStorage via store); "Start here" in About stays
+  if (store.get('tourcard') === 'hidden') $('#tourCard').hidden = true;
+  $('#tourHide').onclick = () => { store.set('tourcard', 'hidden'); $('#tourCard').hidden = true; $('#views')?.querySelector('button')?.focus(); };
   $('#tourNo').onclick = () => { store.set('tour', 'seen'); ask.hidden = true; document.body.classList.remove('asking'); };
   document.addEventListener('layersready', () => { if (!EMBED && !LINK.keys && !store.get('tour')) { ask.hidden = false; document.body.classList.add('asking'); } });
 }
