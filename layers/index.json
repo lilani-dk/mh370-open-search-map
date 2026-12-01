@@ -3,6 +3,9 @@
   "views": {
       "Overview": [
           "flight-path.geojson",
+          "handshake-arcs.geojson",
+          "flight-paths.geojson",
+          "arc7-band-25nm.geojson",
           "arc7.geojson",
           "atsb-2014-2017-all-coverage.geojson",
           "oi-ship-live.geojson",
@@ -46,10 +49,10 @@
       "id": "happened", "icon": "plane", "title": "What happened", "sub": "Flight, satellite arcs, first morning",
       "layers": [
         { "file": "flight-path.geojson", "with": ["flight-events.geojson"], "title": "Flight path and tracking events", "colour": "#f59f00", "on": true, "note": "Who tracked the aircraft, and when it went dark. Click a box for sources", "badge": "obs", "swatch": "line", "doc": "sources/flight-events-notes.md" },
-        { "file": "handshake-arcs.geojson", "title": "Satellite handshake arcs 1 to 6", "colour": "#a855f7", "on": false, "note": "Each ring: where the aircraft was at that handshake", "badge": "mod", "swatch": "line", "doc": "sources/flight-events-notes.md" },
-        { "file": "flight-paths.geojson", "title": "Likely routes through arcs 2-6 (our open fit)", "colour": "#d62728", "on": false, "note": "Steady autopilot routes from the last radar point that fit the satellite timing and frequency data. Red: constant true track, cyan: great circle. Dots: where each route met each arc. Both end near 38-39°S, which was searched in 2014-17. Dashed green: the northern alternative with a late second turn, which fits worse", "badge": "ours", "swatch": "line", "doc": "sources/flight-paths.md" },
+        { "file": "handshake-arcs.geojson", "title": "Satellite handshake arcs 1 to 6", "colour": "#a855f7", "on": true, "note": "Each ring: where the aircraft was at that handshake", "badge": "mod", "swatch": "line", "doc": "sources/flight-events-notes.md" },
+        { "file": "flight-paths.geojson", "title": "Likely routes through arcs 2-6 (our open fit)", "colour": "#d62728", "on": true, "note": "Steady autopilot routes from the last radar point that fit the satellite timing and frequency data. Red: constant true track, cyan: great circle. Dots: where each route met each arc. Both end near 38-39°S, which was searched in 2014-17. Dashed green: the northern alternative with a late second turn, which fits worse", "badge": "ours", "swatch": "line", "doc": "sources/flight-paths.md" },
         { "file": "arc7.geojson", "title": "The 7th arc, three versions", "colour": "#d6336c", "on": true, "note": "Solid: reference. Dashed: sea level. Dotted: IG 2020", "badge": "mod", "swatch": "line", "doc": "SOURCES.md" },
-        { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": false, "note": "Where 99% of the modelled end points fall", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": true, "note": "Where 99% of the modelled end points fall", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
         { "file": "modis-2014-03-08.geojson", "tiles": "gibs-modis", "dates": ["2014-03-08", "2014-03-09", "2014-03-10", "2014-03-11", "2014-03-12", "2014-03-13", "2014-03-14"], "title": "Satellite views, 8-14 March 2014 (MODIS)", "colour": "#adb5bd", "on": false, "note": "NASA MODIS true colour, up to 250 m: pick the day and the satellite (Terra ~03 UTC over most of the arc, Aqua ~07 UTC) to find the clearest view. Black stripes: the satellite recorded nothing there that day", "badge": "obs", "swatch": "raster", "doc": "SOURCES.md" },
         { "file": "visibility-2014.geojson", "title": "Could satellites see the sea? Cloud on the arc, 8 March 2014", "colour": "#adb5bd", "on": false, "note": "Darker = more cloud at 00:22 UTC, minutes after the end of flight (MTSAT-2 infrared). Click a stretch for later passes and wind", "badge": "obs", "swatch": "area", "doc": "sources/visibility-2014.md" }
       ]

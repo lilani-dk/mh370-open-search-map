@@ -324,8 +324,13 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
 .tbrow input[type="range"] { flex: 1; min-width: 0; margin: 0 6px; height: 28px; accent-color: var(--accent); cursor: pointer; }
 .tball { flex: none; border: 1px solid var(--line); background: var(--panel-solid); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
 .tball[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
-.tbticks { display: flex; justify-content: space-between; padding: 0 64px 0 112px; font: 500 12px/1.2 var(--mono); color: var(--faint); }
-.tbnote { margin: 6px 10px 6px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.tbticks { display: flex; justify-content: space-between; padding: 0 98px 6px 112px; font: 500 12px/1.2 var(--mono); color: var(--faint); }
+.tbrow .tbinfo { width: 32px; height: 32px; color: var(--muted); } .tbrow .tbinfo[aria-expanded="true"] { color: var(--accent); background: var(--hover); }
+/* the slider's explanation: a small popover above the bar (below it on a phone, where the bar is at the top) */
+.tbpop { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(330px, calc(100vw - 32px)); padding: 10px 12px; display: grid; gap: 8px;
+  background: var(--panel-solid); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.tbnote { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.tbnote:first-child { color: var(--fg); }
 .tbpill:focus-visible, .tball:focus-visible, .tbrow input:focus-visible, .mbtns button:focus-visible, .ctl .iconbtn:focus-visible, .newsmore:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* measuring tool */
 .ctl .iconbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
@@ -362,6 +367,7 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
   .tbrow { flex-wrap: wrap; } .tbrow input[type="range"] { order: -1; flex-basis: 100%; margin: 0 6px; }
   .tbrow .tball { margin-left: auto; }
   .tbticks { display: none; }
+  .tbpop { top: calc(100% + 8px); bottom: auto; left: 0; right: auto; width: 100%; }
   #mcard { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); left: 16px; right: 16px; width: auto; }
   .msegs { max-height: 72px; }
   body.measuring #br { display: none; }
@@ -523,9 +529,13 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
       <button type="button" class="iconbtn" id="tbNext" aria-label="One step forward"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
       <input type="range" id="tbRange" min="0" step="1" aria-label="Show the map as of">
       <button type="button" class="tball" id="tbAll" aria-pressed="true">All</button>
+      <button type="button" class="iconbtn tbinfo" id="tbInfo" aria-label="About the time slider" aria-expanded="false" aria-controls="tbPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
     </div>
-    <div class="tbticks" aria-hidden="true"><span>7 Mar 2014</span><span>30 Apr</span></div>
+    <div class="tbticks" aria-hidden="true"><span>7 Mar 2014</span><span id="tbEnd">30 Apr</span></div>
+  </div>
+  <div class="tbpop" id="tbPop" role="dialog" aria-label="About the time slider" hidden>
     <p class="tbnote" id="tbNote" aria-live="polite"></p>
+    <p class="tbnote">Steps: an hour on the flight night, then a day. With "Debris paths back to the arc" on, the range runs on to the last debris find (a week per step after 30 April 2014) and each path reaches its beach on the day the piece was found.</p>
   </div>
 </section>
 <div id="br"><div id="readout" class="card">34.50°S 92.00°E</div></div>
@@ -986,12 +996,16 @@ $('#lfind').addEventListener('input', e => {
 // its own date lies after the slider; shapes without a date stay. Dates come from the layers' own properties (time_utc,
 // found, date, from_utc, seen_utc, dates, nights_seen, eta_utc, year, a callout's time, a date in the title), or from the
 // layer's "since" in index.json (when that whole search began). Drift paths and the 2014 ship track are cut back instead.
-const HOUR = 36e5, DAY = 864e5, CRASH = Date.UTC(2014, 2, 8, 0, 19);
+// With "Debris paths back to the arc" on (owner 2026-12-01), the range goes on, a day per stop, to the last debris find,
+// so each path grows from the arc and reaches its beach on the day the piece was found; play and the step buttons then
+// move a week at a time after 30 April 2014.
+const HOUR = 36e5, DAY = 864e5, WEEK = 7, CRASH = Date.UTC(2014, 2, 8, 0, 19), APR30 = Date.UTC(2014, 3, 30);
 const STOPS = [];
 for (let h = 16; h <= 25; h++) STOPS.push({ t: Date.UTC(2014, 2, 7, h), hour: true });
-for (let d = Date.UTC(2014, 2, 8); d <= Date.UTC(2014, 3, 30); d += DAY) STOPS.push({ t: d + DAY - 60e3 });   // 23:59 UTC
-const TALL = STOPS.length;   // the "all" position
-let tIdx = TALL;
+for (let d = Date.UTC(2014, 2, 8); d <= APR30; d += DAY) STOPS.push({ t: d + DAY - 60e3 });   // 23:59 UTC
+const BASE_N = STOPS.length, I_APR30 = BASE_N - 1;
+let TALL = STOPS.length;   // the "all" position (moves when the range grows)
+let tIdx = TALL, driftEnd = null;   // driftEnd: the last find date of the drift paths, once they are loaded
 const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 const isoT = s => { const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : null; };
 const nightT = s => { const m = String(s).match(/(\d{2}):(\d{2})/); return m ? Date.UTC(2014, 2, +m[1] >= 12 ? 7 : 8, +m[1], +m[2]) : null; };   // the flight night, UTC
@@ -1022,6 +1036,9 @@ function timeGeo(g, l) {
       if (s._t == null && p.kind === 'debris-uncertainty') { const it = (p.what || '').split(': ').slice(1).join(': '); if (items[it] != null) s._t = items[it]; }   // the find's date
       if (s._t == null) s._t = since;
       if (s._t === 'cut') { s._orig = s.getLatLngs().slice();
+        if (p.kind === 'drift-path') {   // the path ends on the day its piece was found (the model's days_adrift if no date)
+          const m = /found (\d{4}-\d{2}-\d{2})/.exec(p.find || ''); s._end = m ? isoT(m[1]) : CRASH + p.days_adrift * DAY;
+          driftEnd = Math.max(driftEnd || 0, s._end); }
         if (p.kind === 'ship-path') s._ev = g._tAll.filter(x => x._p && x._p.kind === 'ship-event' && x._p.ship === p.ship).map(x => ({ t: isoT(x._p.from_utc), ll: x.getLatLng() })).sort((a, b) => a.t - b.t); } }
     g._tTimed = g._tAll.filter(s => s._t != null).length;
   }
@@ -1030,7 +1047,8 @@ function timeGeo(g, l) {
     let on = tNow == null || s._t == null || (s._t !== 'cut' && s._t <= tNow);
     if (s._t === 'cut') {
       let lls = s._orig;
-      if (tNow != null && s._p.kind === 'drift-path') { const f = (tNow - CRASH) / (s._p.days_adrift * DAY); lls = f <= 0 ? [] : f >= 1 ? s._orig : along(s._orig, f); }   // model paths: about even progress
+      // model paths have no dated positions: they grow evenly along their length, from the arc to the find
+      if (tNow != null && s._p.kind === 'drift-path') { const f = (tNow - CRASH) / (s._end - CRASH); lls = f <= 0 ? [] : f >= 1 ? s._orig : along(s._orig, f); }
       if (tNow != null && s._ev) lls = s._ev.filter(e => e.t <= tNow).map(e => e.ll);   // the ship's own events so far
       on = lls.length > 1; if (on && lls !== s._cur) { s._cur = lls; s.setLatLngs(lls); }
     }
@@ -1057,6 +1075,25 @@ function timeNote() {
   $('#tbNote').textContent = tNow == null ? 'Everything is shown. Move the slider to see the map as it was on a day in March and April 2014: layers with dates (sightings, the aerial search, ships, drift, the flight night) follow it.'
     : `The map as of ${tLabel(tIdx)}: ${hidden.toLocaleString('en')} shape${hidden === 1 ? '' : 's'} from later ${hidden === 1 ? 'is' : 'are'} hidden, in ${react} of the ${active.size} layers on the map. Layers without dates stay as they are.`;
 }
+// the range: to 30 April 2014, or, with the drift paths on (and loaded), on to the last debris find. The date shown stays
+// where it is if it is still inside the range; otherwise it goes to the new last date.
+function timeRange() {
+  const end = active.has('drift-paths.geojson') && driftEnd ? driftEnd : null;
+  const want = end ? Math.max(BASE_N, BASE_N + Math.round((end - APR30) / DAY)) : BASE_N;
+  if (want === STOPS.length) return;
+  const was = tNow; STOPS.length = BASE_N;
+  for (let d = APR30 + DAY; STOPS.length < want; d += DAY) STOPS.push({ t: d + DAY - 60e3 });
+  TALL = STOPS.length; $('#tbRange').max = TALL;
+  $('#tbEnd').textContent = tLabel(TALL - 1).replace(/ 2014$/, '');
+  if (was == null) return setTimeAt(TALL);
+  const i = STOPS.findIndex(s => s.t === was); setTimeAt(i < 0 ? TALL - 1 : i);
+}
+// a step: a day (or an hour on the flight night) up to 30 April 2014, a week after it
+const stepFrom = (i, dir) => {
+  if (dir > 0) return i >= TALL - 1 ? TALL : i < I_APR30 ? i + 1 : Math.min(TALL - 1, i + WEEK);
+  if (i >= TALL) return TALL - 1;
+  return i <= I_APR30 ? i - 1 : Math.max(I_APR30, i - WEEK);
+};
 function setTimeAt(i) {
   tIdx = Math.max(0, Math.min(TALL, i)); tNow = tIdx >= TALL ? null : STOPS[tIdx].t;
   const r = $('#tbRange'), lab = tLabel(tIdx); r.value = tIdx; r.setAttribute('aria-valuetext', lab);
@@ -1071,17 +1108,24 @@ function setTimeAt(i) {
   const play = on => { clearInterval(timer); timer = null; $('#tbPlay').setAttribute('aria-label', on ? 'Pause' : 'Play');
     $('#tbPlayI').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z');
     if (!on) return; if (tIdx >= TALL - 1) setTimeAt(0);
-    timer = setInterval(() => { if (tIdx >= TALL - 1) return play(false); setTimeAt(tIdx + 1); }, 700); };
-  $('#tbToggle').onclick = () => { const open = $('#tbBody').hidden; $('#tbBody').hidden = !open; $('#tbar').classList.toggle('open', open); $('#tbToggle').setAttribute('aria-expanded', String(open)); if (open) timeNote(); else play(false); };
+    timer = setInterval(() => { if (tIdx >= TALL - 1) return play(false); setTimeAt(stepFrom(tIdx, 1)); }, 700); };   // a day a tick, a week after 30 April
+  // the explanation sits in a small popover behind (i): our own, closes on Esc, on a click outside and on (i) again
+  const pop = $('#tbPop'), info = $('#tbInfo');
+  const popShow = on => { pop.hidden = !on; info.setAttribute('aria-expanded', String(on)); if (on) timeNote(); };
+  info.onclick = () => popShow(pop.hidden);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); popShow(false); info.focus(); } }, true);
+  document.addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('#tbPop, #tbInfo')) popShow(false); }, true);
+  $('#tbToggle').onclick = () => { const open = $('#tbBody').hidden; $('#tbBody').hidden = !open; $('#tbar').classList.toggle('open', open); $('#tbToggle').setAttribute('aria-expanded', String(open)); if (open) timeNote(); else { play(false); popShow(false); } };
   r.addEventListener('input', () => { play(false); setTimeAt(+r.value); });
-  $('#tbPrev').onclick = () => { play(false); setTimeAt(tIdx - 1); };
-  $('#tbNext').onclick = () => { play(false); setTimeAt(tIdx + 1); };
+  $('#tbPrev').onclick = () => { play(false); setTimeAt(stepFrom(tIdx, -1)); };
+  $('#tbNext').onclick = () => { play(false); setTimeAt(stepFrom(tIdx, 1)); };
   $('#tbAll').onclick = () => { play(false); setTimeAt(TALL); };
   $('#tbPlay').onclick = () => play(!timer);
   setTimeAt(TALL);
 }
 // layers switched on while the slider is set follow it (show() applies the time); keep the note current
-map.on('layeradd layerremove', () => { if (!$('#tbBody').hidden) { clearTimeout(timeNote._t); timeNote._t = setTimeout(timeNote, 150); } });
+// and the range follows the drift paths being switched on (once loaded) or off
+map.on('layeradd layerremove', () => { clearTimeout(timeNote._t); timeNote._t = setTimeout(() => { timeRange(); if (!$('#tbBody').hidden) timeNote(); }, 150); });
 
 // ---- Measuring tool (owner-approved 2026-12-01): click points for a great-circle path; segment and total length in km
 // and NM. While it is on, it takes every click on the map (no popups, no dot magnet); Esc or Done ends it, × removes it.

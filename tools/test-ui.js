@@ -36,7 +36,7 @@ const stopOf = (p, iso) => p.eval(`STOPS.findIndex(s => s.t >= Date.parse(${JSON
 async function shot(p, name) {
   if (!SHOTS) return;
   const { data } = await p.send('Page.captureScreenshot', { format: 'png' });
-  const f = path.join(SHOTS, `ui-${name}.png`); fs.writeFileSync(f, Buffer.from(data, 'base64')); console.log('  shot', f);
+  const f = path.join(SHOTS, `${process.env.SHOT_PREFIX || 'ui'}-${name}.png`); fs.writeFileSync(f, Buffer.from(data, 'base64')); console.log('  shot', f);
 }
 
 (async () => {
@@ -47,11 +47,12 @@ async function shot(p, name) {
   check(await p.eval(`tNow === null && document.getElementById('tbBody').hidden && document.getElementById('tbLabel').textContent === 'Time: all dates'`), 'off by default (all dates), collapsed');
   await p.eval(`document.getElementById('tbToggle').click(); 0`); await sleep(200);
   check(await p.eval(`!document.getElementById('tbBody').hidden && document.getElementById('tbToggle').getAttribute('aria-expanded') === 'true'`), 'opens from the pill');
+  check(await p.eval(`TALL === BASE_N && new Date(STOPS[TALL - 1].t).toISOString().slice(0, 10) === '2014-04-30' && document.getElementById('tbEnd').textContent === '30 Apr'`), 'without the drift paths the range ends 30 Apr 2014');
   const files = ['aerial-2014-traced.geojson', 'debris.geojson', 'sightings-2014.geojson', 'drift-paths.geojson', 'flight-path.geojson', 'arc7.geojson', 'atsb-2014-2017-all-coverage.geojson', 'ships-2014.geojson'];
   for (const f of files) await on(p, f); await sleep(4000);
   const all = {}; for (const f of files) all[f] = await shown(p, f);
   console.log('  shapes at "all":', JSON.stringify(all));
-  const i20 = await stopOf(p, '2014-03-20T23:00:00Z'), i30a = await p.eval('TALL - 1'), i17 = await stopOf(p, '2014-03-07T17:00:00Z'), i20h = await stopOf(p, '2014-03-07T20:00:00Z');
+  const i20 = await stopOf(p, '2014-03-20T23:00:00Z'), i30a = await p.eval('I_APR30'), i17 = await stopOf(p, '2014-03-07T17:00:00Z'), i20h = await stopOf(p, '2014-03-07T20:00:00Z');
   // aerial search: the days up to 20 March only (traced days start 18 March)
   await setT(p, i20);
   const want20 = await p.eval(`active.get('aerial-2014-traced.geojson').shown._tAll.filter(s => s._t <= Date.UTC(2014, 2, 20, 23, 59)).length`);
@@ -93,7 +94,7 @@ async function shot(p, name) {
   check(await p.eval(`(() => { const s = active.get('drift-paths.geojson').shown._tAll.find(x => x._p.kind === 'drift-path'); return s.getLatLngs().length === s._orig.length; })()`), 'All: drift paths whole again');
   // step buttons and play
   await p.eval(`document.getElementById('tbPrev').click(); 0`); await sleep(300);
-  check(await p.eval('tIdx') === i30a, 'step back from All goes to 30 Apr');
+  check(await p.eval('tIdx === TALL - 1'), 'step back from All goes to the last date');
   await setT(p, 0); await p.eval(`document.getElementById('tbPlay').click(); 0`); await sleep(1800);
   const ti = await p.eval('tIdx'); await p.eval(`document.getElementById('tbPlay').click(); 0`);
   check(ti >= 2 && await p.eval(`document.getElementById('tbPlay').getAttribute('aria-label')`) === 'Play', `play advances (${ti} steps) and pauses`);
@@ -106,6 +107,66 @@ async function shot(p, name) {
   await setT(p, i20); await on(p, 'oi-2025-ship.geojson'); await sleep(2500);
   check(await shown(p, 'oi-2025-ship.geojson') === 0, 'a layer switched on later follows the slider (2025 ships hidden on 20 Mar 2014)');
   await on(p, 'oi-2025-ship.geojson', false);
+
+  console.log('time slider: drift paths grow to their finds');
+  const D = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'layers', 'drift-paths.geojson'), 'utf8'));
+  const finds = D.features.map(f => (/found (\d{4}-\d{2}-\d{2})/.exec(f.properties.find || '') || [])[1]).filter(Boolean).sort(), lastFind = finds[finds.length - 1];
+  const dLabel = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const endDay = await p.eval(`new Date(STOPS[TALL - 1].t).toISOString().slice(0, 10)`);
+  check(endDay === lastFind, `drift paths on: the range runs to the last find (${lastFind})`, endDay);
+  check(await p.eval(`document.getElementById('tbEnd').textContent`) === dLabel(lastFind), 'range end label shows it');
+  // one path: whole on its find date, not yet the day before; its debris marker appears that day
+  const pf = await p.eval(`(() => { const g = active.get('drift-paths.geojson').shown, s = g._tAll.find(x => x._p.typical); window.__pth = s; return new Date(s._end).toISOString().slice(0, 10); })()`);
+  const plen = `(() => { const s = window.__pth, len = a => a.reduce((t, q, i) => i ? t + a[i - 1].distanceTo(q) : 0, 0);
+    return [map.hasLayer(s) ? len(s.getLatLngs()) : 0, len(s._orig), active.get('debris.geojson').shown._tAll.filter(x => x._p.kind === 'debris' && x._t === s._end).map(x => map.hasLayer(x))]; })()`;
+  const iFind = await p.eval(`timeStopOfDay('${pf}')`);
+  await setT(p, iFind - 1); const before = await p.eval(plen);
+  await setT(p, iFind); const at = await p.eval(plen);
+  check(Math.abs(at[0] - at[1]) < 1, `on its find date (${pf}) the path has its full length (${(at[0] / 1000).toFixed(0)} of ${(at[1] / 1000).toFixed(0)} km)`);
+  check(before[0] < at[1] && before[0] > .95 * at[1], 'the day before it is just short of the beach');
+  check(at[2].length > 0 && at[2].every(Boolean) && !before[2].some(Boolean), 'the debris marker appears on its find date');
+  await setT(p, await p.eval(`timeStopOfDay('2015-01-15')`)); const mid = await p.eval(plen);
+  const fExp = (Date.UTC(2015, 0, 15, 23, 59) - Date.UTC(2014, 2, 8, 0, 19)) / (Date.parse(pf) - Date.UTC(2014, 2, 8, 0, 19));
+  check(Math.abs(mid[0] / mid[1] - fExp) < .01, `in between it grows evenly (${(100 * mid[0] / mid[1]).toFixed(0)}% on 15 Jan 2015)`);
+  check(await p.eval(`document.getElementById('tbLabel').textContent`) === 'Time: 15 Jan 2015', 'label shows day month year after 2014');
+  // steps and play: a week after 30 April
+  await setT(p, await p.eval('I_APR30 + 1')); await p.eval(`document.getElementById('tbNext').click(); 0`); await sleep(300);
+  check(await p.eval('tIdx === I_APR30 + 8'), 'after 30 Apr the step forward is a week');
+  await p.eval(`document.getElementById('tbPrev').click(); 0`); await sleep(300);
+  check(await p.eval('tIdx === I_APR30 + 1'), 'and the step back a week');
+  await p.eval(`document.getElementById('tbPrev').click(); 0`); await sleep(300);
+  check(await p.eval('tIdx === I_APR30'), 'a step back never skips 30 Apr');
+  await p.eval(`document.getElementById('tbPlay').click(); 0`); await sleep(1650); await p.eval(`document.getElementById('tbPlay').click(); 0`);
+  const moved = await p.eval('tIdx - I_APR30');
+  check(moved >= 14 && moved % 7 === 0, `play runs a week per tick after 30 Apr (${moved} days in 2 ticks)`);
+  // the range follows the layer; the date stays if it is still inside
+  await setT(p, i20); await on(p, 'drift-paths.geojson', false); await sleep(700);
+  check(await p.eval(`TALL === BASE_N && tIdx === ${i20} && document.getElementById('tbEnd').textContent === '30 Apr'`), 'drift paths off: range back to 30 Apr, 20 Mar kept');
+  await on(p, 'drift-paths.geojson'); await sleep(2500);
+  check(await p.eval(`TALL > BASE_N && tIdx === ${i20}`), 'drift paths on again: range grows, 20 Mar kept');
+  await setT(p, await p.eval(`timeStopOfDay('2016-01-15')`)); await on(p, 'drift-paths.geojson', false); await sleep(700);
+  check(await p.eval(`tIdx === I_APR30 && document.getElementById('tbLabel').textContent === 'Time: 30 Apr 2014'`), 'a date outside the shorter range is clamped to 30 Apr');
+  await p.eval(`document.getElementById('tbAll').click(); 0`); await on(p, 'drift-paths.geojson'); await sleep(2500);
+  check(await p.eval(`tNow === null && tIdx === TALL && TALL > BASE_N`), '"All" stays "All" when the range grows');
+
+  console.log('time slider: info popover');
+  check(await p.eval(`!document.getElementById('tbBody').contains(document.getElementById('tbNote')) && document.getElementById('tbPop').hidden`), 'the bar holds no text block; the note is in a closed popover');
+  await p.eval(`document.getElementById('tbInfo').click(); 0`); await sleep(200);
+  check(await p.eval(`!document.getElementById('tbPop').hidden && document.getElementById('tbInfo').getAttribute('aria-expanded') === 'true' && /Everything is shown/.test(document.getElementById('tbNote').textContent)`), '(i) opens the popover with the explanation');
+  for (const t of ['rawKeyDown', 'keyUp']) await p.send('Input.dispatchKeyEvent', { type: t, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(200);
+  check(await p.eval(`document.getElementById('tbPop').hidden && document.activeElement === document.getElementById('tbInfo')`), 'Esc closes it and focus returns to (i)');
+  await p.eval(`document.getElementById('tbInfo').click(); 0`); await sleep(200);
+  await click(p, 1000, 120); await p.eval('map.closePopup(); 0');
+  check(await p.eval(`document.getElementById('tbPop').hidden`), 'a click outside closes it');
+  if (SHOTS) {
+    await p.eval(`document.querySelector('[data-clear]').click(); 0`); await sleep(300);
+    for (const f of ['drift-paths.geojson', 'debris.geojson', 'arc7.geojson']) await on(p, f);
+    await p.eval(`map.setView([-22, 75], 4, { animate: false }); 0`); await sleep(2500);
+    await setT(p, await p.eval(`timeStopOfDay('2015-12-27')`)); await p.eval(`document.getElementById('tbInfo').click(); 0`); await sleep(1200);
+    await p.eval(`setTheme('light'); 0`); await sleep(300); await shot(p, 'desktop-drift-light');
+    await p.eval(`setTheme('dark'); 0`); await sleep(300); await shot(p, 'desktop-drift-dark'); await p.eval(`setTheme('light'); document.getElementById('tbInfo').click(); 0`);
+  }
   if (SHOTS) {
     await p.eval(`document.querySelector('[data-clear]').click(); 0`); await sleep(300);
     for (const f of ['aerial-2014-traced.geojson', 'sightings-2014.geojson', 'arc7.geojson', 'drift-paths.geojson', 'ships-2014.geojson', 'flight-path.geojson']) await on(p, f);
@@ -172,6 +233,12 @@ async function shot(p, name) {
   check(ob[1] <= ob[2] && ob[3] <= 390, 'open time bar fits, no sideways scroll', JSON.stringify(ob));
   for (const f of ['aerial-2014-traced.geojson', 'sightings-2014.geojson', 'arc7.geojson', 'ships-2014.geojson']) await on(m, f);
   await m.eval(`map.setView([-36, 95], 4, { animate: false }); 0`); await sleep(2500);
+  await on(m, 'drift-paths.geojson'); await on(m, 'debris.geojson'); await sleep(2500);
+  await setT(m, await m.eval(`timeStopOfDay('2015-12-27')`)); await m.eval(`document.getElementById('tbInfo').click(); 0`); await sleep(1000);
+  const pb = await m.eval(`(() => { const r = document.getElementById('tbPop').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom, innerHeight]; })()`);
+  check(!await m.eval(`document.getElementById('tbPop').hidden`) && pb[0] >= 16 && pb[1] <= 374 && pb[3] < pb[4], 'info popover fits on a phone', JSON.stringify(pb));
+  await m.eval(`setTheme('light'); 0`); await sleep(300); await shot(m, 'phone-drift-light'); await m.eval(`setTheme('dark'); 0`); await sleep(300); await shot(m, 'phone-drift-dark');
+  await m.eval(`setTheme('auto'); document.getElementById('tbInfo').click(); 0`); await on(m, 'drift-paths.geojson', false); await on(m, 'debris.geojson', false); await sleep(500);
   await setT(m, await stopOf(m, '2014-03-23T23:00:00Z'));
   await m.eval(`document.getElementById('measure').click(); 0`); await sleep(200);
   for (const ll of [[-30, 92], [-38, 98], [-42, 90]]) { const [x, y] = await screenXY(m, ll); await click(m, x, y); }
