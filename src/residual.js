@@ -104,6 +104,8 @@ const kmBetween = (lo1, la1, lo2, la2) => { const x = (lo2 - lo1) * Math.cos((la
     probability_searched_area_held: +(1 - left).toFixed(4), searches: searchStats, hpd_km2: Object.fromEntries(hpd.map(f => [f.properties.level, f.properties.area_km2])), assumptions };
   fs.writeFileSync(path.join(ROOT, 'web', 'residual.json'), JSON.stringify(summary, null, 1) + '\n');
   // optional: the raw grid (row 0 = north) and the 50/80% thresholds, for src/suggestion.js
+  // optional: the survival grid (chance a wreck in each cell was missed by every search), for src/evidence.js
+  if (process.env.SURVIVE_OUT) fs.writeFileSync(process.env.SURVIVE_OUT, JSON.stringify({ W, H, box: CFG.box, cell: STEP, survive: Array.from(survive, v => +v.toFixed(4)) }));
   if (process.env.RESIDUAL_GRID_OUT) fs.writeFileSync(process.env.RESIDUAL_GRID_OUT, JSON.stringify({ W, H, box: CFG.box, cell: STEP, t50: levels[0.5], t80: levels[0.8], grid: Array.from(res, v => +v.toExponential(4)) }));
   console.log(`grid ${W} x ${H}; prior mass removed by the searches: ${(100 * (1 - left)).toFixed(1)}%`);
   for (const s of searchStats) console.log(`  ${s.file}: POD ${s.pod}, removed ${(100 * s.prior_removed).toFixed(1)}%`);

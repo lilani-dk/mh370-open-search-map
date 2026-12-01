@@ -1,70 +1,100 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
+  "views": {
+      "Overview": [
+          "flight-path.geojson",
+          "arc7.geojson",
+          "atsb-2014-2017-all-coverage.geojson",
+          "oi-ship-live.geojson"
+      ],
+      "The flight": [
+          "flight-path.geojson",
+          "handshake-arcs.geojson",
+          "arc7.geojson"
+      ],
+      "The searches": [
+          "arc7.geojson",
+          "atsb-2014-2017-all-coverage.geojson",
+          "oi-2018-sites.geojson",
+          "oi-2025-zone.geojson",
+          "atsb-2014-2017-gaps.geojson"
+      ],
+      "Live": [
+          "arc7.geojson",
+          "oi-ship-live.geojson",
+          "oi-2025-ship.geojson",
+          "oi-2025-zone.geojson"
+      ],
+      "The evidence": [
+          "arc7.geojson",
+          "debris.geojson",
+          "drift-arc.geojson",
+          "sightings-2014.geojson",
+          "estimates-official.geojson"
+      ],
+      "Where to look": [
+          "arc7.geojson",
+          "atsb-2014-2017-all-coverage.geojson",
+          "residual-hpd.geojson",
+          "our-suggestion.geojson"
+      ]
+  },
   "groups": [
     {
-      "title": "The flight, 7 to 8 March 2014 (UTC)",
+      "id": "happened", "icon": "plane", "title": "What happened", "sub": "Flight, satellite arcs, first morning",
       "layers": [
-        { "file": "flight-path.geojson", "with": [ "flight-events.geojson" ], "title": "Flight path and tracking events", "colour": "#f59f00", "on": true, "note": "Who tracked the aircraft, and when it went dark. Click a box for sources" },
-        { "file": "handshake-arcs.geojson", "title": "Satellite handshake arcs 1 to 6", "colour": "#a855f7", "on": false, "note": "Each ring: where the aircraft was at that handshake" }
+        { "file": "flight-path.geojson", "with": ["flight-events.geojson"], "title": "Flight path and tracking events", "colour": "#f59f00", "on": true, "note": "Who tracked the aircraft, and when it went dark. Click a box for sources", "badge": "obs", "swatch": "line", "doc": "sources/flight-events-notes.md" },
+        { "file": "handshake-arcs.geojson", "title": "Satellite handshake arcs 1 to 6", "colour": "#a855f7", "on": false, "note": "Each ring: where the aircraft was at that handshake", "badge": "mod", "swatch": "line", "doc": "sources/flight-events-notes.md" },
+        { "file": "arc7.geojson", "title": "The 7th arc, three versions", "colour": "#d6336c", "on": true, "note": "Solid: reference. Dashed: sea level. Dotted: IG 2020", "badge": "mod", "swatch": "line", "doc": "SOURCES.md" },
+        { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": false, "note": "Where 99% of the modelled end points fall", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "modis-2014-03-08.geojson", "image": "web/modis-aqua-2014-03-08.webp", "meta": "web/modis-aqua-2014-03-08.json", "title": "Satellite view on the first morning (8 Mar 2014)", "colour": "#adb5bd", "on": false, "note": "NASA MODIS Aqua, ~07 UTC: cloud cover along the arc 7 hours after the last transmission. No sign of the impact (not expected at this resolution)", "badge": "obs", "swatch": "raster", "doc": "SOURCES.md" }
       ]
     },
     {
-      "title": "ATSB-led search 2014–2017",
+      "id": "searched", "icon": "sonar", "title": "Where they searched", "sub": "2014-17, 2018, 2025-26",
       "layers": [
-        { "file": "atsb-2014-2017-all-coverage.geojson", "title": "All sonar coverage", "colour": "#1f6feb", "on": true, "note": "Everything the sonar covered, overlaps counted once" },
-        { "file": "atsb-2014-2017-gaps.geojson", "title": "Gaps inside the search (derived)", "colour": "#e03131", "on": false, "note": "Uncovered strips up to ~6 km wide between pieces of coverage" },
-        { "file": "steep-patches.geojson", "title": "Steep seabed where wreckage could have been missed", "colour": "#ff922b", "on": false, "note": "The 40 steep patches inside the 2014-17 search that hold the most of what is left; #1 is the known unscanned slope at 34.53°S 93.84°E" },
-        { "file": "atsb-2014-2017-deeptow-sss.geojson", "title": "Deep-tow side-scan", "colour": "#0b7285", "on": false, "note": "Towed sonar swaths, official outline" },
-        { "file": "atsb-2014-2017-auv-sss-traced.geojson", "title": "AUV side-scan (traced)", "colour": "#e8590c", "on": false, "note": "Underwater drone, gap filling in steep terrain" },
-        { "file": "atsb-2014-2017-sas-dhj-traced.geojson", "title": "Synthetic aperture sonar, DHJ (traced)", "colour": "#9c36b5", "on": false, "note": "High-resolution sonar, Dong Hai Jiu 101" },
-        { "file": "atsb-2014-2017-sas-gophoenix-traced.geojson", "title": "Synthetic aperture sonar, Go Phoenix (traced)", "colour": "#c2255c", "on": false, "note": "High-resolution sonar, Go Phoenix" },
-        { "file": "atsb-2014-2017-sas-dhj-extent.geojson", "title": "DHJ survey boundary", "colour": "#9c36b5", "on": false, "note": "Outer boundary only" },
-        { "file": "atsb-2014-2017-sas-gophoenix-extent.geojson", "title": "Go Phoenix survey boundary", "colour": "#c2255c", "on": false, "note": "Outer boundary only" },
-        { "file": "atsb-2017-bathymetry-extent.geojson", "title": "2017 seabed mapping survey (extent)", "colour": "#495057", "on": false, "note": "Seabed mapping by ship, not a debris search" }
+        { "file": "atsb-2014-2017-all-coverage.geojson", "title": "All sonar coverage", "colour": "#1f6feb", "on": true, "note": "Everything the sonar covered, overlaps counted once", "badge": "obs", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "oi-2018-sites.geojson", "title": "Search sites 1 to 4 (traced)", "colour": "#7048e8", "on": false, "note": "Site boxes as reported, not the exact sonar coverage", "badge": "tr", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "oi-2025-zone.geojson", "title": "2025-27 target zone (as described)", "colour": "#be4bdb", "on": false, "note": "Boundary only: no map of the 2025-26 search is published", "badge": "tr", "swatch": "box", "doc": "SOURCES.md" },
+        { "file": "atsb-2014-2017-gaps.geojson", "title": "Gaps inside the search (derived)", "colour": "#e03131", "on": false, "note": "Uncovered strips up to ~6 km wide between pieces of coverage", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "steep-patches.geojson", "title": "Steep seabed where wreckage could have been missed", "colour": "#ff922b", "on": false, "note": "The 40 steep patches inside the 2014-17 search that hold the most of what is left; #1 is the known unscanned slope at 34.53°S 93.84°E", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "atsb-2014-2017-deeptow-sss.geojson", "title": "Deep-tow side-scan", "colour": "#0b7285", "on": false, "note": "Towed sonar swaths, official outline", "badge": "obs", "swatch": "area", "doc": "SOURCES.md", "details": true },
+        { "file": "atsb-2014-2017-auv-sss-traced.geojson", "title": "AUV side-scan (traced)", "colour": "#e8590c", "on": false, "note": "Underwater drone, gap filling in steep terrain", "badge": "tr", "swatch": "area", "doc": "SOURCES.md", "details": true },
+        { "file": "atsb-2014-2017-sas-dhj-traced.geojson", "title": "Synthetic aperture sonar, DHJ (traced)", "colour": "#9c36b5", "on": false, "note": "High-resolution sonar, Dong Hai Jiu 101", "badge": "tr", "swatch": "area", "doc": "SOURCES.md", "details": true },
+        { "file": "atsb-2014-2017-sas-gophoenix-traced.geojson", "title": "Synthetic aperture sonar, Go Phoenix (traced)", "colour": "#c2255c", "on": false, "note": "High-resolution sonar, Go Phoenix", "badge": "tr", "swatch": "area", "doc": "SOURCES.md", "details": true },
+        { "file": "atsb-2014-2017-sas-dhj-extent.geojson", "title": "DHJ survey boundary", "colour": "#9c36b5", "on": false, "note": "Outer boundary only", "badge": "obs", "swatch": "box", "doc": "SOURCES.md", "details": true },
+        { "file": "atsb-2014-2017-sas-gophoenix-extent.geojson", "title": "Go Phoenix survey boundary", "colour": "#c2255c", "on": false, "note": "Outer boundary only", "badge": "obs", "swatch": "box", "doc": "SOURCES.md", "details": true },
+        { "file": "atsb-2017-bathymetry-extent.geojson", "title": "2017 seabed mapping survey (extent)", "colour": "#495057", "on": false, "note": "Seabed mapping by ship, not a debris search", "badge": "obs", "swatch": "box", "doc": "SOURCES.md", "details": true },
+        { "file": "oi-2018-ship.geojson", "title": "Seabed Constructor 2018: where it worked (AIS)", "colour": "#da77f2", "on": false, "note": "Global Fishing Watch AIS, Jan-Jun 2018. Includes 30 May-7 Jun work at 24.9-25.9°S, after the official end", "badge": "obs", "swatch": "dots", "doc": "SOURCES.md", "details": true }
       ]
     },
     {
-      "title": "Ocean Infinity 2018 and 2025-2027",
+      "id": "now", "icon": "ship", "title": "Search now", "sub": "Ocean Infinity 2025-26",
       "layers": [
-        { "file": "oi-2018-sites.geojson", "title": "Search sites 1 to 4 (traced)", "colour": "#7048e8", "on": false, "note": "Site boxes as reported, not the exact sonar coverage" },
-        { "file": "oi-2018-ship.geojson", "title": "Seabed Constructor 2018: where it worked (AIS)", "colour": "#da77f2", "on": false, "note": "Global Fishing Watch AIS, Jan-Jun 2018. Includes 30 May-7 Jun work at 24.9-25.9°S, after the official end" },
-        { "file": "oi-2025-zone.geojson", "title": "2025-27 target zone (as described)", "colour": "#be4bdb", "on": false, "note": "Boundary only: no map of the 2025-26 search is published" },
-        { "file": "oi-ship-live.geojson", "title": "Search ship now: last position and route (AIS)", "colour": "#fab005", "on": true, "note": "Global Fishing Watch AIS, updated daily, about 4 days behind. Dashed = only events known (GFW positions service paused)" },
-        { "file": "oi-2025-ship.geojson", "title": "Search ships 2025-26: where they worked (AIS)", "colour": "#fab005", "on": false, "note": "Global Fishing Watch AIS, updated daily, ~4 days delay. Shaded = probably searched (ship track + 5 km, matched to the 7,571 km² reported)" },
-        { "file": "vbd-search-ships.geojson", "title": "Ship lights seen from space during the 2025-26 search", "colour": "#22b8cf", "on": false, "note": "Night-time satellite (VIIRS) boat detections in the search windows; the circle is probably where Ocean Infinity searched in January 2026. Not confirmed" }
+        { "file": "oi-ship-live.geojson", "title": "Search ship now: last position and route (AIS)", "colour": "#fab005", "on": true, "note": "Global Fishing Watch AIS, updated daily, about 4 days behind. Dashed = only events known (GFW positions service paused)", "badge": "live", "swatch": "ship", "doc": "SOURCES.md" },
+        { "file": "oi-2025-ship.geojson", "title": "Search ships 2025-26: where they worked (AIS)", "colour": "#fab005", "on": false, "note": "Global Fishing Watch AIS, updated daily, ~4 days delay. Shaded = probably searched (ship track + 5 km, matched to the 7,571 km² reported)", "badge": "obs", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "vbd-search-ships.geojson", "title": "Ship lights seen from space during the 2025-26 search", "colour": "#22b8cf", "on": false, "note": "Night-time satellite (VIIRS) boat detections in the search windows; the circle is probably where Ocean Infinity searched in January 2026. Not confirmed", "badge": "obs", "swatch": "dots", "doc": "sources/satellite-tests.md" }
       ]
     },
     {
-      "title": "The 7th arc (00:19 UTC, 8 March 2014)",
+      "id": "evidence", "icon": "target", "title": "The evidence", "sub": "Debris, drift, sightings, sound, estimates",
       "layers": [
-        { "file": "arc7.geojson", "title": "The 7th arc, three versions", "colour": "#d6336c", "on": true, "note": "Solid: reference. Dashed: sea level. Dotted: IG 2020" },
-        { "file": "arc7-band-25nm.geojson", "title": "Search band, 25 NM either side", "colour": "#f08c00", "on": false, "note": "Where 99% of the modelled end points fall" }
+        { "file": "debris.geojson", "title": "Debris finds", "colour": "#f76707", "on": false, "note": "17 items placed by beach name; bigger dot = more certain", "badge": "obs", "swatch": "dots", "doc": "sources/likely-estimates-notes.md" },
+        { "file": "drift-arc.geojson", "title": "Debris drift fit along the 7th arc (our open model)", "colour": "#20c997", "on": false, "note": "Thicker = explains the debris finds better. Favours 25.5-32°S, like Nesterov (2018); CSIRO found ~35.6°S. Debris only, see the method", "badge": "mod", "swatch": "line", "doc": "sources/drift.md" },
+        { "file": "drift-paths.geojson", "title": "Debris paths back to the arc (model)", "colour": "#e64980", "on": false, "note": "For each find: the typical path (solid) and 4 alternatives (dashed) of model particles that reached it. Model paths, not real tracks", "badge": "mod", "swatch": "dash", "doc": "sources/drift.md" },
+        { "file": "sightings-2014.geojson", "title": "2014 satellite sightings, tested by drift", "colour": "#f06595", "on": false, "note": "Published possible-debris sightings. Popups: could debris from the 7th arc be there on that date, and from where? The French objects point to ~35.3°S", "badge": "mod", "swatch": "dots", "doc": "sources/sightings.md" },
+        { "file": "ships-2014.geojson", "title": "Ships near the 7th arc, March-April 2014 (AIS)", "colour": "#4dabf7", "on": false, "note": "Global Fishing Watch AIS events (fishing, slow movement) within 600 km of the arc after the crash. Popups: how much modelled debris was near each ship", "badge": "obs", "swatch": "dots", "doc": "sources/ships-2014.md" },
+        { "file": "hydro-perth-canyon.geojson", "title": "Underwater sound: what Perth Canyon could hear (2014)", "colour": "#e8590c", "on": false, "note": "IMOS seabed recordings. Thick = an impact here would have been heard and was not; faint = silence says nothing here. Also checks Kadri 2024", "badge": "mod", "swatch": "line", "doc": "sources/hydro.md" },
+        { "file": "estimates-official.geojson", "title": "Official estimates (ATSB, DSTG, CSIRO)", "colour": "#2f9e44", "on": false, "note": "Points, arc stretches and the 2016 review area", "badge": "obs", "swatch": "dots", "doc": "sources/likely-estimates-notes.md" },
+        { "file": "estimates-independent.geojson", "title": "Independent estimates", "colour": "#1c7ed6", "on": false, "note": "Independent Group 2020 (with its 1-sigma ellipse), Blelly & Marchand 2023", "badge": "obs", "swatch": "dots", "doc": "sources/likely-estimates-notes.md" },
+        { "file": "estimates-disputed.geojson", "title": "Disputed claims", "colour": "#868e96", "on": false, "note": "WSPR points (our test: no signal) and two outliers", "badge": "obs", "swatch": "dots", "doc": "sources/likely-estimates-notes.md" }
       ]
     },
     {
-      "title": "Where it might be",
+      "id": "look", "icon": "star", "title": "Where to look", "sub": "What's left, and our suggestion",
       "layers": [
-        { "file": "estimates-official.geojson", "title": "Official estimates (ATSB, DSTG, CSIRO)", "colour": "#2f9e44", "on": false, "note": "Points, arc stretches and the 2016 review area" },
-        { "file": "estimates-independent.geojson", "title": "Independent estimates", "colour": "#1c7ed6", "on": false, "note": "Independent Group 2020 (with its 1-sigma ellipse), Blelly & Marchand 2023" },
-        { "file": "estimates-disputed.geojson", "title": "Disputed claims", "colour": "#868e96", "on": false, "note": "WSPR points (our test: no signal) and two outliers" },
-        { "file": "ships-2014.geojson", "title": "Ships near the 7th arc, March-April 2014 (AIS)", "colour": "#4dabf7", "on": false, "note": "Global Fishing Watch AIS events (fishing, slow movement) within 600 km of the arc after the crash. Popups: how much modelled debris was near each ship" },
-        { "file": "hydro-perth-canyon.geojson", "title": "Underwater sound: what Perth Canyon could hear (2014)", "colour": "#e8590c", "on": false, "note": "IMOS seabed recordings. Thick = an impact here would have been heard and was not; faint = silence says nothing here. Also checks Kadri 2024" },
-        { "file": "sightings-2014.geojson", "title": "2014 satellite sightings, tested by drift", "colour": "#f06595", "on": false, "note": "Published possible-debris sightings. Popups: could debris from the 7th arc be there on that date, and from where? The French objects point to ~35.3°S" },
-        { "file": "debris.geojson", "title": "Debris finds", "colour": "#f76707", "on": false, "note": "17 items placed by beach name; bigger dot = more certain" },
-        { "file": "drift-arc.geojson", "title": "Debris drift fit along the 7th arc (our open model)", "colour": "#20c997", "on": false, "note": "Thicker = explains the debris finds better. Favours 25.5-32°S, like Nesterov (2018); CSIRO found ~35.6°S. Debris only, see the method" },
-        { "file": "drift-paths.geojson", "title": "Debris paths back to the arc (model)", "colour": "#e64980", "on": false, "note": "For each find: the typical path (solid) and 4 alternatives (dashed) of model particles that reached it. Model paths, not real tracks" }
-      ]
-    },
-    {
-      "title": "What's left (model)",
-      "layers": [
-        { "file": "residual-hpd.geojson", "image": "web/residual.png", "meta": "web/residual.json", "title": "Remaining probability", "colour": "#fde725", "on": false, "note": "Estimates minus what was searched; contours hold 50, 80, 95%" }
-      ]
-    },
-    {
-      "title": "Our suggestion",
-      "layers": [
-        { "file": "our-suggestion.geojson", "title": "Where we would look next", "colour": "#ff2d6f", "on": false, "note": "By Frederik Lilani and Claude: our assessment, not official. Click it for the reasoning" }
+        { "file": "residual-hpd.geojson", "image": "web/residual.png", "meta": "web/residual.json", "title": "Remaining probability", "colour": "#fde725", "on": false, "note": "Estimates minus what was searched; contours hold 50, 80, 95%", "badge": "mod", "swatch": "raster", "doc": "sources/residual-config.json" },
+        { "file": "our-suggestion.geojson", "title": "Where we would look next", "colour": "#ff2d6f", "on": false, "note": "By Frederik Lilani and Claude: our assessment, not official. Click it for the reasoning", "badge": "ours", "swatch": "box", "doc": "sources/suggestion.md" }
       ]
     }
   ]

@@ -64,14 +64,6 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .scroll::-webkit-scrollbar-button, .leaflet-popup-content::-webkit-scrollbar-button { display: none; }
 .leaflet-popup-scrolled { border: 0; padding-right: 6px; }
 
-.group { margin-top: 6px; }
-.ghead { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; padding: 8px; border-radius: 10px; cursor: pointer; text-align: left; }
-.ghead:hover { background: var(--hover); }
-.ghead .t { flex: 1; font-size: 11.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-.ghead .n { font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.ghead svg { width: 14px; height: 14px; color: var(--faint); transition: transform .2s; }
-.group.shut .ghead svg { transform: rotate(-90deg); }
-.group.shut .rows { display: none; }
 .row { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; cursor: pointer; }
 .row:hover { background: var(--hover); }
 .chip { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; }
@@ -105,6 +97,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .about h3 { margin: 6px 0 0; font-size: 13px; color: var(--fg); }
 .legend { display: grid; gap: 7px; }
 .legend div { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: center; }
+.legend.lkeys div { grid-template-columns: 78px 1fr; } .legend.lkeys .lb { margin: 0; justify-self: start; }
 
 /* map controls */
 #openPanel { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); display: none;
@@ -187,6 +180,76 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp .tl .tm { font: 500 12px var(--mono); color: var(--muted); } .pp .tl b { font-size: 13px; } .pp .tl .by { font-size: 12px; }
 .pp .tl .dt { font-size: 12px; color: var(--muted); } .pp .tl .pg { font-size: 11px; color: var(--faint); }
 
+/* ---- panel redesign (approved 2026-12-01): quick views, search, on-the-map chips, groups by question, badges, info drawer ---- */
+:root { --accent-soft: rgba(10, 132, 255, .12); --obs: #15803d; --obs-bg: rgba(21, 128, 61, .12); --trc: #a16207; --trc-bg: rgba(161, 98, 7, .13);
+  --mod: #7c3aed; --mod-bg: rgba(124, 58, 237, .12); --ours: #c2410c; --ours-bg: rgba(194, 65, 12, .12); --live: #dc2626; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-soft: rgba(77, 163, 255, .16); --obs: #4ade80; --obs-bg: rgba(74, 222, 128, .13);
+  --trc: #fbbf24; --trc-bg: rgba(251, 191, 36, .13); --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; } }
+:root[data-theme="dark"] { --accent-soft: rgba(77, 163, 255, .16); --obs: #4ade80; --obs-bg: rgba(74, 222, 128, .13); --trc: #fbbf24; --trc-bg: rgba(251, 191, 36, .13);
+  --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; }
+.tabs button { position: relative; white-space: nowrap; padding: 6px 4px; font-size: 12.5px; }
+.tabs .new { position: absolute; top: 4px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.views { display: flex; gap: 6px; overflow-x: auto; padding: 4px 8px 6px; scrollbar-width: none; }
+.views::-webkit-scrollbar { display: none; }
+.vchip { flex: none; border: 1px solid var(--line); background: var(--panel-solid); font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.vchip:hover { border-color: var(--muted); }
+.vchip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.lsearch { display: flex; align-items: center; gap: 8px; margin: 4px 8px 8px; padding: 0 10px; height: 36px; border-radius: 10px; background: var(--hover); border: 1px solid transparent; }
+.lsearch:focus-within { border-color: var(--accent); background: var(--panel-solid); }
+.lsearch svg { width: 15px; height: 15px; color: var(--faint); flex: none; }
+.lsearch input { flex: 1; min-width: 0; border: 0; background: none; color: var(--fg); font: inherit; font-size: 13.5px; outline: none; }
+.onmap { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 0 8px 6px; }
+.onmap .lbl { font-size: 11.5px; color: var(--muted); margin-right: 2px; }
+.ochip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 3px 3px 3px 9px; border-radius: 999px; background: var(--accent-soft); }
+.ochip button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; line-height: 1; width: 20px; height: 20px; border-radius: 50%; }
+.ochip button:hover { background: var(--hover); color: var(--fg); }
+.oclear { border: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
+.grp { border-top: 1px solid var(--line); margin: 0 8px; }
+.gh { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.gh .gi { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--hover); color: var(--accent); flex: none; }
+.gh .gi svg { width: 17px; height: 17px; }
+.gh .gt { flex: 1; min-width: 0; } .gh .gt b { display: block; font-size: 14px; } .gh .gt span { font-size: 12px; color: var(--muted); }
+.gh .gc { font: 500 11.5px var(--mono); color: var(--muted); }
+.gh .chev { width: 14px; height: 14px; color: var(--faint); transition: transform .2s; }
+.grp.shut .gh .chev { transform: rotate(-90deg); } .grp.shut .grows { display: none; }
+.lrow { display: grid; grid-template-columns: 30px 1fr auto auto; align-items: center; gap: 10px; padding: 7px 4px; border-radius: 10px; cursor: pointer; }
+.lrow:hover { background: var(--hover); }
+.lsw { width: 30px; height: 18px; display: block; }
+.lname { min-width: 0; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.lname .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+.lb { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; padding: 2px 5px; border-radius: 4px; vertical-align: 1px; margin-left: 6px; text-transform: uppercase; }
+.lb.obs { color: var(--obs); background: var(--obs-bg); } .lb.tr { color: var(--trc); background: var(--trc-bg); } .lb.mod { color: var(--mod); background: var(--mod-bg); }
+.lb.ours { color: var(--ours); background: var(--ours-bg); } .lb.live { color: #fff; background: var(--live); animation: lpulse 2s infinite; }
+@keyframes lpulse { 50% { opacity: .65; } }
+.linfo { width: 28px; height: 28px; border: 0; border-radius: 8px; background: none; color: var(--faint); cursor: pointer; display: grid; place-items: center; }
+.linfo svg { width: 16px; height: 16px; } .linfo:hover { background: var(--hover); color: var(--fg); }
+.ldet { margin: 2px 0 6px 44px; }
+.ldet > summary { font-size: 12.5px; font-weight: 600; color: var(--accent); cursor: pointer; padding: 4px 0; list-style: none; }
+.ldet > summary::-webkit-details-marker { display: none; }
+.ldet .lrow { margin-left: -44px; }
+.lkey { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; color: var(--muted); margin: 8px 8px 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.lempty { margin: 12px 8px; font-size: 13px; color: var(--muted); }
+#drawer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--panel-solid); border-top: 1px solid var(--line); border-radius: 14px 14px 0 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, .18); padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 60%; overflow: auto; }
+#drawer h3 { margin: 0 30px 6px 0; font-size: 15px; line-height: 1.3; } #drawer .x { position: absolute; top: 10px; right: 10px; }
+#drawer p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+#drawer .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+#drawer .links a, .pp .pf a { font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 6px 10px; border-radius: 8px; background: var(--hover); border: 1px solid var(--line); }
+#drawer .links a:hover, .pp .pf a:hover { border-color: var(--accent); }
+.ev { padding: 6px 8px; } .ev > p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.evchart { background: var(--hover); border-radius: 12px; padding: 10px 8px 4px; }
+.evchart svg { display: block; width: 100%; height: auto; }
+.evread { font-size: 13px; margin: 10px 0 4px; } .evread b { font-family: var(--mono); font-weight: 600; }
+.factor { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.factor b { font-size: 13px; display: block; } .factor span { font-size: 11.5px; color: var(--muted); display: block; }
+.factor a { font-size: 11.5px; color: var(--accent); text-decoration: none; } .factor a:hover { text-decoration: underline; }
+.evnote { font-size: 11.5px; color: var(--muted); border-left: 3px solid var(--trc); padding: 4px 0 4px 8px; margin-top: 10px; }
+.pp .tags span { text-transform: uppercase; font-size: 9.5px; letter-spacing: .06em; font-weight: 700; border: 0; border-radius: 4px; padding: 2px 6px; }
+.pp .tags .m-observed, .pp .tags .m-official, .pp .tags .m-published { color: var(--obs); background: var(--obs-bg); }
+.pp .tags .m-traced, .pp .tags .m-approximate, .pp .tags .m-read-by-hand { color: var(--trc); background: var(--trc-bg); }
+.pp .tags .m-derived, .pp .tags .m-model { color: var(--mod); background: var(--mod-bg); }
+.pp .pf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pp .pf .dl { margin: 0; }
 @media (max-width: 720px) {
   #panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62vh; border-radius: 18px 18px 0 0; border-bottom: 0;
     padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
@@ -220,11 +283,26 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
   </div>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="layers">Layers</button>
+    <button role="tab" aria-selected="false" data-tab="evidence">Evidence<span class="new" aria-label="new"></span></button>
     <button role="tab" aria-selected="false" data-tab="style">Map style</button>
     <button role="tab" aria-selected="false" data-tab="about">About</button>
   </div>
   <div class="scroll">
-    <div data-pane="layers" id="layers"></div>
+    <div data-pane="layers">
+      <div class="views" id="views" role="group" aria-label="Quick views"></div>
+      <label class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="lfind" placeholder="Find a layer: sonar, debris, ship…" aria-label="Find a layer"></label>
+      <div class="onmap" id="onmap" aria-live="polite"></div>
+      <div id="layers"></div>
+      <p class="lempty" id="lempty" hidden>No layer matches. Try another word.</p>
+      <div class="lkey"><span><span class="lb obs">Observed</span> measured or reported</span><span><span class="lb tr">Traced</span> drawn from published maps</span><span><span class="lb mod">Model</span> calculated</span><span><span class="lb ours">Ours</span> our assessment</span></div>
+    </div>
+    <div data-pane="evidence" class="ev" hidden>
+      <p>How strongly each line of evidence favours each latitude on the 7th arc. Switch factors on and off to see how much each one moves the answer. Each factor is a result in this repository; its assumption is in the link.</p>
+      <div class="evchart"><svg id="evsvg" viewBox="0 0 330 150" role="img" aria-label="Combined evidence along the 7th arc"></svg></div>
+      <p class="evread" id="evread"></p>
+      <div id="factors"></div>
+      <p class="evnote">Not an official estimate. The factors are not fully independent (for example, the satellite analyses and the drift studies share assumptions), so the curve shows where the evidence points, not a precise probability.</p>
+    </div>
     <div data-pane="style" hidden>
       <div class="sect">Background</div>
       <div class="bases" id="bases"></div>
@@ -245,13 +323,15 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
     <div data-pane="about" class="about" hidden>
       <p>An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc.
         Every shape carries its source, its method and how far to trust it.</p>
-      <h3>How each shape was made</h3>
-      <div class="legend">
-        <div><span class="chip" style="border-color:#64748b;background:#64748b55"></span><span><b>Official</b>: vector data from the agency that holds it; <b>published</b>: numbers from a report, page cited</span></div>
-        <div><span class="chip traced" style="border-color:#64748b;background:#64748b55"></span><span><b>Traced</b>: digitised from a published raster or figure</span></div>
-        <div><span class="chip extent" style="border-color:#64748b"></span><span><b>Boundary only</b>: where a survey took place, not what it covered</span></div>
-        <div><span class="chip line" style="background:#d6336c"></span><span><b>Derived</b>: calculated from published numbers</span></div>
+      <h3>How far to trust each layer</h3>
+      <div class="legend lkeys">
+        <div><span class="lb obs">Observed</span><span>Measured or reported by the agency or source that holds it (sonar coverage, AIS, debris finds)</span></div>
+        <div><span class="lb tr">Traced</span><span>Drawn by us from a published map or figure: the shape is approximate</span></div>
+        <div><span class="lb mod">Model</span><span>Calculated, by us or by others, from published numbers: only as good as its assumptions</span></div>
+        <div><span class="lb ours">Ours</span><span>Our own assessment, not an official one</span></div>
+        <div><span class="lb live">Live</span><span>Updated every day from ship AIS, a few days behind</span></div>
       </div>
+      <p>Every shape on the map also carries its own source, method and caveats: click it.</p>
       <h3>Tracking events: what saw the aircraft</h3>
       <div class="legend">
         <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#3b82f6"></span><span>Air traffic control (radio, secondary radar)</span></div>
@@ -274,6 +354,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
         sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
     </div>
   </div>
+  <div id="drawer" role="dialog" aria-label="About this layer" hidden><button class="iconbtn x" id="drawerX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="drawerBody"></div></div>
 </aside>
 <button id="openPanel" class="card" aria-label="Show layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Layers</button>
 
@@ -393,11 +474,13 @@ const UNIT = { days_after_crash: ' days', speed_kn: ' knots', heading_deg: '°',
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 function popup(p, file) {
   const val = k => typeof p[k] === 'boolean' ? (p[k] ? 'Yes' : 'No') : Array.isArray(p[k]) ? p[k].join('; ') : typeof p[k] === 'number' && k !== 'year' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
-  const tags = [p.method && `<span class="m-${esc(p.method)}">${esc(p.method)}</span>`, p.kind && `<span>${esc(p.kind)}</span>`].filter(Boolean).join('');
+  const tags = p.method ? `<span class="m-${esc(String(p.method).replace(/\s+/g, '-'))}">${esc(p.method)}</span>` : '';
   const pic = p.image ? `<button type="button" class="ph" data-full="${esc(p.image_full || p.image)}" data-cap="${esc(p.image_credit || '')}" aria-label="Open the picture full size"><img src="${esc(p.image)}" alt="${esc(p.what || '')}" loading="lazy" decoding="async"><span class="zoom">⤢</span></button>${p.image_credit ? `<div class="cap">${esc(p.image_credit)}</div>` : ''}` : '';
-  return `<div class="pp">${pic}<h4>${esc(p.what || p.layer || '')}</h4><div class="tags">${tags}</div><dl>` +
+  const html = `<div class="pp">${pic}<h4>${esc(p.what || p.layer || '')}</h4><div class="tags">${tags}</div><dl>` +
     SHOW.filter(k => p[k] !== undefined).map(k => `<dt>${LABEL[k] || cap(k)}</dt><dd>${esc(val(k))}</dd>`).join('') +
     `</dl>${p.layer === 'our-suggestion' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/suggestion.md" target="_blank" rel="noopener">Read the reasoning and caveats ↗</a><br>' : ''}${p.live_link ? `<a class="dl" href="${esc(p.live_link)}" target="_blank" rel="noopener">See the live position on MarineTraffic ↗</a><br>` : ''}${p.layer === 'drift-arc' || p.layer === 'drift-paths' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/drift.md" target="_blank" rel="noopener">Method and comparison with CSIRO ↗</a><br>' : ''}${p.layer === 'sightings-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/sightings.md" target="_blank" rel="noopener">Method and limits ↗</a><br>' : ''}${p.layer === 'hydro-perth-canyon' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/hydro.md" target="_blank" rel="noopener">Method, findings and limits ↗</a><br>' : ''}${p.layer === 'ships-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/ships-2014.md" target="_blank" rel="noopener">What this shows and its limits ↗</a><br>' : ''}${p.layer === 'vbd-search-ships' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/satellite-tests.md" target="_blank" rel="noopener">How this was tested ↗</a><br>' : ''}<a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download full-detail GeoJSON ↗</a></div>`;
+  // the links after the list become one row of buttons
+  return html.replace(/<\/dl>([\s\S]*)<\/div>$/, (m, l) => `</dl><div class="pf">${l.replace(/<br>/g, '')}</div></div>`);
 }
 // the search ship: an SVG ship icon pointing along its last heading, with its name
 function shipIcon(p, ll) {
@@ -526,33 +609,107 @@ function toggle(l, on) {
   const a = active.get(l.file);
   if (!on) { if (a && a.shown) map.removeLayer(a.shown); active.delete(l.file); }
   else if (!a) { active.set(l.file, { l, shown: null }); show(l.file); }
-  for (const g of $$('.group')) g.querySelector('.n').textContent = `${g.querySelectorAll('input:checked').length} of ${g.querySelectorAll('input').length} on`;
+  refresh();
 }
 map.on('zoomend', () => { for (const f of active.keys()) show(f); });
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+// ---- the panel (redesign approved 2026-12-01): quick views, search, on-the-map chips, groups by question, badges, info drawer
+const ICON = { plane: '<path d="M10.5 21l1.5-4 1.5 4M12 17V9M3 13l9-4 9 4M12 9V4a1 1 0 0 1 2 0"/>', sonar: '<circle cx="12" cy="12" r="2"/><path d="M12 5a7 7 0 0 1 7 7M12 1a11 11 0 0 1 11 11M5 12a7 7 0 0 1 7-7"/>',
+  ship: '<path d="M3 15h18l-3 5H6zM6 15V9h12v6M10 9V5h4v4"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>', star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>' };
+const svgI = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n] || ICON.target}</svg>`;
+const SWATCH = (k, c) => ({
+  line: `<path d="M2 12 C10 4 20 14 28 6" stroke="${c}" stroke-width="3" fill="none"/>`, dash: `<path d="M2 12 C10 4 20 14 28 6" stroke="${c}" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/>`,
+  area: `<rect x="2" y="3" width="26" height="12" rx="2" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="1.5"/>`, box: `<rect x="3" y="3" width="24" height="12" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 2"/>`,
+  dots: `<g fill="${c}" stroke="#fff" stroke-width=".8"><circle cx="6" cy="11" r="3.2"/><circle cx="15" cy="6" r="3.2"/><circle cx="24" cy="12" r="3.2"/></g>`,
+  raster: `<rect x="2" y="3" width="26" height="12" rx="2" fill="${c}" opacity=".85"/><rect x="2" y="3" width="13" height="12" rx="2" fill="#21918c" opacity=".7"/>`,
+  ship: `<path d="M6 12 L24 12 L20 15 L9 15 Z M12 12 L12 5 L19 10 Z" fill="${c}" stroke="#111" stroke-width=".7"/>` })[k] || '';
+const BADGE = { obs: ['obs', 'Observed', 'Measured or reported by the agency or source that holds it.'], tr: ['tr', 'Traced', 'Drawn by us from a published map or figure: shapes are approximate.'],
+  mod: ['mod', 'Model', 'Calculated, by us or by others, from published numbers; only as good as its assumptions.'], ours: ['ours', 'Ours', 'Our own assessment, not an official one.'],
+  live: ['live', 'Live', 'Updated every day from ship AIS (Global Fishing Watch), with a delay of a few days.'] };
+const GH = 'https://github.com/lilani-dk/mh370-open-search-map/blob/main/';
+const ALL = [], byFile = {}, rowsOf = {};
+let VIEWS = {};
+function setLayer(l, on) { if (!!active.get(l.file) === on) return; toggle(l, on); saved.layers[l.file] = on; store.set('layers', JSON.stringify(saved.layers)); }
+function refresh() {
+  for (const l of ALL) for (const i of rowsOf[l.file] || []) i.checked = active.has(l.file);
+  for (const g of $$('.grp')) { const ins = g.querySelectorAll('.lrow input'); g.querySelector('.gc').textContent = `${[...ins].filter(i => i.checked).length}/${ins.length}`; }
+  const on = ALL.filter(l => active.has(l.file));
+  $('#onmap').innerHTML = on.length ? '<span class="lbl">On the map:</span>' + on.map(l => `<span class="ochip">${esc(l.title)}<button type="button" data-off="${esc(l.file)}" aria-label="Turn off ${esc(l.title)}">×</button></span>`).join('') + '<button type="button" class="oclear" data-clear>Clear</button>'
+    : '<span class="lbl">Nothing on the map. Pick a quick view or a layer.</span>';
+  const cur = Object.entries(VIEWS).find(([, f]) => f.length === on.length && f.every(x => active.has(x)));
+  $$('.vchip').forEach(b => b.setAttribute('aria-pressed', String(!!cur && b.dataset.v === cur[0])));
+}
+function openInfo(l) {
+  const [cls, name, what] = BADGE[l.badge] || BADGE.obs;
+  $('#drawerBody').innerHTML = `<h3>${esc(l.title)}<span class="lb ${cls}">${name}</span></h3><p>${esc(l.note || '')}</p><p>${esc(what)} Click any shape on the map for its own source, date and how far to trust it.</p>` +
+    `<div class="links">${l.doc ? `<a href="${GH + esc(l.doc)}" target="_blank" rel="noopener">How it was made ↗</a>` : ''}<a href="layers/${esc(l.file)}" target="_blank" rel="noopener">Download GeoJSON ↗</a></div>`;
+  $('#drawer').hidden = false; $('#drawerX').focus();
+}
+$('#drawerX').onclick = () => { $('#drawer').hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#drawer').hidden) $('#drawer').hidden = true; });
+function rowFor(l) {
+  const r = document.createElement('div'); r.className = 'lrow'; r.dataset.text = (l.title + ' ' + (l.note || '')).toLowerCase();
+  const [cls, name] = BADGE[l.badge] || BADGE.obs;
+  r.innerHTML = `<svg class="lsw" viewBox="0 0 30 18" aria-hidden="true">${SWATCH(l.swatch, l.colour)}</svg><span class="lname">${esc(l.title)}<span class="lb ${cls}">${name}</span>${l.note ? `<span class="sub">${esc(l.note)}</span>` : ''}</span>` +
+    `<button type="button" class="linfo" aria-label="About ${esc(l.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>` +
+    `<span class="sw"><input type="checkbox" aria-label="${esc(l.title)}"><i></i></span>`;
+  const input = r.querySelector('input'); (rowsOf[l.file] ||= []).push(input);
+  input.addEventListener('change', () => setLayer(l, input.checked));
+  r.querySelector('.linfo').addEventListener('click', e => { e.stopPropagation(); openInfo(l); });
+  r.addEventListener('click', e => { if (e.target.closest('.sw, .linfo')) return; input.checked = !input.checked; setLayer(l, input.checked); });
+  return r;
+}
+document.addEventListener('click', e => {
+  const off = e.target.closest('[data-off]'); if (off && byFile[off.dataset.off]) { setLayer(byFile[off.dataset.off], false); return; }
+  if (e.target.closest('[data-clear]')) { for (const l of ALL) setLayer(l, false); return; }
+  const v = e.target.closest('.vchip'); if (v) { const want = new Set(VIEWS[v.dataset.v]); for (const l of ALL) setLayer(l, want.has(l.file)); }
+});
+$('#lfind').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase(); let any = false;
+  for (const g of $$('.grp')) { let hit = false;
+    for (const r of g.querySelectorAll('.lrow')) { const m = !q || r.dataset.text.includes(q); r.hidden = !m; hit ||= m; }
+    const det = g.querySelector('.ldet'); if (det) { const m = [...det.querySelectorAll('.lrow')].some(r => !r.hidden); det.hidden = !!q && !m; if (q && m) det.open = true; }
+    g.hidden = !!q && !hit; if (q && hit) g.classList.remove('shut'); any ||= hit; }
+  $('#lempty').hidden = any;
+});
 (async () => {
   const idx = await (await fetch('layers/index.json')).json();
+  VIEWS = idx.views || {};
+  $('#views').innerHTML = Object.keys(VIEWS).map(v => `<button type="button" class="vchip" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('');
   const box = $('#layers');
   for (const g of idx.groups) {
-    const grp = document.createElement('section'); grp.className = 'group';
-    grp.innerHTML = `<button class="ghead" aria-expanded="true">${CHEV}<span class="t">${esc(g.title)}</span><span class="n"></span></button><div class="rows"></div>`;
-    const setShut = sh => { grp.classList.toggle('shut', sh); grp.querySelector('.ghead').setAttribute('aria-expanded', !sh); };
-    setShut(saved.shut.includes(g.title));
-    grp.querySelector('.ghead').onclick = () => { setShut(!grp.classList.contains('shut')); saved.shut = saved.shut.filter(t => t !== g.title).concat(grp.classList.contains('shut') ? [g.title] : []); store.set('shut', JSON.stringify(saved.shut)); };
-    for (const l of g.layers) {
-      if (saved.layers[l.file] !== undefined) l.on = saved.layers[l.file];   // the viewer's own choice wins over the default
-      const kind = /extent/.test(l.file) ? 'extent' : /traced/.test(l.file) ? 'traced' : /arc7\.|flight-path|handshake/.test(l.file) ? 'line' : '';
-      const row = document.createElement('label'); row.className = 'row';
-      row.innerHTML = `<span class="chip ${kind}" style="border-color:${l.colour};background:${kind === 'line' ? l.colour : l.colour + '55'}"></span>` +
-        `<span class="name">${esc(l.title)}${l.note ? `<span class="sub">${esc(l.note)}</span>` : ''}</span>` +
-        `<span class="sw"><input type="checkbox"${l.on ? ' checked' : ''} aria-label="${esc(l.title)}"><i></i></span>`;
-      row.querySelector('input').addEventListener('change', e => { toggle(l, e.target.checked); saved.layers[l.file] = e.target.checked; store.set('layers', JSON.stringify(saved.layers)); });
-      grp.querySelector('.rows').append(row);
-    }
+    const grp = document.createElement('section'); grp.className = 'grp';
+    grp.innerHTML = `<button class="gh" aria-expanded="true"><span class="gi">${svgI(g.icon)}</span><span class="gt"><b>${esc(g.title)}</b><span>${esc(g.sub || '')}</span></span><span class="gc"></span>${CHEV.replace('<svg', '<svg class="chev"')}</button><div class="grows"></div>`;
+    const key = g.id || g.title, setShut = sh => { grp.classList.toggle('shut', sh); grp.querySelector('.gh').setAttribute('aria-expanded', !sh); };
+    setShut(saved.shut.includes(key));
+    grp.querySelector('.gh').onclick = () => { setShut(!grp.classList.contains('shut')); saved.shut = saved.shut.filter(t => t !== key).concat(grp.classList.contains('shut') ? [key] : []); store.set('shut', JSON.stringify(saved.shut)); };
+    const rows = grp.querySelector('.grows'), det = g.layers.filter(l => l.details);
+    for (const l of g.layers) { if (saved.layers[l.file] !== undefined) l.on = saved.layers[l.file]; ALL.push(l); byFile[l.file] = l; if (!l.details) rows.append(rowFor(l)); }
+    if (det.length) { const d = document.createElement('details'); d.className = 'ldet'; d.innerHTML = `<summary>Details: ${det.length} technical layers ›</summary>`; det.forEach(l => d.append(rowFor(l))); rows.append(d); }
     box.append(grp);
-    for (const l of g.layers) if (l.on) toggle(l, true);
   }
-  for (const g of $$('.group')) g.querySelector('.n').textContent = `${g.querySelectorAll('input:checked').length} of ${g.querySelectorAll('input').length} on`;
+  for (const l of ALL) if (l.on) toggle(l, true);
+  refresh();
+})();
+// ---- Evidence tab (src/evidence.js -> web/evidence.json)
+(async () => {
+  let E; try { E = await (await fetch('web/evidence.json')).json(); } catch { return; }
+  const on = new Set(json('factors', null) || E.factors.filter(f => f.on).map(f => f.id));
+  $('#factors').innerHTML = E.factors.map(f => `<div class="factor"><div><b>${esc(f.title)}</b><span>${esc(f.sub)}</span><span>${esc(f.assumption)} <a href="${GH + esc(f.doc)}" target="_blank" rel="noopener">Source ↗</a></span></div><span class="sw"><input type="checkbox" data-f="${esc(f.id)}"${on.has(f.id) ? ' checked' : ''} aria-label="${esc(f.title)}"><i></i></span></div>`).join('');
+  const X = lat => 22 + (-lat - 20) * 14.5;
+  function draw() {
+    const act = E.factors.filter(f => on.has(f.id)), v = E.lat.map((_, i) => act.reduce((p, f) => p * f.v[i], 1)), mx = Math.max(...v);
+    let bars = '';
+    E.lat.forEach((lat, i) => { const h = mx > 0 ? v[i] / mx * 100 : 0; bars += `<rect x="${(X(lat) - 1.6).toFixed(1)}" y="${(122 - h).toFixed(1)}" width="3.2" height="${h.toFixed(1)}" rx="1" fill="var(--accent)" opacity="${(.35 + .65 * (mx > 0 ? v[i] / mx : 0)).toFixed(2)}"/>`; });
+    const ticks = [20, 25, 30, 35, 40].map(l => `<text x="${X(-l)}" y="137" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--mono)">${l}°S</text>`).join('');
+    $('#evsvg').innerHTML = `<text x="20" y="11" font-size="9.5" fill="var(--muted)">relative weight</text>${bars}<line x1="18" y1="122.5" x2="316" y2="122.5" stroke="var(--line)"/>${ticks}`;
+    // the shortest stretch holding half the combined weight
+    const tot = v.reduce((a, b) => a + b, 0); let best = null;
+    if (tot > 0) for (let i = 0; i < v.length; i++) { let s = 0; for (let j = i; j < v.length; j++) { s += v[j]; if (s >= tot / 2) { if (!best || j - i < best[1] - best[0]) best = [i, j]; break; } } }
+    $('#evread').innerHTML = !act.length ? 'Switch on at least one factor.' : best ? `Half the weight lies between <b>${-E.lat[best[0]]}°S</b> and <b>${-E.lat[best[1]]}°S</b>; the peak is at <b>${-E.lat[v.indexOf(mx)]}°S</b>.` : 'These factors leave no weight anywhere: they contradict each other.';
+  }
+  $('#factors').addEventListener('change', e => { const i = e.target.closest('[data-f]'); if (!i) return; i.checked ? on.add(i.dataset.f) : on.delete(i.dataset.f); store.set('factors', JSON.stringify([...on])); draw(); });
+  draw();
 })();
 </script>
 </body>
