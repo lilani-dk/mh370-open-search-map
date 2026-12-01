@@ -213,6 +213,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .ochip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 3px 3px 3px 9px; border-radius: 999px; background: var(--accent-soft); }
 .ochip button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; line-height: 1; width: 20px; height: 20px; border-radius: 50%; }
 .ochip button:hover { background: var(--hover); color: var(--fg); }
+.omore { border: 1px solid var(--line); background: none; color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer; padding: 3px 9px; border-radius: 999px; }
+.omore:hover { background: var(--hover); }
 .oclear { border: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
 .grp { border-top: 1px solid var(--line); margin: 0 8px; }
 .gh { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 0; border: 0; background: none; cursor: pointer; text-align: left; }
@@ -651,11 +653,15 @@ const GH = 'https://github.com/lilani-dk/mh370-open-search-map/blob/main/';
 const ALL = [], byFile = {}, rowsOf = {};
 let VIEWS = {};
 function setLayer(l, on) { if (!!active.get(l.file) === on) return; toggle(l, on); saved.layers[l.file] = on; store.set('layers', JSON.stringify(saved.layers)); }
+var onmapAll = false;   // var: refresh() may run before this line
 function refresh() {
   for (const l of ALL) for (const i of rowsOf[l.file] || []) { i.checked = active.has(l.file); i.closest('.lrow').classList.toggle('on', i.checked); }
   for (const g of $$('.grp')) { const ins = g.querySelectorAll('.lrow input'); g.querySelector('.gc').textContent = `${[...ins].filter(i => i.checked).length}/${ins.length}`; }
   const on = ALL.filter(l => active.has(l.file));
-  $('#onmap').innerHTML = on.length ? '<span class="lbl">On the map:</span>' + on.map(l => `<span class="ochip">${esc(l.title)}<button type="button" data-off="${esc(l.file)}" aria-label="Turn off ${esc(l.title)}">×</button></span>`).join('') + '<button type="button" class="oclear" data-clear>Clear</button>'
+  // the first 3 pills; the rest behind "+N more" (owner 2026-12-01), opened until it is closed again
+  const FEW = 3, shown = onmapAll || on.length <= FEW + 1 ? on : on.slice(0, FEW);
+  $('#onmap').innerHTML = on.length ? '<span class="lbl">On the map:</span>' + shown.map(l => `<span class="ochip">${esc(l.title)}<button type="button" data-off="${esc(l.file)}" aria-label="Turn off ${esc(l.title)}">×</button></span>`).join('')
+    + (on.length > FEW + 1 ? `<button type="button" class="omore" data-more aria-expanded="${onmapAll}">${onmapAll ? 'Show less' : `+${on.length - FEW} more`}</button>` : '') + '<button type="button" class="oclear" data-clear>Clear</button>'
     : '<span class="lbl">Nothing on the map. Pick a quick view or a layer.</span>';
   const cur = Object.entries(VIEWS).find(([, f]) => f.length === on.length && f.every(x => active.has(x)));
   $$('.vchip').forEach(b => b.setAttribute('aria-pressed', String(!!cur && b.dataset.v === cur[0])));
@@ -692,6 +698,7 @@ function rowFor(l) {
 }
 document.addEventListener('click', e => {
   const off = e.target.closest('[data-off]'); if (off && byFile[off.dataset.off]) { setLayer(byFile[off.dataset.off], false); return; }
+  if (e.target.closest('[data-more]')) { onmapAll = !onmapAll; refresh(); $('#onmap [data-more]')?.focus(); return; }
   if (e.target.closest('[data-clear]')) { for (const l of ALL) setLayer(l, false); return; }
   const v = e.target.closest('.vchip'); if (v) { const want = new Set(VIEWS[v.dataset.v]); for (const l of ALL) setLayer(l, want.has(l.file)); }
 });

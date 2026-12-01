@@ -77,6 +77,10 @@
   Global Fishing Watch, credited on the layer.
 - Reported total searched in 2025-26 (7,571 km², used to calibrate the footprint): Malaysia AAIB / Ministry of Transport,
   8 March 2026 (reported by The Star).
+- Ship route between AIS positions (`src/gfw-live.js` with `src/sea-route.js`): where a straight line between two positions
+  would cross land, the line drawn is the shortest way by sea (estimated, not a recorded track), on a land/sea grid
+  (`sources/sea-mask.bin`, 0.025°) rasterised by `tools/make-sea-mask.js` from **Natural Earth** 1:10m land and minor islands
+  v5.1.2 (public domain, https://www.naturalearthdata.com, via github.com/nvkelso/natural-earth-vector).
 
 ## Debris drift (`src/drift.js`, `src/drift-layer.js`; write-up `sources/drift.md`)
 

@@ -1,0 +1,19 @@
+{
+  "what": "Land/sea bitmask for routing ships by sea (src/sea-route.js)",
+  "bounds": {
+    "west": 20,
+    "east": 160,
+    "south": -60,
+    "north": 30
+  },
+  "resolution_deg": 0.025,
+  "width": 5600,
+  "height": 3600,
+  "encoding": "gzip of a bitmask, one bit per cell, 1 = land, rows north to south, columns west to east, most significant bit first; a cell is land when its centre is inside a land polygon",
+  "land_share": 0.2527,
+  "polygons": 3269,
+  "sha256_unzipped": "948ead85df4ed320d51f32fb5d44be2fc91d4779062b662ad685a63431771552",
+  "source": "Natural Earth 1:10m land v5.1.2 (https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson); Natural Earth 1:10m minor islands v5.1.2 (https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_minor_islands.geojson)",
+  "licence": "Natural Earth: public domain (naturalearthdata.com/about/terms-of-use). This mask: CC BY 4.0 like the other layers",
+  "made_by": "node tools/make-sea-mask.js"
+}

@@ -1,7 +1,8 @@
 // The search ship now: last known position (ship icon) and recent route of Ocean Infinity's ARMADA 86 05 (and 78 06),
 // from Global Fishing Watch AIS. Uses GFW's hourly AIS presence (public-global-presence, ~96 h behind) when that service
 // is up; while GFW has it paused it falls back to the ship's events (port visits, slow movement), which are sparser.
-// The layer says which source was used. Run daily by .github/workflows/ship-track.yml. Needs GFW_TOKEN.
+// The layer says which source was used. Legs whose straight line would cross land are drawn as the shortest way by sea
+// (src/sea-route.js), marked as estimated in the route's note. Run daily by .github/workflows/ship-track.yml. Needs GFW_TOKEN.
 //   node src/gfw-live.js   -> layers/oi-ship-live.geojson
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -13,7 +14,8 @@ const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gf
 const H = { Authorization: 'Bearer ' + token };
 const PHOTO = { 'ARMADA 86 05': { image: 'images/ship/armada-86-05.webp', image_full: 'images/ship/armada-86-05-full.webp',
   image_credit: 'Photo: © Simon Oates, via MarineTraffic (marinetraffic.com/en/ais/details/ships/shipid:9754405). Not covered by this map\'s CC BY licence.' } };
-const MANUAL = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'manual-positions.json'), 'utf8')).positions;
+const { seaLine } = require('./sea-route');
+const MANUAL =JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'manual-positions.json'), 'utf8')).positions;
 const iso = d => d.toISOString().slice(0, 10);
 const bearing = (a, b) => { const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r), x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r); return (Math.atan2(y, x) / r + 360) % 360; };
 async function presence(id, from, to) {
@@ -49,8 +51,17 @@ async function events(id, from, to) {
     if (!pts.length) { console.log(name, 'no data in the last', DAYS, 'days'); continue; }
     const last = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null;
     const common = { layer: 'oi-ship-live', ship: name, source, note, method: 'observed', fetched: iso(now), licence };
-    if (pts.length > 1) features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts.map(q => [+q.x.toFixed(3), +q.y.toFixed(3)]) },
-      properties: { ...common, kind: 'ship-route', what: `${name}: route, last ${DAYS} days`, from_utc: pts[0].t.slice(0, 16).replace('T', ' '), to_utc: last.t.slice(0, 16).replace('T', ' '), points: pts.length } });
+    // The AIS positions stay exactly as reported; a leg between two of them whose straight line would cross land is drawn
+    // as the shortest way by sea instead (src/sea-route.js), which is an estimate, not a recorded track.
+    if (pts.length > 1) {
+      const sea = seaLine(pts.map(q => [+q.x.toFixed(3), +q.y.toFixed(3)]));
+      const basis = 'Between AIS positions the line is the shortest way by sea (estimated), not a recorded track';
+      const est = sea.rerouted ? `${basis}: ${sea.rerouted} of ${sea.legs.length} legs would cross land as straight lines and are drawn around it (${Math.round(sea.straight_km).toLocaleString('en')} km straight, ${Math.round(sea.route_km).toLocaleString('en')} km by sea). The other legs are straight lines.` : `${basis}; here every leg is a straight line at sea.`;
+      features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: sea.coords },
+        properties: { ...common, note: (note ? note + ' ' : '') + est, method: sea.rerouted ? 'observed positions, estimated route between them' : 'observed', kind: 'ship-route', what: `${name}: route, last ${DAYS} days`, from_utc: pts[0].t.slice(0, 16).replace('T', ' '), to_utc: last.t.slice(0, 16).replace('T', ' '), points: pts.length,
+          route_basis: basis, legs_rerouted: sea.rerouted, legs: sea.legs.length, route_km: Math.round(sea.route_km), straight_km: Math.round(sea.straight_km) } });
+      console.log(`${name}: ${sea.rerouted} of ${sea.legs.length} legs rerouted by sea, ${Math.round(sea.straight_km)} km straight -> ${Math.round(sea.route_km)} km`);
+    }
     features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+last.x.toFixed(3), +last.y.toFixed(3)] }, properties: { ...common, kind: 'ship-now',
       what: `${name}: last known position`, seen_utc: last.t.slice(0, 16).replace('T', ' '), last_event: last.what, port: last.port, heading_deg: prev ? Math.round(bearing([prev.x, prev.y], [last.x, last.y])) : 0,
       mmsi: name === 'ARMADA 86 05' ? '563283200' : '563198900', age_days: Math.floor((now - Date.parse(last.t)) / 864e5),
