@@ -57,7 +57,16 @@ const arcs = HS.filter(h => h.arc <= 6).map(h => {
 });
 
 // ---- the path: published and derived points in time order, as segments by basis ----
-const P = SRC.path.filter(p => p.lat != null);
+// KLIA runway 32R (OurAirports runways.csv, public domain, fetched 1 Dec 2026): threshold 32R at the south-east end, the
+// take-off runs north-west to the 14L end. MH370 was cleared for and departed runway 32R (SIR p.1-2).
+const RWY32R = { thr: [101.722, 2.74739], end: [101.702003, 2.77828], source: 'OurAirports runways.csv (WMKK 14L/32R end coordinates, public domain)' };
+// The first ACARS sample (16:41:43: 103 ft, 168 kt, i.e. just after lift-off) is printed as 2.667 N 101.715 E in SIR Table
+// 1.9A, about 9 km south of runway 32R, where the aircraft cannot have been at 103 ft. It stays in the sources but is not
+// drawn: the path starts on the runway instead. (The same table has a known misprint, "01.988" for 101.988; a latitude of
+// 2.767 would fall on the runway, but that is not proven.)
+const P = [{ lat: RWY32R.thr[1], lon: RWY32R.thr[0], label: 'KLIA runway 32R, start of the take-off run', basis: 'derived: runway coordinates' },
+  { lat: RWY32R.end[1], lon: RWY32R.end[0], label: 'KLIA runway 32R, end (lift-off before here)', basis: 'derived: runway coordinates' },
+  ...SRC.path.filter(p => p.lat != null && p.time_utc !== '2014-03-07T16:41:43Z')];
 const basisOf = p => /^official/.test(p.basis) ? 'published' : 'approximate';
 const segs = [];
 for (let i = 1; i < P.length; i++) {
@@ -70,9 +79,9 @@ for (let i = 1; i < P.length; i++) {
 for (const s of segs) {
   const p = s.properties;
   if (p.kind === 'turn-window') continue;
-  p.what = p.method === 'published' ? 'Flight path: ACARS position reports every 5 minutes (16:41 to 17:06 UTC)' : 'Flight path: approximate, through published waypoints and described radar points';
-  p.confidence = p.method === 'published' ? 'The six positions are official (SIR Table 1.9A, p.113); lines between them are straight' :
-    'Radar tracked the aircraft, but Malaysia did not publish the positions. This line joins derived points (IGARI distances, AIP waypoints, the 10 NM past MEKAR point) and two non-official readings near Penang; the real track curved, and the turn-back after IGARI is not shown in detail';
+  p.what = p.method === 'published' ? 'Flight path: ACARS position reports every 5 minutes (16:46 to 17:06 UTC)' : 'Flight path: approximate, through published waypoints and described radar points';
+  p.confidence = p.method === 'published' ? 'The positions are official (SIR Table 1.9A, p.113); lines between them are straight. The first sample (16:41:43) is left out: as printed it lies about 9 km south of the runway the aircraft had just left' :
+    'From the runway to the 16:46 ACARS position, and after 17:06: radar tracked the aircraft, but Malaysia did not publish the positions. This line joins derived points (KLIA runway 32R, IGARI distances, AIP waypoints, the 10 NM past MEKAR point) and two non-official readings near Penang; the real track curved, and the turn-back after IGARI is not shown in detail';
   p.source = 'sources/flight-events.json: Safety Investigation Report MH370/01/2018 (2 July 2018), ATSB Operational Search (3 Oct 2017), AIP Malaysia ENR 3.3';
   p.points = p.points.join('; '); p.licence = licence;
 }
@@ -90,7 +99,7 @@ const turnStretch = [dest(lastRadar, TURN_HDG, KT * minAfter('18:25:27') / 60 * 
 const turnMid = dest(lastRadar, TURN_HDG, KT * (minAfter('18:25:27') + minAfter('18:39:52')) / 2 / 60 * NM);
 const abtok = SRC.path.find(p => /ABTOK/.test(p.label));
 const CALL = [
-  { id: 'takeoff', at: [ev('E02').lon, ev('E02').lat], time: '16:42', title: 'Take-off from Kuala Lumpur', by: 'Air traffic control radar, ACARS', type: 'atc', ids: ['E01', 'E02', 'E03', 'E04'], dx: -150, dy: 30, prio: 2 },
+  { id: 'takeoff', at: RWY32R.end, time: '16:42', title: 'Take-off from Kuala Lumpur', by: 'Air traffic control radar, ACARS', type: 'atc', ids: ['E01', 'E02', 'E03', 'E04'], dx: -150, dy: 30, prio: 2 },
   { id: 'acars', at: [ev('E06').lon, ev('E06').lat], time: '17:07', title: 'Last ACARS report', by: 'ACARS via satellite', type: 'acars', ids: ['E05', 'E06', 'E07', 'E08', 'E09'], dx: 150, dy: 40, prio: 2 },
   { id: 'goodnight', at: [ev('E12').lon, ev('E12').lat], time: '17:19', title: '"Good night, Malaysian three seven zero"', by: 'Radio, Kuala Lumpur control', type: 'atc', ids: ['E10', 'E11', 'E12'], dx: 150, dy: -40, prio: 2 },
   { id: 'igari', at: [ev('E13').lon, ev('E13').lat], time: '17:21', title: 'Transponder lost near IGARI', by: 'Secondary radar stops; only primary radar sees it now', type: 'off', ids: ['E13', 'E14', 'E15', 'E16'], dx: 130, dy: -120, prio: 1 },
@@ -118,8 +127,9 @@ const callouts = CALL.map(c => {
   const anchorEvent = c.ids.map(ev).find(e => e.lat != null);
   return { type: 'Feature', geometry: { type: 'Point', coordinates: c.at.map(v => +v.toFixed(4)) }, properties: {
     layer: 'flight-events', kind: 'event', id: c.id, time: c.time, title: c.title, tracked_by: c.by, type: c.type, dx: c.dx, dy: c.dy, prio: c.prio,
-    method: anchorEvent && !/^derived|approximate|NOT official/i.test(anchorEvent.position_basis) ? 'published' : 'approximate',
-    position: anchorEvent ? anchorEvent.position_basis : 'No position published: the marker is placed on the arc only to carry the label',
+    method: c.id === 'takeoff' ? 'approximate' : anchorEvent && !/^derived|approximate|NOT official/i.test(anchorEvent.position_basis) ? 'published' : 'approximate',
+    position: c.id === 'takeoff' ? 'The end of KLIA runway 32R (' + RWY32R.source + '); the exact lift-off point is not published. The first ACARS sample (16:41:43, 103 ft) is printed as 2.667 N 101.715 E, about 9 km south of the runway, so it is not used for the marker'
+      : anchorEvent ? anchorEvent.position_basis : ['logon', 'hourly', 'final'].includes(c.id) ? 'No position published: the marker is placed on the arc only to carry the label' : 'No position published: the marker is placed on the drawn path only to carry the label',
     events, sources: [...new Set(c.ids.map(ev).flatMap(e => e.source.split('; ')))], licence } };
 });
 

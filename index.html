@@ -351,7 +351,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
         <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#22c55e"></span><span>Mobile phone network</span></div>
         <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#a855f7"></span><span>Inmarsat satellite (distance only)</span></div>
       </div>
-      <p>Times are UTC (Malaysia time is UTC+8). The path is solid between the six published ACARS positions (16:41 to 17:06) and dotted after that: no radar positions were ever published as numbers, so the rest of the line is approximate.</p>
+      <p>Times are UTC (Malaysia time is UTC+8). The path is solid between the published ACARS positions (16:46 to 17:06) and dotted elsewhere: no radar positions were ever published as numbers, so the rest of the line is approximate. It starts on KLIA runway 32R; the first ACARS sample (16:41) is printed about 9 km south of the runway, so it is not drawn.</p>
       <h3>What's left (model)</h3>
       <p>The published estimates (satellite analysis, drift, independent studies) are put on one grid with one vote per published estimate (they share some data, so they are not fully independent), and every
         cell is reduced by how well it was searched (95% detection for 2014-17, as the ATSB states; 80% assumed for the 2018 boxes).
@@ -502,6 +502,7 @@ function style(colour, p) {
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
   if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 3 : 1.8, dashArray: p.altitude_ft === 0 ? '7 5' : p.layer === 'arc7-ugib-2020' ? '2 5' : null, lineCap: 'round' };
   if (p.kind === 'band') return { color: colour, weight: 1, fillColor: colour, fillOpacity: 0.12 };
+  if (p.kind === 'band-cell') return { color: colour, weight: .5, opacity: .5, fillColor: '#e9ecef', fillOpacity: p.cloud == null ? 0 : .08 + .62 * p.cloud };   // cloud at 00:22 UTC
   if (p.kind === 'path') return { color: colour, weight: 3.5, opacity: .95, dashArray: p.method === 'published' ? null : '2 7', lineCap: 'round' };
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
   if (p.kind === 'estimate') { const weak = p.tier === 'disputed' || /^(low|very low)/.test(p.confidence || '');

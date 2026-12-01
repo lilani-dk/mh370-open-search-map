@@ -1,0 +1,3648 @@
+{
+ "built": "2026-12-01",
+ "config": {
+  "lat_from": 20,
+  "lat_to": 40,
+  "step": 0.25,
+  "bands_km": [
+   50,
+   150
+  ],
+  "clear_k": 2,
+  "slick_wind": [
+   2,
+   10
+  ]
+ },
+ "data": {
+  "mtsat2": "MTSAT-2 10.8 µm, Chiba University CEReS gridded V2.0 (free FTP); images 201403080014, 201403080032, 201403080432, 201403080732; clear reference from 78 images (1-16 March 2014)",
+  "modis": "MOD35_L2 / MYD35_L2 collection 6.1, NASA LAADS DAAC (OPeNDAP subsets, free Earthdata login): MOD35_L2.A2014067.0300.061.2017309180855, MOD35_L2.A2014067.0305.061.2017309180917, MOD35_L2.A2014067.0440.061.2017309180827, MOD35_L2.A2014067.0445.061.2017309180900, MYD35_L2.A2014067.0720.061.2018052111924, MYD35_L2.A2014067.0725.061.2018052111933, MYD35_L2.A2014067.0855.061.2018052112053, MYD35_L2.A2014067.0900.061.2018052112103, MYD35_L2.A2014067.0905.061.2018052112059",
+  "merra2": "MERRA-2 M2T1NXRAD CLDTOT and M2T1NXSLV U10M/V10M, 8 March 2014, hourly means (NASA GES DISC, OPeNDAP)"
+ },
+ "notes": [
+  "MTSAT-2 IR misses low cloud whose top is within ~2 K of the sea temperature, so its cloud fractions are a lower bound.",
+  "The MODIS cloud mask is conservative (it flags uncertain pixels as cloudy here), so its cloud fractions lean high.",
+  "MERRA-2 CLDTOT is a model reanalysis value for the grid box, not an observation.",
+  "Times: \"terra\"/\"aqua\" use the MODIS granule start time that covered most of the ±50 km band in that bin; MERRA-2 hour = that hour's mean."
+ ],
+ "blocks": [
+  {
+   "arc_lat": "20-25°S",
+   "cloud_mtsat_0022": 0.52,
+   "cloud_mtsat_0052": 0.48,
+   "cloud_merra2_0030": 0.47,
+   "cloud_modis_terra": 0.86,
+   "cloud_modis_aqua": 0.94,
+   "wind_0030_ms": [
+    6.5,
+    7.7
+   ],
+   "slick_window_share": 1
+  },
+  {
+   "arc_lat": "25-30°S",
+   "cloud_mtsat_0022": 1,
+   "cloud_mtsat_0052": 1,
+   "cloud_merra2_0030": 0.84,
+   "cloud_modis_terra": 0.86,
+   "cloud_modis_aqua": 0.74,
+   "wind_0030_ms": [
+    6,
+    8
+   ],
+   "slick_window_share": 1
+  },
+  {
+   "arc_lat": "30-35°S",
+   "cloud_mtsat_0022": 1,
+   "cloud_mtsat_0052": 1,
+   "cloud_merra2_0030": 0.79,
+   "cloud_modis_terra": 0.98,
+   "cloud_modis_aqua": 0.76,
+   "wind_0030_ms": [
+    6.1,
+    7.7
+   ],
+   "slick_window_share": 1
+  },
+  {
+   "arc_lat": "35-40°S",
+   "cloud_mtsat_0022": 1,
+   "cloud_mtsat_0052": 1,
+   "cloud_merra2_0030": 0.95,
+   "cloud_modis_terra": 0.95,
+   "cloud_modis_aqua": 0.9,
+   "wind_0030_ms": [
+    6.5,
+    7.4
+   ],
+   "slick_window_share": 1
+  }
+ ],
+ "rows": [
+  {
+   "arc_lat": -20,
+   "lon": 104.559,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.03,
+    "mtsat_ir_scan_0052": 0.072,
+    "mtsat_ir_scan_0452": 0.061,
+    "mtsat_ir_scan_0752": 0.034,
+    "modis_terra": 0.852,
+    "modis_aqua": 0.956,
+    "merra2_00:30": 0.174,
+    "merra2_terra": 0.255,
+    "merra2_aqua": 0.84
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.259,
+    "mtsat_ir_scan_0052": 0.208,
+    "mtsat_ir_scan_0452": 0.143,
+    "mtsat_ir_scan_0752": 0.078,
+    "modis_terra": 0.81,
+    "modis_aqua": 0.952,
+    "merra2_00:30": 0.256,
+    "merra2_terra": 0.308,
+    "merra2_aqua": 0.807
+   },
+   "mtsat_scan_0022_utc": "00:20",
+   "mtsat_scan_0052_utc": "00:49",
+   "mtsat_scan_0452_utc": "04:49",
+   "mtsat_scan_0752_utc": "07:49",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 3349,
+    "aqua": 1397
+   },
+   "wind_ms": {
+    "00:30": 6.5,
+    "terra": 7.1,
+    "aqua": 8.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -20.25,
+   "lon": 104.469,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.123,
+    "mtsat_ir_scan_0052": 0.173,
+    "mtsat_ir_scan_0452": 0.395,
+    "mtsat_ir_scan_0752": 0.259,
+    "modis_terra": 0.584,
+    "modis_aqua": 0.883,
+    "merra2_00:30": 0.182,
+    "merra2_terra": 0.26,
+    "merra2_aqua": 0.887
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.188,
+    "mtsat_ir_scan_0052": 0.216,
+    "mtsat_ir_scan_0452": 0.224,
+    "mtsat_ir_scan_0752": 0.157,
+    "modis_terra": 0.656,
+    "modis_aqua": 0.93,
+    "merra2_00:30": 0.27,
+    "merra2_terra": 0.309,
+    "merra2_aqua": 0.851
+   },
+   "mtsat_scan_0022_utc": "00:20",
+   "mtsat_scan_0052_utc": "00:49",
+   "mtsat_scan_0452_utc": "04:49",
+   "mtsat_scan_0752_utc": "07:49",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2062,
+    "aqua": 909
+   },
+   "wind_ms": {
+    "00:30": 6.7,
+    "terra": 7.3,
+    "aqua": 8.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -20.5,
+   "lon": 104.356,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.6,
+    "mtsat_ir_scan_0052": 0.048,
+    "mtsat_ir_scan_0452": 0.788,
+    "mtsat_ir_scan_0752": 0.57,
+    "modis_terra": 0.446,
+    "modis_aqua": 0.832,
+    "merra2_00:30": 0.209,
+    "merra2_terra": 0.255,
+    "merra2_aqua": 0.918
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.562,
+    "mtsat_ir_scan_0052": 0.17,
+    "mtsat_ir_scan_0452": 0.532,
+    "mtsat_ir_scan_0752": 0.344,
+    "modis_terra": 0.619,
+    "modis_aqua": 0.895,
+    "merra2_00:30": 0.303,
+    "merra2_terra": 0.294,
+    "merra2_aqua": 0.876
+   },
+   "mtsat_scan_0022_utc": "00:20",
+   "mtsat_scan_0052_utc": "00:49",
+   "mtsat_scan_0452_utc": "04:49",
+   "mtsat_scan_0752_utc": "07:49",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2062,
+    "aqua": 939
+   },
+   "wind_ms": {
+    "00:30": 6.9,
+    "terra": 7.4,
+    "aqua": 8.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -20.75,
+   "lon": 104.24,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.305,
+    "mtsat_ir_scan_0052": 0.006,
+    "mtsat_ir_scan_0452": 0.994,
+    "mtsat_ir_scan_0752": 0.921,
+    "modis_terra": 0.601,
+    "modis_aqua": 0.937,
+    "merra2_00:30": 0.233,
+    "merra2_terra": 0.229,
+    "merra2_aqua": 0.882
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.611,
+    "mtsat_ir_scan_0052": 0.35,
+    "mtsat_ir_scan_0452": 0.702,
+    "mtsat_ir_scan_0752": 0.621,
+    "modis_terra": 0.732,
+    "modis_aqua": 0.952,
+    "merra2_00:30": 0.329,
+    "merra2_terra": 0.272,
+    "merra2_aqua": 0.862
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2042,
+    "aqua": 980
+   },
+   "wind_ms": {
+    "00:30": 7.1,
+    "terra": 7.6,
+    "aqua": 8.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -21,
+   "lon": 104.123,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.406,
+    "mtsat_ir_scan_0052": 0.158,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.927,
+    "modis_terra": 0.766,
+    "modis_aqua": 0.991,
+    "merra2_00:30": 0.255,
+    "merra2_terra": 0.218,
+    "merra2_aqua": 0.802
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.448,
+    "mtsat_ir_scan_0052": 0.281,
+    "mtsat_ir_scan_0452": 0.739,
+    "mtsat_ir_scan_0752": 0.678,
+    "modis_terra": 0.852,
+    "modis_aqua": 0.964,
+    "merra2_00:30": 0.353,
+    "merra2_terra": 0.274,
+    "merra2_aqua": 0.823
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2036,
+    "aqua": 1017
+   },
+   "wind_ms": {
+    "00:30": 7.2,
+    "terra": 7.7,
+    "aqua": 8.7
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -21.25,
+   "lon": 104.003,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.65,
+    "mtsat_ir_scan_0052": 0.748,
+    "mtsat_ir_scan_0452": 0.994,
+    "mtsat_ir_scan_0752": 0.785,
+    "modis_terra": 0.797,
+    "modis_aqua": 0.995,
+    "merra2_00:30": 0.277,
+    "merra2_terra": 0.25,
+    "merra2_aqua": 0.694
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.513,
+    "mtsat_ir_scan_0052": 0.549,
+    "mtsat_ir_scan_0452": 0.689,
+    "mtsat_ir_scan_0752": 0.644,
+    "modis_terra": 0.822,
+    "modis_aqua": 0.924,
+    "merra2_00:30": 0.376,
+    "merra2_terra": 0.32,
+    "merra2_aqua": 0.718
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2021,
+    "aqua": 1031
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 7.8,
+    "aqua": 8.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -21.5,
+   "lon": 103.881,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.916,
+    "mtsat_ir_scan_0052": 0.982,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.964,
+    "modis_terra": 0.848,
+    "modis_aqua": 0.945,
+    "merra2_00:30": 0.331,
+    "merra2_terra": 0.321,
+    "merra2_aqua": 0.562
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.715,
+    "mtsat_ir_scan_0052": 0.81,
+    "mtsat_ir_scan_0452": 0.774,
+    "mtsat_ir_scan_0752": 0.87,
+    "modis_terra": 0.654,
+    "modis_aqua": 0.859,
+    "merra2_00:30": 0.405,
+    "merra2_terra": 0.377,
+    "merra2_aqua": 0.559
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2031,
+    "aqua": 1078
+   },
+   "wind_ms": {
+    "00:30": 7.4,
+    "terra": 7.9,
+    "aqua": 8.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -21.75,
+   "lon": 103.758,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.988,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.859,
+    "modis_aqua": 0.827,
+    "merra2_00:30": 0.413,
+    "merra2_terra": 0.413,
+    "merra2_aqua": 0.462
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.816,
+    "mtsat_ir_scan_0052": 0.784,
+    "mtsat_ir_scan_0452": 0.864,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.729,
+    "modis_aqua": 0.851,
+    "merra2_00:30": 0.44,
+    "merra2_terra": 0.426,
+    "merra2_aqua": 0.446
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2009,
+    "aqua": 1123
+   },
+   "wind_ms": {
+    "00:30": 7.5,
+    "terra": 7.9,
+    "aqua": 8.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -22,
+   "lon": 103.632,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.612,
+    "modis_aqua": 0.733,
+    "merra2_00:30": 0.48,
+    "merra2_terra": 0.508,
+    "merra2_aqua": 0.443
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.922,
+    "mtsat_ir_scan_0052": 0.906,
+    "mtsat_ir_scan_0452": 0.992,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.811,
+    "modis_aqua": 0.822,
+    "merra2_00:30": 0.466,
+    "merra2_terra": 0.469,
+    "merra2_aqua": 0.402
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1992,
+    "aqua": 1154
+   },
+   "wind_ms": {
+    "00:30": 7.5,
+    "terra": 7.9,
+    "aqua": 8.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -22.25,
+   "lon": 103.504,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.957,
+    "modis_aqua": 0.902,
+    "merra2_00:30": 0.476,
+    "merra2_terra": 0.582,
+    "merra2_aqua": 0.469
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.945,
+    "mtsat_ir_scan_0052": 0.897,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.935,
+    "modis_aqua": 0.881,
+    "merra2_00:30": 0.46,
+    "merra2_terra": 0.5,
+    "merra2_aqua": 0.384
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1975,
+    "aqua": 1202
+   },
+   "wind_ms": {
+    "00:30": 7.5,
+    "terra": 7.9,
+    "aqua": 8.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -22.5,
+   "lon": 103.374,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.769,
+    "mtsat_ir_scan_0052": 0.775,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 1,
+    "merra2_00:30": 0.461,
+    "merra2_terra": 0.62,
+    "merra2_aqua": 0.495
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.76,
+    "mtsat_ir_scan_0052": 0.77,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.989,
+    "modis_aqua": 0.978,
+    "merra2_00:30": 0.443,
+    "merra2_terra": 0.507,
+    "merra2_aqua": 0.365
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1965,
+    "aqua": 1233
+   },
+   "wind_ms": {
+    "00:30": 7.6,
+    "terra": 8,
+    "aqua": 8.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -22.75,
+   "lon": 103.242,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.029,
+    "mtsat_ir_scan_0052": 0.006,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.998,
+    "merra2_00:30": 0.486,
+    "merra2_terra": 0.624,
+    "merra2_aqua": 0.518
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.222,
+    "mtsat_ir_scan_0052": 0.224,
+    "mtsat_ir_scan_0452": 0.988,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.99,
+    "modis_aqua": 0.998,
+    "merra2_00:30": 0.45,
+    "merra2_terra": 0.496,
+    "merra2_aqua": 0.359
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1958,
+    "aqua": 1294
+   },
+   "wind_ms": {
+    "00:30": 7.6,
+    "terra": 8,
+    "aqua": 8.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -23,
+   "lon": 103.107,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.035,
+    "mtsat_ir_scan_0052": 0.165,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.998,
+    "modis_aqua": 0.986,
+    "merra2_00:30": 0.544,
+    "merra2_terra": 0.601,
+    "merra2_aqua": 0.529
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.135,
+    "mtsat_ir_scan_0052": 0.333,
+    "mtsat_ir_scan_0452": 0.947,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.994,
+    "modis_aqua": 0.98,
+    "merra2_00:30": 0.482,
+    "merra2_terra": 0.482,
+    "merra2_aqua": 0.352
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1938,
+    "aqua": 1331
+   },
+   "wind_ms": {
+    "00:30": 7.7,
+    "terra": 7.9,
+    "aqua": 8.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -23.25,
+   "lon": 102.971,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0,
+    "mtsat_ir_scan_0052": 0.209,
+    "mtsat_ir_scan_0452": 0.948,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.974,
+    "merra2_00:30": 0.647,
+    "merra2_terra": 0.594,
+    "merra2_aqua": 0.527
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.192,
+    "mtsat_ir_scan_0052": 0.417,
+    "mtsat_ir_scan_0452": 0.979,
+    "mtsat_ir_scan_0752": 0.998,
+    "modis_terra": 0.988,
+    "modis_aqua": 0.97,
+    "merra2_00:30": 0.547,
+    "merra2_terra": 0.486,
+    "merra2_aqua": 0.33
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1917,
+    "aqua": 1390
+   },
+   "wind_ms": {
+    "00:30": 7.7,
+    "terra": 7.9,
+    "aqua": 8.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -23.5,
+   "lon": 102.832,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.123,
+    "mtsat_ir_scan_0052": 0.053,
+    "mtsat_ir_scan_0452": 0.561,
+    "mtsat_ir_scan_0752": 0.988,
+    "modis_terra": 0.999,
+    "modis_aqua": 0.958,
+    "merra2_00:30": 0.754,
+    "merra2_terra": 0.609,
+    "merra2_aqua": 0.531
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.319,
+    "mtsat_ir_scan_0052": 0.373,
+    "mtsat_ir_scan_0452": 0.834,
+    "mtsat_ir_scan_0752": 0.994,
+    "modis_terra": 0.996,
+    "modis_aqua": 0.973,
+    "merra2_00:30": 0.628,
+    "merra2_terra": 0.487,
+    "merra2_aqua": 0.317
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1916,
+    "aqua": 1445
+   },
+   "wind_ms": {
+    "00:30": 7.7,
+    "terra": 7.9,
+    "aqua": 8.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -23.75,
+   "lon": 102.691,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.064,
+    "mtsat_ir_scan_0052": 0.047,
+    "mtsat_ir_scan_0452": 0.187,
+    "mtsat_ir_scan_0752": 0.754,
+    "modis_terra": 0.997,
+    "modis_aqua": 0.966,
+    "merra2_00:30": 0.83,
+    "merra2_terra": 0.633,
+    "merra2_aqua": 0.537
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.449,
+    "mtsat_ir_scan_0052": 0.497,
+    "mtsat_ir_scan_0452": 0.649,
+    "mtsat_ir_scan_0752": 0.896,
+    "modis_terra": 0.989,
+    "modis_aqua": 0.978,
+    "merra2_00:30": 0.667,
+    "merra2_terra": 0.452,
+    "merra2_aqua": 0.299
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1893,
+    "aqua": 1486
+   },
+   "wind_ms": {
+    "00:30": 7.7,
+    "terra": 7.8,
+    "aqua": 8.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -24,
+   "lon": 102.547,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.401,
+    "mtsat_ir_scan_0052": 0.163,
+    "mtsat_ir_scan_0452": 0.267,
+    "mtsat_ir_scan_0752": 0.965,
+    "modis_terra": 0.996,
+    "modis_aqua": 0.992,
+    "merra2_00:30": 0.792,
+    "merra2_terra": 0.686,
+    "merra2_aqua": 0.48
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.744,
+    "mtsat_ir_scan_0052": 0.537,
+    "mtsat_ir_scan_0452": 0.541,
+    "mtsat_ir_scan_0752": 0.941,
+    "modis_terra": 0.979,
+    "modis_aqua": 0.987,
+    "merra2_00:30": 0.633,
+    "merra2_terra": 0.504,
+    "merra2_aqua": 0.242
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1868,
+    "aqua": 1549
+   },
+   "wind_ms": {
+    "00:30": 7.7,
+    "terra": 7.7,
+    "aqua": 8.1
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -24.25,
+   "lon": 102.401,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.962,
+    "mtsat_ir_scan_0052": 0.984,
+    "mtsat_ir_scan_0452": 0.587,
+    "mtsat_ir_scan_0752": 0.995,
+    "modis_terra": 0.98,
+    "modis_aqua": 0.996,
+    "merra2_00:30": 0.658,
+    "merra2_terra": 0.762,
+    "merra2_aqua": 0.422
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.82,
+    "mtsat_ir_scan_0052": 0.782,
+    "mtsat_ir_scan_0452": 0.421,
+    "mtsat_ir_scan_0752": 0.987,
+    "modis_terra": 0.983,
+    "modis_aqua": 0.992,
+    "merra2_00:30": 0.569,
+    "merra2_terra": 0.666,
+    "merra2_aqua": 0.202
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1904,
+    "aqua": 1649
+   },
+   "wind_ms": {
+    "00:30": 7.6,
+    "terra": 7.5,
+    "aqua": 7.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -24.5,
+   "lon": 102.252,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.914,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.995,
+    "modis_aqua": 0.98,
+    "merra2_00:30": 0.599,
+    "merra2_terra": 0.833,
+    "merra2_aqua": 0.395
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.891,
+    "mtsat_ir_scan_0052": 0.925,
+    "mtsat_ir_scan_0452": 0.708,
+    "mtsat_ir_scan_0752": 0.996,
+    "modis_terra": 0.994,
+    "modis_aqua": 0.992,
+    "merra2_00:30": 0.568,
+    "merra2_terra": 0.772,
+    "merra2_aqua": 0.201
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1820,
+    "aqua": 1655
+   },
+   "wind_ms": {
+    "00:30": 7.6,
+    "terra": 7.4,
+    "aqua": 7.7
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -24.75,
+   "lon": 102.101,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.994,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.999,
+    "modis_aqua": 1,
+    "merra2_00:30": 0.646,
+    "merra2_terra": 0.868,
+    "merra2_aqua": 0.307
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.987,
+    "mtsat_ir_scan_0052": 0.996,
+    "mtsat_ir_scan_0452": 0.966,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.998,
+    "modis_aqua": 0.998,
+    "merra2_00:30": 0.661,
+    "merra2_terra": 0.792,
+    "merra2_aqua": 0.198
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:50",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1844,
+    "aqua": 1756
+   },
+   "wind_ms": {
+    "00:30": 7.5,
+    "terra": 7.3,
+    "aqua": 7.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -25,
+   "lon": 101.948,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.997,
+    "modis_aqua": 1,
+    "merra2_00:30": 0.733,
+    "merra2_terra": 0.849,
+    "merra2_aqua": 0.206
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.996,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.999,
+    "modis_aqua": 1,
+    "merra2_00:30": 0.78,
+    "merra2_terra": 0.768,
+    "merra2_aqua": 0.189
+   },
+   "mtsat_scan_0022_utc": "00:21",
+   "mtsat_scan_0052_utc": "00:50",
+   "mtsat_scan_0452_utc": "04:50",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1823,
+    "aqua": 1814
+   },
+   "wind_ms": {
+    "00:30": 7.4,
+    "terra": 7.1,
+    "aqua": 7.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -25.25,
+   "lon": 101.792,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.994,
+    "modis_aqua": 0.994,
+    "merra2_00:30": 0.858,
+    "merra2_terra": 0.781,
+    "merra2_aqua": 0.193
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.994,
+    "modis_aqua": 0.998,
+    "merra2_00:30": 0.879,
+    "merra2_terra": 0.706,
+    "merra2_aqua": 0.231
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1799,
+    "aqua": 1886
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 7,
+    "aqua": 7.1
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -25.5,
+   "lon": 101.633,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.998,
+    "modis_aqua": 0.994,
+    "merra2_00:30": 0.91,
+    "merra2_terra": 0.728,
+    "merra2_aqua": 0.288
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.991,
+    "modis_aqua": 0.974,
+    "merra2_00:30": 0.916,
+    "merra2_terra": 0.654,
+    "merra2_aqua": 0.349
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1781,
+    "aqua": 1956
+   },
+   "wind_ms": {
+    "00:30": 7.2,
+    "terra": 6.9,
+    "aqua": 6.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -25.75,
+   "lon": 101.472,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.826,
+    "merra2_00:30": 0.846,
+    "merra2_terra": 0.729,
+    "merra2_aqua": 0.476
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.994,
+    "modis_aqua": 0.913,
+    "merra2_00:30": 0.867,
+    "merra2_terra": 0.674,
+    "merra2_aqua": 0.509
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1768,
+    "aqua": 2042
+   },
+   "wind_ms": {
+    "00:30": 7.1,
+    "terra": 6.7,
+    "aqua": 6.7
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -26,
+   "lon": 101.307,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.93,
+    "merra2_00:30": 0.718,
+    "merra2_terra": 0.797,
+    "merra2_aqua": 0.689
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.995,
+    "mtsat_ir_scan_0052": 0.971,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.991,
+    "modis_aqua": 0.969,
+    "merra2_00:30": 0.766,
+    "merra2_terra": 0.766,
+    "merra2_aqua": 0.678
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1752,
+    "aqua": 2116
+   },
+   "wind_ms": {
+    "00:30": 7,
+    "terra": 6.6,
+    "aqua": 6.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -26.25,
+   "lon": 101.14,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.781,
+    "merra2_00:30": 0.629,
+    "merra2_terra": 0.887,
+    "merra2_aqua": 0.845
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.951,
+    "mtsat_ir_scan_0052": 0.991,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.948,
+    "modis_aqua": 0.911,
+    "merra2_00:30": 0.69,
+    "merra2_terra": 0.869,
+    "merra2_aqua": 0.81
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:00",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1730,
+    "aqua": 2193
+   },
+   "wind_ms": {
+    "00:30": 6.8,
+    "terra": 6.4,
+    "aqua": 6.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -26.5,
+   "lon": 100.971,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.94,
+    "modis_aqua": 0.705,
+    "merra2_00:30": 0.677,
+    "merra2_terra": 0.924,
+    "merra2_aqua": 0.914
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.912,
+    "modis_aqua": 0.848,
+    "merra2_00:30": 0.723,
+    "merra2_terra": 0.914,
+    "merra2_aqua": 0.878
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1716,
+    "aqua": 2285
+   },
+   "wind_ms": {
+    "00:30": 6.6,
+    "terra": 6.3,
+    "aqua": 6.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -26.75,
+   "lon": 100.798,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.903,
+    "modis_aqua": 0.419,
+    "merra2_00:30": 0.815,
+    "merra2_terra": 0.925,
+    "merra2_aqua": 0.941
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.913,
+    "modis_aqua": 0.562,
+    "merra2_00:30": 0.833,
+    "merra2_terra": 0.924,
+    "merra2_aqua": 0.912
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1695,
+    "aqua": 2369
+   },
+   "wind_ms": {
+    "00:30": 6.4,
+    "terra": 6.1,
+    "aqua": 6.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -27,
+   "lon": 100.622,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.995,
+    "modis_aqua": 0.674,
+    "merra2_00:30": 0.919,
+    "merra2_terra": 0.932,
+    "merra2_aqua": 0.959
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.828,
+    "modis_aqua": 0.696,
+    "merra2_00:30": 0.917,
+    "merra2_terra": 0.933,
+    "merra2_aqua": 0.94
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1670,
+    "aqua": 2460
+   },
+   "wind_ms": {
+    "00:30": 6.1,
+    "terra": 6.1,
+    "aqua": 6.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -27.25,
+   "lon": 100.444,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.808,
+    "modis_aqua": 0.945,
+    "merra2_00:30": 0.952,
+    "merra2_terra": 0.945,
+    "merra2_aqua": 0.968
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.747,
+    "modis_aqua": 0.865,
+    "merra2_00:30": 0.947,
+    "merra2_terra": 0.948,
+    "merra2_aqua": 0.957
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1665,
+    "aqua": 2543
+   },
+   "wind_ms": {
+    "00:30": 6,
+    "terra": 6.2,
+    "aqua": 7
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -27.5,
+   "lon": 100.262,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.926,
+    "modis_aqua": 0.973,
+    "merra2_00:30": 0.958,
+    "merra2_terra": 0.953,
+    "merra2_aqua": 0.951
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.932,
+    "modis_aqua": 0.914,
+    "merra2_00:30": 0.955,
+    "merra2_terra": 0.957,
+    "merra2_aqua": 0.943
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1640,
+    "aqua": 2630
+   },
+   "wind_ms": {
+    "00:30": 6.1,
+    "terra": 6.5,
+    "aqua": 7.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -27.75,
+   "lon": 100.077,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.946,
+    "modis_aqua": 0.999,
+    "merra2_00:30": 0.958,
+    "merra2_terra": 0.943,
+    "merra2_aqua": 0.865
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.788,
+    "modis_aqua": 0.988,
+    "merra2_00:30": 0.955,
+    "merra2_terra": 0.947,
+    "merra2_aqua": 0.863
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1617,
+    "aqua": 2724
+   },
+   "wind_ms": {
+    "00:30": 6.4,
+    "terra": 7,
+    "aqua": 7.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -28,
+   "lon": 99.889,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.969,
+    "modis_aqua": 0.98,
+    "merra2_00:30": 0.943,
+    "merra2_terra": 0.913,
+    "merra2_aqua": 0.674
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.959,
+    "modis_aqua": 0.98,
+    "merra2_00:30": 0.94,
+    "merra2_terra": 0.911,
+    "merra2_aqua": 0.659
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1595,
+    "aqua": 2809
+   },
+   "wind_ms": {
+    "00:30": 6.9,
+    "terra": 7.4,
+    "aqua": 7.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -28.25,
+   "lon": 99.698,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.968,
+    "modis_aqua": 0.788,
+    "merra2_00:30": 0.913,
+    "merra2_terra": 0.877,
+    "merra2_aqua": 0.428
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.957,
+    "modis_aqua": 0.842,
+    "merra2_00:30": 0.909,
+    "merra2_terra": 0.871,
+    "merra2_aqua": 0.399
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1577,
+    "aqua": 2904
+   },
+   "wind_ms": {
+    "00:30": 7.4,
+    "terra": 7.6,
+    "aqua": 7.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -28.5,
+   "lon": 99.503,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.958,
+    "modis_aqua": 0.534,
+    "merra2_00:30": 0.885,
+    "merra2_terra": 0.847,
+    "merra2_aqua": 0.208
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.718,
+    "modis_aqua": 0.61,
+    "merra2_00:30": 0.878,
+    "merra2_terra": 0.842,
+    "merra2_aqua": 0.21
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1560,
+    "aqua": 2979
+   },
+   "wind_ms": {
+    "00:30": 7.7,
+    "terra": 7.7,
+    "aqua": 7.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -28.75,
+   "lon": 99.305,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.86,
+    "modis_aqua": 0.319,
+    "merra2_00:30": 0.872,
+    "merra2_terra": 0.831,
+    "merra2_aqua": 0.094
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.701,
+    "modis_aqua": 0.564,
+    "merra2_00:30": 0.86,
+    "merra2_terra": 0.831,
+    "merra2_aqua": 0.148
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1547,
+    "aqua": 3069
+   },
+   "wind_ms": {
+    "00:30": 7.9,
+    "terra": 7.8,
+    "aqua": 7.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -29,
+   "lon": 99.103,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.98,
+    "modis_terra": 0.495,
+    "modis_aqua": 0.022,
+    "merra2_00:30": 0.845,
+    "merra2_terra": 0.821,
+    "merra2_aqua": 0.058
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.74,
+    "modis_terra": 0.566,
+    "modis_aqua": 0.291,
+    "merra2_00:30": 0.84,
+    "merra2_terra": 0.823,
+    "merra2_aqua": 0.176
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:25",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1532,
+    "aqua": 3148
+   },
+   "wind_ms": {
+    "00:30": 7.9,
+    "terra": 7.8,
+    "aqua": 7.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -29.25,
+   "lon": 98.898,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.39,
+    "modis_terra": 0.071,
+    "modis_aqua": 0.184,
+    "merra2_00:30": 0.8,
+    "merra2_terra": 0.706,
+    "merra2_aqua": 0.035
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.164,
+    "modis_terra": 0.515,
+    "modis_aqua": 0.336,
+    "merra2_00:30": 0.816,
+    "merra2_terra": 0.728,
+    "merra2_aqua": 0.199
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1492,
+    "aqua": 3207
+   },
+   "wind_ms": {
+    "00:30": 7.9,
+    "terra": 7.9,
+    "aqua": 7.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -29.5,
+   "lon": 98.689,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.975,
+    "mtsat_ir_scan_0752": 0,
+    "modis_terra": 0.532,
+    "modis_aqua": 0.66,
+    "merra2_00:30": 0.786,
+    "merra2_terra": 0.522,
+    "merra2_aqua": 0.07
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.825,
+    "mtsat_ir_scan_0752": 0.082,
+    "modis_terra": 0.663,
+    "modis_aqua": 0.557,
+    "merra2_00:30": 0.81,
+    "merra2_terra": 0.578,
+    "merra2_aqua": 0.208
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1490,
+    "aqua": 3282
+   },
+   "wind_ms": {
+    "00:30": 8,
+    "terra": 7.8,
+    "aqua": 6.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -29.75,
+   "lon": 98.476,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.547,
+    "mtsat_ir_scan_0752": 0.393,
+    "modis_terra": 0.904,
+    "modis_aqua": 0.983,
+    "merra2_00:30": 0.817,
+    "merra2_terra": 0.509,
+    "merra2_aqua": 0.163
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.579,
+    "mtsat_ir_scan_0752": 0.483,
+    "modis_terra": 0.786,
+    "modis_aqua": 0.799,
+    "merra2_00:30": 0.827,
+    "merra2_terra": 0.55,
+    "merra2_aqua": 0.261
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:51",
+   "mtsat_scan_0452_utc": "04:51",
+   "mtsat_scan_0752_utc": "07:51",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1461,
+    "aqua": 3352
+   },
+   "wind_ms": {
+    "00:30": 7.9,
+    "terra": 7.5,
+    "aqua": 6.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -30,
+   "lon": 98.26,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.849,
+    "mtsat_ir_scan_0752": 0.8,
+    "modis_terra": 1,
+    "modis_aqua": 0.92,
+    "merra2_00:30": 0.856,
+    "merra2_terra": 0.601,
+    "merra2_aqua": 0.227
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.998,
+    "mtsat_ir_scan_0452": 0.525,
+    "mtsat_ir_scan_0752": 0.715,
+    "modis_terra": 0.973,
+    "modis_aqua": 0.938,
+    "merra2_00:30": 0.814,
+    "merra2_terra": 0.56,
+    "merra2_aqua": 0.31
+   },
+   "mtsat_scan_0022_utc": "00:22",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1433,
+    "aqua": 3376
+   },
+   "wind_ms": {
+    "00:30": 7.7,
+    "terra": 7.1,
+    "aqua": 5.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -30.25,
+   "lon": 98.039,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.757,
+    "mtsat_ir_scan_0752": 0.927,
+    "modis_terra": 1,
+    "modis_aqua": 0.841,
+    "merra2_00:30": 0.852,
+    "merra2_terra": 0.55,
+    "merra2_aqua": 0.327
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.963,
+    "mtsat_ir_scan_0052": 0.939,
+    "mtsat_ir_scan_0452": 0.605,
+    "mtsat_ir_scan_0752": 0.89,
+    "modis_terra": 0.999,
+    "modis_aqua": 0.858,
+    "merra2_00:30": 0.71,
+    "merra2_terra": 0.478,
+    "merra2_aqua": 0.335
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0.12,
+   "modis_pixels_50km": {
+    "terra": 1432,
+    "aqua": 3441
+   },
+   "wind_ms": {
+    "00:30": 7.5,
+    "terra": 6.8,
+    "aqua": 5.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -30.5,
+   "lon": 97.815,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.995,
+    "mtsat_ir_scan_0452": 0.928,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.981,
+    "modis_aqua": 1,
+    "merra2_00:30": 0.78,
+    "merra2_terra": 0.424,
+    "merra2_aqua": 0.341
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.984,
+    "mtsat_ir_scan_0052": 0.923,
+    "mtsat_ir_scan_0452": 0.737,
+    "mtsat_ir_scan_0752": 0.998,
+    "modis_terra": 0.994,
+    "modis_aqua": 0.95,
+    "merra2_00:30": 0.597,
+    "merra2_terra": 0.4,
+    "merra2_aqua": 0.3
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0.46,
+   "modis_pixels_50km": {
+    "terra": 1389,
+    "aqua": 3472
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.5,
+    "aqua": 5.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -30.75,
+   "lon": 97.586,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.99,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.996,
+    "modis_aqua": 0.989,
+    "merra2_00:30": 0.675,
+    "merra2_terra": 0.361,
+    "merra2_aqua": 0.262
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.839,
+    "mtsat_ir_scan_0052": 0.822,
+    "mtsat_ir_scan_0452": 0.959,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.999,
+    "modis_aqua": 0.988,
+    "merra2_00:30": 0.579,
+    "merra2_terra": 0.377,
+    "merra2_aqua": 0.251
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0.81,
+   "modis_pixels_50km": {
+    "terra": 1388,
+    "aqua": 3476
+   },
+   "wind_ms": {
+    "00:30": 7,
+    "terra": 6.3,
+    "aqua": 5.1
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -31,
+   "lon": 97.353,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.957,
+    "merra2_00:30": 0.605,
+    "merra2_terra": 0.345,
+    "merra2_aqua": 0.286
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.891,
+    "mtsat_ir_scan_0052": 0.933,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.974,
+    "merra2_00:30": 0.588,
+    "merra2_terra": 0.365,
+    "merra2_aqua": 0.305
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1353,
+    "aqua": 3487
+   },
+   "wind_ms": {
+    "00:30": 6.8,
+    "terra": 6.1,
+    "aqua": 5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -31.25,
+   "lon": 97.116,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.842,
+    "merra2_00:30": 0.592,
+    "merra2_terra": 0.351,
+    "merra2_aqua": 0.414
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.988,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.943,
+    "merra2_00:30": 0.61,
+    "merra2_terra": 0.358,
+    "merra2_aqua": 0.418
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1346,
+    "aqua": 3498
+   },
+   "wind_ms": {
+    "00:30": 6.7,
+    "terra": 5.9,
+    "aqua": 4.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -31.5,
+   "lon": 96.874,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.895,
+    "merra2_00:30": 0.604,
+    "merra2_terra": 0.374,
+    "merra2_aqua": 0.497
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.944,
+    "merra2_00:30": 0.636,
+    "merra2_terra": 0.405,
+    "merra2_aqua": 0.47
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1309,
+    "aqua": 3461
+   },
+   "wind_ms": {
+    "00:30": 6.5,
+    "terra": 5.7,
+    "aqua": 4.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -31.75,
+   "lon": 96.627,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.995,
+    "modis_terra": 1,
+    "modis_aqua": 0.843,
+    "merra2_00:30": 0.625,
+    "merra2_terra": 0.389,
+    "merra2_aqua": 0.47
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.997,
+    "modis_terra": 1,
+    "modis_aqua": 0.886,
+    "merra2_00:30": 0.641,
+    "merra2_terra": 0.488,
+    "merra2_aqua": 0.536
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1284,
+    "aqua": 3410
+   },
+   "wind_ms": {
+    "00:30": 6.3,
+    "terra": 5.5,
+    "aqua": 4.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -32,
+   "lon": 96.376,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.936,
+    "modis_terra": 1,
+    "modis_aqua": 0.88,
+    "merra2_00:30": 0.644,
+    "merra2_terra": 0.444,
+    "merra2_aqua": 0.589
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.979,
+    "mtsat_ir_scan_0752": 0.963,
+    "modis_terra": 1,
+    "modis_aqua": 0.907,
+    "merra2_00:30": 0.637,
+    "merra2_terra": 0.571,
+    "merra2_aqua": 0.683
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1274,
+    "aqua": 3380
+   },
+   "wind_ms": {
+    "00:30": 6.2,
+    "terra": 5.4,
+    "aqua": 5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -32.25,
+   "lon": 96.12,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.973,
+    "mtsat_ir_scan_0752": 0.923,
+    "modis_terra": 1,
+    "modis_aqua": 0.994,
+    "merra2_00:30": 0.688,
+    "merra2_terra": 0.517,
+    "merra2_aqua": 0.778
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.968,
+    "mtsat_ir_scan_0752": 0.935,
+    "modis_terra": 0.988,
+    "modis_aqua": 0.843,
+    "merra2_00:30": 0.652,
+    "merra2_terra": 0.645,
+    "merra2_aqua": 0.816
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1255,
+    "aqua": 3359
+   },
+   "wind_ms": {
+    "00:30": 6.1,
+    "terra": 5.4,
+    "aqua": 5.1
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -32.5,
+   "lon": 95.858,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.751,
+    "mtsat_ir_scan_0752": 0.822,
+    "modis_terra": 1,
+    "modis_aqua": 0.974,
+    "merra2_00:30": 0.733,
+    "merra2_terra": 0.608,
+    "merra2_aqua": 0.89
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.999,
+    "mtsat_ir_scan_0452": 0.895,
+    "mtsat_ir_scan_0752": 0.805,
+    "modis_terra": 0.99,
+    "modis_aqua": 0.845,
+    "merra2_00:30": 0.676,
+    "merra2_terra": 0.701,
+    "merra2_aqua": 0.882
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1245,
+    "aqua": 3286
+   },
+   "wind_ms": {
+    "00:30": 6.1,
+    "terra": 5.5,
+    "aqua": 5.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -32.75,
+   "lon": 95.592,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.951,
+    "modis_terra": 1,
+    "modis_aqua": 0.902,
+    "merra2_00:30": 0.754,
+    "merra2_terra": 0.714,
+    "merra2_aqua": 0.931
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.982,
+    "mtsat_ir_scan_0452": 0.984,
+    "mtsat_ir_scan_0752": 0.917,
+    "modis_terra": 0.998,
+    "modis_aqua": 0.782,
+    "merra2_00:30": 0.702,
+    "merra2_terra": 0.756,
+    "merra2_aqua": 0.896
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1196,
+    "aqua": 3209
+   },
+   "wind_ms": {
+    "00:30": 6.2,
+    "terra": 5.6,
+    "aqua": 5.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -33,
+   "lon": 95.32,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.983,
+    "mtsat_ir_scan_0452": 0.952,
+    "mtsat_ir_scan_0752": 0.865,
+    "modis_terra": 1,
+    "modis_aqua": 0.766,
+    "merra2_00:30": 0.789,
+    "merra2_terra": 0.835,
+    "merra2_aqua": 0.946
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.993,
+    "mtsat_ir_scan_0452": 0.975,
+    "mtsat_ir_scan_0752": 0.866,
+    "modis_terra": 1,
+    "modis_aqua": 0.818,
+    "merra2_00:30": 0.751,
+    "merra2_terra": 0.831,
+    "merra2_aqua": 0.886
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1202,
+    "aqua": 3146
+   },
+   "wind_ms": {
+    "00:30": 6.2,
+    "terra": 5.7,
+    "aqua": 5.7
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -33.25,
+   "lon": 95.042,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.927,
+    "mtsat_ir_scan_0052": 0.953,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.957,
+    "modis_terra": 1,
+    "modis_aqua": 0.588,
+    "merra2_00:30": 0.857,
+    "merra2_terra": 0.932,
+    "merra2_aqua": 0.951
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.975,
+    "mtsat_ir_scan_0052": 0.984,
+    "mtsat_ir_scan_0452": 0.99,
+    "mtsat_ir_scan_0752": 0.945,
+    "modis_terra": 0.986,
+    "modis_aqua": 0.609,
+    "merra2_00:30": 0.83,
+    "merra2_terra": 0.913,
+    "merra2_aqua": 0.885
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1171,
+    "aqua": 3053
+   },
+   "wind_ms": {
+    "00:30": 6.3,
+    "terra": 5.8,
+    "aqua": 5.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -33.5,
+   "lon": 94.759,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.997,
+    "modis_aqua": 0.46,
+    "merra2_00:30": 0.92,
+    "merra2_terra": 0.965,
+    "merra2_aqua": 0.945
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.943,
+    "mtsat_ir_scan_0752": 0.994,
+    "modis_terra": 0.943,
+    "modis_aqua": 0.62,
+    "merra2_00:30": 0.907,
+    "merra2_terra": 0.958,
+    "merra2_aqua": 0.893
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1156,
+    "aqua": 2967
+   },
+   "wind_ms": {
+    "00:30": 6.4,
+    "terra": 5.9,
+    "aqua": 5.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -33.75,
+   "lon": 94.47,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.97,
+    "mtsat_ir_scan_0752": 0.975,
+    "modis_terra": 0.993,
+    "modis_aqua": 0.432,
+    "merra2_00:30": 0.95,
+    "merra2_terra": 0.97,
+    "merra2_aqua": 0.919
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.941,
+    "mtsat_ir_scan_0752": 0.986,
+    "modis_terra": 0.964,
+    "modis_aqua": 0.573,
+    "merra2_00:30": 0.943,
+    "merra2_terra": 0.961,
+    "merra2_aqua": 0.889
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1133,
+    "aqua": 2885
+   },
+   "wind_ms": {
+    "00:30": 6.5,
+    "terra": 5.9,
+    "aqua": 5.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -34,
+   "lon": 94.174,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.787,
+    "modis_terra": 0.985,
+    "modis_aqua": 0.39,
+    "merra2_00:30": 0.958,
+    "merra2_terra": 0.966,
+    "merra2_aqua": 0.874
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.908,
+    "modis_terra": 0.954,
+    "modis_aqua": 0.512,
+    "merra2_00:30": 0.952,
+    "merra2_terra": 0.951,
+    "merra2_aqua": 0.873
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1108,
+    "aqua": 2769
+   },
+   "wind_ms": {
+    "00:30": 6.5,
+    "terra": 5.8,
+    "aqua": 5.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -34.25,
+   "lon": 93.872,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.708,
+    "modis_terra": 0.917,
+    "modis_aqua": 0.358,
+    "merra2_00:30": 0.961,
+    "merra2_terra": 0.96,
+    "merra2_aqua": 0.804
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.996,
+    "mtsat_ir_scan_0752": 0.802,
+    "modis_terra": 0.963,
+    "modis_aqua": 0.517,
+    "merra2_00:30": 0.953,
+    "merra2_terra": 0.939,
+    "merra2_aqua": 0.849
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1124,
+    "aqua": 2685
+   },
+   "wind_ms": {
+    "00:30": 6.6,
+    "terra": 5.7,
+    "aqua": 5.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -34.5,
+   "lon": 93.564,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.992,
+    "mtsat_ir_scan_0752": 0.893,
+    "modis_terra": 0.944,
+    "modis_aqua": 0.539,
+    "merra2_00:30": 0.963,
+    "merra2_terra": 0.956,
+    "merra2_aqua": 0.721
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.997,
+    "mtsat_ir_scan_0752": 0.87,
+    "modis_terra": 0.919,
+    "modis_aqua": 0.484,
+    "merra2_00:30": 0.955,
+    "merra2_terra": 0.935,
+    "merra2_aqua": 0.813
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 1,
+   "modis_pixels_50km": {
+    "terra": 1319,
+    "aqua": 2571
+   },
+   "wind_ms": {
+    "00:30": 6.5,
+    "terra": 5.7,
+    "aqua": 5.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -34.75,
+   "lon": 93.249,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.867,
+    "mtsat_ir_scan_0752": 0.839,
+    "modis_terra": 0.884,
+    "modis_aqua": 0.534,
+    "merra2_00:30": 0.967,
+    "merra2_terra": 0.954,
+    "merra2_aqua": 0.685
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.942,
+    "mtsat_ir_scan_0752": 0.775,
+    "modis_terra": 0.893,
+    "modis_aqua": 0.69,
+    "merra2_00:30": 0.956,
+    "merra2_terra": 0.938,
+    "merra2_aqua": 0.789
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0.99,
+   "modis_pixels_50km": {
+    "terra": 1624,
+    "aqua": 2483
+   },
+   "wind_ms": {
+    "00:30": 6.5,
+    "terra": 5.7,
+    "aqua": 5.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -35,
+   "lon": 92.926,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.754,
+    "mtsat_ir_scan_0752": 0.913,
+    "modis_terra": 0.993,
+    "modis_aqua": 0.775,
+    "merra2_00:30": 0.976,
+    "merra2_terra": 0.946,
+    "merra2_aqua": 0.727
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.892,
+    "mtsat_ir_scan_0752": 0.795,
+    "modis_terra": 0.986,
+    "modis_aqua": 0.776,
+    "merra2_00:30": 0.958,
+    "merra2_terra": 0.939,
+    "merra2_aqua": 0.804
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:52",
+   "mtsat_scan_0452_utc": "04:52",
+   "mtsat_scan_0752_utc": "07:52",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0.49,
+   "modis_pixels_50km": {
+    "terra": 1910,
+    "aqua": 2370
+   },
+   "wind_ms": {
+    "00:30": 6.5,
+    "terra": 5.8,
+    "aqua": 5.8
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -35.25,
+   "lon": 92.597,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.753,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.958,
+    "merra2_00:30": 0.984,
+    "merra2_terra": 0.941,
+    "merra2_aqua": 0.822
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.86,
+    "mtsat_ir_scan_0752": 0.852,
+    "modis_terra": 0.97,
+    "modis_aqua": 0.836,
+    "merra2_00:30": 0.961,
+    "merra2_terra": 0.931,
+    "merra2_aqua": 0.836
+   },
+   "mtsat_scan_0022_utc": "00:23",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "03:05",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0.01,
+   "modis_pixels_50km": {
+    "terra": 1946,
+    "aqua": 2276
+   },
+   "wind_ms": {
+    "00:30": 6.5,
+    "terra": 6,
+    "aqua": 5.9
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -35.5,
+   "lon": 92.259,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.702,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.999,
+    "modis_aqua": 0.911,
+    "merra2_00:30": 0.988,
+    "merra2_terra": 0.933,
+    "merra2_aqua": 0.852
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.806,
+    "mtsat_ir_scan_0752": 0.924,
+    "modis_terra": 0.984,
+    "modis_aqua": 0.85,
+    "merra2_00:30": 0.966,
+    "merra2_terra": 0.91,
+    "merra2_aqua": 0.849
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1992,
+    "aqua": 2167
+   },
+   "wind_ms": {
+    "00:30": 6.7,
+    "terra": 6.3,
+    "aqua": 6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -35.75,
+   "lon": 91.914,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.966,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.799,
+    "merra2_00:30": 0.987,
+    "merra2_terra": 0.928,
+    "merra2_aqua": 0.821
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.994,
+    "mtsat_ir_scan_0452": 0.925,
+    "mtsat_ir_scan_0752": 0.965,
+    "modis_terra": 0.985,
+    "modis_aqua": 0.817,
+    "merra2_00:30": 0.963,
+    "merra2_terra": 0.907,
+    "merra2_aqua": 0.84
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2031,
+    "aqua": 2091
+   },
+   "wind_ms": {
+    "00:30": 6.9,
+    "terra": 6.4,
+    "aqua": 6.1
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -36,
+   "lon": 91.56,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.998,
+    "modis_aqua": 0.801,
+    "merra2_00:30": 0.977,
+    "merra2_terra": 0.917,
+    "merra2_aqua": 0.79
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.925,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.966,
+    "modis_aqua": 0.822,
+    "merra2_00:30": 0.954,
+    "merra2_terra": 0.91,
+    "merra2_aqua": 0.832
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2055,
+    "aqua": 1991
+   },
+   "wind_ms": {
+    "00:30": 7,
+    "terra": 6.5,
+    "aqua": 6.3
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -36.25,
+   "lon": 91.197,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.958,
+    "modis_aqua": 0.875,
+    "merra2_00:30": 0.963,
+    "merra2_terra": 0.904,
+    "merra2_aqua": 0.77
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.966,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.93,
+    "modis_aqua": 0.857,
+    "merra2_00:30": 0.945,
+    "merra2_terra": 0.913,
+    "merra2_aqua": 0.847
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2116,
+    "aqua": 1907
+   },
+   "wind_ms": {
+    "00:30": 7.1,
+    "terra": 6.6,
+    "aqua": 6.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -36.5,
+   "lon": 90.825,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.959,
+    "modis_terra": 0.935,
+    "modis_aqua": 0.902,
+    "merra2_00:30": 0.948,
+    "merra2_terra": 0.892,
+    "merra2_aqua": 0.793
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.998,
+    "mtsat_ir_scan_0452": 0.951,
+    "mtsat_ir_scan_0752": 0.978,
+    "modis_terra": 0.909,
+    "modis_aqua": 0.898,
+    "merra2_00:30": 0.94,
+    "merra2_terra": 0.91,
+    "merra2_aqua": 0.88
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1956,
+    "aqua": 1814
+   },
+   "wind_ms": {
+    "00:30": 7.1,
+    "terra": 6.6,
+    "aqua": 6.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -36.75,
+   "lon": 90.444,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.777,
+    "modis_terra": 0.915,
+    "modis_aqua": 0.862,
+    "merra2_00:30": 0.937,
+    "merra2_terra": 0.871,
+    "merra2_aqua": 0.871
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 0.995,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.9,
+    "modis_terra": 0.914,
+    "modis_aqua": 0.885,
+    "merra2_00:30": 0.935,
+    "merra2_terra": 0.905,
+    "merra2_aqua": 0.915
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1815,
+    "aqua": 1725
+   },
+   "wind_ms": {
+    "00:30": 7.2,
+    "terra": 6.6,
+    "aqua": 6.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -37,
+   "lon": 90.052,
+   "cloud": {
+    "mtsat_ir_scan_0022": 0.965,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.838,
+    "modis_terra": 0.938,
+    "modis_aqua": 0.852,
+    "merra2_00:30": 0.931,
+    "merra2_terra": 0.869,
+    "merra2_aqua": 0.927
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.988,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.994,
+    "mtsat_ir_scan_0752": 0.947,
+    "modis_terra": 0.94,
+    "modis_aqua": 0.908,
+    "merra2_00:30": 0.928,
+    "merra2_terra": 0.905,
+    "merra2_aqua": 0.938
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1669,
+    "aqua": 1631
+   },
+   "wind_ms": {
+    "00:30": 7.2,
+    "terra": 6.5,
+    "aqua": 6.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -37.25,
+   "lon": 89.65,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.993,
+    "mtsat_ir_scan_0752": 0.928,
+    "modis_terra": 0.924,
+    "modis_aqua": 0.916,
+    "merra2_00:30": 0.932,
+    "merra2_terra": 0.909,
+    "merra2_aqua": 0.931
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 0.972,
+    "mtsat_ir_scan_0052": 0.99,
+    "mtsat_ir_scan_0452": 0.927,
+    "mtsat_ir_scan_0752": 0.892,
+    "modis_terra": 0.928,
+    "modis_aqua": 0.933,
+    "merra2_00:30": 0.916,
+    "merra2_terra": 0.915,
+    "merra2_aqua": 0.941
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1576,
+    "aqua": 1565
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.5,
+    "aqua": 6.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -37.5,
+   "lon": 89.237,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.976,
+    "modis_terra": 0.911,
+    "modis_aqua": 0.816,
+    "merra2_00:30": 0.929,
+    "merra2_terra": 0.952,
+    "merra2_aqua": 0.946
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.927,
+    "mtsat_ir_scan_0752": 0.94,
+    "modis_terra": 0.906,
+    "modis_aqua": 0.868,
+    "merra2_00:30": 0.903,
+    "merra2_terra": 0.929,
+    "merra2_aqua": 0.943
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1647,
+    "aqua": 1707
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.5,
+    "aqua": 6.6
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -37.75,
+   "lon": 88.812,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.977,
+    "modis_terra": 0.835,
+    "modis_aqua": 0.852,
+    "merra2_00:30": 0.925,
+    "merra2_terra": 0.963,
+    "merra2_aqua": 0.953
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.96,
+    "mtsat_ir_scan_0752": 0.982,
+    "modis_terra": 0.893,
+    "modis_aqua": 0.931,
+    "merra2_00:30": 0.897,
+    "merra2_terra": 0.933,
+    "merra2_aqua": 0.945
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1771,
+    "aqua": 2433
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.4,
+    "aqua": 6.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -38,
+   "lon": 88.374,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.951,
+    "modis_terra": 0.875,
+    "modis_aqua": 0.877,
+    "merra2_00:30": 0.925,
+    "merra2_terra": 0.966,
+    "merra2_aqua": 0.963
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 0.984,
+    "modis_terra": 0.909,
+    "modis_aqua": 0.952,
+    "merra2_00:30": 0.894,
+    "merra2_terra": 0.936,
+    "merra2_aqua": 0.947
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 1889,
+    "aqua": 2461
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.4,
+    "aqua": 6.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -38.25,
+   "lon": 87.923,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.799,
+    "modis_aqua": 0.912,
+    "merra2_00:30": 0.928,
+    "merra2_terra": 0.976,
+    "merra2_aqua": 0.975
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.998,
+    "mtsat_ir_scan_0752": 0.984,
+    "modis_terra": 0.918,
+    "modis_aqua": 0.97,
+    "merra2_00:30": 0.894,
+    "merra2_terra": 0.944,
+    "merra2_aqua": 0.952
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "07:20",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2061,
+    "aqua": 2486
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.4,
+    "aqua": 6.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -38.5,
+   "lon": 87.458,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.973,
+    "modis_aqua": 0.954,
+    "merra2_00:30": 0.932,
+    "merra2_terra": 0.98,
+    "merra2_aqua": 0.918
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 0.994,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.988,
+    "modis_aqua": 0.985,
+    "merra2_00:30": 0.902,
+    "merra2_terra": 0.948,
+    "merra2_aqua": 0.909
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "09:00",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2219,
+    "aqua": 2540
+   },
+   "wind_ms": {
+    "00:30": 7.4,
+    "terra": 6.4,
+    "aqua": 6.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -38.75,
+   "lon": 86.978,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.988,
+    "modis_aqua": 0.997,
+    "merra2_00:30": 0.937,
+    "merra2_terra": 0.982,
+    "merra2_aqua": 0.854
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.994,
+    "modis_aqua": 0.997,
+    "merra2_00:30": 0.909,
+    "merra2_terra": 0.947,
+    "merra2_aqua": 0.849
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "09:00",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2376,
+    "aqua": 2620
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.5,
+    "aqua": 6.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -39,
+   "lon": 86.482,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.987,
+    "modis_aqua": 1,
+    "merra2_00:30": 0.944,
+    "merra2_terra": 0.983,
+    "merra2_aqua": 0.741
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.996,
+    "modis_aqua": 0.998,
+    "merra2_00:30": 0.905,
+    "merra2_terra": 0.944,
+    "merra2_aqua": 0.756
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0,
+   "aqua_granule_utc": "09:00",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2607,
+    "aqua": 2603
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.5,
+    "aqua": 6.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -39.25,
+   "lon": 85.969,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 1,
+    "merra2_00:30": 0.957,
+    "merra2_terra": 0.978,
+    "merra2_aqua": 0.684
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.996,
+    "modis_aqua": 1,
+    "merra2_00:30": 0.902,
+    "merra2_terra": 0.934,
+    "merra2_aqua": 0.709
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0.01,
+   "aqua_granule_utc": "09:00",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 2836,
+    "aqua": 1902
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.6,
+    "aqua": 6.4
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -39.5,
+   "lon": 85.438,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.968,
+    "merra2_00:30": 0.966,
+    "merra2_terra": 0.962,
+    "merra2_aqua": 0.656
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.988,
+    "merra2_00:30": 0.912,
+    "merra2_terra": 0.921,
+    "merra2_aqua": 0.695
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0.21,
+   "aqua_granule_utc": "09:00",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 3093,
+    "aqua": 2021
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.7,
+    "aqua": 6.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -39.75,
+   "lon": 84.886,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.941,
+    "merra2_00:30": 0.964,
+    "merra2_terra": 0.951,
+    "merra2_aqua": 0.627
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 0.996,
+    "modis_aqua": 0.962,
+    "merra2_00:30": 0.915,
+    "merra2_terra": 0.911,
+    "merra2_aqua": 0.696
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0.59,
+   "aqua_granule_utc": "09:00",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 3403,
+    "aqua": 2293
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.7,
+    "aqua": 6.5
+   },
+   "radar_slick_window_0030": true
+  },
+  {
+   "arc_lat": -40,
+   "lon": 84.312,
+   "cloud": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.889,
+    "merra2_00:30": 0.941,
+    "merra2_terra": 0.938,
+    "merra2_aqua": 0.531
+   },
+   "cloud_150km": {
+    "mtsat_ir_scan_0022": 1,
+    "mtsat_ir_scan_0052": 1,
+    "mtsat_ir_scan_0452": 1,
+    "mtsat_ir_scan_0752": 1,
+    "modis_terra": 1,
+    "modis_aqua": 0.926,
+    "merra2_00:30": 0.908,
+    "merra2_terra": 0.908,
+    "merra2_aqua": 0.672
+   },
+   "mtsat_scan_0022_utc": "00:24",
+   "mtsat_scan_0052_utc": "00:53",
+   "mtsat_scan_0452_utc": "04:53",
+   "mtsat_scan_0752_utc": "07:53",
+   "terra_granule_utc": "04:45",
+   "terra_sunglint_share": 0.9,
+   "aqua_granule_utc": "09:00",
+   "aqua_sunglint_share": 0,
+   "modis_pixels_50km": {
+    "terra": 3722,
+    "aqua": 2556
+   },
+   "wind_ms": {
+    "00:30": 7.3,
+    "terra": 6.8,
+    "aqua": 6.5
+   },
+   "radar_slick_window_0030": true
+  }
+ ]
+}
