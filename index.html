@@ -566,8 +566,14 @@ const GapFill = L.GridLayer.extend({
       if (a) x.drawImage(a, 0, 0, 256, 256);
       if (b) { const p = x.getImageData(0, 0, 256, 256), o = document.createElement('canvas'); o.width = o.height = 256; const y = o.getContext('2d'); y.drawImage(b, 0, 0, 256, 256);
         const q = y.getImageData(0, 0, 256, 256).data, d = p.data;
-        // black gap pixels, and the dark JPEG fringe along a gap's edge where the other satellite is clearly brighter
-        for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (!a || v < 12 || (v < 60 && q[i] + q[i + 1] + q[i + 2] > v + 25)) { d[i] = q[i]; d[i + 1] = q[i + 1]; d[i + 2] = q[i + 2]; d[i + 3] = 255; } }
+        // black gap pixels, and the dark JPEG fringe along a gap's edge (within 4 px of a black pixel) where the other satellite
+        // is clearly brighter. Only near a gap: dark cloud shadows elsewhere must stay (else Terra's clouds show as bright specks)
+        const S = 256, gap = new Uint8Array(S * S), near = new Uint8Array(S * S), R = 4;
+        for (let k = 0; k < S * S; k++) gap[k] = !a || d[k * 4] + d[k * 4 + 1] + d[k * 4 + 2] < 12 ? 1 : 0;
+        for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) if (gap[yy * S + xx])
+          for (let j = Math.max(0, yy - R); j <= Math.min(S - 1, yy + R); j++) for (let i = Math.max(0, xx - R); i <= Math.min(S - 1, xx + R); i++) near[j * S + i] = 1;
+        for (let k = 0, i = 0; k < S * S; k++, i += 4) { const v = d[i] + d[i + 1] + d[i + 2];
+          if (gap[k] || (near[k] && v < 60 && q[i] + q[i + 1] + q[i + 2] > v + 25)) { d[i] = q[i]; d[i + 1] = q[i + 1]; d[i + 2] = q[i + 2]; d[i + 3] = 255; } }
         x.putImageData(p, 0, 0); }
       done(null, t);
     });
