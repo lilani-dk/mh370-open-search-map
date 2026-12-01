@@ -1,0 +1,667 @@
+{
+ "built": "2026-12-01",
+ "days": [
+  "2014-03-18",
+  "2014-03-19",
+  "2014-03-20",
+  "2014-03-21",
+  "2014-03-22",
+  "2014-03-23",
+  "2014-03-24",
+  "2014-03-26",
+  "2014-03-28",
+  "2014-03-29",
+  "2014-03-30",
+  "2014-03-31",
+  "2014-04-02",
+  "2014-04-06"
+ ],
+ "pods": [
+  0.25,
+  0.5,
+  0.75
+ ],
+ "rule": "missed = product over traced days of (1 - POD x share of the debris inside that day's area at 06 UTC)",
+ "rows": [
+  {
+   "lat": -40,
+   "max_share": 0.581,
+   "best_day": "2014-03-18",
+   "missed_pod_0.25": 0.8028,
+   "missed_pod_0.5": 0.6233,
+   "missed_pod_0.75": 0.4614
+  },
+  {
+   "lat": -39.75,
+   "max_share": 0.635,
+   "best_day": "2014-03-18",
+   "missed_pod_0.25": 0.8023,
+   "missed_pod_0.5": 0.6194,
+   "missed_pod_0.75": 0.4511
+  },
+  {
+   "lat": -39.5,
+   "max_share": 0.641,
+   "best_day": "2014-03-18",
+   "missed_pod_0.25": 0.7849,
+   "missed_pod_0.5": 0.5907,
+   "missed_pod_0.75": 0.4174
+  },
+  {
+   "lat": -39.25,
+   "max_share": 0.785,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.7672,
+   "missed_pod_0.5": 0.5523,
+   "missed_pod_0.75": 0.3552
+  },
+  {
+   "lat": -39,
+   "max_share": 0.974,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.755,
+   "missed_pod_0.5": 0.511,
+   "missed_pod_0.75": 0.2679
+  },
+  {
+   "lat": -38.75,
+   "max_share": 0.792,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.7934,
+   "missed_pod_0.5": 0.5911,
+   "missed_pod_0.75": 0.393
+  },
+  {
+   "lat": -38.5,
+   "max_share": 0.738,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.8057,
+   "missed_pod_0.5": 0.6159,
+   "missed_pod_0.75": 0.4304
+  },
+  {
+   "lat": -38.25,
+   "max_share": 0.758,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.8045,
+   "missed_pod_0.5": 0.6118,
+   "missed_pod_0.75": 0.4218
+  },
+  {
+   "lat": -38,
+   "max_share": 0.689,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.8256,
+   "missed_pod_0.5": 0.6521,
+   "missed_pod_0.75": 0.4795
+  },
+  {
+   "lat": -37.75,
+   "max_share": 0.696,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.826,
+   "missed_pod_0.5": 0.6521,
+   "missed_pod_0.75": 0.4781
+  },
+  {
+   "lat": -37.5,
+   "max_share": 0.314,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.9215,
+   "missed_pod_0.5": 0.8429,
+   "missed_pod_0.75": 0.7644
+  },
+  {
+   "lat": -37.25,
+   "max_share": 0.074,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.9815,
+   "missed_pod_0.5": 0.9629,
+   "missed_pod_0.75": 0.9444
+  },
+  {
+   "lat": -37,
+   "max_share": 0.058,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.9856,
+   "missed_pod_0.5": 0.9712,
+   "missed_pod_0.75": 0.9569
+  },
+  {
+   "lat": -36.75,
+   "max_share": 0.013,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.9967,
+   "missed_pod_0.5": 0.9933,
+   "missed_pod_0.75": 0.99
+  },
+  {
+   "lat": -36.5,
+   "max_share": 0.002,
+   "best_day": "2014-03-19",
+   "missed_pod_0.25": 0.9996,
+   "missed_pod_0.5": 0.9992,
+   "missed_pod_0.75": 0.9988
+  },
+  {
+   "lat": -36.25,
+   "max_share": 0,
+   "best_day": "2014-03-18",
+   "missed_pod_0.25": 1,
+   "missed_pod_0.5": 1,
+   "missed_pod_0.75": 1
+  },
+  {
+   "lat": -36,
+   "max_share": 0,
+   "best_day": "2014-03-18",
+   "missed_pod_0.25": 1,
+   "missed_pod_0.5": 1,
+   "missed_pod_0.75": 1
+  },
+  {
+   "lat": -35.75,
+   "max_share": 0,
+   "best_day": "2014-03-18",
+   "missed_pod_0.25": 1,
+   "missed_pod_0.5": 1,
+   "missed_pod_0.75": 1
+  },
+  {
+   "lat": -35.5,
+   "max_share": 0.006,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.9985,
+   "missed_pod_0.5": 0.9971,
+   "missed_pod_0.75": 0.9956
+  },
+  {
+   "lat": -35.25,
+   "max_share": 0.032,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.9915,
+   "missed_pod_0.5": 0.9829,
+   "missed_pod_0.75": 0.9744
+  },
+  {
+   "lat": -35,
+   "max_share": 0.127,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.9611,
+   "missed_pod_0.5": 0.9227,
+   "missed_pod_0.75": 0.8848
+  },
+  {
+   "lat": -34.75,
+   "max_share": 0.276,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.8967,
+   "missed_pod_0.5": 0.799,
+   "missed_pod_0.75": 0.707
+  },
+  {
+   "lat": -34.5,
+   "max_share": 0.258,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.8602,
+   "missed_pod_0.5": 0.7339,
+   "missed_pod_0.75": 0.6205
+  },
+  {
+   "lat": -34.25,
+   "max_share": 0.19,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8748,
+   "missed_pod_0.5": 0.761,
+   "missed_pod_0.75": 0.6582
+  },
+  {
+   "lat": -34,
+   "max_share": 0.191,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.8088,
+   "missed_pod_0.5": 0.648,
+   "missed_pod_0.75": 0.5138
+  },
+  {
+   "lat": -33.75,
+   "max_share": 0.371,
+   "best_day": "2014-03-30",
+   "missed_pod_0.25": 0.6762,
+   "missed_pod_0.5": 0.441,
+   "missed_pod_0.75": 0.2752
+  },
+  {
+   "lat": -33.5,
+   "max_share": 0.457,
+   "best_day": "2014-03-28",
+   "missed_pod_0.25": 0.6284,
+   "missed_pod_0.5": 0.3749,
+   "missed_pod_0.75": 0.2093
+  },
+  {
+   "lat": -33.25,
+   "max_share": 0.548,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.6137,
+   "missed_pod_0.5": 0.3536,
+   "missed_pod_0.75": 0.1872
+  },
+  {
+   "lat": -33,
+   "max_share": 0.528,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.5988,
+   "missed_pod_0.5": 0.3353,
+   "missed_pod_0.75": 0.1716
+  },
+  {
+   "lat": -32.75,
+   "max_share": 0.632,
+   "best_day": "2014-03-28",
+   "missed_pod_0.25": 0.5383,
+   "missed_pod_0.5": 0.2613,
+   "missed_pod_0.75": 0.1092
+  },
+  {
+   "lat": -32.5,
+   "max_share": 0.786,
+   "best_day": "2014-03-31",
+   "missed_pod_0.25": 0.488,
+   "missed_pod_0.5": 0.2037,
+   "missed_pod_0.75": 0.0656
+  },
+  {
+   "lat": -32.25,
+   "max_share": 0.789,
+   "best_day": "2014-03-28",
+   "missed_pod_0.25": 0.4434,
+   "missed_pod_0.5": 0.1615,
+   "missed_pod_0.75": 0.0421
+  },
+  {
+   "lat": -32,
+   "max_share": 0.941,
+   "best_day": "2014-03-28",
+   "missed_pod_0.25": 0.3605,
+   "missed_pod_0.5": 0.0949,
+   "missed_pod_0.75": 0.0133
+  },
+  {
+   "lat": -31.75,
+   "max_share": 0.913,
+   "best_day": "2014-03-28",
+   "missed_pod_0.25": 0.3622,
+   "missed_pod_0.5": 0.0967,
+   "missed_pod_0.75": 0.0141
+  },
+  {
+   "lat": -31.5,
+   "max_share": 0.863,
+   "best_day": "2014-03-30",
+   "missed_pod_0.25": 0.3901,
+   "missed_pod_0.5": 0.1179,
+   "missed_pod_0.75": 0.0223
+  },
+  {
+   "lat": -31.25,
+   "max_share": 0.83,
+   "best_day": "2014-03-30",
+   "missed_pod_0.25": 0.4259,
+   "missed_pod_0.5": 0.1466,
+   "missed_pod_0.75": 0.0347
+  },
+  {
+   "lat": -31,
+   "max_share": 0.769,
+   "best_day": "2014-03-30",
+   "missed_pod_0.25": 0.458,
+   "missed_pod_0.5": 0.1748,
+   "missed_pod_0.75": 0.0491
+  },
+  {
+   "lat": -30.75,
+   "max_share": 0.78,
+   "best_day": "2014-03-29",
+   "missed_pod_0.25": 0.4615,
+   "missed_pod_0.5": 0.1779,
+   "missed_pod_0.75": 0.0507
+  },
+  {
+   "lat": -30.5,
+   "max_share": 0.7,
+   "best_day": "2014-03-30",
+   "missed_pod_0.25": 0.4802,
+   "missed_pod_0.5": 0.1983,
+   "missed_pod_0.75": 0.0645
+  },
+  {
+   "lat": -30.25,
+   "max_share": 0.679,
+   "best_day": "2014-03-28",
+   "missed_pod_0.25": 0.4757,
+   "missed_pod_0.5": 0.1963,
+   "missed_pod_0.75": 0.0653
+  },
+  {
+   "lat": -30,
+   "max_share": 0.607,
+   "best_day": "2014-03-28",
+   "missed_pod_0.25": 0.518,
+   "missed_pod_0.5": 0.242,
+   "missed_pod_0.75": 0.098
+  },
+  {
+   "lat": -29.75,
+   "max_share": 0.663,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.6172,
+   "missed_pod_0.5": 0.3557,
+   "missed_pod_0.75": 0.1859
+  },
+  {
+   "lat": -29.5,
+   "max_share": 0.697,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.6552,
+   "missed_pod_0.5": 0.4024,
+   "missed_pod_0.75": 0.2243
+  },
+  {
+   "lat": -29.25,
+   "max_share": 0.668,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.6698,
+   "missed_pod_0.5": 0.4228,
+   "missed_pod_0.75": 0.2448
+  },
+  {
+   "lat": -29,
+   "max_share": 0.641,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.7147,
+   "missed_pod_0.5": 0.4875,
+   "missed_pod_0.75": 0.3105
+  },
+  {
+   "lat": -28.75,
+   "max_share": 0.622,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.7358,
+   "missed_pod_0.5": 0.5194,
+   "missed_pod_0.75": 0.3452
+  },
+  {
+   "lat": -28.5,
+   "max_share": 0.593,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.7666,
+   "missed_pod_0.5": 0.5676,
+   "missed_pod_0.75": 0.3998
+  },
+  {
+   "lat": -28.25,
+   "max_share": 0.511,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8535,
+   "missed_pod_0.5": 0.7128,
+   "missed_pod_0.75": 0.5776
+  },
+  {
+   "lat": -28,
+   "max_share": 0.383,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.9027,
+   "missed_pod_0.5": 0.8057,
+   "missed_pod_0.75": 0.7091
+  },
+  {
+   "lat": -27.75,
+   "max_share": 0.357,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.9103,
+   "missed_pod_0.5": 0.8206,
+   "missed_pod_0.75": 0.7311
+  },
+  {
+   "lat": -27.5,
+   "max_share": 0.408,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8953,
+   "missed_pod_0.5": 0.7912,
+   "missed_pod_0.75": 0.6877
+  },
+  {
+   "lat": -27.25,
+   "max_share": 0.461,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8743,
+   "missed_pod_0.5": 0.7515,
+   "missed_pod_0.75": 0.6314
+  },
+  {
+   "lat": -27,
+   "max_share": 0.453,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8687,
+   "missed_pod_0.5": 0.7423,
+   "missed_pod_0.75": 0.6206
+  },
+  {
+   "lat": -26.75,
+   "max_share": 0.433,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8659,
+   "missed_pod_0.5": 0.7385,
+   "missed_pod_0.75": 0.6176
+  },
+  {
+   "lat": -26.5,
+   "max_share": 0.453,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8461,
+   "missed_pod_0.5": 0.7038,
+   "missed_pod_0.75": 0.5724
+  },
+  {
+   "lat": -26.25,
+   "max_share": 0.438,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8425,
+   "missed_pod_0.5": 0.6984,
+   "missed_pod_0.75": 0.5669
+  },
+  {
+   "lat": -26,
+   "max_share": 0.403,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.842,
+   "missed_pod_0.5": 0.699,
+   "missed_pod_0.75": 0.5702
+  },
+  {
+   "lat": -25.75,
+   "max_share": 0.321,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8571,
+   "missed_pod_0.5": 0.7279,
+   "missed_pod_0.75": 0.6115
+  },
+  {
+   "lat": -25.5,
+   "max_share": 0.207,
+   "best_day": "2014-04-02",
+   "missed_pod_0.25": 0.8989,
+   "missed_pod_0.5": 0.8049,
+   "missed_pod_0.75": 0.7178
+  },
+  {
+   "lat": -25.25,
+   "max_share": 0.119,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9211,
+   "missed_pod_0.5": 0.8466,
+   "missed_pod_0.75": 0.7765
+  },
+  {
+   "lat": -25,
+   "max_share": 0.207,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9131,
+   "missed_pod_0.5": 0.8306,
+   "missed_pod_0.75": 0.7524
+  },
+  {
+   "lat": -24.75,
+   "max_share": 0.273,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9179,
+   "missed_pod_0.5": 0.8379,
+   "missed_pod_0.75": 0.7599
+  },
+  {
+   "lat": -24.5,
+   "max_share": 0.178,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.951,
+   "missed_pod_0.5": 0.9025,
+   "missed_pod_0.75": 0.8543
+  },
+  {
+   "lat": -24.25,
+   "max_share": 0.184,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.953,
+   "missed_pod_0.5": 0.906,
+   "missed_pod_0.75": 0.8592
+  },
+  {
+   "lat": -24,
+   "max_share": 0.232,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9421,
+   "missed_pod_0.5": 0.8842,
+   "missed_pod_0.75": 0.8263
+  },
+  {
+   "lat": -23.75,
+   "max_share": 0.305,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9236,
+   "missed_pod_0.5": 0.8471,
+   "missed_pod_0.75": 0.7708
+  },
+  {
+   "lat": -23.5,
+   "max_share": 0.307,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9231,
+   "missed_pod_0.5": 0.8463,
+   "missed_pod_0.75": 0.7695
+  },
+  {
+   "lat": -23.25,
+   "max_share": 0.31,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9225,
+   "missed_pod_0.5": 0.845,
+   "missed_pod_0.75": 0.7675
+  },
+  {
+   "lat": -23,
+   "max_share": 0.288,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9279,
+   "missed_pod_0.5": 0.8558,
+   "missed_pod_0.75": 0.7837
+  },
+  {
+   "lat": -22.75,
+   "max_share": 0.286,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9285,
+   "missed_pod_0.5": 0.8571,
+   "missed_pod_0.75": 0.7856
+  },
+  {
+   "lat": -22.5,
+   "max_share": 0.302,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9244,
+   "missed_pod_0.5": 0.8488,
+   "missed_pod_0.75": 0.7731
+  },
+  {
+   "lat": -22.25,
+   "max_share": 0.292,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9271,
+   "missed_pod_0.5": 0.8542,
+   "missed_pod_0.75": 0.7813
+  },
+  {
+   "lat": -22,
+   "max_share": 0.278,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9304,
+   "missed_pod_0.5": 0.8608,
+   "missed_pod_0.75": 0.7913
+  },
+  {
+   "lat": -21.75,
+   "max_share": 0.267,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9333,
+   "missed_pod_0.5": 0.8667,
+   "missed_pod_0.75": 0.8
+  },
+  {
+   "lat": -21.5,
+   "max_share": 0.338,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9154,
+   "missed_pod_0.5": 0.8308,
+   "missed_pod_0.75": 0.7463
+  },
+  {
+   "lat": -21.25,
+   "max_share": 0.344,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.914,
+   "missed_pod_0.5": 0.8279,
+   "missed_pod_0.75": 0.7419
+  },
+  {
+   "lat": -21,
+   "max_share": 0.393,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9017,
+   "missed_pod_0.5": 0.8033,
+   "missed_pod_0.75": 0.705
+  },
+  {
+   "lat": -20.75,
+   "max_share": 0.378,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9054,
+   "missed_pod_0.5": 0.8108,
+   "missed_pod_0.75": 0.7163
+  },
+  {
+   "lat": -20.5,
+   "max_share": 0.33,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9175,
+   "missed_pod_0.5": 0.835,
+   "missed_pod_0.75": 0.7525
+  },
+  {
+   "lat": -20.25,
+   "max_share": 0.255,
+   "best_day": "2014-04-06",
+   "missed_pod_0.25": 0.9363,
+   "missed_pod_0.5": 0.8725,
+   "missed_pod_0.75": 0.8087
+  }
+ ]
+}

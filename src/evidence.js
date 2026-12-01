@@ -36,6 +36,11 @@ const F = [];
 F.push({ id: 'aerial-csiro', title: '2014 aerial search (CSIRO\'s reading)', sub: '"effectively ruled out crash sites north of (about) 33°S"', on: false, doc: 'sources/evidence.md',
   assumption: 'Our translation of CSIRO (Griffin et al., Parts III-IV, 2017): factor 0.2 north of 33°S, rising to 1 at 34°S, 1 further south ("ineffectively searched").',
   v: LAT.map(l => +(l > -33 ? 0.2 : l > -34 ? 0.2 + 0.8 * (-33 - l) : 1).toFixed(4)) });
+// 4b. the 2014 aerial search, from AMSA's own charts (traced) and our drift
+{ const A = J('sources/aerial-2014.json').rows;
+  F.push({ id: 'aerial-traced', title: '2014 aerial search (traced charts)', sub: '14 traced days, 18 Mar-6 Apr: was the floating debris flown over?', on: false, doc: 'sources/aerial-2014.md',
+    assumption: 'Chance the debris field was missed on every traced day, with an assumed 50 % chance of spotting debris that lay inside a day\'s area. 7-28 April are not traced, so northern latitudes are less ruled out here than in reality.',
+    v: LAT.map(l => { const r = A.find(x => Math.abs(x.lat - l) < 1e-6); return r ? r['missed_pod_0.5'] : 1; }) }); }
 // 5. the French satellite objects (if they were debris)
 { const T = J('sources/sightings.json').tests.find(t => t.id === 'FR-PHR-probable'), m = Math.max(...T.by_lat.map(b => b.share));
   F.push({ id: 'french', title: 'French satellite objects (if debris)', sub: 'Pléiades 23 Mar 2014: only reachable from 34.5-36.5°S', on: false, doc: 'sources/sightings.md',

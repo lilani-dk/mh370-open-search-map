@@ -1,0 +1,9246 @@
+{
+ "type": "FeatureCollection",
+ "name": "amsa-2014-traced",
+ "description": "MH370 2014 surface search areas TRACED from archived AMSA chart images (web.archive.org). Approximate. kind=searched (area searched that day), planned (planned area for that day, the ATSB daily figure usually matches the planned area), cumulative/newly searched (multi-day). Coordinates WGS84 lon/lat.",
+ "generated": "2026-12-01",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       84.571,
+       -40.6711
+      ],
+      [
+       84.571,
+       -40.6004
+      ],
+      [
+       84.9949,
+       -40.1413
+      ],
+      [
+       85.0302,
+       -40
+      ],
+      [
+       85.2068,
+       -39.894
+      ],
+      [
+       85.3834,
+       -39.5762
+      ],
+      [
+       85.5953,
+       -39.3996
+      ],
+      [
+       85.5953,
+       -39.2936
+      ],
+      [
+       86.0545,
+       -38.8344
+      ],
+      [
+       86.0545,
+       -38.7638
+      ],
+      [
+       86.2664,
+       -38.5872
+      ],
+      [
+       86.3017,
+       -38.4459
+      ],
+      [
+       86.4783,
+       -38.34
+      ],
+      [
+       86.5136,
+       -38.1987
+      ],
+      [
+       86.8315,
+       -37.8808
+      ],
+      [
+       86.8668,
+       -37.7395
+      ],
+      [
+       87.0787,
+       -37.5629
+      ],
+      [
+       87.0434,
+       -37.2804
+      ],
+      [
+       86.7255,
+       -37.0684
+      ],
+      [
+       86.7255,
+       -36.7152
+      ],
+      [
+       86.8315,
+       -36.6446
+      ],
+      [
+       86.8668,
+       -36.468
+      ],
+      [
+       87.1847,
+       -36.1854
+      ],
+      [
+       87.326,
+       -35.9029
+      ],
+      [
+       87.4673,
+       -35.7969
+      ],
+      [
+       87.4673,
+       -35.5497
+      ],
+      [
+       87.0611,
+       -35.2848
+      ],
+      [
+       86.8668,
+       -35.3024
+      ],
+      [
+       86.8668,
+       -35.3731
+      ],
+      [
+       86.6549,
+       -35.5497
+      ],
+      [
+       86.6196,
+       -35.6909
+      ],
+      [
+       86.1957,
+       -36.1148
+      ],
+      [
+       86.1957,
+       -36.2561
+      ],
+      [
+       85.5953,
+       -36.8918
+      ],
+      [
+       85.5953,
+       -37.5629
+      ],
+      [
+       85.5423,
+       -37.6159
+      ],
+      [
+       85.0478,
+       -37.5806
+      ],
+      [
+       84.7476,
+       -38.0221
+      ],
+      [
+       84.5357,
+       -38.1987
+      ],
+      [
+       84.4827,
+       -38.3576
+      ],
+      [
+       84.3061,
+       -38.4636
+      ],
+      [
+       84.0412,
+       -38.4812
+      ],
+      [
+       84.0412,
+       -38.9404
+      ],
+      [
+       83.7586,
+       -39.1876
+      ],
+      [
+       83.9706,
+       -40.4592
+      ],
+      [
+       84.0942,
+       -40.5475
+      ],
+      [
+       84.2708,
+       -40.5475
+      ],
+      [
+       84.4121,
+       -40.6887
+      ],
+      [
+       84.571,
+       -40.6711
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "s0318",
+    "date": "2014-03-18",
+    "kind": "searched",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://www.amsa.gov.au/media/incidents/mh370/day2-2014-03-19/190314_Day_one_area_searched_handout.pdf",
+    "source_render": "amsa-charts/png/190314_Day_one_area_searched_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 71056,
+    "atsb_area_km2": 65938,
+    "area_ratio_traced_to_atsb": 1.08,
+    "method": "colour pixel mask, close 4 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "AMSA chart \"Area searched 18 March 2014\" (hatched fill). Chart callout says 76,000 km2."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       88.2443,
+       -43.426
+      ],
+      [
+       88.262,
+       -43.2671
+      ],
+      [
+       88.4739,
+       -43.2318
+      ],
+      [
+       88.5092,
+       -43.1611
+      ],
+      [
+       88.8977,
+       -42.9845
+      ],
+      [
+       88.9684,
+       -42.8786
+      ],
+      [
+       89.1096,
+       -42.8786
+      ],
+      [
+       89.145,
+       -42.8079
+      ],
+      [
+       89.3569,
+       -42.7373
+      ],
+      [
+       89.4275,
+       -42.6313
+      ],
+      [
+       89.5688,
+       -42.6313
+      ],
+      [
+       89.7454,
+       -42.4547
+      ],
+      [
+       89.922,
+       -42.4194
+      ],
+      [
+       90.028,
+       -42.2781
+      ],
+      [
+       90.6637,
+       -42.2781
+      ],
+      [
+       90.699,
+       -41.8896
+      ],
+      [
+       90.9816,
+       -41.819
+      ],
+      [
+       91.2995,
+       -41.5364
+      ],
+      [
+       91.688,
+       -41.3951
+      ],
+      [
+       91.7586,
+       -41.2892
+      ],
+      [
+       91.9352,
+       -41.2539
+      ],
+      [
+       92.2884,
+       -41.0066
+      ],
+      [
+       92.3944,
+       -41.0066
+      ],
+      [
+       92.5357,
+       -40.83
+      ],
+      [
+       92.7123,
+       -40.7947
+      ],
+      [
+       92.8712,
+       -40.6004
+      ],
+      [
+       92.8359,
+       -40.2826
+      ],
+      [
+       92.6416,
+       -40.1589
+      ],
+      [
+       92.3944,
+       -40.1589
+      ],
+      [
+       92.3767,
+       -39.9294
+      ],
+      [
+       92.2531,
+       -39.7704
+      ],
+      [
+       92.1472,
+       -39.7704
+      ],
+      [
+       92.1118,
+       -39.6645
+      ],
+      [
+       91.8293,
+       -39.6291
+      ],
+      [
+       91.8116,
+       -39.3642
+      ],
+      [
+       91.6703,
+       -39.2583
+      ],
+      [
+       91.6703,
+       -39.1876
+      ],
+      [
+       91.5467,
+       -39.0993
+      ],
+      [
+       91.2818,
+       -39.0817
+      ],
+      [
+       91.2465,
+       -38.7638
+      ],
+      [
+       91.1582,
+       -38.7461
+      ],
+      [
+       91.0876,
+       -38.6049
+      ],
+      [
+       90.911,
+       -38.6049
+      ],
+      [
+       90.7873,
+       -38.5166
+      ],
+      [
+       90.7873,
+       -38.3046
+      ],
+      [
+       90.6637,
+       -38.1457
+      ],
+      [
+       90.2929,
+       -38.0221
+      ],
+      [
+       90.2929,
+       -37.8102
+      ],
+      [
+       90.0633,
+       -37.5453
+      ],
+      [
+       89.8867,
+       -37.5453
+      ],
+      [
+       89.7631,
+       -37.457
+      ],
+      [
+       89.7277,
+       -37.1391
+      ],
+      [
+       89.4982,
+       -36.9801
+      ],
+      [
+       89.1803,
+       -36.9801
+      ],
+      [
+       89.1096,
+       -37.0861
+      ],
+      [
+       88.8624,
+       -37.1567
+      ],
+      [
+       88.4386,
+       -37.4746
+      ],
+      [
+       88.05,
+       -37.6159
+      ],
+      [
+       87.9971,
+       -37.9868
+      ],
+      [
+       87.9088,
+       -38.0397
+      ],
+      [
+       87.3083,
+       -38.0397
+      ],
+      [
+       87.0258,
+       -38.2517
+      ],
+      [
+       86.6372,
+       -38.3929
+      ],
+      [
+       86.5136,
+       -38.6225
+      ],
+      [
+       86.4253,
+       -38.6402
+      ],
+      [
+       86.1957,
+       -38.9051
+      ],
+      [
+       86.1604,
+       -39.0464
+      ],
+      [
+       85.9132,
+       -39.223
+      ],
+      [
+       85.7719,
+       -39.5055
+      ],
+      [
+       85.3834,
+       -39.8234
+      ],
+      [
+       85.2951,
+       -40.0177
+      ],
+      [
+       85.0125,
+       -40.1236
+      ],
+      [
+       84.6946,
+       -40.1236
+      ],
+      [
+       84.677,
+       -40.3179
+      ],
+      [
+       84.518,
+       -40.3709
+      ],
+      [
+       84.3767,
+       -40.5475
+      ],
+      [
+       83.7763,
+       -40.7241
+      ],
+      [
+       83.688,
+       -40.8477
+      ],
+      [
+       83.7057,
+       -41.0066
+      ],
+      [
+       84.2884,
+       -41.0596
+      ],
+      [
+       84.2884,
+       -41.3422
+      ],
+      [
+       83.9882,
+       -41.3951
+      ],
+      [
+       83.9706,
+       -41.5894
+      ],
+      [
+       83.8293,
+       -41.7307
+      ],
+      [
+       83.8293,
+       -41.9426
+      ],
+      [
+       83.9882,
+       -42.0662
+      ],
+      [
+       84.6593,
+       -42.0662
+      ],
+      [
+       84.8006,
+       -42.2781
+      ],
+      [
+       85.0125,
+       -42.3488
+      ],
+      [
+       85.0478,
+       -42.4194
+      ],
+      [
+       85.2244,
+       -42.4194
+      ],
+      [
+       85.2598,
+       -42.3488
+      ],
+      [
+       85.6483,
+       -42.3488
+      ],
+      [
+       85.6659,
+       -42.5077
+      ],
+      [
+       85.9662,
+       -42.7373
+      ],
+      [
+       86.1428,
+       -42.7373
+      ],
+      [
+       86.1781,
+       -42.6667
+      ],
+      [
+       86.6019,
+       -42.6667
+      ],
+      [
+       86.6726,
+       -42.9139
+      ],
+      [
+       86.8492,
+       -42.9139
+      ],
+      [
+       86.9551,
+       -43.0199
+      ],
+      [
+       87.5556,
+       -43.0199
+      ],
+      [
+       87.6968,
+       -43.2318
+      ],
+      [
+       87.8558,
+       -43.2848
+      ],
+      [
+       87.8734,
+       -43.4437
+      ],
+      [
+       88.2443,
+       -43.426
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "s0319",
+    "date": "2014-03-19",
+    "kind": "searched",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://www.amsa.gov.au/media/incidents/mh370/day3-2014-03-20/incident_2014_1475_d12_area_searched_handout.pdf",
+    "source_render": "amsa-charts/png/incident_2014_1475_d12_area_searched_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 303269,
+    "atsb_area_km2": 320855,
+    "area_ratio_traced_to_atsb": 0.95,
+    "method": "colour pixel mask, close 4 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "AMSA chart \"Area searched 19 March 2014\". Chart callout says 304,000 km2."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       92.624,
+       -45.1921
+      ],
+      [
+       92.6416,
+       -44.9978
+      ],
+      [
+       93.6306,
+       -44.9978
+      ],
+      [
+       93.7542,
+       -44.9448
+      ],
+      [
+       93.8249,
+       -44.8035
+      ],
+      [
+       93.7896,
+       -44.2031
+      ],
+      [
+       93.8955,
+       -44.1325
+      ],
+      [
+       93.8955,
+       -43.9558
+      ],
+      [
+       93.7366,
+       -43.7263
+      ],
+      [
+       91.8646,
+       -43.6909
+      ],
+      [
+       91.794,
+       -43.4437
+      ],
+      [
+       89.6748,
+       -43.4437
+      ],
+      [
+       89.6218,
+       -43.4967
+      ],
+      [
+       89.6218,
+       -44.6269
+      ],
+      [
+       89.922,
+       -44.6446
+      ],
+      [
+       89.975,
+       -44.8389
+      ],
+      [
+       90.0986,
+       -44.9625
+      ],
+      [
+       92.3238,
+       -44.9978
+      ],
+      [
+       92.3591,
+       -45.2097
+      ],
+      [
+       92.624,
+       -45.1921
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "s0320",
+    "date": "2014-03-20",
+    "kind": "searched",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://www.amsa.gov.au/media/incidents/documents/2014_03_21_area_searched_20_March_handout.pdf",
+    "source_render": "amsa-charts/png/2014_03_21_area_searched_20_March_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 52024,
+    "atsb_area_km2": 67827,
+    "area_ratio_traced_to_atsb": 0.77,
+    "method": "colour pixel mask, close 4 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "AMSA chart \"Area searched 20 March 2014\". Chart callout says 50,000 km2."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       87.5489,
+       -47.2056
+      ],
+      [
+       87.5842,
+       -47.0856
+      ],
+      [
+       87.7606,
+       -46.9653
+      ],
+      [
+       87.9371,
+       -46.6756
+      ],
+      [
+       88.2194,
+       -46.4329
+      ],
+      [
+       88.3958,
+       -46.1402
+      ],
+      [
+       88.5017,
+       -46.0913
+      ],
+      [
+       88.5017,
+       -45.9933
+      ],
+      [
+       88.6076,
+       -45.9688
+      ],
+      [
+       88.6076,
+       -45.846
+      ],
+      [
+       88.7487,
+       -45.7723
+      ],
+      [
+       88.8193,
+       -45.649
+      ],
+      [
+       88.9252,
+       -45.6244
+      ],
+      [
+       88.9604,
+       -45.4761
+      ],
+      [
+       89.1369,
+       -45.3522
+      ],
+      [
+       89.2075,
+       -45.1535
+      ],
+      [
+       89.3133,
+       -45.1037
+      ],
+      [
+       89.3133,
+       -45.004
+      ],
+      [
+       89.4898,
+       -44.9291
+      ],
+      [
+       89.5251,
+       -44.804
+      ],
+      [
+       89.8427,
+       -44.4776
+      ],
+      [
+       89.878,
+       -44.0733
+      ],
+      [
+       89.8427,
+       -43.8447
+      ],
+      [
+       89.7721,
+       -43.8193
+      ],
+      [
+       89.7368,
+       -43.6918
+      ],
+      [
+       89.7368,
+       -43.4873
+      ],
+      [
+       89.6662,
+       -43.4617
+      ],
+      [
+       89.5956,
+       -42.8956
+      ],
+      [
+       89.5251,
+       -42.8698
+      ],
+      [
+       89.3839,
+       -42.0628
+      ],
+      [
+       89.3133,
+       -42.0366
+      ],
+      [
+       89.1369,
+       -41.1658
+      ],
+      [
+       89.0663,
+       -41.1392
+      ],
+      [
+       89.031,
+       -40.6591
+      ],
+      [
+       88.9604,
+       -40.6323
+      ],
+      [
+       88.9252,
+       -40.2294
+      ],
+      [
+       88.8546,
+       -40.2024
+      ],
+      [
+       88.8193,
+       -39.8512
+      ],
+      [
+       88.7487,
+       -39.8241
+      ],
+      [
+       88.6781,
+       -39.2252
+      ],
+      [
+       88.6076,
+       -39.1979
+      ],
+      [
+       88.5723,
+       -38.814
+      ],
+      [
+       88.5017,
+       -38.7865
+      ],
+      [
+       88.4664,
+       -38.345
+      ],
+      [
+       88.3958,
+       -38.3173
+      ],
+      [
+       88.3252,
+       -37.7056
+      ],
+      [
+       88.2547,
+       -37.6777
+      ],
+      [
+       88.1135,
+       -36.8069
+      ],
+      [
+       87.8488,
+       -36.7927
+      ],
+      [
+       87.7959,
+       -36.6937
+      ],
+      [
+       87.8136,
+       -36.4812
+      ],
+      [
+       88.1135,
+       -36.467
+      ],
+      [
+       88.1841,
+       -35.697
+      ],
+      [
+       88.0076,
+       -35.6684
+      ],
+      [
+       87.9547,
+       -35.3668
+      ],
+      [
+       87.69,
+       -35.3524
+      ],
+      [
+       87.6548,
+       -34.8327
+      ],
+      [
+       87.5842,
+       -34.8037
+      ],
+      [
+       87.6548,
+       -34.3388
+      ],
+      [
+       87.4254,
+       -34.3242
+      ],
+      [
+       87.3901,
+       -34.1783
+      ],
+      [
+       87.1431,
+       -34.1783
+      ],
+      [
+       87.1254,
+       -34.6006
+      ],
+      [
+       86.949,
+       -34.8037
+      ],
+      [
+       86.5784,
+       -35.1362
+      ],
+      [
+       86.2256,
+       -35.1362
+      ],
+      [
+       86.2079,
+       -35.3236
+      ],
+      [
+       86.1197,
+       -35.3955
+      ],
+      [
+       85.855,
+       -35.4099
+      ],
+      [
+       85.855,
+       -35.6684
+      ],
+      [
+       85.7139,
+       -35.9545
+      ],
+      [
+       85.7139,
+       -36.1257
+      ],
+      [
+       85.9609,
+       -36.1827
+      ],
+      [
+       85.9609,
+       -36.3534
+      ],
+      [
+       85.8021,
+       -36.4812
+      ],
+      [
+       85.5904,
+       -36.4812
+      ],
+      [
+       85.5198,
+       -36.3108
+      ],
+      [
+       85.2728,
+       -36.3108
+      ],
+      [
+       85.2551,
+       -36.3819
+      ],
+      [
+       84.9375,
+       -36.6371
+      ],
+      [
+       84.8669,
+       -36.7786
+      ],
+      [
+       84.4435,
+       -37.0889
+      ],
+      [
+       84.4435,
+       -37.1452
+      ],
+      [
+       84.2317,
+       -37.2857
+      ],
+      [
+       84.1964,
+       -37.3979
+      ],
+      [
+       83.2789,
+       -38.1787
+      ],
+      [
+       83.2436,
+       -38.3173
+      ],
+      [
+       83.1378,
+       -38.345
+      ],
+      [
+       83.1378,
+       -38.7039
+      ],
+      [
+       83.0672,
+       -38.7314
+      ],
+      [
+       83.0319,
+       -40.2833
+      ],
+      [
+       82.9613,
+       -40.3102
+      ],
+      [
+       82.926,
+       -41.8266
+      ],
+      [
+       82.8555,
+       -41.8528
+      ],
+      [
+       82.8202,
+       -43.0763
+      ],
+      [
+       83.2966,
+       -43.0892
+      ],
+      [
+       83.3848,
+       -43.1536
+      ],
+      [
+       83.3848,
+       -43.3079
+      ],
+      [
+       83.2613,
+       -43.3977
+      ],
+      [
+       83.0496,
+       -43.3977
+      ],
+      [
+       83.0143,
+       -43.3207
+      ],
+      [
+       82.7849,
+       -43.3335
+      ],
+      [
+       82.7849,
+       -44.0226
+      ],
+      [
+       82.9966,
+       -44.0733
+      ],
+      [
+       82.9966,
+       -44.2506
+      ],
+      [
+       82.8731,
+       -44.339
+      ],
+      [
+       82.6437,
+       -44.3516
+      ],
+      [
+       82.5026,
+       -44.9291
+      ],
+      [
+       82.6084,
+       -44.979
+      ],
+      [
+       82.6084,
+       -45.3026
+      ],
+      [
+       82.679,
+       -45.3274
+      ],
+      [
+       82.679,
+       -45.5008
+      ],
+      [
+       82.6084,
+       -45.5256
+      ],
+      [
+       82.5732,
+       -46.5301
+      ],
+      [
+       82.6967,
+       -46.5907
+      ],
+      [
+       83.226,
+       -46.615
+      ],
+      [
+       83.2613,
+       -46.6634
+      ],
+      [
+       83.6142,
+       -46.6877
+      ],
+      [
+       83.6495,
+       -46.7361
+      ],
+      [
+       84.2141,
+       -46.7602
+      ],
+      [
+       84.2494,
+       -46.8086
+      ],
+      [
+       84.8846,
+       -46.8568
+      ],
+      [
+       84.9199,
+       -46.9051
+      ],
+      [
+       85.4492,
+       -46.9292
+      ],
+      [
+       85.4845,
+       -46.9774
+      ],
+      [
+       85.8021,
+       -47.0014
+      ],
+      [
+       85.8374,
+       -47.0495
+      ],
+      [
+       86.3667,
+       -47.0736
+      ],
+      [
+       86.402,
+       -47.1216
+      ],
+      [
+       87.0725,
+       -47.1696
+      ],
+      [
+       87.1078,
+       -47.2176
+      ],
+      [
+       87.5489,
+       -47.2056
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0318",
+    "date": "2014-03-18",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://www.amsa.gov.au/media/incidents/mh370/day1-2014-03-18/flight_mh370_area_of_interest_handout.pdf",
+    "source_render": "amsa-charts/png/flight_mh370_area_of_interest_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "mercator (lon linear; lat via ln tan(pi/4+lat/2), scale = lon px/deg)",
+    "px_per_deg": [
+     28.34,
+     28.34
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 326.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1460
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 680.5
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1343.1,
+       399.1
+      ],
+      "predicted_pixel": [
+       1343.3,
+       398.6
+      ],
+      "error_km": 1.7
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.7,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 592827,
+    "atsb_area_km2": 65938,
+    "area_ratio_traced_to_atsb": 8.99,
+    "method": "notOcean pixel mask, close 3 px, open 3 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Initial \"Planned Search Area (18 March 2014)\" (the ~600,000 km2 area of interest), not the area searched that day."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       88.1383,
+       -43.0728
+      ],
+      [
+       88.156,
+       -42.9139
+      ],
+      [
+       88.3326,
+       -42.8786
+      ],
+      [
+       88.5092,
+       -42.7373
+      ],
+      [
+       88.6858,
+       -42.7373
+      ],
+      [
+       88.7564,
+       -42.6313
+      ],
+      [
+       89.039,
+       -42.5254
+      ],
+      [
+       89.2156,
+       -42.3488
+      ],
+      [
+       89.4628,
+       -42.3135
+      ],
+      [
+       89.4982,
+       -42.2075
+      ],
+      [
+       89.7101,
+       -42.1722
+      ],
+      [
+       89.7454,
+       -42.1015
+      ],
+      [
+       89.922,
+       -42.0662
+      ],
+      [
+       89.9926,
+       -41.9603
+      ],
+      [
+       90.0986,
+       -41.9603
+      ],
+      [
+       90.4871,
+       -41.713
+      ],
+      [
+       90.6284,
+       -41.713
+      ],
+      [
+       90.805,
+       -41.5364
+      ],
+      [
+       90.9816,
+       -41.5011
+      ],
+      [
+       91.4761,
+       -41.1832
+      ],
+      [
+       91.6527,
+       -41.1479
+      ],
+      [
+       91.688,
+       -41.0773
+      ],
+      [
+       92.4827,
+       -40.7064
+      ],
+      [
+       92.4827,
+       -40.4592
+      ],
+      [
+       92.2001,
+       -40.2472
+      ],
+      [
+       92.2001,
+       -40
+      ],
+      [
+       91.9706,
+       -39.9823
+      ],
+      [
+       91.5997,
+       -39.6115
+      ],
+      [
+       91.5644,
+       -39.4702
+      ],
+      [
+       91.3701,
+       -39.3466
+      ],
+      [
+       91.0876,
+       -38.9934
+      ],
+      [
+       90.9463,
+       -38.9581
+      ],
+      [
+       90.858,
+       -38.7638
+      ],
+      [
+       90.6284,
+       -38.5342
+      ],
+      [
+       90.5578,
+       -38.5342
+      ],
+      [
+       90.2752,
+       -38.181
+      ],
+      [
+       90.1163,
+       -38.128
+      ],
+      [
+       89.975,
+       -37.8455
+      ],
+      [
+       89.7277,
+       -37.7042
+      ],
+      [
+       89.4099,
+       -37.245
+      ],
+      [
+       89.0567,
+       -36.9625
+      ],
+      [
+       89.0213,
+       -36.8212
+      ],
+      [
+       88.7211,
+       -36.6269
+      ],
+      [
+       88.3326,
+       -36.6269
+      ],
+      [
+       88.0147,
+       -36.8742
+      ],
+      [
+       87.7675,
+       -36.8742
+      ],
+      [
+       87.6615,
+       -37.0861
+      ],
+      [
+       87.4143,
+       -37.1567
+      ],
+      [
+       87.273,
+       -37.3333
+      ],
+      [
+       87.1317,
+       -37.3333
+      ],
+      [
+       87.0258,
+       -37.4393
+      ],
+      [
+       86.8845,
+       -37.4393
+      ],
+      [
+       86.8492,
+       -37.5453
+      ],
+      [
+       86.5313,
+       -37.6159
+      ],
+      [
+       86.39,
+       -37.7925
+      ],
+      [
+       86.2134,
+       -37.8278
+      ],
+      [
+       85.9308,
+       -38.0397
+      ],
+      [
+       85.613,
+       -38.0397
+      ],
+      [
+       85.5776,
+       -38.2517
+      ],
+      [
+       85.1538,
+       -38.287
+      ],
+      [
+       85.1185,
+       -38.3929
+      ],
+      [
+       84.7653,
+       -38.3929
+      ],
+      [
+       84.7476,
+       -38.7991
+      ],
+      [
+       84.8536,
+       -38.8344
+      ],
+      [
+       84.8536,
+       -39.0817
+      ],
+      [
+       84.677,
+       -39.3642
+      ],
+      [
+       84.677,
+       -39.5055
+      ],
+      [
+       84.4474,
+       -39.5232
+      ],
+      [
+       84.3944,
+       -39.7528
+      ],
+      [
+       84.2178,
+       -39.7881
+      ],
+      [
+       84.1825,
+       -40.7064
+      ],
+      [
+       83.9529,
+       -40.7241
+      ],
+      [
+       83.9176,
+       -40.83
+      ],
+      [
+       83.7586,
+       -40.8477
+      ],
+      [
+       83.7586,
+       -41.2715
+      ],
+      [
+       83.8646,
+       -41.3068
+      ],
+      [
+       83.8823,
+       -41.7483
+      ],
+      [
+       84.2001,
+       -41.7483
+      ],
+      [
+       84.2355,
+       -41.819
+      ],
+      [
+       84.6593,
+       -41.8896
+      ],
+      [
+       84.6946,
+       -41.9603
+      ],
+      [
+       84.9772,
+       -41.9956
+      ],
+      [
+       85.0125,
+       -42.0662
+      ],
+      [
+       85.2951,
+       -42.1015
+      ],
+      [
+       85.3304,
+       -42.1722
+      ],
+      [
+       85.6483,
+       -42.2075
+      ],
+      [
+       85.6836,
+       -42.2781
+      ],
+      [
+       86.0368,
+       -42.3488
+      ],
+      [
+       86.0721,
+       -42.4194
+      ],
+      [
+       86.39,
+       -42.4547
+      ],
+      [
+       86.5313,
+       -42.6313
+      ],
+      [
+       86.8492,
+       -42.6313
+      ],
+      [
+       86.8845,
+       -42.7726
+      ],
+      [
+       87.3083,
+       -42.7726
+      ],
+      [
+       87.4496,
+       -42.8079
+      ],
+      [
+       87.4849,
+       -42.8786
+      ],
+      [
+       87.7675,
+       -42.9139
+      ],
+      [
+       87.8028,
+       -43.0905
+      ],
+      [
+       88.1383,
+       -43.0728
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0319",
+    "date": "2014-03-19",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://www.amsa.gov.au/media/incidents/mh370/day2-2014-03-19/190314_Day_Two_Search_Area_closeup_handout_2.pdf",
+    "source_render": "amsa-charts/png/190314_Day_Two_Search_Area_closeup_handout_2.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 315839,
+    "atsb_area_km2": 320855,
+    "area_ratio_traced_to_atsb": 0.98,
+    "method": "notOcean pixel mask, close 3 px, open 3 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned area 19 Mar."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       93.3304,
+       -45.0508
+      ],
+      [
+       93.3127,
+       -43.6909
+      ],
+      [
+       90.4341,
+       -43.7086
+      ],
+      [
+       90.4518,
+       -45.0684
+      ],
+      [
+       93.3304,
+       -45.0508
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0320",
+    "date": "2014-03-20",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://www.amsa.gov.au/media/incidents/mh370/day3-2014-03-20/incident_2014_1475_d13_handout_2.pdf",
+    "source_render": "amsa-charts/png/incident_2014_1475_d13_handout_2.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 34594,
+    "atsb_area_km2": 67827,
+    "area_ratio_traced_to_atsb": 0.51,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned area 20 Mar. The area searched that day (s0320) is larger."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       90.3282,
+       -44.3444
+      ],
+      [
+       90.5578,
+       -44.1854
+      ],
+      [
+       90.7344,
+       -44.1854
+      ],
+      [
+       90.805,
+       -44.0795
+      ],
+      [
+       91.0876,
+       -44.0441
+      ],
+      [
+       91.2288,
+       -43.9382
+      ],
+      [
+       91.6527,
+       -43.8322
+      ],
+      [
+       91.7586,
+       -43.7263
+      ],
+      [
+       91.8999,
+       -43.7263
+      ],
+      [
+       91.9706,
+       -43.6203
+      ],
+      [
+       92.2884,
+       -43.585
+      ],
+      [
+       92.4297,
+       -43.479
+      ],
+      [
+       92.7123,
+       -43.4437
+      ],
+      [
+       92.7829,
+       -43.3377
+      ],
+      [
+       92.9595,
+       -43.3377
+      ],
+      [
+       92.9948,
+       -43.2671
+      ],
+      [
+       93.2068,
+       -43.2318
+      ],
+      [
+       93.2421,
+       -43.1611
+      ],
+      [
+       93.4187,
+       -43.1611
+      ],
+      [
+       93.4364,
+       -43.0022
+      ],
+      [
+       93.1361,
+       -42.9845
+      ],
+      [
+       93.1185,
+       -42.8962
+      ],
+      [
+       92.9948,
+       -42.8786
+      ],
+      [
+       92.8182,
+       -42.6313
+      ],
+      [
+       92.5357,
+       -42.6313
+      ],
+      [
+       92.3944,
+       -42.7373
+      ],
+      [
+       91.688,
+       -42.9139
+      ],
+      [
+       91.582,
+       -43.0199
+      ],
+      [
+       91.3701,
+       -43.0199
+      ],
+      [
+       91.3348,
+       -43.0905
+      ],
+      [
+       91.0169,
+       -43.1611
+      ],
+      [
+       90.9816,
+       -43.2318
+      ],
+      [
+       90.699,
+       -43.2671
+      ],
+      [
+       90.5224,
+       -43.4437
+      ],
+      [
+       90.1339,
+       -43.479
+      ],
+      [
+       90.0986,
+       -43.5497
+      ],
+      [
+       89.7454,
+       -43.6203
+      ],
+      [
+       89.7631,
+       -43.8852
+      ],
+      [
+       90.0809,
+       -44.2031
+      ],
+      [
+       90.1163,
+       -44.3444
+      ],
+      [
+       90.3282,
+       -44.3444
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0321",
+    "date": "2014-03-21",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://www.amsa.gov.au/media/incidents/documents/2014_03_21_Planned_Search_Area_21_March_Closeup.pdf",
+    "source_render": "amsa-charts/png/2014_03_21_Planned_Search_Area_21_March_Closeup.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 23631,
+    "atsb_area_km2": 22869,
+    "area_ratio_traced_to_atsb": 1.03,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned area 21 Mar."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       89.9625,
+       -44.4841
+      ],
+      [
+       89.9744,
+       -44.4007
+      ],
+      [
+       93.2607,
+       -42.9219
+      ],
+      [
+       93.2726,
+       -42.7907
+      ],
+      [
+       93.2012,
+       -42.6476
+      ],
+      [
+       93.1416,
+       -42.5879
+      ],
+      [
+       93.0226,
+       -42.5879
+      ],
+      [
+       89.6886,
+       -44.1144
+      ],
+      [
+       89.6767,
+       -44.2456
+      ],
+      [
+       89.772,
+       -44.3887
+      ],
+      [
+       89.772,
+       -44.4841
+      ],
+      [
+       89.9625,
+       -44.4841
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0322",
+    "date": "2014-03-22",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://asset.amsa.gov.au.s3.amazonaws.com/MH370+Day+5/Charts/22032014_22_March_Search_Area_handout.pdf",
+    "source_render": "amsa-charts/png/22032014_22_March_Search_Area_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     41.99,
+     41.93
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 856
+     },
+     {
+      "type": "graticule tick",
+      "lon": 115.86,
+      "pixel_x": 1522
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 706
+     },
+     {
+      "type": "graticule tick",
+      "lat": -31.95,
+      "pixel_y": 368.5
+     }
+    ],
+    "fit_error_km": null,
+    "tick_fit_residual_km": 0,
+    "pixel_size_km": 2.7,
+    "traced_area_km2": 13493,
+    "atsb_area_km2": 40178,
+    "area_ratio_traced_to_atsb": 0.34,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned area 22 Mar from the \"22 March Search Area\" handout: a thin strip, much smaller than the same day's box on the sighted-objects chart (p0322b). Possibly an early version. Prefer p0322b. Fit is exactly determined (100E tick + Perth dot; 40S tick + Perth dot), so no independent residual; scales agree to 0.15% (41.99 vs 41.93 px/deg), i.e. plate carree."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        97.922,
+        -44.0265
+       ],
+       [
+        97.9043,
+        -43.1258
+       ],
+       [
+        96.0854,
+        -43.1435
+       ],
+       [
+        96.103,
+        -44.0441
+       ],
+       [
+        97.922,
+        -44.0265
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        91.1052,
+        -45.2627
+       ],
+       [
+        91.1229,
+        -45.2097
+       ],
+       [
+        91.3701,
+        -45.1744
+       ],
+       [
+        91.7586,
+        -44.8918
+       ],
+       [
+        92.1118,
+        -44.8212
+       ],
+       [
+        92.3238,
+        -44.6446
+       ],
+       [
+        92.465,
+        -44.6446
+       ],
+       [
+        92.5357,
+        -44.5386
+       ],
+       [
+        92.9242,
+        -44.4327
+       ],
+       [
+        93.1008,
+        -44.2914
+       ],
+       [
+        93.2774,
+        -44.2914
+       ],
+       [
+        93.56,
+        -44.0795
+       ],
+       [
+        93.8779,
+        -44.0088
+       ],
+       [
+        94.1251,
+        -43.8322
+       ],
+       [
+        94.6902,
+        -43.6203
+       ],
+       [
+        94.7079,
+        -43.3554
+       ],
+       [
+        94.6019,
+        -43.3201
+       ],
+       [
+        94.6019,
+        -43.1435
+       ],
+       [
+        94.4606,
+        -43.0728
+       ],
+       [
+        94.4606,
+        -42.9316
+       ],
+       [
+        94.284,
+        -42.6843
+       ],
+       [
+        94.1251,
+        -42.6667
+       ],
+       [
+        94.0898,
+        -42.7373
+       ],
+       [
+        93.8425,
+        -42.7726
+       ],
+       [
+        93.7719,
+        -42.8786
+       ],
+       [
+        93.4893,
+        -42.9139
+       ],
+       [
+        93.2774,
+        -43.0905
+       ],
+       [
+        93.1008,
+        -43.1258
+       ],
+       [
+        92.9948,
+        -43.2318
+       ],
+       [
+        92.7476,
+        -43.2671
+       ],
+       [
+        92.465,
+        -43.479
+       ],
+       [
+        92.3238,
+        -43.479
+       ],
+       [
+        92.2884,
+        -43.5497
+       ],
+       [
+        92.0765,
+        -43.585
+       ],
+       [
+        92.0059,
+        -43.6909
+       ],
+       [
+        91.7233,
+        -43.7263
+       ],
+       [
+        91.688,
+        -43.7969
+       ],
+       [
+        91.5114,
+        -43.8322
+       ],
+       [
+        91.3348,
+        -44.0088
+       ],
+       [
+        91.0169,
+        -44.0795
+       ],
+       [
+        90.9816,
+        -44.1501
+       ],
+       [
+        90.805,
+        -44.1501
+       ],
+       [
+        90.7697,
+        -44.2561
+       ],
+       [
+        90.5578,
+        -44.2561
+       ],
+       [
+        90.5401,
+        -44.521
+       ],
+       [
+        90.6461,
+        -44.6623
+       ],
+       [
+        90.6461,
+        -44.8742
+       ],
+       [
+        90.858,
+        -45.0155
+       ],
+       [
+        90.858,
+        -45.1921
+       ],
+       [
+        90.9463,
+        -45.2804
+       ],
+       [
+        91.1052,
+        -45.2627
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0323",
+    "date": "2014-03-23",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+6/Charts/Part2/incident_2014_1475_d16_handout_2.pdf",
+    "source_render": "amsa-charts/png/incident_2014_1475_d16_handout_2.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 54605,
+    "atsb_area_km2": 59138,
+    "area_ratio_traced_to_atsb": 0.92,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned areas 23 Mar (two boxes), closeup chart."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        97.3922,
+        -44.1325
+       ],
+       [
+        97.3922,
+        -42.9316
+       ],
+       [
+        96.209,
+        -42.9139
+       ],
+       [
+        96.1913,
+        -44.1325
+       ],
+       [
+        97.3922,
+        -44.1325
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        90.5401,
+        -45.1921
+       ],
+       [
+        90.8756,
+        -45.0684
+       ],
+       [
+        91.0522,
+        -44.8918
+       ],
+       [
+        91.4761,
+        -44.8918
+       ],
+       [
+        91.582,
+        -45.0684
+       ],
+       [
+        91.794,
+        -45.0684
+       ],
+       [
+        91.8293,
+        -44.9978
+       ],
+       [
+        92.0412,
+        -44.9625
+       ],
+       [
+        92.1825,
+        -44.8212
+       ],
+       [
+        92.465,
+        -44.7152
+       ],
+       [
+        92.6416,
+        -44.5386
+       ],
+       [
+        93.1008,
+        -44.362
+       ],
+       [
+        93.7719,
+        -43.9382
+       ],
+       [
+        93.9838,
+        -43.9029
+       ],
+       [
+        94.3017,
+        -43.6203
+       ],
+       [
+        94.6196,
+        -43.5497
+       ],
+       [
+        95.1141,
+        -43.1611
+       ],
+       [
+        95.2907,
+        -43.1611
+       ],
+       [
+        95.273,
+        -42.8256
+       ],
+       [
+        95.167,
+        -42.755
+       ],
+       [
+        95.0611,
+        -42.4724
+       ],
+       [
+        94.9021,
+        -42.3135
+       ],
+       [
+        94.2664,
+        -42.3488
+       ],
+       [
+        94.2487,
+        -42.5077
+       ],
+       [
+        93.9132,
+        -42.7373
+       ],
+       [
+        93.7013,
+        -42.7726
+       ],
+       [
+        93.3834,
+        -43.0199
+       ],
+       [
+        92.8889,
+        -43.1611
+       ],
+       [
+        92.7123,
+        -43.3377
+       ],
+       [
+        92.5357,
+        -43.3377
+       ],
+       [
+        92.465,
+        -43.4437
+       ],
+       [
+        92.0765,
+        -43.585
+       ],
+       [
+        92.0059,
+        -43.6909
+       ],
+       [
+        91.7233,
+        -43.7263
+       ],
+       [
+        91.5467,
+        -43.9029
+       ],
+       [
+        91.0169,
+        -44.1501
+       ],
+       [
+        90.911,
+        -44.362
+       ],
+       [
+        90.5931,
+        -44.4327
+       ],
+       [
+        90.5224,
+        -44.5386
+       ],
+       [
+        90.4165,
+        -44.5386
+       ],
+       [
+        90.1339,
+        -44.7152
+       ],
+       [
+        90.1163,
+        -44.9448
+       ],
+       [
+        90.2929,
+        -45.1921
+       ],
+       [
+        90.5401,
+        -45.1921
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0324",
+    "date": "2014-03-24",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+7/Charts/2014_03_24_planned_search_area_closeup_handout.pdf",
+    "source_render": "amsa-charts/png/2014_03_24_planned_search_area_closeup_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 61037,
+    "atsb_area_km2": 72501,
+    "area_ratio_traced_to_atsb": 0.84,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned areas 24 Mar (two boxes)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        96.8977,
+        -43.6749
+       ],
+       [
+        96.8977,
+        -42.5795
+       ],
+       [
+        97.0037,
+        -42.5442
+       ],
+       [
+        96.986,
+        -42.3498
+       ],
+       [
+        94.6372,
+        -42.3675
+       ],
+       [
+        94.6549,
+        -43.6926
+       ],
+       [
+        96.8977,
+        -43.6749
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        91.0346,
+        -46.2191
+       ],
+       [
+        91.3348,
+        -46.0954
+       ],
+       [
+        91.4054,
+        -45.9894
+       ],
+       [
+        91.6527,
+        -45.9894
+       ],
+       [
+        91.7586,
+        -45.7774
+       ],
+       [
+        92.1118,
+        -45.6714
+       ],
+       [
+        92.571,
+        -45.318
+       ],
+       [
+        92.8182,
+        -45.2827
+       ],
+       [
+        93.1361,
+        -45
+       ],
+       [
+        93.3127,
+        -45
+       ],
+       [
+        93.3304,
+        -44.9117
+       ],
+       [
+        93.454,
+        -44.8587
+       ],
+       [
+        93.7896,
+        -44.841
+       ],
+       [
+        93.7896,
+        -44.4523
+       ],
+       [
+        93.6836,
+        -44.3816
+       ],
+       [
+        93.6836,
+        -44.0989
+       ],
+       [
+        93.4364,
+        -43.9929
+       ],
+       [
+        93.2951,
+        -43.6042
+       ],
+       [
+        93.1891,
+        -43.5336
+       ],
+       [
+        93.1715,
+        -43.3746
+       ],
+       [
+        92.9595,
+        -43.3392
+       ],
+       [
+        92.3944,
+        -43.6926
+       ],
+       [
+        92.1472,
+        -43.7279
+       ],
+       [
+        92.0059,
+        -43.9046
+       ],
+       [
+        91.8293,
+        -43.9399
+       ],
+       [
+        91.794,
+        -44.0106
+       ],
+       [
+        91.6174,
+        -44.0106
+       ],
+       [
+        91.5467,
+        -44.1519
+       ],
+       [
+        91.1582,
+        -44.2933
+       ],
+       [
+        91.0876,
+        -44.3993
+       ],
+       [
+        90.9463,
+        -44.4346
+       ],
+       [
+        90.7344,
+        -44.6113
+       ],
+       [
+        90.5931,
+        -44.6113
+       ],
+       [
+        90.3812,
+        -44.8233
+       ],
+       [
+        90.1869,
+        -44.8763
+       ],
+       [
+        90.1869,
+        -45.159
+       ],
+       [
+        90.4341,
+        -45.477
+       ],
+       [
+        90.4695,
+        -45.7244
+       ],
+       [
+        90.752,
+        -46.0424
+       ],
+       [
+        90.805,
+        -46.2367
+       ],
+       [
+        91.0346,
+        -46.2191
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        88.9154,
+        -50.4947
+       ],
+       [
+        88.933,
+        -50.4417
+       ],
+       [
+        89.2686,
+        -50.3887
+       ],
+       [
+        89.2686,
+        -50
+       ],
+       [
+        89.1626,
+        -49.9647
+       ],
+       [
+        89.1273,
+        -49.6466
+       ],
+       [
+        89.0567,
+        -49.6113
+       ],
+       [
+        89.0213,
+        -49.47
+       ],
+       [
+        89.0213,
+        -49.1873
+       ],
+       [
+        88.7211,
+        -49.1696
+       ],
+       [
+        88.6858,
+        -49.2403
+       ],
+       [
+        88.4032,
+        -49.2756
+       ],
+       [
+        88.3856,
+        -49.5053
+       ],
+       [
+        88.4915,
+        -49.6466
+       ],
+       [
+        88.4915,
+        -50
+       ],
+       [
+        88.5975,
+        -50.0353
+       ],
+       [
+        88.7035,
+        -50.4947
+       ],
+       [
+        88.9154,
+        -50.4947
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0326",
+    "date": "2014-03-26",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+9/Charts/2014_03_26_search_area_closeup.pdf",
+    "source_render": "amsa-charts/png/2014_03_26_search_area_closeup.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.3
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -30,
+      "pixel_y": 389
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "graticule tick",
+      "lat": -50,
+      "pixel_y": 955
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.7
+      ],
+      "error_km": 2
+     }
+    ],
+    "fit_error_km": 2,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 81211,
+    "atsb_area_km2": 74420,
+    "area_ratio_traced_to_atsb": 1.09,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned areas 26 Mar (three boxes)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        96.8271,
+        -43.9223
+       ],
+       [
+        96.8094,
+        -42.6678
+       ],
+       [
+        94.9198,
+        -42.6855
+       ],
+       [
+        94.9375,
+        -43.9399
+       ],
+       [
+        96.8271,
+        -43.9223
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        90.3282,
+        -46.1131
+       ],
+       [
+        90.8403,
+        -45.9894
+       ],
+       [
+        91.1229,
+        -45.8127
+       ],
+       [
+        91.5467,
+        -45.742
+       ],
+       [
+        91.582,
+        -45.6714
+       ],
+       [
+        92.1118,
+        -45.636
+       ],
+       [
+        92.5004,
+        -45.3534
+       ],
+       [
+        92.9595,
+        -45.2827
+       ],
+       [
+        92.9948,
+        -45.212
+       ],
+       [
+        93.1361,
+        -45.1767
+       ],
+       [
+        93.4187,
+        -45.1767
+       ],
+       [
+        93.4893,
+        -45.0707
+       ],
+       [
+        93.6659,
+        -45
+       ],
+       [
+        93.6483,
+        -44.5583
+       ],
+       [
+        93.5776,
+        -44.523
+       ],
+       [
+        93.5423,
+        -44.2756
+       ],
+       [
+        93.4717,
+        -44.2403
+       ],
+       [
+        93.2951,
+        -43.4982
+       ],
+       [
+        93.2068,
+        -43.4452
+       ],
+       [
+        92.8889,
+        -43.4806
+       ],
+       [
+        92.8536,
+        -43.5512
+       ],
+       [
+        92.4297,
+        -43.6219
+       ],
+       [
+        92.3944,
+        -43.6926
+       ],
+       [
+        92.2178,
+        -43.6926
+       ],
+       [
+        92.1118,
+        -43.7986
+       ],
+       [
+        91.4761,
+        -43.9399
+       ],
+       [
+        91.4408,
+        -44.0106
+       ],
+       [
+        91.0522,
+        -44.0813
+       ],
+       [
+        91.0169,
+        -44.1519
+       ],
+       [
+        90.4518,
+        -44.2933
+       ],
+       [
+        90.4165,
+        -44.364
+       ],
+       [
+        89.6394,
+        -44.5406
+       ],
+       [
+        89.6218,
+        -44.6996
+       ],
+       [
+        89.7277,
+        -44.7703
+       ],
+       [
+        89.7631,
+        -45.053
+       ],
+       [
+        89.8337,
+        -45.0883
+       ],
+       [
+        89.869,
+        -45.3357
+       ],
+       [
+        89.9397,
+        -45.371
+       ],
+       [
+        90.0103,
+        -45.9011
+       ],
+       [
+        90.0809,
+        -45.9364
+       ],
+       [
+        90.1339,
+        -46.1307
+       ],
+       [
+        90.3282,
+        -46.1131
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0327",
+    "date": "2014-03-27",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+10/Charts/2014_03_27_search_area_closeup.pdf",
+    "source_render": "amsa-charts/png/2014_03_27_search_area_closeup.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.3
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -30,
+      "pixel_y": 389
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "graticule tick",
+      "lat": -50,
+      "pixel_y": 955
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.7
+      ],
+      "error_km": 2
+     }
+    ],
+    "fit_error_km": 2,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 77226,
+    "atsb_area_km2": 0,
+    "area_ratio_traced_to_atsb": null,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned areas 27 Mar. No air search flew that day (weather), so the ATSB area is 0."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       98.0103,
+       -34.0447
+      ],
+      [
+       98.0103,
+       -32.8454
+      ],
+      [
+       98.2046,
+       -32.8277
+      ],
+      [
+       98.2399,
+       -32.7219
+      ],
+      [
+       98.752,
+       -32.669
+      ],
+      [
+       98.7344,
+       -32.2634
+      ],
+      [
+       98.4871,
+       -32.2634
+      ],
+      [
+       98.3458,
+       -32.4397
+      ],
+      [
+       98.0103,
+       -32.4221
+      ],
+      [
+       98.0103,
+       -27.0958
+      ],
+      [
+       95.9441,
+       -27.0782
+      ],
+      [
+       95.8558,
+       -27.0253
+      ],
+      [
+       95.8381,
+       -26.8313
+      ],
+      [
+       95.6968,
+       -26.8313
+      ],
+      [
+       95.6792,
+       -26.99
+      ],
+      [
+       95.5909,
+       -27.0782
+      ],
+      [
+       94.0015,
+       -27.0782
+      ],
+      [
+       93.9838,
+       -34.0447
+      ],
+      [
+       98.0103,
+       -34.0447
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0328",
+    "date": "2014-03-28",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+11/Charts/Charts2/2014_03_28_search_area_closeup.pdf",
+    "source_render": "amsa-charts/png/2014_03_28_search_area_closeup.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.35
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 328.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 895
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1461
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 221
+     },
+     {
+      "type": "graticule tick",
+      "lat": -30,
+      "pixel_y": 504
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 788
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1344,
+       560.3
+      ],
+      "predicted_pixel": [
+       1344.4,
+       560.1
+      ],
+      "error_km": 1.4
+     }
+    ],
+    "fit_error_km": 1.4,
+    "tick_fit_residual_km": 1.3,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 301025,
+    "atsb_area_km2": 298636,
+    "area_ratio_traced_to_atsb": 1.01,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned area 28 Mar (first day in the northern area)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       95.8558,
+       -34.1505
+      ],
+      [
+       96.2973,
+       -33.9565
+      ],
+      [
+       96.5798,
+       -33.9212
+      ],
+      [
+       96.6152,
+       -33.8507
+      ],
+      [
+       97.2862,
+       -33.7096
+      ],
+      [
+       97.5688,
+       -33.5332
+      ],
+      [
+       98.0986,
+       -33.4627
+      ],
+      [
+       98.1339,
+       -33.3921
+      ],
+      [
+       99.0169,
+       -33.1452
+      ],
+      [
+       99.0522,
+       -33.0747
+      ],
+      [
+       99.4761,
+       -33.0394
+      ],
+      [
+       99.5467,
+       -32.7219
+      ],
+      [
+       100.1648,
+       -32.8101
+      ],
+      [
+       100.1472,
+       -32.4397
+      ],
+      [
+       100.0059,
+       -32.4397
+      ],
+      [
+       99.9352,
+       -32.5456
+      ],
+      [
+       99.5114,
+       -32.5456
+      ],
+      [
+       99.2818,
+       -32.3163
+      ],
+      [
+       99.1405,
+       -31.6461
+      ],
+      [
+       99.0699,
+       -31.6108
+      ],
+      [
+       99.0346,
+       -31.3639
+      ],
+      [
+       98.9639,
+       -31.3286
+      ],
+      [
+       98.9639,
+       -31.0464
+      ],
+      [
+       99.1582,
+       -31.0288
+      ],
+      [
+       99.1759,
+       -30.8348
+      ],
+      [
+       98.8227,
+       -30.7995
+      ],
+      [
+       98.7873,
+       -30.5173
+      ],
+      [
+       98.7167,
+       -30.4821
+      ],
+      [
+       98.6814,
+       -30.341
+      ],
+      [
+       98.6814,
+       -29.9882
+      ],
+      [
+       98.5754,
+       -29.953
+      ],
+      [
+       98.4695,
+       -29.6002
+      ],
+      [
+       98.3988,
+       -29.565
+      ],
+      [
+       98.3282,
+       -28.8948
+      ],
+      [
+       98.1516,
+       -28.7537
+      ],
+      [
+       97.975,
+       -27.9777
+      ],
+      [
+       97.9043,
+       -27.9424
+      ],
+      [
+       97.869,
+       -27.6249
+      ],
+      [
+       97.6924,
+       -27.3427
+      ],
+      [
+       97.6924,
+       -27.0606
+      ],
+      [
+       97.2509,
+       -27.0782
+      ],
+      [
+       96.9684,
+       -27.2546
+      ],
+      [
+       96.4032,
+       -27.2898
+      ],
+      [
+       96.262,
+       -27.4662
+      ],
+      [
+       95.8734,
+       -27.5015
+      ],
+      [
+       95.8558,
+       -27.2722
+      ],
+      [
+       95.9264,
+       -27.2369
+      ],
+      [
+       95.9264,
+       -26.9547
+      ],
+      [
+       96.0324,
+       -26.9195
+      ],
+      [
+       96.0147,
+       -26.7255
+      ],
+      [
+       95.7322,
+       -26.7255
+      ],
+      [
+       95.6968,
+       -26.9018
+      ],
+      [
+       95.4673,
+       -26.9195
+      ],
+      [
+       95.4673,
+       -27.0606
+      ],
+      [
+       95.5732,
+       -27.0958
+      ],
+      [
+       95.5732,
+       -27.3427
+      ],
+      [
+       95.5026,
+       -27.378
+      ],
+      [
+       95.4496,
+       -27.7131
+      ],
+      [
+       95.2377,
+       -27.7484
+      ],
+      [
+       95.2024,
+       -27.8189
+      ],
+      [
+       94.7785,
+       -27.8542
+      ],
+      [
+       94.6726,
+       -27.96
+      ],
+      [
+       94.4253,
+       -27.9953
+      ],
+      [
+       94.39,
+       -28.0658
+      ],
+      [
+       93.8779,
+       -28.1893
+      ],
+      [
+       93.8779,
+       -28.3304
+      ],
+      [
+       93.9838,
+       -28.3657
+      ],
+      [
+       93.9838,
+       -28.5068
+      ],
+      [
+       94.0545,
+       -28.542
+      ],
+      [
+       94.0545,
+       -28.7889
+      ],
+      [
+       94.1604,
+       -28.8948
+      ],
+      [
+       94.2311,
+       -29.4591
+      ],
+      [
+       94.337,
+       -29.6002
+      ],
+      [
+       94.337,
+       -30.0235
+      ],
+      [
+       94.4253,
+       -30.0412
+      ],
+      [
+       94.443,
+       -30.1646
+      ],
+      [
+       94.5136,
+       -30.1999
+      ],
+      [
+       94.5843,
+       -30.6937
+      ],
+      [
+       94.6549,
+       -30.729
+      ],
+      [
+       94.6902,
+       -30.9759
+      ],
+      [
+       94.7609,
+       -31.0112
+      ],
+      [
+       94.8668,
+       -31.9988
+      ],
+      [
+       94.9728,
+       -32.0341
+      ],
+      [
+       95.0434,
+       -32.2457
+      ],
+      [
+       95.1141,
+       -32.281
+      ],
+      [
+       95.2553,
+       -32.9159
+      ],
+      [
+       95.326,
+       -32.9512
+      ],
+      [
+       95.3613,
+       -33.3392
+      ],
+      [
+       95.4319,
+       -33.3745
+      ],
+      [
+       95.4673,
+       -33.5156
+      ],
+      [
+       95.4673,
+       -33.9036
+      ],
+      [
+       95.5732,
+       -33.9389
+      ],
+      [
+       95.6262,
+       -34.1681
+      ],
+      [
+       95.8558,
+       -34.1505
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0329",
+    "date": "2014-03-29",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+12/Charts/2014_03_29_search_area_closeup.pdf",
+    "source_render": "amsa-charts/png/2014_03_29_search_area_closeup.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.35
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 328.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 895
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1461
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 221
+     },
+     {
+      "type": "graticule tick",
+      "lat": -30,
+      "pixel_y": 504
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 788
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1344,
+       560.3
+      ],
+      "predicted_pixel": [
+       1344.4,
+       560.1
+      ],
+      "error_km": 1.4
+     }
+    ],
+    "fit_error_km": 1.4,
+    "tick_fit_residual_km": 1.3,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 273587,
+    "atsb_area_km2": 274705,
+    "area_ratio_traced_to_atsb": 1,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned area 29 Mar."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       95.2553,
+       -34.3269
+      ],
+      [
+       95.5909,
+       -34.274
+      ],
+      [
+       95.6262,
+       -34.2034
+      ],
+      [
+       95.9088,
+       -34.1681
+      ],
+      [
+       95.9441,
+       -34.0976
+      ],
+      [
+       96.2266,
+       -34.0623
+      ],
+      [
+       96.262,
+       -33.9918
+      ],
+      [
+       96.7211,
+       -33.9212
+      ],
+      [
+       96.7564,
+       -33.8507
+      ],
+      [
+       97.039,
+       -33.8154
+      ],
+      [
+       97.0743,
+       -33.7449
+      ],
+      [
+       97.3216,
+       -33.7096
+      ],
+      [
+       97.3569,
+       -33.639
+      ],
+      [
+       97.7454,
+       -33.6038
+      ],
+      [
+       97.816,
+       -33.4979
+      ],
+      [
+       98.3988,
+       -33.3745
+      ],
+      [
+       98.3988,
+       -31.5403
+      ],
+      [
+       98.2575,
+       -31.505
+      ],
+      [
+       98.2222,
+       -30.7995
+      ],
+      [
+       98.0103,
+       -30.729
+      ],
+      [
+       97.975,
+       -30.4821
+      ],
+      [
+       97.9043,
+       -30.4468
+      ],
+      [
+       97.9043,
+       -29.9882
+      ],
+      [
+       97.816,
+       -29.9706
+      ],
+      [
+       97.6924,
+       -29.7766
+      ],
+      [
+       97.6571,
+       -29.4591
+      ],
+      [
+       97.5865,
+       -29.4239
+      ],
+      [
+       97.5511,
+       -29.2475
+      ],
+      [
+       97.5511,
+       -28.93
+      ],
+      [
+       97.4452,
+       -28.8948
+      ],
+      [
+       97.4099,
+       -28.5773
+      ],
+      [
+       97.3392,
+       -28.542
+      ],
+      [
+       97.3392,
+       -28.2951
+      ],
+      [
+       97.2333,
+       -28.2598
+      ],
+      [
+       97.1979,
+       -27.9777
+      ],
+      [
+       97.1273,
+       -27.9424
+      ],
+      [
+       97.092,
+       -27.8013
+      ],
+      [
+       97.092,
+       -27.5191
+      ],
+      [
+       96.9684,
+       -27.3604
+      ],
+      [
+       96.6152,
+       -27.3957
+      ],
+      [
+       96.5798,
+       -27.4662
+      ],
+      [
+       96.262,
+       -27.5367
+      ],
+      [
+       95.8028,
+       -27.5367
+      ],
+      [
+       95.7675,
+       -27.7131
+      ],
+      [
+       95.0258,
+       -27.8895
+      ],
+      [
+       94.9904,
+       -27.96
+      ],
+      [
+       94.6019,
+       -27.9953
+      ],
+      [
+       94.3194,
+       -28.1717
+      ],
+      [
+       94.0015,
+       -28.2069
+      ],
+      [
+       93.9662,
+       -28.2775
+      ],
+      [
+       93.7189,
+       -28.2775
+      ],
+      [
+       93.507,
+       -28.4186
+      ],
+      [
+       93.3481,
+       -28.4362
+      ],
+      [
+       93.3481,
+       -28.6126
+      ],
+      [
+       93.4893,
+       -28.7889
+      ],
+      [
+       93.5247,
+       -29.177
+      ],
+      [
+       93.5953,
+       -29.2122
+      ],
+      [
+       93.6306,
+       -29.3533
+      ],
+      [
+       93.6306,
+       -29.6002
+      ],
+      [
+       93.7366,
+       -29.7413
+      ],
+      [
+       93.7366,
+       -29.9882
+      ],
+      [
+       93.8425,
+       -30.0588
+      ],
+      [
+       93.8779,
+       -30.3762
+      ],
+      [
+       93.9485,
+       -30.4115
+      ],
+      [
+       93.9485,
+       -30.5879
+      ],
+      [
+       94.0545,
+       -30.729
+      ],
+      [
+       94.0545,
+       -31.1523
+      ],
+      [
+       93.6483,
+       -31.1699
+      ],
+      [
+       93.6306,
+       -31.3286
+      ],
+      [
+       93.9662,
+       -31.3463
+      ],
+      [
+       94.0015,
+       -31.4168
+      ],
+      [
+       94.2311,
+       -31.4697
+      ],
+      [
+       94.2311,
+       -31.7872
+      ],
+      [
+       94.4077,
+       -31.9283
+      ],
+      [
+       94.443,
+       -32.4574
+      ],
+      [
+       94.5489,
+       -32.5632
+      ],
+      [
+       94.6902,
+       -33.1276
+      ],
+      [
+       94.7609,
+       -33.1628
+      ],
+      [
+       94.7962,
+       -33.5156
+      ],
+      [
+       94.8668,
+       -33.5508
+      ],
+      [
+       94.8668,
+       -33.7272
+      ],
+      [
+       94.9728,
+       -33.8683
+      ],
+      [
+       95.0081,
+       -34.3269
+      ],
+      [
+       95.2553,
+       -34.3269
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0330",
+    "date": "2014-03-30",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+13/Charts/2014_03_30_search_area_closeup.pdf",
+    "source_render": "amsa-charts/png/2014_03_30_search_area_closeup.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.35
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 328.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 895
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1461
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 221
+     },
+     {
+      "type": "graticule tick",
+      "lat": -30,
+      "pixel_y": 504
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 788
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1344,
+       560.3
+      ],
+      "predicted_pixel": [
+       1344.4,
+       560.1
+      ],
+      "error_km": 1.4
+     }
+    ],
+    "fit_error_km": 1.4,
+    "tick_fit_residual_km": 1.3,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 253357,
+    "atsb_area_km2": 251009,
+    "area_ratio_traced_to_atsb": 1.01,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned area 30 Mar."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       96.066,
+       -34.4523
+      ],
+      [
+       96.066,
+       -32.6502
+      ],
+      [
+       96.1896,
+       -32.5265
+      ],
+      [
+       96.6313,
+       -32.5088
+      ],
+      [
+       96.6137,
+       -32.2438
+      ],
+      [
+       96.3663,
+       -32.2792
+      ],
+      [
+       96.331,
+       -32.3498
+      ],
+      [
+       96.119,
+       -32.3498
+      ],
+      [
+       96.066,
+       -32.1555
+      ],
+      [
+       96.066,
+       -30.0353
+      ],
+      [
+       96.331,
+       -30.0177
+      ],
+      [
+       96.4547,
+       -30.1413
+      ],
+      [
+       96.5253,
+       -30.4947
+      ],
+      [
+       96.6313,
+       -30.4947
+      ],
+      [
+       96.6313,
+       -29.47
+      ],
+      [
+       96.437,
+       -29.4523
+      ],
+      [
+       96.3133,
+       -29.1519
+      ],
+      [
+       96.2426,
+       -28.8339
+      ],
+      [
+       96.278,
+       -28.1625
+      ],
+      [
+       95.9776,
+       -28.1449
+      ],
+      [
+       95.9423,
+       -28.2509
+      ],
+      [
+       95.8009,
+       -28.2509
+      ],
+      [
+       95.6596,
+       -28.3922
+      ],
+      [
+       92.1614,
+       -28.3922
+      ],
+      [
+       92.1437,
+       -30.8127
+      ],
+      [
+       91.5077,
+       -30.7774
+      ],
+      [
+       91.5253,
+       -31.0071
+      ],
+      [
+       92.1437,
+       -31.0601
+      ],
+      [
+       92.1437,
+       -34.4523
+      ],
+      [
+       96.066,
+       -34.4523
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0331",
+    "date": "2014-03-31",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+14/Charts/2014_03_31_search_area_close.pdf",
+    "source_render": "amsa-charts/png/2014_03_31_search_area_close.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.3,
+     28.3
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 329
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 894.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1461
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 221
+     },
+     {
+      "type": "graticule tick",
+      "lat": -30,
+      "pixel_y": 504
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 787
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1343.8,
+       559.8
+      ],
+      "predicted_pixel": [
+       1344.2,
+       559.7
+      ],
+      "error_km": 1.3
+     }
+    ],
+    "fit_error_km": 1.3,
+    "tick_fit_residual_km": 1.1,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 261487,
+    "atsb_area_km2": 164087,
+    "area_ratio_traced_to_atsb": 1.59,
+    "method": "notOcean pixel mask, close 3 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned area 31 Mar."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        103.7338,
+        -22.2497
+       ],
+       [
+        103.7515,
+        -22.0554
+       ],
+       [
+        104.6349,
+        -22.0554
+       ],
+       [
+        104.7055,
+        -22.232
+       ],
+       [
+        104.9175,
+        -22.232
+       ],
+       [
+        104.9529,
+        -22.0554
+       ],
+       [
+        105.3592,
+        -22.0377
+       ],
+       [
+        105.3062,
+        -19.9706
+       ],
+       [
+        102.3204,
+        -19.9882
+       ],
+       [
+        102.3204,
+        -22.0024
+       ],
+       [
+        102.3734,
+        -22.0554
+       ],
+       [
+        103.2921,
+        -22.0554
+       ],
+       [
+        103.3628,
+        -22.2674
+       ],
+       [
+        103.7338,
+        -22.2497
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        97.9388,
+        -23.2744
+       ],
+       [
+        98.9105,
+        -22.3381
+       ],
+       [
+        99.2815,
+        -22.3204
+       ],
+       [
+        99.2815,
+        -21.967
+       ],
+       [
+        99.3875,
+        -21.8964
+       ],
+       [
+        99.3875,
+        -21.6843
+       ],
+       [
+        98.0448,
+        -20.2709
+       ],
+       [
+        98.0271,
+        -19.9706
+       ],
+       [
+        97.7444,
+        -19.9706
+       ],
+       [
+        96.7197,
+        -18.8398
+       ],
+       [
+        96.5077,
+        -18.6631
+       ],
+       [
+        96.2956,
+        -18.6631
+       ],
+       [
+        95.0589,
+        -19.8292
+       ],
+       [
+        94.8822,
+        -19.9706
+       ],
+       [
+        94.7762,
+        -19.9706
+       ],
+       [
+        94.7585,
+        -20.2002
+       ],
+       [
+        97.7091,
+        -23.2921
+       ],
+       [
+        97.9388,
+        -23.2744
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        97.7621,
+        -26.7373
+       ],
+       [
+        97.9034,
+        -26.6313
+       ],
+       [
+        97.9034,
+        -26.4193
+       ],
+       [
+        97.5501,
+        -26.278
+       ],
+       [
+        97.5324,
+        -25.3769
+       ],
+       [
+        95.5006,
+        -25.3946
+       ],
+       [
+        95.5183,
+        -26.755
+       ],
+       [
+        97.7621,
+        -26.7373
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0406",
+    "date": "2014-04-06",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://amsa.gov.au/media/incidents/documents/incident_2014_1475_d30_handout_2.pdf",
+    "source_render": "amsa-charts/png/incident_2014_1475_d30_handout_2.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.3,
+     28.3
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 352
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 917.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1484
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 347.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -30,
+      "pixel_y": 630
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 913.5
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1367,
+       686.4
+      ],
+      "predicted_pixel": [
+       1367.2,
+       686
+      ],
+      "error_km": 1.7
+     }
+    ],
+    "fit_error_km": 1.7,
+    "tick_fit_residual_km": 1.3,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 226937,
+    "atsb_area_km2": 216309,
+    "area_ratio_traced_to_atsb": 1.05,
+    "method": "notOcean pixel mask, close 3 px, open 3 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Planned areas 6 Apr (three boxes). White distance arrows cross the boxes, so the edges have small notches."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       90.5754,
+       -44.3797
+      ],
+      [
+       90.699,
+       -44.2914
+      ],
+      [
+       90.9816,
+       -44.2561
+      ],
+      [
+       91.0522,
+       -44.1501
+      ],
+      [
+       91.1935,
+       -44.1501
+      ],
+      [
+       91.2288,
+       -44.0795
+      ],
+      [
+       91.6527,
+       -44.0088
+      ],
+      [
+       91.9352,
+       -43.8322
+      ],
+      [
+       92.1825,
+       -43.7969
+      ],
+      [
+       92.2178,
+       -43.7263
+      ],
+      [
+       92.3591,
+       -43.7263
+      ],
+      [
+       92.7476,
+       -43.5497
+      ],
+      [
+       92.9242,
+       -43.5497
+      ],
+      [
+       93.0302,
+       -43.4437
+      ],
+      [
+       93.3127,
+       -43.3731
+      ],
+      [
+       93.3304,
+       -43.1788
+      ],
+      [
+       93.1891,
+       -43.0728
+      ],
+      [
+       93.1891,
+       -42.755
+      ],
+      [
+       92.8889,
+       -42.7373
+      ],
+      [
+       92.6416,
+       -42.8079
+      ],
+      [
+       92.6063,
+       -42.8786
+      ],
+      [
+       92.3238,
+       -42.9139
+      ],
+      [
+       92.0412,
+       -43.0905
+      ],
+      [
+       91.7586,
+       -43.1258
+      ],
+      [
+       91.6527,
+       -43.2318
+      ],
+      [
+       91.0522,
+       -43.3731
+      ],
+      [
+       90.8403,
+       -43.5497
+      ],
+      [
+       90.4871,
+       -43.585
+      ],
+      [
+       90.3812,
+       -43.6909
+      ],
+      [
+       90.2399,
+       -43.6909
+      ],
+      [
+       90.1692,
+       -43.7969
+      ],
+      [
+       89.9573,
+       -43.7969
+      ],
+      [
+       89.9573,
+       -44.2561
+      ],
+      [
+       90.0986,
+       -44.2561
+      ],
+      [
+       90.2399,
+       -44.3974
+      ],
+      [
+       90.5754,
+       -44.3797
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "s0321",
+    "date": "2014-03-21",
+    "kind": "searched",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://asset.amsa.gov.au.s3.amazonaws.com/MH370+Day+5/Charts/2014_03_22_cumulative_search_handout.pdf",
+    "source_render": "amsa-charts/png/2014_03_22_cumulative_search_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.31
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 327
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 893.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1459.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 672
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1342.4,
+       444.4
+      ],
+      "predicted_pixel": [
+       1342.9,
+       444.6
+      ],
+      "error_km": 1.8
+     }
+    ],
+    "single_lat_reference": "only one latitude line on chart; latitude scale set equal to longitude scale",
+    "fit_error_km": 1.8,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 21737,
+    "atsb_area_km2": 22869,
+    "area_ratio_traced_to_atsb": 0.95,
+    "method": "colour pixel mask, close 2 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Light-cyan \"Friday 21 March 2014\" layer on the 22 Mar cumulative chart. Drawn over the 20 Mar layer, partly covered at the west end by the 22 Mar planned hatch."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        88.2325,
+        -43.3422
+       ],
+       [
+        88.2502,
+        -43.2891
+       ],
+       [
+        88.3915,
+        -43.2891
+       ],
+       [
+        88.4621,
+        -43.183
+       ],
+       [
+        88.6034,
+        -43.183
+       ],
+       [
+        88.8153,
+        -42.9708
+       ],
+       [
+        88.9566,
+        -42.9708
+       ],
+       [
+        89.1332,
+        -42.8294
+       ],
+       [
+        89.3098,
+        -42.794
+       ],
+       [
+        89.5217,
+        -42.5818
+       ],
+       [
+        89.8749,
+        -42.4757
+       ],
+       [
+        90.0868,
+        -42.2635
+       ],
+       [
+        90.2281,
+        -42.2281
+       ],
+       [
+        90.2634,
+        -42.1574
+       ],
+       [
+        90.4047,
+        -42.1574
+       ],
+       [
+        90.44,
+        -42.0513
+       ],
+       [
+        90.7226,
+        -41.9805
+       ],
+       [
+        90.7932,
+        -41.8744
+       ],
+       [
+        91.0758,
+        -41.7683
+       ],
+       [
+        91.4643,
+        -41.45
+       ],
+       [
+        91.6056,
+        -41.45
+       ],
+       [
+        91.6762,
+        -41.3439
+       ],
+       [
+        91.7822,
+        -41.3439
+       ],
+       [
+        92.1354,
+        -41.0964
+       ],
+       [
+        92.312,
+        -41.061
+       ],
+       [
+        92.5239,
+        -40.8488
+       ],
+       [
+        92.6652,
+        -40.8488
+       ],
+       [
+        92.8948,
+        -40.6189
+       ],
+       [
+        92.8948,
+        -40.4421
+       ],
+       [
+        92.7712,
+        -40.2829
+       ],
+       [
+        92.6122,
+        -40.2299
+       ],
+       [
+        92.5946,
+        -39.9646
+       ],
+       [
+        92.3473,
+        -39.9646
+       ],
+       [
+        92.206,
+        -39.7171
+       ],
+       [
+        91.8175,
+        -39.611
+       ],
+       [
+        91.7645,
+        -39.275
+       ],
+       [
+        91.6056,
+        -39.1512
+       ],
+       [
+        91.3054,
+        -39.0981
+       ],
+       [
+        91.3054,
+        -38.8859
+       ],
+       [
+        91.1464,
+        -38.6561
+       ],
+       [
+        90.7756,
+        -38.603
+       ],
+       [
+        90.7756,
+        -38.3554
+       ],
+       [
+        90.6343,
+        -38.1079
+       ],
+       [
+        90.2634,
+        -38.0548
+       ],
+       [
+        90.2458,
+        -37.7542
+       ],
+       [
+        90.1751,
+        -37.6481
+       ],
+       [
+        89.9809,
+        -37.595
+       ],
+       [
+        89.9455,
+        -37.5243
+       ],
+       [
+        89.8043,
+        -37.5243
+       ],
+       [
+        89.7866,
+        -37.2944
+       ],
+       [
+        89.716,
+        -37.2591
+       ],
+       [
+        89.6806,
+        -37.0822
+       ],
+       [
+        89.4864,
+        -37.0292
+       ],
+       [
+        89.4511,
+        -36.9584
+       ],
+       [
+        89.1685,
+        -36.9584
+       ],
+       [
+        89.0625,
+        -37.1353
+       ],
+       [
+        88.8859,
+        -37.1706
+       ],
+       [
+        88.6034,
+        -37.3828
+       ],
+       [
+        88.2502,
+        -37.5243
+       ],
+       [
+        88.1442,
+        -37.7011
+       ],
+       [
+        87.7557,
+        -37.7719
+       ],
+       [
+        87.3319,
+        -38.0902
+       ],
+       [
+        87.1906,
+        -38.0902
+       ],
+       [
+        87.1199,
+        -38.1963
+       ],
+       [
+        86.7314,
+        -38.3378
+       ],
+       [
+        86.6078,
+        -38.4262
+       ],
+       [
+        86.5372,
+        -38.603
+       ],
+       [
+        86.4312,
+        -38.6384
+       ],
+       [
+        86.4135,
+        -38.7622
+       ],
+       [
+        86.2723,
+        -38.7622
+       ],
+       [
+        86.2546,
+        -38.5676
+       ],
+       [
+        86.3606,
+        -38.5323
+       ],
+       [
+        86.3606,
+        -38.4262
+       ],
+       [
+        86.5372,
+        -38.3201
+       ],
+       [
+        86.6078,
+        -38.1079
+       ],
+       [
+        87.1376,
+        -37.5066
+       ],
+       [
+        87.1376,
+        -37.3298
+       ],
+       [
+        86.9433,
+        -37.2767
+       ],
+       [
+        86.9257,
+        -37.1883
+       ],
+       [
+        86.6784,
+        -37.0115
+       ],
+       [
+        86.6784,
+        -36.7993
+       ],
+       [
+        87.1376,
+        -36.3042
+       ],
+       [
+        87.2436,
+        -36.0566
+       ],
+       [
+        87.3495,
+        -36.0212
+       ],
+       [
+        87.4202,
+        -35.809
+       ],
+       [
+        87.5261,
+        -35.7383
+       ],
+       [
+        87.5261,
+        -35.5615
+       ],
+       [
+        87.3672,
+        -35.4377
+       ],
+       [
+        87.1906,
+        -35.4023
+       ],
+       [
+        87.1553,
+        -35.3316
+       ],
+       [
+        86.8374,
+        -35.3316
+       ],
+       [
+        86.7844,
+        -35.4907
+       ],
+       [
+        86.5372,
+        -35.6676
+       ],
+       [
+        86.5372,
+        -35.7737
+       ],
+       [
+        85.8661,
+        -36.5164
+       ],
+       [
+        85.7248,
+        -36.7993
+       ],
+       [
+        85.4422,
+        -37.0469
+       ],
+       [
+        85.3893,
+        -37.1706
+       ],
+       [
+        85.301,
+        -37.1883
+       ],
+       [
+        85.2656,
+        -37.3652
+       ],
+       [
+        84.9654,
+        -37.7011
+       ],
+       [
+        84.8771,
+        -37.7188
+       ],
+       [
+        84.8065,
+        -37.931
+       ],
+       [
+        84.5946,
+        -38.1079
+       ],
+       [
+        84.4886,
+        -38.3201
+       ],
+       [
+        84.3826,
+        -38.3554
+       ],
+       [
+        84.3473,
+        -38.4969
+       ],
+       [
+        84.0294,
+        -38.8152
+       ],
+       [
+        83.9941,
+        -38.9567
+       ],
+       [
+        83.7822,
+        -39.1335
+       ],
+       [
+        83.8175,
+        -40.0177
+       ],
+       [
+        83.8882,
+        -40.0531
+       ],
+       [
+        83.9235,
+        -40.5128
+       ],
+       [
+        84.0294,
+        -40.5482
+       ],
+       [
+        83.9765,
+        -40.7427
+       ],
+       [
+        83.7999,
+        -40.7427
+       ],
+       [
+        83.6762,
+        -40.8665
+       ],
+       [
+        83.6762,
+        -41.2202
+       ],
+       [
+        83.9235,
+        -41.3263
+       ],
+       [
+        83.9235,
+        -41.5031
+       ],
+       [
+        83.7822,
+        -41.6446
+       ],
+       [
+        83.7822,
+        -41.8568
+       ],
+       [
+        83.8352,
+        -41.9805
+       ],
+       [
+        84.0118,
+        -42.0513
+       ],
+       [
+        84.4709,
+        -42.0513
+       ],
+       [
+        84.5416,
+        -41.9805
+       ],
+       [
+        84.6829,
+        -41.9805
+       ],
+       [
+        84.7358,
+        -42.2458
+       ],
+       [
+        84.9654,
+        -42.4403
+       ],
+       [
+        85.6365,
+        -42.3696
+       ],
+       [
+        85.8131,
+        -42.6879
+       ],
+       [
+        86.5901,
+        -42.6879
+       ],
+       [
+        86.6078,
+        -42.8824
+       ],
+       [
+        86.7314,
+        -42.9708
+       ],
+       [
+        86.8727,
+        -42.9708
+       ],
+       [
+        86.908,
+        -43.0416
+       ],
+       [
+        87.2612,
+        -43.0416
+       ],
+       [
+        87.2965,
+        -42.9708
+       ],
+       [
+        87.5791,
+        -42.9355
+       ],
+       [
+        87.6321,
+        -43.1653
+       ],
+       [
+        87.7204,
+        -43.183
+       ],
+       [
+        87.8617,
+        -43.3599
+       ],
+       [
+        88.2325,
+        -43.3422
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        90.9522,
+        -46.313
+       ],
+       [
+        91.2524,
+        -46.1185
+       ],
+       [
+        91.4996,
+        -46.0477
+       ],
+       [
+        91.5703,
+        -45.9416
+       ],
+       [
+        91.7469,
+        -45.9416
+       ],
+       [
+        92.0294,
+        -45.6587
+       ],
+       [
+        92.3473,
+        -45.588
+       ],
+       [
+        92.5239,
+        -45.4111
+       ],
+       [
+        93.0537,
+        -45.1282
+       ],
+       [
+        93.1597,
+        -45.1282
+       ],
+       [
+        93.195,
+        -45.0575
+       ],
+       [
+        93.5835,
+        -45.0221
+       ],
+       [
+        93.6188,
+        -44.9514
+       ],
+       [
+        93.7601,
+        -44.916
+       ],
+       [
+        93.8484,
+        -44.8276
+       ],
+       [
+        93.7778,
+        -44.191
+       ],
+       [
+        94.0074,
+        -43.9611
+       ],
+       [
+        94.1486,
+        -43.9611
+       ],
+       [
+        94.3606,
+        -43.7843
+       ],
+       [
+        94.8904,
+        -43.7489
+       ],
+       [
+        94.9963,
+        -43.855
+       ],
+       [
+        95.95,
+        -43.855
+       ],
+       [
+        96.1619,
+        -44.1379
+       ],
+       [
+        98.2458,
+        -44.1379
+       ],
+       [
+        98.2458,
+        -43.7489
+       ],
+       [
+        97.1155,
+        -43.7135
+       ],
+       [
+        97.0979,
+        -43.5544
+       ],
+       [
+        97.8926,
+        -43.5367
+       ],
+       [
+        97.9279,
+        -43.4306
+       ],
+       [
+        98.2458,
+        -43.4306
+       ],
+       [
+        98.2634,
+        -42.9531
+       ],
+       [
+        96.9742,
+        -42.9355
+       ],
+       [
+        96.8859,
+        -42.8824
+       ],
+       [
+        96.833,
+        -42.3696
+       ],
+       [
+        94.9257,
+        -42.3696
+       ],
+       [
+        94.8904,
+        -42.2635
+       ],
+       [
+        94.6784,
+        -42.2635
+       ],
+       [
+        94.5018,
+        -42.4403
+       ],
+       [
+        94.2546,
+        -42.5111
+       ],
+       [
+        94.0427,
+        -42.6879
+       ],
+       [
+        93.8661,
+        -42.7233
+       ],
+       [
+        93.4776,
+        -42.9708
+       ],
+       [
+        93.301,
+        -42.9708
+       ],
+       [
+        93.2303,
+        -42.794
+       ],
+       [
+        92.8418,
+        -42.794
+       ],
+       [
+        92.6299,
+        -42.8294
+       ],
+       [
+        92.418,
+        -42.9708
+       ],
+       [
+        92.2414,
+        -42.9708
+       ],
+       [
+        91.9588,
+        -43.1477
+       ],
+       [
+        91.6762,
+        -43.183
+       ],
+       [
+        91.6056,
+        -43.2891
+       ],
+       [
+        91.0052,
+        -43.4306
+       ],
+       [
+        90.9698,
+        -43.5013
+       ],
+       [
+        89.6983,
+        -43.5013
+       ],
+       [
+        89.61,
+        -43.5544
+       ],
+       [
+        89.61,
+        -44.6154
+       ],
+       [
+        89.8926,
+        -44.6508
+       ],
+       [
+        89.8926,
+        -44.9337
+       ],
+       [
+        90.0338,
+        -44.9691
+       ],
+       [
+        90.0338,
+        -45.1813
+       ],
+       [
+        90.2458,
+        -45.2166
+       ],
+       [
+        90.2458,
+        -45.3581
+       ],
+       [
+        90.3517,
+        -45.4996
+       ],
+       [
+        90.493,
+        -45.5349
+       ],
+       [
+        90.5283,
+        -45.924
+       ],
+       [
+        90.7049,
+        -46.1008
+       ],
+       [
+        90.7756,
+        -46.313
+       ],
+       [
+        90.9522,
+        -46.313
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "u0318_0327",
+    "date": "2014-03-18/2014-03-27",
+    "kind": "cumulative searched",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+11/Charts/Charts2/2014_03_28_cumulative_search_handout.pdf",
+    "source_render": "amsa-charts/png/2014_03_28_cumulative_search_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.31,
+     28.27
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 233.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 799.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1366
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 223
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 788.5
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1248.9,
+       561.9
+      ],
+      "predicted_pixel": [
+       1249.2,
+       561.4
+      ],
+      "error_km": 2.2
+     }
+    ],
+    "fit_error_km": 2.2,
+    "tick_fit_residual_km": 0.5,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 522563,
+    "atsb_area_km2": 723726,
+    "area_ratio_traced_to_atsb": 0.72,
+    "method": "grey pixel mask, close 2 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Grey \"Tuesday 18 - Thursday 27 March 2014\" layer on the 28 Mar cumulative chart: the union of everything searched in the southern phase."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        104.9823,
+        -23.0389
+       ],
+       [
+        105.2473,
+        -22.9859
+       ],
+       [
+        105.3887,
+        -22.8799
+       ],
+       [
+        105.6184,
+        -22.8622
+       ],
+       [
+        105.583,
+        -22.2615
+       ],
+       [
+        105.4947,
+        -22.1025
+       ],
+       [
+        105.3357,
+        -22.0848
+       ],
+       [
+        105.3357,
+        -21.8021
+       ],
+       [
+        105.477,
+        -21.6254
+       ],
+       [
+        105.4947,
+        -21.3251
+       ],
+       [
+        105.9011,
+        -21.3074
+       ],
+       [
+        105.8834,
+        -21.1484
+       ],
+       [
+        105.3357,
+        -21.0954
+       ],
+       [
+        105.318,
+        -19.9823
+       ],
+       [
+        104.576,
+        -19.9823
+       ],
+       [
+        104.5053,
+        -19.8763
+       ],
+       [
+        101.7491,
+        -19.8763
+       ],
+       [
+        101.6961,
+        -19.9293
+       ],
+       [
+        101.7138,
+        -21.9258
+       ],
+       [
+        102.3145,
+        -21.9611
+       ],
+       [
+        102.3322,
+        -22.0495
+       ],
+       [
+        102.4382,
+        -22.0848
+       ],
+       [
+        102.4558,
+        -22.2792
+       ],
+       [
+        103.5512,
+        -22.2438
+       ],
+       [
+        103.6219,
+        -22.4205
+       ],
+       [
+        103.8516,
+        -22.4028
+       ],
+       [
+        103.8693,
+        -22.0671
+       ],
+       [
+        104.2226,
+        -22.0671
+       ],
+       [
+        104.258,
+        -22.2792
+       ],
+       [
+        105,
+        -22.2792
+       ],
+       [
+        105.0883,
+        -22.3675
+       ],
+       [
+        105.0883,
+        -22.7208
+       ],
+       [
+        104.5936,
+        -22.8975
+       ],
+       [
+        104.6113,
+        -23.0565
+       ],
+       [
+        104.9823,
+        -23.0389
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        97.9152,
+        -23.2862
+       ],
+       [
+        98.0389,
+        -23.1625
+       ],
+       [
+        99.2049,
+        -23.2686
+       ],
+       [
+        99.3463,
+        -22.5972
+       ],
+       [
+        99.6996,
+        -22.5972
+       ],
+       [
+        99.8057,
+        -22.7032
+       ],
+       [
+        99.947,
+        -22.7032
+       ],
+       [
+        99.9823,
+        -23.0212
+       ],
+       [
+        100.371,
+        -23.0212
+       ],
+       [
+        100.3887,
+        -22.8622
+       ],
+       [
+        100.0353,
+        -22.6855
+       ],
+       [
+        100.0353,
+        -22.0495
+       ],
+       [
+        100.7067,
+        -20.8127
+       ],
+       [
+        100.8127,
+        -20.424
+       ],
+       [
+        100.53,
+        -20.318
+       ],
+       [
+        100.5124,
+        -19.9823
+       ],
+       [
+        100.053,
+        -19.9823
+       ],
+       [
+        100.0177,
+        -19.8763
+       ],
+       [
+        99.6466,
+        -19.8587
+       ],
+       [
+        99.6466,
+        -18.9399
+       ],
+       [
+        99.5936,
+        -18.8516
+       ],
+       [
+        99.1873,
+        -18.8693
+       ],
+       [
+        99.1343,
+        -19.417
+       ],
+       [
+        98.7102,
+        -19.417
+       ],
+       [
+        98.6572,
+        -19.364
+       ],
+       [
+        98.6572,
+        -18.9399
+       ],
+       [
+        98.5689,
+        -18.8516
+       ],
+       [
+        96.6961,
+        -18.8516
+       ],
+       [
+        96.4841,
+        -18.6396
+       ],
+       [
+        96.3074,
+        -18.6396
+       ],
+       [
+        96.1307,
+        -18.8516
+       ],
+       [
+        95.2827,
+        -18.8516
+       ],
+       [
+        95.2297,
+        -18.9046
+       ],
+       [
+        95.2297,
+        -19.3286
+       ],
+       [
+        95.1237,
+        -19.7527
+       ],
+       [
+        94.894,
+        -19.9823
+       ],
+       [
+        94.735,
+        -20
+       ],
+       [
+        94.735,
+        -20.1767
+       ],
+       [
+        94.947,
+        -20.3887
+       ],
+       [
+        94.8763,
+        -21.0247
+       ],
+       [
+        95.1413,
+        -21.0777
+       ],
+       [
+        95.159,
+        -21.3428
+       ],
+       [
+        95.2473,
+        -21.3958
+       ],
+       [
+        95.9187,
+        -21.3958
+       ],
+       [
+        96.0424,
+        -21.5194
+       ],
+       [
+        96.0777,
+        -21.8728
+       ],
+       [
+        96.0071,
+        -21.9788
+       ],
+       [
+        96.0071,
+        -22.2261
+       ],
+       [
+        95.9364,
+        -22.2968
+       ],
+       [
+        95.9364,
+        -22.7208
+       ],
+       [
+        95.9894,
+        -22.7739
+       ],
+       [
+        97.3675,
+        -22.9859
+       ],
+       [
+        97.7562,
+        -23.3039
+       ],
+       [
+        97.9152,
+        -23.2862
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        95.4064,
+        -35.6537
+       ],
+       [
+        95.583,
+        -35.3357
+       ],
+       [
+        95.689,
+        -35.265
+       ],
+       [
+        95.689,
+        -35.159
+       ],
+       [
+        95.7951,
+        -35.0883
+       ],
+       [
+        95.8657,
+        -34.8057
+       ],
+       [
+        95.371,
+        -34.4876
+       ],
+       [
+        95.3887,
+        -34.1873
+       ],
+       [
+        96.0247,
+        -34.1519
+       ],
+       [
+        96.1661,
+        -34.258
+       ],
+       [
+        96.3074,
+        -34.258
+       ],
+       [
+        96.3604,
+        -34.0989
+       ],
+       [
+        96.4664,
+        -34.0636
+       ],
+       [
+        96.4841,
+        -33.9399
+       ],
+       [
+        98.8516,
+        -33.1625
+       ],
+       [
+        99.2403,
+        -33.0919
+       ],
+       [
+        99.5406,
+        -32.8975
+       ],
+       [
+        99.5583,
+        -32.7385
+       ],
+       [
+        100.1943,
+        -32.8092
+       ],
+       [
+        100.3357,
+        -32.7739
+       ],
+       [
+        100.371,
+        -32.7032
+       ],
+       [
+        100.9894,
+        -32.6148
+       ],
+       [
+        100.9717,
+        -32.4558
+       ],
+       [
+        100.583,
+        -32.4558
+       ],
+       [
+        100.5477,
+        -32.2085
+       ],
+       [
+        99.9823,
+        -32.2792
+       ],
+       [
+        99.9117,
+        -32.4912
+       ],
+       [
+        99.4523,
+        -32.4912
+       ],
+       [
+        99.2933,
+        -32.2615
+       ],
+       [
+        99.2226,
+        -31.9081
+       ],
+       [
+        99.1166,
+        -31.7668
+       ],
+       [
+        99.1166,
+        -31.5901
+       ],
+       [
+        98.9753,
+        -31.3074
+       ],
+       [
+        98.9929,
+        -31.0071
+       ],
+       [
+        100.0177,
+        -30.9364
+       ],
+       [
+        100.4417,
+        -30.8304
+       ],
+       [
+        102.4205,
+        -30.6184
+       ],
+       [
+        102.4912,
+        -30.5477
+       ],
+       [
+        102.7739,
+        -30.5124
+       ],
+       [
+        103.6926,
+        -30.477
+       ],
+       [
+        103.7456,
+        -30.2827
+       ],
+       [
+        103.6396,
+        -30.1767
+       ],
+       [
+        103.4276,
+        -29.1166
+       ],
+       [
+        103.4806,
+        -28.4629
+       ],
+       [
+        103.9753,
+        -28.5336
+       ],
+       [
+        104.0636,
+        -28.5866
+       ],
+       [
+        104.0813,
+        -28.7102
+       ],
+       [
+        104.5053,
+        -28.7102
+       ],
+       [
+        104.5406,
+        -29.0283
+       ],
+       [
+        104.682,
+        -29.0283
+       ],
+       [
+        104.7173,
+        -28.9223
+       ],
+       [
+        105.106,
+        -28.9223
+       ],
+       [
+        105.1767,
+        -29.0636
+       ],
+       [
+        105.53,
+        -29.0636
+       ],
+       [
+        105.742,
+        -29.1343
+       ],
+       [
+        105.7951,
+        -29.1873
+       ],
+       [
+        105.7951,
+        -29.47
+       ],
+       [
+        105.6184,
+        -29.7527
+       ],
+       [
+        105.6184,
+        -30.106
+       ],
+       [
+        105.8834,
+        -30.1237
+       ],
+       [
+        105.9011,
+        -28.0212
+       ],
+       [
+        105.3534,
+        -28.0035
+       ],
+       [
+        105.212,
+        -27.8269
+       ],
+       [
+        105.0707,
+        -27.8269
+       ],
+       [
+        105.053,
+        -27.9152
+       ],
+       [
+        104.9117,
+        -27.9859
+       ],
+       [
+        104.8233,
+        -28.2155
+       ],
+       [
+        104.5406,
+        -28.2155
+       ],
+       [
+        104.5583,
+        -27.6678
+       ],
+       [
+        104.4346,
+        -27.5795
+       ],
+       [
+        104.2226,
+        -27.5795
+       ],
+       [
+        104.1343,
+        -27.6678
+       ],
+       [
+        104.1343,
+        -27.9859
+       ],
+       [
+        103.9929,
+        -28.0919
+       ],
+       [
+        103.9399,
+        -28.2862
+       ],
+       [
+        103.6572,
+        -28.2862
+       ],
+       [
+        103.3392,
+        -28.1802
+       ],
+       [
+        103.2509,
+        -28.1272
+       ],
+       [
+        103.0389,
+        -26.8551
+       ],
+       [
+        102.9505,
+        -26.7314
+       ],
+       [
+        100.053,
+        -27.0141
+       ],
+       [
+        100.0177,
+        -26.9435
+       ],
+       [
+        99.629,
+        -26.9435
+       ],
+       [
+        99.417,
+        -26.8728
+       ],
+       [
+        99.3816,
+        -26.7668
+       ],
+       [
+        99.0989,
+        -26.7668
+       ],
+       [
+        98.2862,
+        -26.5194
+       ],
+       [
+        98.2686,
+        -26.9258
+       ],
+       [
+        97.8622,
+        -26.9435
+       ],
+       [
+        97.8445,
+        -26.6078
+       ],
+       [
+        98.1095,
+        -26.5901
+       ],
+       [
+        98.1272,
+        -26.4311
+       ],
+       [
+        97.5265,
+        -26.2191
+       ],
+       [
+        97.5088,
+        -25.3887
+       ],
+       [
+        95.53,
+        -25.3887
+       ],
+       [
+        95.53,
+        -26.7314
+       ],
+       [
+        97.2261,
+        -26.7314
+       ],
+       [
+        97.2438,
+        -27.0318
+       ],
+       [
+        93.9753,
+        -27.0495
+       ],
+       [
+        93.8869,
+        -27.1378
+       ],
+       [
+        93.9046,
+        -27.5088
+       ],
+       [
+        94.9293,
+        -27.5088
+       ],
+       [
+        94.9293,
+        -27.8269
+       ],
+       [
+        93.9399,
+        -28.1095
+       ],
+       [
+        93.8516,
+        -28.1979
+       ],
+       [
+        93.8339,
+        -28.3569
+       ],
+       [
+        93.2686,
+        -28.5336
+       ],
+       [
+        93.2332,
+        -28.8163
+       ],
+       [
+        92.1025,
+        -28.8163
+       ],
+       [
+        92.0141,
+        -28.9046
+       ],
+       [
+        91.9965,
+        -29.2403
+       ],
+       [
+        91.2898,
+        -29.2403
+       ],
+       [
+        91.2367,
+        -29.2933
+       ],
+       [
+        91.2544,
+        -29.6996
+       ],
+       [
+        92.0141,
+        -29.7527
+       ],
+       [
+        91.9965,
+        -30.7597
+       ],
+       [
+        90.7951,
+        -30.7597
+       ],
+       [
+        90.7244,
+        -30.6537
+       ],
+       [
+        90.5124,
+        -30.6537
+       ],
+       [
+        90.0177,
+        -30.8657
+       ],
+       [
+        89.9293,
+        -31.0247
+       ],
+       [
+        89.9293,
+        -31.1661
+       ],
+       [
+        90.0883,
+        -31.1837
+       ],
+       [
+        90.2297,
+        -31.0424
+       ],
+       [
+        91.9611,
+        -30.9364
+       ],
+       [
+        92.0671,
+        -31.4311
+       ],
+       [
+        93.0212,
+        -31.4664
+       ],
+       [
+        93.0389,
+        -31.7668
+       ],
+       [
+        92.9329,
+        -31.8375
+       ],
+       [
+        92.9152,
+        -31.9965
+       ],
+       [
+        92.1025,
+        -31.9965
+       ],
+       [
+        92.0141,
+        -32.0495
+       ],
+       [
+        92.0141,
+        -33.3216
+       ],
+       [
+        91.9081,
+        -33.4276
+       ],
+       [
+        91.9081,
+        -33.5689
+       ],
+       [
+        95.1767,
+        -35.636
+       ],
+       [
+        95.4064,
+        -35.6537
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        88.2686,
+        -43.2862
+       ],
+       [
+        92.7032,
+        -40.7597
+       ],
+       [
+        92.8622,
+        -40.5654
+       ],
+       [
+        92.8269,
+        -40
+       ],
+       [
+        92.3498,
+        -39.9823
+       ],
+       [
+        92.2085,
+        -39.6996
+       ],
+       [
+        91.8198,
+        -39.629
+       ],
+       [
+        91.8021,
+        -39.3286
+       ],
+       [
+        91.7314,
+        -39.2226
+       ],
+       [
+        91.5018,
+        -39.0989
+       ],
+       [
+        91.2898,
+        -39.0989
+       ],
+       [
+        91.2367,
+        -38.7279
+       ],
+       [
+        90.9717,
+        -38.5689
+       ],
+       [
+        90.7951,
+        -38.5689
+       ],
+       [
+        90.7774,
+        -38.3039
+       ],
+       [
+        90.6714,
+        -38.1272
+       ],
+       [
+        90.3004,
+        -38.0035
+       ],
+       [
+        90.1767,
+        -37.5972
+       ],
+       [
+        89.7703,
+        -37.4735
+       ],
+       [
+        89.7527,
+        -37.1731
+       ],
+       [
+        89.6643,
+        -37.0495
+       ],
+       [
+        89.417,
+        -36.9435
+       ],
+       [
+        89.1343,
+        -36.9788
+       ],
+       [
+        87.0848,
+        -38.1449
+       ],
+       [
+        86.8021,
+        -38.1449
+       ],
+       [
+        86.7845,
+        -37.8445
+       ],
+       [
+        87.0671,
+        -37.5265
+       ],
+       [
+        87.1025,
+        -37.3145
+       ],
+       [
+        86.7491,
+        -37.0318
+       ],
+       [
+        86.7491,
+        -36.7491
+       ],
+       [
+        87.5265,
+        -35.689
+       ],
+       [
+        87.5265,
+        -35.5477
+       ],
+       [
+        87.4382,
+        -35.4594
+       ],
+       [
+        87.0495,
+        -35.212
+       ],
+       [
+        86.9081,
+        -35.212
+       ],
+       [
+        83.7456,
+        -39.1166
+       ],
+       [
+        83.7809,
+        -40
+       ],
+       [
+        83.8516,
+        -40.0353
+       ],
+       [
+        83.8869,
+        -40.1767
+       ],
+       [
+        83.8869,
+        -40.6714
+       ],
+       [
+        83.6396,
+        -40.9187
+       ],
+       [
+        83.6396,
+        -41.0601
+       ],
+       [
+        83.8163,
+        -41.2367
+       ],
+       [
+        83.7456,
+        -41.7668
+       ],
+       [
+        83.9399,
+        -41.9965
+       ],
+       [
+        84.0459,
+        -42.0318
+       ],
+       [
+        84.682,
+        -41.9965
+       ],
+       [
+        84.6996,
+        -42.1555
+       ],
+       [
+        84.9647,
+        -42.3852
+       ],
+       [
+        85.636,
+        -42.3498
+       ],
+       [
+        85.689,
+        -42.5088
+       ],
+       [
+        85.8481,
+        -42.6678
+       ],
+       [
+        86.5901,
+        -42.6678
+       ],
+       [
+        86.6431,
+        -42.8269
+       ],
+       [
+        86.8375,
+        -42.9859
+       ],
+       [
+        87.1555,
+        -43.0212
+       ],
+       [
+        87.2968,
+        -42.9505
+       ],
+       [
+        87.5795,
+        -42.9505
+       ],
+       [
+        87.6325,
+        -43.1449
+       ],
+       [
+        87.7562,
+        -43.2686
+       ],
+       [
+        88.2686,
+        -43.2862
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        91.1307,
+        -46.4664
+       ],
+       [
+        91.1307,
+        -46.1484
+       ],
+       [
+        91.2544,
+        -46.0601
+       ],
+       [
+        91.6784,
+        -45.8834
+       ],
+       [
+        93.2332,
+        -45
+       ],
+       [
+        93.5866,
+        -45
+       ],
+       [
+        93.7279,
+        -44.9293
+       ],
+       [
+        93.8869,
+        -44.7703
+       ],
+       [
+        93.8869,
+        -44.5936
+       ],
+       [
+        93.8163,
+        -44.4876
+       ],
+       [
+        93.8163,
+        -44.1696
+       ],
+       [
+        93.8869,
+        -43.9929
+       ],
+       [
+        94.5053,
+        -43.6926
+       ],
+       [
+        94.8587,
+        -43.6926
+       ],
+       [
+        94.894,
+        -43.7986
+       ],
+       [
+        96.0247,
+        -43.7986
+       ],
+       [
+        96.0424,
+        -43.9929
+       ],
+       [
+        96.1307,
+        -44.0106
+       ],
+       [
+        96.1661,
+        -44.1166
+       ],
+       [
+        98.2509,
+        -44.1166
+       ],
+       [
+        98.2686,
+        -43.7456
+       ],
+       [
+        97.9859,
+        -43.7102
+       ],
+       [
+        97.9859,
+        -43.4276
+       ],
+       [
+        98.2686,
+        -43.3922
+       ],
+       [
+        98.2686,
+        -42.9329
+       ],
+       [
+        96.9435,
+        -42.9152
+       ],
+       [
+        96.9258,
+        -42.3675
+       ],
+       [
+        96.8728,
+        -42.3145
+       ],
+       [
+        94.9293,
+        -42.3145
+       ],
+       [
+        94.8587,
+        -42.2085
+       ],
+       [
+        94.682,
+        -42.2085
+       ],
+       [
+        93.5866,
+        -42.8445
+       ],
+       [
+        93.2686,
+        -42.8445
+       ],
+       [
+        93.1979,
+        -42.7385
+       ],
+       [
+        92.8092,
+        -42.7385
+       ],
+       [
+        90.9011,
+        -43.4452
+       ],
+       [
+        89.6643,
+        -43.4452
+       ],
+       [
+        89.6113,
+        -43.4982
+       ],
+       [
+        89.6113,
+        -44.5583
+       ],
+       [
+        89.682,
+        -44.629
+       ],
+       [
+        89.7527,
+        -45.159
+       ],
+       [
+        89.841,
+        -45.2827
+       ],
+       [
+        90.2297,
+        -45.2827
+       ],
+       [
+        90.3534,
+        -45.5124
+       ],
+       [
+        90.4594,
+        -45.5477
+       ],
+       [
+        90.4594,
+        -45.689
+       ],
+       [
+        90.742,
+        -46.1484
+       ],
+       [
+        90.7597,
+        -46.4841
+       ],
+       [
+        91.1307,
+        -46.4664
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "u0318_0405",
+    "date": "2014-03-18/2014-04-05",
+    "kind": "cumulative searched",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://amsa.gov.au/media/incidents/documents/2014_04_06_cumulative_search_handout.pdf",
+    "source_render": "amsa-charts/png/2014_04_06_cumulative_search_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.3,
+     28.3
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 296.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 862.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1428.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 250
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 816
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1311.3,
+       588.6
+      ],
+      "predicted_pixel": [
+       1311.8,
+       588.7
+      ],
+      "error_km": 1.9
+     }
+    ],
+    "fit_error_km": 1.9,
+    "tick_fit_residual_km": 0,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 1620013,
+    "atsb_area_km2": 2905798,
+    "area_ratio_traced_to_atsb": 0.56,
+    "method": "grey pixel mask, close 4 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Grey \"Tuesday 18 March - Saturday 05 April 2014\" layer on the 6 Apr cumulative chart. In the two northern clusters the 6 Apr planned boxes are drawn on top and could not be separated from the grey, so those outlines are union(searched, 6 Apr planned)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        104.629,
+        -28.6572
+       ],
+       [
+        104.841,
+        -28.6219
+       ],
+       [
+        104.841,
+        -28.2686
+       ],
+       [
+        104.523,
+        -28.1979
+       ],
+       [
+        104.5583,
+        -27.6678
+       ],
+       [
+        104.4346,
+        -27.5795
+       ],
+       [
+        104.2226,
+        -27.5795
+       ],
+       [
+        104.1343,
+        -27.6678
+       ],
+       [
+        104.1343,
+        -27.9859
+       ],
+       [
+        103.9929,
+        -28.0919
+       ],
+       [
+        103.9576,
+        -28.2686
+       ],
+       [
+        103.8869,
+        -28.3039
+       ],
+       [
+        103.8869,
+        -28.5159
+       ],
+       [
+        104.3286,
+        -28.6749
+       ],
+       [
+        104.629,
+        -28.6572
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        94.735,
+        -29.3286
+       ],
+       [
+        94.9293,
+        -29.311
+       ],
+       [
+        94.9647,
+        -29.2403
+       ],
+       [
+        95.424,
+        -29.2403
+       ],
+       [
+        95.4594,
+        -29.1343
+       ],
+       [
+        95.636,
+        -29.0636
+       ],
+       [
+        95.9894,
+        -29.0636
+       ],
+       [
+        96.0071,
+        -28.6572
+       ],
+       [
+        96.1837,
+        -28.6219
+       ],
+       [
+        96.1837,
+        -28.3392
+       ],
+       [
+        95.9187,
+        -28.3216
+       ],
+       [
+        95.8127,
+        -28.4629
+       ],
+       [
+        95.5654,
+        -28.4629
+       ],
+       [
+        95.4064,
+        -28.5866
+       ],
+       [
+        95.3887,
+        -28.6749
+       ],
+       [
+        95.106,
+        -28.6749
+       ],
+       [
+        95.0707,
+        -28.5689
+       ],
+       [
+        94.0813,
+        -28.6396
+       ],
+       [
+        94.0636,
+        -29.1166
+       ],
+       [
+        94.1343,
+        -29.1519
+       ],
+       [
+        94.1343,
+        -29.3286
+       ],
+       [
+        94.735,
+        -29.3286
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        99.576,
+        -30.9541
+       ],
+       [
+        102.4205,
+        -30.6184
+       ],
+       [
+        102.4912,
+        -30.5477
+       ],
+       [
+        103.5159,
+        -30.4417
+       ],
+       [
+        103.6396,
+        -30.3534
+       ],
+       [
+        103.5689,
+        -29.6113
+       ],
+       [
+        103.3922,
+        -28.9046
+       ],
+       [
+        103.3922,
+        -28.6219
+       ],
+       [
+        103.5336,
+        -28.4452
+       ],
+       [
+        103.5336,
+        -28.2332
+       ],
+       [
+        103.2509,
+        -28.1272
+       ],
+       [
+        103.0565,
+        -26.8728
+       ],
+       [
+        98.0919,
+        -26.8905
+       ],
+       [
+        98.0919,
+        -26.9965
+       ],
+       [
+        98.1979,
+        -27.0318
+       ],
+       [
+        98.2332,
+        -27.5265
+       ],
+       [
+        97.9859,
+        -27.5618
+       ],
+       [
+        97.9859,
+        -27.8445
+       ],
+       [
+        98.0919,
+        -27.9505
+       ],
+       [
+        98.0919,
+        -28.1272
+       ],
+       [
+        98.2332,
+        -28.1979
+       ],
+       [
+        98.2332,
+        -29.0459
+       ],
+       [
+        98.4099,
+        -29.0813
+       ],
+       [
+        98.4099,
+        -29.364
+       ],
+       [
+        98.3216,
+        -29.4876
+       ],
+       [
+        98.1272,
+        -29.5053
+       ],
+       [
+        98.1272,
+        -29.7527
+       ],
+       [
+        98.6572,
+        -29.8233
+       ],
+       [
+        98.6926,
+        -30.2473
+       ],
+       [
+        98.7986,
+        -30.2827
+       ],
+       [
+        98.7986,
+        -30.4947
+       ],
+       [
+        98.9046,
+        -30.6007
+       ],
+       [
+        98.9576,
+        -30.9717
+       ],
+       [
+        99.576,
+        -30.9541
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        95.4417,
+        -32.5442
+       ],
+       [
+        95.4594,
+        -32.4912
+       ],
+       [
+        96.0071,
+        -32.4735
+       ],
+       [
+        96.0071,
+        -30.5654
+       ],
+       [
+        95.7597,
+        -30.5654
+       ],
+       [
+        95.7597,
+        -30.9541
+       ],
+       [
+        95.6714,
+        -31.0071
+       ],
+       [
+        94.9647,
+        -30.9364
+       ],
+       [
+        94.947,
+        -30.4947
+       ],
+       [
+        95.1413,
+        -30.477
+       ],
+       [
+        95.159,
+        -30.3887
+       ],
+       [
+        95.2827,
+        -30.3357
+       ],
+       [
+        95.7067,
+        -30.3357
+       ],
+       [
+        95.7244,
+        -29.9293
+       ],
+       [
+        94.6466,
+        -29.9117
+       ],
+       [
+        94.6643,
+        -30.8127
+       ],
+       [
+        94.417,
+        -30.8481
+       ],
+       [
+        94.417,
+        -31.4134
+       ],
+       [
+        94.576,
+        -31.5018
+       ],
+       [
+        94.8587,
+        -31.5018
+       ],
+       [
+        94.894,
+        -31.6784
+       ],
+       [
+        95.0883,
+        -31.6961
+       ],
+       [
+        95.0883,
+        -32.2615
+       ],
+       [
+        94.788,
+        -32.2792
+       ],
+       [
+        94.7703,
+        -32.5442
+       ],
+       [
+        95.4417,
+        -32.5442
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        95.4417,
+        -35.6184
+       ],
+       [
+        95.583,
+        -35.3357
+       ],
+       [
+        95.689,
+        -35.265
+       ],
+       [
+        95.689,
+        -35.159
+       ],
+       [
+        95.7951,
+        -35.0883
+       ],
+       [
+        95.7951,
+        -34.7703
+       ],
+       [
+        95.742,
+        -34.7173
+       ],
+       [
+        95.3534,
+        -34.47
+       ],
+       [
+        93.7102,
+        -34.4876
+       ],
+       [
+        93.7633,
+        -34.7527
+       ],
+       [
+        95.1767,
+        -35.636
+       ],
+       [
+        95.4417,
+        -35.6184
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "n0331_0405",
+    "date": "2014-03-31/2014-04-05",
+    "kind": "newly searched (difference)",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://amsa.gov.au/media/incidents/documents/2014_04_06_cumulative_search_handout.pdf",
+    "source_render": "amsa-charts/png/2014_04_06_cumulative_search_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.3,
+     28.3
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 296.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 862.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1428.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 250
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 816
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1311.3,
+       588.6
+      ],
+      "predicted_pixel": [
+       1311.8,
+       588.7
+      ],
+      "error_km": 1.9
+     }
+    ],
+    "fit_error_km": 1.9,
+    "tick_fit_residual_km": 0,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 277419,
+    "atsb_area_km2": 1357722,
+    "area_ratio_traced_to_atsb": 0.2,
+    "method": "grey pixel mask, close 4 px, open 3 px, contour + Douglas-Peucker 1.2 px, minus png/2014_03_31_cumulative_search_handout.png",
+    "notes": "Grey on the 6 Apr cumulative chart minus grey on the 31 Mar cumulative chart (resampled through both chart transforms, 2 px tolerance), central area only (south of about 26.5S). This is only the ground NOT already covered on 18-30 Mar, so it is far smaller than the summed daily areas."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        104.9823,
+        -23.0389
+       ],
+       [
+        105.2473,
+        -22.9859
+       ],
+       [
+        105.3887,
+        -22.8799
+       ],
+       [
+        105.6184,
+        -22.8622
+       ],
+       [
+        105.583,
+        -22.2615
+       ],
+       [
+        105.4947,
+        -22.1025
+       ],
+       [
+        105.3357,
+        -22.0848
+       ],
+       [
+        105.3357,
+        -21.8021
+       ],
+       [
+        105.477,
+        -21.6254
+       ],
+       [
+        105.4947,
+        -21.3251
+       ],
+       [
+        105.9011,
+        -21.3074
+       ],
+       [
+        105.8834,
+        -21.1484
+       ],
+       [
+        105.3357,
+        -21.0954
+       ],
+       [
+        105.318,
+        -19.9823
+       ],
+       [
+        104.576,
+        -19.9823
+       ],
+       [
+        104.5053,
+        -19.8763
+       ],
+       [
+        101.7491,
+        -19.8763
+       ],
+       [
+        101.6961,
+        -19.9293
+       ],
+       [
+        101.7138,
+        -21.9258
+       ],
+       [
+        102.3145,
+        -21.9611
+       ],
+       [
+        102.3322,
+        -22.0495
+       ],
+       [
+        102.4382,
+        -22.0848
+       ],
+       [
+        102.4558,
+        -22.2792
+       ],
+       [
+        103.5512,
+        -22.2438
+       ],
+       [
+        103.6219,
+        -22.4205
+       ],
+       [
+        103.8516,
+        -22.4028
+       ],
+       [
+        103.8693,
+        -22.0671
+       ],
+       [
+        104.2226,
+        -22.0671
+       ],
+       [
+        104.258,
+        -22.2792
+       ],
+       [
+        105,
+        -22.2792
+       ],
+       [
+        105.0883,
+        -22.3675
+       ],
+       [
+        105.0883,
+        -22.7208
+       ],
+       [
+        104.5936,
+        -22.8975
+       ],
+       [
+        104.6113,
+        -23.0565
+       ],
+       [
+        104.9823,
+        -23.0389
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        97.9152,
+        -23.2862
+       ],
+       [
+        98.0389,
+        -23.1625
+       ],
+       [
+        99.2049,
+        -23.2686
+       ],
+       [
+        99.3463,
+        -22.5972
+       ],
+       [
+        99.6996,
+        -22.5972
+       ],
+       [
+        99.8057,
+        -22.7032
+       ],
+       [
+        99.947,
+        -22.7032
+       ],
+       [
+        99.9823,
+        -23.0212
+       ],
+       [
+        100.371,
+        -23.0212
+       ],
+       [
+        100.3887,
+        -22.8622
+       ],
+       [
+        100.0353,
+        -22.6855
+       ],
+       [
+        100.0353,
+        -22.0495
+       ],
+       [
+        100.7067,
+        -20.8127
+       ],
+       [
+        100.8127,
+        -20.424
+       ],
+       [
+        100.53,
+        -20.318
+       ],
+       [
+        100.5124,
+        -19.9823
+       ],
+       [
+        100.053,
+        -19.9823
+       ],
+       [
+        100.0177,
+        -19.8763
+       ],
+       [
+        99.6466,
+        -19.8587
+       ],
+       [
+        99.6466,
+        -18.9399
+       ],
+       [
+        99.5936,
+        -18.8516
+       ],
+       [
+        99.1873,
+        -18.8693
+       ],
+       [
+        99.1343,
+        -19.417
+       ],
+       [
+        98.7102,
+        -19.417
+       ],
+       [
+        98.6572,
+        -19.364
+       ],
+       [
+        98.6572,
+        -18.9399
+       ],
+       [
+        98.5689,
+        -18.8516
+       ],
+       [
+        96.6961,
+        -18.8516
+       ],
+       [
+        96.4841,
+        -18.6396
+       ],
+       [
+        96.3074,
+        -18.6396
+       ],
+       [
+        96.1307,
+        -18.8516
+       ],
+       [
+        95.2827,
+        -18.8516
+       ],
+       [
+        95.2297,
+        -18.9046
+       ],
+       [
+        95.2297,
+        -19.3286
+       ],
+       [
+        95.1237,
+        -19.7527
+       ],
+       [
+        94.894,
+        -19.9823
+       ],
+       [
+        94.735,
+        -20
+       ],
+       [
+        94.735,
+        -20.1767
+       ],
+       [
+        94.947,
+        -20.3887
+       ],
+       [
+        94.8763,
+        -21.0247
+       ],
+       [
+        95.1413,
+        -21.0777
+       ],
+       [
+        95.159,
+        -21.3428
+       ],
+       [
+        95.2473,
+        -21.3958
+       ],
+       [
+        95.9187,
+        -21.3958
+       ],
+       [
+        96.0424,
+        -21.5194
+       ],
+       [
+        96.0777,
+        -21.8728
+       ],
+       [
+        96.0071,
+        -21.9788
+       ],
+       [
+        96.0071,
+        -22.2261
+       ],
+       [
+        95.9364,
+        -22.2968
+       ],
+       [
+        95.9364,
+        -22.7208
+       ],
+       [
+        95.9894,
+        -22.7739
+       ],
+       [
+        97.3675,
+        -22.9859
+       ],
+       [
+        97.7562,
+        -23.3039
+       ],
+       [
+        97.9152,
+        -23.2862
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "n0331_0405_north",
+    "date": "2014-03-31/2014-04-05",
+    "kind": "newly searched (cumulative, northern clusters)",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/http://amsa.gov.au/media/incidents/documents/2014_04_06_cumulative_search_handout.pdf",
+    "source_render": "amsa-charts/png/2014_04_06_cumulative_search_handout.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     28.3,
+     28.3
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 80,
+      "pixel_x": 296.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 862.5
+     },
+     {
+      "type": "graticule tick",
+      "lon": 120,
+      "pixel_x": 1428.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -20,
+      "pixel_y": 250
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 816
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Perth city dot (31.95S 115.86E)",
+      "pixel": [
+       1311.3,
+       588.6
+      ],
+      "predicted_pixel": [
+       1311.8,
+       588.7
+      ],
+      "error_km": 1.9
+     }
+    ],
+    "fit_error_km": 1.9,
+    "tick_fit_residual_km": 0,
+    "pixel_size_km": 3.9,
+    "traced_area_km2": 329753,
+    "atsb_area_km2": 1357722,
+    "area_ratio_traced_to_atsb": 0.24,
+    "method": "grey pixel mask, close 4 px, open 2 px, contour + Douglas-Peucker 1.2 px",
+    "notes": "Northern grey clusters on the 6 Apr cumulative chart (nothing was searched there before 31 Mar). The 6 Apr planned boxes are drawn on top and are included in the outline, so this is probably an overestimate."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       90.4443,
+       -45.0234
+      ],
+      [
+       90.9509,
+       -44.7975
+      ],
+      [
+       90.9821,
+       -44.7508
+      ],
+      [
+       91.0912,
+       -44.7352
+      ],
+      [
+       91.1847,
+       -44.6573
+      ],
+      [
+       91.3562,
+       -44.6262
+      ],
+      [
+       91.4341,
+       -44.5483
+      ],
+      [
+       91.6836,
+       -44.4393
+      ],
+      [
+       91.8083,
+       -44.4237
+      ],
+      [
+       91.8862,
+       -44.3458
+      ],
+      [
+       92.2292,
+       -44.2212
+      ],
+      [
+       92.4162,
+       -44.0966
+      ],
+      [
+       92.5721,
+       -44.0654
+      ],
+      [
+       92.6656,
+       -43.9875
+      ],
+      [
+       92.7436,
+       -43.9875
+      ],
+      [
+       92.915,
+       -43.8785
+      ],
+      [
+       93.1333,
+       -43.8162
+      ],
+      [
+       93.2268,
+       -43.7383
+      ],
+      [
+       93.3671,
+       -43.6916
+      ],
+      [
+       93.5853,
+       -43.6916
+      ],
+      [
+       93.5931,
+       -43.2788
+      ],
+      [
+       93.5152,
+       -43.2632
+      ],
+      [
+       93.4996,
+       -43.1854
+      ],
+      [
+       93.3749,
+       -43.0452
+      ],
+      [
+       93.297,
+       -42.8738
+      ],
+      [
+       93.2502,
+       -42.8583
+      ],
+      [
+       93.1567,
+       -42.6558
+      ],
+      [
+       92.9774,
+       -42.648
+      ],
+      [
+       92.8371,
+       -42.7414
+      ],
+      [
+       92.6968,
+       -42.7726
+      ],
+      [
+       92.4942,
+       -42.8972
+      ],
+      [
+       92.2603,
+       -42.9751
+      ],
+      [
+       92.1668,
+       -43.053
+      ],
+      [
+       92.0577,
+       -43.0685
+      ],
+      [
+       91.9641,
+       -43.1308
+      ],
+      [
+       91.8394,
+       -43.1308
+      ],
+      [
+       91.8083,
+       -43.2243
+      ],
+      [
+       91.6991,
+       -43.2243
+      ],
+      [
+       91.6212,
+       -43.3022
+      ],
+      [
+       91.4809,
+       -43.3333
+      ],
+      [
+       91.3718,
+       -43.4112
+      ],
+      [
+       91.2159,
+       -43.4268
+      ],
+      [
+       91.2003,
+       -43.5047
+      ],
+      [
+       91.0288,
+       -43.5358
+      ],
+      [
+       90.9509,
+       -43.6137
+      ],
+      [
+       90.6547,
+       -43.7227
+      ],
+      [
+       90.4365,
+       -43.8629
+      ],
+      [
+       90.265,
+       -43.8941
+      ],
+      [
+       90.1871,
+       -43.972
+      ],
+      [
+       90.0156,
+       -43.9875
+      ],
+      [
+       89.9844,
+       -44.0654
+      ],
+      [
+       89.8441,
+       -44.081
+      ],
+      [
+       89.774,
+       -44.1511
+      ],
+      [
+       89.7896,
+       -44.3224
+      ],
+      [
+       90.0857,
+       -44.7586
+      ],
+      [
+       90.1481,
+       -44.9299
+      ],
+      [
+       90.2182,
+       -45.0312
+      ],
+      [
+       90.4443,
+       -45.0234
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0322b",
+    "date": "2014-03-22",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+6/Charts/incident_2014_1475_d15_handout_2+sighted+objects.pdf",
+    "source_render": "amsa-charts/png/incident_2014_1475_d15_handout_2_sighted_objects.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     64.15,
+     64.2
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 90,
+      "pixel_x": 659
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 1300.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 377.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -45,
+      "pixel_y": 698.5
+     }
+    ],
+    "fit_error_km": 1.4,
+    "tick_fit_residual_km": 0,
+    "pixel_size_km": 1.7,
+    "traced_area_km2": 36352,
+    "atsb_area_km2": 40178,
+    "area_ratio_traced_to_atsb": 0.9,
+    "method": "notOcean pixel mask, close 3 px, open 4 px, contour + Douglas-Peucker 1.5 px",
+    "notes": "Planned area 22 Mar from \"Update on sighted objects 22 March 2014\" (larger-scale chart, 64 px/deg). No Perth on this chart; error taken from the same-frame 23 Mar sightings chart (Chinese-satellite dot check)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        97.9111,
+        -44.0265
+       ],
+       [
+        97.9034,
+        -43.1153
+       ],
+       [
+        96.0717,
+        -43.1231
+       ],
+       [
+        96.0795,
+        -44.0343
+       ],
+       [
+        97.9111,
+        -44.0265
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        91.1146,
+        -45.2414
+       ],
+       [
+        91.138,
+        -45.2025
+       ],
+       [
+        91.5277,
+        -45.0312
+       ],
+       [
+        91.9174,
+        -45.0156
+       ],
+       [
+        91.933,
+        -44.8442
+       ],
+       [
+        92.0265,
+        -44.8287
+       ],
+       [
+        92.1512,
+        -44.7352
+       ],
+       [
+        92.3227,
+        -44.6885
+       ],
+       [
+        92.463,
+        -44.595
+       ],
+       [
+        92.6812,
+        -44.595
+       ],
+       [
+        92.689,
+        -44.5093
+       ],
+       [
+        92.8059,
+        -44.4393
+       ],
+       [
+        92.9306,
+        -44.4237
+       ],
+       [
+        93.0086,
+        -44.3458
+       ],
+       [
+        93.0865,
+        -44.3458
+       ],
+       [
+        93.1177,
+        -44.2991
+       ],
+       [
+        93.4606,
+        -44.1745
+       ],
+       [
+        93.788,
+        -43.9875
+       ],
+       [
+        93.9595,
+        -43.9408
+       ],
+       [
+        93.9906,
+        -43.8941
+       ],
+       [
+        94.1154,
+        -43.8941
+       ],
+       [
+        94.1465,
+        -43.8318
+       ],
+       [
+        94.7233,
+        -43.5826
+       ],
+       [
+        94.7311,
+        -43.4657
+       ],
+       [
+        94.6843,
+        -43.3723
+       ],
+       [
+        94.3414,
+        -42.905
+       ],
+       [
+        94.3258,
+        -42.8271
+       ],
+       [
+        94.2323,
+        -42.7336
+       ],
+       [
+        94.2323,
+        -42.6713
+       ],
+       [
+        94.0842,
+        -42.648
+       ],
+       [
+        94.0686,
+        -42.6947
+       ],
+       [
+        93.9751,
+        -42.7414
+       ],
+       [
+        93.6165,
+        -42.866
+       ],
+       [
+        93.4918,
+        -42.9595
+       ],
+       [
+        93.3671,
+        -42.9751
+       ],
+       [
+        93.1956,
+        -43.0997
+       ],
+       [
+        93.0242,
+        -43.1308
+       ],
+       [
+        92.9462,
+        -43.2087
+       ],
+       [
+        92.8215,
+        -43.2243
+       ],
+       [
+        92.7436,
+        -43.3022
+       ],
+       [
+        92.6189,
+        -43.3022
+       ],
+       [
+        92.5721,
+        -43.3645
+       ],
+       [
+        92.5097,
+        -43.3645
+       ],
+       [
+        92.2915,
+        -43.5047
+       ],
+       [
+        92.12,
+        -43.5047
+       ],
+       [
+        91.7927,
+        -43.3178
+       ],
+       [
+        91.6991,
+        -43.3178
+       ],
+       [
+        91.6913,
+        -43.4813
+       ],
+       [
+        91.9641,
+        -43.5514
+       ],
+       [
+        91.9641,
+        -43.6604
+       ],
+       [
+        91.6991,
+        -43.7383
+       ],
+       [
+        91.6056,
+        -43.8162
+       ],
+       [
+        91.3874,
+        -43.8785
+       ],
+       [
+        91.3562,
+        -43.9252
+       ],
+       [
+        91.2938,
+        -43.9252
+       ],
+       [
+        91.2627,
+        -43.972
+       ],
+       [
+        91.1691,
+        -43.9875
+       ],
+       [
+        91.06,
+        -44.0654
+       ],
+       [
+        90.9197,
+        -44.0654
+       ],
+       [
+        90.9041,
+        -44.1277
+       ],
+       [
+        90.5144,
+        -44.2835
+       ],
+       [
+        90.5066,
+        -44.5249
+       ],
+       [
+        90.5534,
+        -44.5405
+       ],
+       [
+        90.6002,
+        -44.6963
+       ],
+       [
+        90.6469,
+        -44.7118
+       ],
+       [
+        90.7405,
+        -44.852
+       ],
+       [
+        90.7405,
+        -45.0078
+       ],
+       [
+        90.8106,
+        -45.0156
+       ],
+       [
+        90.8496,
+        -45.0701
+       ],
+       [
+        90.8496,
+        -45.1947
+       ],
+       [
+        90.9197,
+        -45.2025
+       ],
+       [
+        90.9353,
+        -45.2492
+       ],
+       [
+        91.1146,
+        -45.2414
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "p0323b",
+    "date": "2014-03-23",
+    "kind": "planned",
+    "traced": true,
+    "accuracy_warning": "Traced from a raster chart image; approximate. Not an official AMSA coordinate.",
+    "source_image": "https://web.archive.org/web/2014id_/https://s3-ap-southeast-2.amazonaws.com/asset.amsa.gov.au/MH370+Day+6/Charts/Part2/incident_2014_1475_d16_handout_2+sighted+chinese.pdf",
+    "source_render": "amsa-charts/png/incident_2014_1475_d16_handout_2_sighted_chinese.png (PDF page rendered at 2x with pdf.js)",
+    "transform": "plate carree (linear lon and lat; equal px/deg on both axes, checked on charts with 2+ latitude ticks and by the Perth dot)",
+    "px_per_deg": [
+     64.15,
+     64.2
+    ],
+    "reference_points": [
+     {
+      "type": "graticule tick",
+      "lon": 90,
+      "pixel_x": 659
+     },
+     {
+      "type": "graticule tick",
+      "lon": 100,
+      "pixel_x": 1300.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -40,
+      "pixel_y": 377.5
+     },
+     {
+      "type": "graticule tick",
+      "lat": -45,
+      "pixel_y": 698.5
+     },
+     {
+      "type": "check point (not used in fit)",
+      "point": "Chinese satellite object dot (press: 44 57S 90 13E)",
+      "pixel": [
+       674.5,
+       695.8
+      ],
+      "predicted_pixel": [
+       673.4,
+       695.8
+      ],
+      "error_km": 1.4
+     }
+    ],
+    "fit_error_km": 1.4,
+    "tick_fit_residual_km": 0,
+    "pixel_size_km": 1.7,
+    "traced_area_km2": 56332,
+    "atsb_area_km2": 59138,
+    "area_ratio_traced_to_atsb": 0.95,
+    "method": "notOcean pixel mask, close 3 px, open 3 px, contour + Douglas-Peucker 1.5 px",
+    "notes": "Planned areas 23 Mar on \"Update on sighted objects 23 March 2014\" (larger scale). Agrees with p0323 within 3%."
+   }
+  }
+ ]
+}
