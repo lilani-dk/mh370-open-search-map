@@ -118,6 +118,82 @@ Starting anywhere on the 19:41 arc and fitting only 19:41-00:19 (12 measurements
 model, not by the satellite data after 19:41. A constant-true-heading free start also fits (χ² 8.9) but needs a start at
 5.5°S on arc 2, far from the radar track.
 
+## ERA5 check: how much do the winds matter?
+
+**Question.** The main run uses NCEP/NCAR Reanalysis 1 (2.5°, 6-hourly). Does a much finer wind field move the 7th-arc
+crossings? We reran the same fit with **ERA5** (ECMWF reanalysis, 0.25°, hourly; Hersbach et al. 2020,
+doi:10.24381/cds.bd0915c6). Nothing else was changed: same data, noise, modes, search, bounds and posterior grid.
+
+**Data.** Copernicus Climate Data Store, `reanalysis-era5-pressure-levels`: u, v and temperature at 10 levels (700, 500,
+400, 350, 300, 250, 225, 200, 175, 150 hPa), 48 hours (7 March 00 UTC to 8 March 23 UTC), 10°N-45°S, 80-112°E. That is one
+netCDF4 file of 82.9 MB (`data/era5/`, git-ignored), fetched by `node src/era5-fetch.js`. It needs a free CDS account with
+the ERA5 licence accepted. Read with h5wasm (float32, not packed; latitude runs north to south).
+
+**Method.** `src/era5.js` uses the same interpolation as the R1 path: bilinear in latitude/longitude, linear in time and
+linear in log(pressure). At FL350 (238 hPa) it uses the 250 and 225 hPa levels; R1 uses 250 and 200 hPa. We checked it
+against the raw grid values: exact at grid nodes and at half-hours. Run with `node src/flight-paths.js --era5`, which writes
+`sources/flight-paths-era5.json` (with a `comparison_vs_ncep` block). The sensitivity runs and the GeoJSON are skipped.
+`node src/flight-manoeuvre.js --era5` writes `sources/flight-manoeuvre-era5.json`. Both scripts still use R1 by default. One
+sample value: at 21:00, 15°S 93°E, FL350, R1 gives u −3.6, v −0.2 m/s and T 230.4 K; ERA5 gives u −6.7, v +0.2 m/s and
+T 229.0 K.
+
+| Mode | χ² R1 → ERA5 | weight | Mach | turn (UTC) | 7th-arc crossing R1 → ERA5 | 95 % range R1 → ERA5 | shift |
+|---|---|---|---|---|---|---|---|
+| **LNAV** | 6.21 → 6.96 | 0.59 → 0.61 | 0.843 → 0.834 | 18:34:18 → 18:38:45 | 39.07°S 86.38°E → **38.19°S 88.09°E** | 37.9-40.0 → 37.4-39.3°S | **178 km** |
+| **CTT** | 6.66 → 7.46 | 0.41 → 0.39 | 0.828 → 0.823 | 18:35:07 → 18:38:08 | 38.34°S 87.83°E → **37.75°S 88.89°E** | 37.3-39.2 → 37.1-38.8°S | **113 km** |
+| CMT | 26.6 → 29.7 | 0 → 0 | 0.738 → 0.736 | 18:39:53* | 33.09°S 95.41°E → 33.03°S 95.48°E | 32.9-33.4 → 32.8-33.3°S | 10 km |
+| CTH | 31.8 → 49.2 | 0 → 0 | 0.758 → 0.745 | 18:39:53* | 34.14°S 94.17°E → 33.52°S 94.95°E | 33.9-35.0 → 33.3-34.0°S | 100 km |
+| CMH | 56.4 → 97.5 | 0 → 0 | 0.710 → 0.699 | 18:39:53* | 31.46°S 97.19°E → 30.92°S 97.76°E | 31.2-31.7 → 30.7-31.1°S | 80 km |
+
+\* At the latest allowed turn time and the 540 kt pre-turn limit with both wind fields. All modes together: median
+38.74 → **38.04°S**, 95 % 37.51-40.01 → **37.11-39.32°S**.
+
+**What changes and what does not.**
+
+- **The same two modes win.** The χ² order (LNAV, CTT, CMT, CTH, CMH) and the mode weights are unchanged. ERA5 fits slightly
+  worse (Δχ² +0.7 to +0.8 for the good modes). The heading modes get much worse (CTH +17, CMH +41), so they are rejected
+  even more firmly.
+- **The crossings move 0.6-0.9° north (113-178 km).** The good modes now turn later (18:38-18:39 instead of 18:34-18:35)
+  with a slower pre-turn speed (442 instead of 473 kt for CTT, 410 instead of 452 kt for LNAV) and fly slightly slower
+  (Mach −0.005 to −0.009).
+- **The wind itself moves a given path very little.** Flying each best path with its parameters held fixed through both
+  wind fields moves the 00:19:29 position by only 3-6 km for LNAV and CTT, and 8-38 km for the poor modes
+  (`comparison_vs_ncep.fixed_path_check`). The shift comes from the **refit**. The χ² valley along the "later turn and
+  slightly slower Mach → further north" direction is very flat. Under either wind field, the R1-best and ERA5-best paths differ by only
+  Δχ² ≈ 1.2-1.3, so a small change in the wind moves the minimum along the valley.
+- **The Mach→latitude link is unchanged.** With Mach held fixed, the crossing barely moves: LNAV at Mach 0.83 crosses at
+  37.79°S with R1 and 37.85°S with ERA5; at Mach 0.84, 38.78 and 38.94°S. ERA5 just prefers Mach 0.82-0.83 over 0.83-0.84.
+  As before, the speed decides the latitude, and the satellite data pin the speed only to about ±0.01 Mach (about ±0.5° of
+  latitude).
+- **The new ERA5 crossings are inside the old 95 % ranges, and most of the old ranges overlap the new ones.** The wind source
+  is a systematic uncertainty of about the size of the 68 % interval. It should be read as part of the error bar, not as a
+  correction.
+- **Free start on arc 2:** LNAV 38.08 → 37.36°S (χ² 5.3 → 6.0) and CTT 37.65 → 36.90°S (6.4 → 7.1), both about 137 km north.
+  The northern family at Mach 0.82 remains for LNAV (34.4°S, χ² 9.1; it needs about 2.7°N on arc 2). **Meridian test**
+  (93.7875°E): 34.45 → 34.49°S, χ² 18.4 → 21.9, so it remains a poor fit.
+
+**Manoeuvre families (`sources/flight-manoeuvre-era5.json`, 534 s).** Best per family by BIC, R1 → ERA5: no manoeuvre LNAV
+39.03 → 38.03°S (χ² 6.2 → 7.0); second turn CTT 37.98 → 37.38°S (4.6 → 4.2); speed change LNAV 37.74 → 37.38°S (3.9 → 4.6);
+step climb LNAV 38.42 → 38.48°S (6.1 → 5.6). "No manoeuvre" is still the BIC best, and the families are still within
+ΔBIC 2.6-4.1 of it.
+
+**What this means for the combined model.** `src/combined.js` builds its along-arc prior from the manoeuvre profiles. We
+rebuilt that prior the same way from both files (prior only, no evidence or searches;
+`comparison_vs_ncep.manoeuvre_and_combined_prior`). Shares by arc latitude, 20-30 / 30-33 / 33-36.5 / 36.5-39.5 /
+39.5-41°S:
+
+| Prior | R1 (as used now) | ERA5 |
+|---|---|---|
+| all families, BIC-weighted (default) | 0 / 0.7 / 5.2 / 80.5 / **13.6 %**, median 38.45°S | 0 / 0.8 / 7.4 / 85.3 / **6.4 %**, median 38.05°S |
+| no manoeuvre only | 0 / 0 / 0 / 83.3 / 16.8 %, median 38.70°S | 0 / 0 / 0 / 91.7 / 8.3 %, median 38.30°S |
+
+ERA5 roughly **halves the prior mass at the far south-west end (39.5-41°S)** and moves it into 36.5-39.5°S, which was
+searched in 2014-17, and a little into 33-36.5°S. After the searches, `sources/combined.md` puts 28 % of the posterior in
+39.5-41.5°S, because the searches removed most of 37.5-39°S. That south-end share comes mainly from this prior tail, so with
+ERA5 it would fall noticeably, and the posterior would shift toward the less-searched edges and 33-36.5°S. **src/combined.js
+was not rerun.** The median moves only 0.4° and the R1 and ERA5 ranges overlap. However, the south-end lead is sensitive to
+the wind source, so a combined sensitivity run with the ERA5 profiles is recommended before leaning on that lead.
+
 ## Comparison with published estimates (`sources/likely-estimates.json`)
 
 | Estimate | 7th arc | This analysis |
@@ -150,7 +226,8 @@ our result sits with DSTG's rather than the IG's. This is a known split: neither
 - **Constant Mach and 35,000 ft.** No step climbs, no fuel-optimal speed schedule, no fuel check. FL300/FL390 change the
   answer by <0.3°.
 - **Wind and temperature** from NCEP/NCAR R1 (2.5°, 6-hourly), coarser than ACCESS-G (DSTG) or GDAS (IG). Without any
-  wind, the crossings move ~1.4-1.7° north and the fit gets worse.
+  wind, the crossings move ~1.4-1.7° north and the fit gets worse. With ERA5 (0.25°, hourly) they move 0.6-0.9° north
+  through a refit along a flat χ² valley (see "ERA5 check"), so treat the wind source as part of the error bar.
 - **Magnetic modes** use WMM2010 declination. The aircraft's own magnetic variation table may differ slightly from WMM2010.
 - **The δf_sat + δf_AFC values** are JON's published integers (±0.5 Hz rounding), linearly interpolated between messages.
 - **The weights** are exp(−χ²/2) over a local grid with flat priors: they compare modes under these assumptions only. They
@@ -162,6 +239,11 @@ our result sits with DSTG's rather than the IG's. This is a known split: neither
 
 - `node src/flight-paths.js` (about 6 minutes). It downloads the NCEP R1 subset into `data/fp-src/` if missing. The WMM2010
   coefficients must be unzipped there first (URL in the error message and in the inputs file). `--check` runs only the self-checks.
+- `node src/era5-fetch.js` then `node src/flight-paths.js --era5` (about 4 minutes) -> `sources/flight-paths-era5.json`
+  (same structure as `flight-paths.json` without the sensitivity runs, plus `comparison_vs_ncep`), and
+  `node src/flight-manoeuvre.js --era5` (about 9 minutes) -> `sources/flight-manoeuvre-era5.json`. After both runs,
+  `node src/era5-compare.js` adds the comparison blocks `fixed_path_check` and `manoeuvre_and_combined_prior` to
+  `flight-paths-era5.json`.
 - `sources/flight-paths-inputs.json`: every input value with its source.
 - `sources/flight-paths.json`: best path per mode (parameters, residuals at every message, arc positions, 7th-arc crossing,
   weight, 95 % range), Mach profiles, free start, meridian test, sensitivity runs.

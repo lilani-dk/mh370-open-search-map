@@ -73,6 +73,19 @@
 - **Iannello, V. et al.**, posts on the unscanned steep slope near 34.53°S 93.84°E, https://mh370.radiantphysics.com (2020, 2023,
   2025). Used only to check the model, not as an input.
 
+## Globe view: 3D seabed (`src/terrain.js` -> `web/terrain/`) and CesiumJS
+
+- **ETOPO 2022 v1, 15 arc-second surface elevation** (NOAA NCEI, doi:10.25921/fd45-gt74), tiles N00E075, N00E090, N00E105,
+  S15E075, S15E090, S15E105, S30E075, S30E090, S30E105 from https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/. Public domain.
+  Region 0-45°S, 78-116°E; heightmap tiles to about 2.4 km everywhere, 1.2 km in 22-43°S 82-106°E, 600 m over the searched areas
+  2014-26. Land is set to sea level; the seabed fades to sea level over the outer 1.5° of the region.
+- **Southern Indian Ocean (MH370) Bathymetry 2017 150m**, Geoscience Australia (CC BY 4.0),
+  https://files.ausseabed.gov.au/survey/Southern%20Indian%20Ocean%20(MH370)%20Bathymetry%202017%20150m.zip: the finest level
+  (about 300 m) inside the 2014-17 sonar search and the 2025-27 zone.
+- Depths are drawn with a vertical exaggeration the visitor sets (default ×15, shown on screen); ×1 is true scale.
+- **CesiumJS 1.147.0** (Apache 2.0), https://cesium.com/platform/cesiumjs/, loaded from cdn.jsdelivr.net with SRI hashes, only
+  when the Globe view is opened. No Cesium ion services are used. Base maps as on the flat map (GEBCO WMS, Esri tiles, NASA GIBS).
+
 ## Search ships 2025-26 (`src/gfw-track.js`, daily GitHub Action)
 
 - **Global Fishing Watch API v3**, loitering events (AIS) for ARMADA 78 06 (MMSI 563198900) and ARMADA 86 05 (MMSI 563283200),

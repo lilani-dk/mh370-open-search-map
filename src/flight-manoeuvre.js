@@ -3,6 +3,8 @@
 // better fit pay for the two extra parameters? Same data, noise, winds and declination as src/flight-paths.js.
 //   node src/flight-manoeuvre.js            -> sources/flight-manoeuvre.json, data/flight-manoeuvre-draft.geojson
 //   node src/flight-manoeuvre.js --probe    -> timing + check that the no-manoeuvre fit reproduces sources/flight-paths.json
+//   node src/flight-manoeuvre.js --era5     -> same with ERA5 wind (src/era5.js; seeds from sources/flight-paths-era5.json)
+//                                              -> sources/flight-manoeuvre-era5.json; no GeoJSON
 // Needs: data/fp-src/ (as flight-paths.js) + NCEP R1 at 700-150 hPa (data/fp-src/ncep8-*.txt, fetched free if missing),
 //        sources/flight-paths.json (Mach-profile fits used as seeds), sources/drift-results.json, data/survive-grid.json,
 //        layers/arc7.geojson. Write-up: sources/flight-manoeuvre.md.
@@ -31,6 +33,7 @@ function parse8(v) {
 let WX;
 const LL = LEV.map(Math.log);
 function wx(t, lat, lon, pHpa) {
+  if (WX.e5) return WX.e5(t, lat, lon, pHpa);   // --era5 (src/era5.js), same interpolation
   const ft = Math.max(0, Math.min(1.999, (t - WX.t0) / WX.dt)), it = Math.floor(ft), at = ft - it, lp = Math.log(pHpa);
   let il = 0; while (il < NL - 2 && lp < LL[il + 1]) il++;
   const al = Math.max(0, Math.min(1, (lp - LL[il]) / (LL[il + 1] - LL[il])));
@@ -158,14 +161,14 @@ function searchedFactor() {
 // ---------------- run ----------------
 const PROF_L = []; for (let l = -25; l > -31; l -= 1) PROF_L.push(l); for (let l = -31; l >= -41.001; l -= 0.5) PROF_L.push(+l.toFixed(1));
 function baseSeeds(mode) {
-  const fp = J('sources/flight-paths.json'), out = [], m = fp.main[mode].params;
+  const fp = J(ERA5 ? 'sources/flight-paths-era5.json' : 'sources/flight-paths.json'), out = [], m = fp.main[mode].params;
   out.push([m.pre_turn_ground_speed_kt, secs(m.turn_time_utc), m[Object.keys(m).find(k => /angle|course/.test(k))], m.mach]);
   for (const r of fp.mach_profile[mode]) out.push([r.v1, secs(r.turn), r.angle, r.mach]);
   return out;
 }
 function run(log) {
   const t0 = Date.now(), lnN = Math.log(15), out = { meta: { built: new Date().toISOString().slice(0, 10), script: 'src/flight-manoeuvre.js', write_up: 'sources/flight-manoeuvre.md', status: 'DRAFT for review: not on the map',
-    config: 'as flight-paths.js main run: 35,000 ft before the event, NCEP/NCAR R1 wind+temperature (700-150 hPa), constant Mach per segment, BFO bias 150 Hz, BFO sd 7 Hz, BTO sd 29/62 us, JON message set (15 measurements)',
+    config: `as flight-paths.js main run: 35,000 ft before the event, ${ERA5 ? 'ERA5 (hourly, 0.25 deg)' : 'NCEP/NCAR R1'} wind+temperature (700-150 hPa), constant Mach per segment, BFO bias 150 Hz, BFO sd 7 Hz, BTO sd 29/62 us, JON message set (15 measurements)`,
     penalty: 'BIC = chi2 + k ln(n), n = 15 measurements; k = 4 (no manoeuvre) or 6 (one event: time + new value). AIC = chi2 + 2k also given.',
     event_window: `event after the first turn (+1 min) and no later than ${hhmm(TE_MAX)}` }, families: {}, profiles: {} };
   const best = {}, prof = {};
@@ -243,19 +246,22 @@ function writeGeo(out) {
   }
   fs.writeFileSync(path.join(ROOT, 'data', 'flight-manoeuvre-draft.geojson'), JSON.stringify({ type: 'FeatureCollection', features: F }) + '\n');
 }
-module.exports = { simulate, score, toP, clampX, wx, init: async () => { await fetch8(); FP.init(); WX = { u: parse8('uwnd'), v: parse8('vwnd'), T: parse8('air'), t0: secs('18:00:00'), dt: 6 * 3600 }; }, FAM, MODES, driftFactor, searchedFactor, LAT };
+let ERA5 = null;   // --era5: ERA5 wind/temperature (src/era5.js) instead of R1; seeds from sources/flight-paths-era5.json
+module.exports = { simulate, score, toP, clampX, wx, init: async (era5 = false) => { await fetch8(); FP.init(); WX = { u: parse8('uwnd'), v: parse8('vwnd'), T: parse8('air'), t0: secs('18:00:00'), dt: 6 * 3600 };
+  if (era5) { ERA5 = await require('./era5.js').load(); WX.e5 = ERA5.wx; } }, FAM, MODES, driftFactor, searchedFactor, LAT };
 
 if (require.main === module) (async () => {
-  await module.exports.init();
+  await module.exports.init(process.argv.includes('--era5'));
   if (process.argv.includes('--probe')) {
-    const fp = J('sources/flight-paths.json'); for (const m of MODES) { const q = fp.main[m].params, x = [q.pre_turn_ground_speed_kt, secs(q.turn_time_utc), q[Object.keys(q).find(k => /angle|course/.test(k))], q.mach];
+    const fp = J(ERA5 ? 'sources/flight-paths-era5.json' : 'sources/flight-paths.json'); for (const m of MODES) { const q = fp.main[m].params, x = [q.pre_turn_ground_speed_kt, secs(q.turn_time_utc), q[Object.keys(q).find(k => /angle|course/.test(k))], q.mach];
       const s = score(toP(m, 'none', x)); console.log(m, 'chi2', s.chi.toFixed(3), '(flight-paths.json', fp.main[m].chi2 + ')', s.end.lat.toFixed(4), fp.main[m].end_00_19_29.lat); }
     let t = Date.now(); for (let i = 0; i < 200; i++) score(toP('CTT', 'turn', [470, secs('18:35:00'), 188, 0.83, secs('19:20:00'), 200])); console.log('ms/path', (Date.now() - t) / 200);
     t = Date.now(); const r = fitAt('CTT', 'speed', -33.5, baseSeeds('CTT')); console.log('fitAt', (Date.now() - t) / 1000, 's', r.chi.toFixed(2), r.lat.toFixed(2), JSON.stringify(xDesc('speed', r.x))); return; }
   if (process.argv.includes('--geo')) { writeGeo(J('sources/flight-manoeuvre.json')); return; }   // redraw the GeoJSON from the saved fit
   if (process.argv.includes('--arc2')) TE_MAX = T2;
   const { out } = run(console.log);
-  const tag = TE_MAX === T2 ? '-arc2' : '';
+  const tag = (TE_MAX === T2 ? '-arc2' : '') + (ERA5 ? '-era5' : '');
+  if (ERA5) out.meta.wind_data = ERA5.info;
   fs.writeFileSync(path.join(ROOT, 'sources', `flight-manoeuvre${tag}.json`), JSON.stringify(out, null, 1) + '\n');
   if (!tag) writeGeo(out);
   console.log('done', out.runtime_s, 's');

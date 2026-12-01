@@ -309,9 +309,16 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 /* ---- time slider, measuring tool, what's new (owner-approved 2026-12-01) ---- */
 /* time bar: bottom centre of the free map area (between the panel and the scale/coordinates), a pill until opened */
 #tbar { position: fixed; z-index: 1000; bottom: 30px; left: calc(392px + (100vw - 392px - 300px) / 2); transform: translateX(-50%); padding: 3px; border-radius: 14px; max-width: calc(100vw - 32px); }
-body.panel-closed #tbar { left: calc(16px + (100vw - 16px - 300px) / 2); }
+/* (owner 2026-12-01) the bar keeps the place it has with the panel open, also when the panel is closed: no jump */
 #tbar.open { width: min(480px, calc(100vw - 392px - 316px)); min-width: 320px; }
-body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
+/* the Globe view's bar (seabed depth): the same place as the time bar, which it replaces in that view */
+#gbar { position: fixed; z-index: 1000; bottom: 30px; left: calc(392px + (100vw - 392px - 300px) / 2); transform: translateX(-50%); padding: 3px; border-radius: 14px; max-width: calc(100vw - 32px); }
+#gbar.open { width: min(440px, calc(100vw - 392px - 316px)); min-width: 320px; }
+.gbrow { display: flex; align-items: center; gap: 8px; padding: 4px 8px 2px 10px; }
+.gbrow label { font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gbrow input[type="range"] { flex: 1; min-width: 0; height: 28px; accent-color: var(--accent); cursor: pointer; }
+.gbnote { margin: 4px 10px 8px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.gbnote b { color: var(--fg); font-weight: 600; }
 .tbpill { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 6px 10px; border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .tbpill:hover { background: var(--hover); }
 .tbpill svg { width: 17px; height: 17px; flex: none; } .tbpill span { flex: 1; text-align: left; font-variant-numeric: tabular-nums; }
@@ -412,12 +419,12 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
 .embed #fullLink:hover { color: var(--accent); }
 @media (max-width: 1100px) and (min-width: 721px) {
   /* not enough room between the panel and the scale: the time bar goes above the scale, on the right */
-  #tbar, body.panel-closed #tbar { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; bottom: 80px; }
-  #tbar.open, body.panel-closed #tbar.open { width: min(440px, calc(100vw - 424px)); }
+  #tbar, body.panel-closed #tbar, #gbar { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; bottom: 80px; }
+  #tbar.open, body.panel-closed #tbar.open, #gbar.open { width: min(440px, calc(100vw - 424px)); }
 }
 @media (max-width: 720px) {
-  #tbar, body.panel-closed #tbar { top: max(16px, env(safe-area-inset-top)); bottom: auto; left: max(16px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 86px); }
-  #tbar.open, body.panel-closed #tbar.open { width: calc(100vw - 86px); min-width: 0; }
+  #tbar, body.panel-closed #tbar, #gbar { top: max(16px, env(safe-area-inset-top)); bottom: auto; left: max(16px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 86px); }
+  #tbar.open, body.panel-closed #tbar.open, #gbar.open { width: calc(100vw - 86px); min-width: 0; }
   .tbrow { flex-wrap: wrap; } .tbrow input[type="range"] { order: -1; flex-basis: 100%; margin: 0 6px; }
   .tbrow .tball { margin-left: auto; }
   .tbticks { display: none; }
@@ -443,11 +450,32 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
   #br { bottom: calc(92px + env(safe-area-inset-bottom)); }
   body:not(.panel-closed) #br { display: none; }
   body:not(.panel-closed) .leaflet-bottom { display: none; }
+  body:not(.panel-closed) #globe .cesium-widget-credits { display: none; }
 }
+/* ---- Globe view (CesiumJS, globe.js; owner chose it 2026-12-01): the same layers on a 3D globe with the seabed in 3D ---- */
+#globe { position: fixed; inset: 0; background: #000; display: none; }
+body.globe #globe { display: block; }
+body.globe #map { visibility: hidden; }
+body.globe #tbar, body.globe .mtool, body.globe #mcard, body.globe #br .leaflet-control-scale { display: none !important; }
+body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
+#globe .cesium-widget-credits { left: auto; right: 0; bottom: 0; padding: 2px 8px; border-radius: 8px 0 0 0; background: var(--panel); color: var(--muted); text-shadow: none;
+  font-size: 10.5px; line-height: 1.5; backdrop-filter: blur(8px); max-width: calc(100vw - 16px); }
+#globe .cesium-widget-credits a { color: var(--muted); }
+#globe .cesium-credit-logoContainer img { height: 16px; vertical-align: -4px; }
+#globe canvas:focus { outline: none; }
+/* our own popup on the globe, styled like the flat map's */
+.gpp { position: fixed; z-index: 999; width: 332px; max-width: calc(100vw - 32px); background: var(--panel-solid); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.gppc { margin: 14px 16px; max-height: min(420px, 60vh); overflow-y: auto; font-size: 13px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.gpp .gppx { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; }
+.gpptip { position: absolute; width: 14px; height: 14px; background: var(--panel-solid); border: 1px solid var(--line); transform: rotate(45deg); }
+.gpp.up .gpptip { bottom: -8px; border-top: 0; border-left: 0; } .gpp.down .gpptip { top: -8px; border-bottom: 0; border-right: 0; }
+#globe.hot { cursor: pointer; }
+@media (max-width: 720px) { .gpp { max-width: calc(100vw - 86px); } }
 </style>
 </head>
 <body>
 <div id="map" aria-label="Map"></div>
+<div id="globe" aria-label="3D globe"></div>
 
 <aside id="panel" class="card" aria-label="Map layers">
   <div class="head">
@@ -479,6 +507,12 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
       <p class="evnote">Not an official estimate. The factors are not fully independent (for example, the satellite analyses and the drift studies share assumptions), so the curve shows where the evidence points, not a precise probability.</p>
     </div>
     <div data-pane="style" hidden>
+      <div class="sect">View</div>
+      <div class="seg" id="viewMode" role="group" aria-label="View">
+        <button data-v="flat" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Flat map</button>
+        <button data-v="globe" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Globe (3D)</button>
+      </div>
+      <p class="hint">The globe shows the same layers at their true size, with the seabed in 3D around the search area (depth exaggerated). It loads about 2 MB the first time.</p>
       <div class="sect">Background</div>
       <div class="bases" id="bases"></div>
       <div class="sect">Overlay</div>
@@ -536,6 +570,9 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
       <h3>Data and code</h3>
       <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China).
         Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT.</p>
+      <p>Globe view: <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener">CesiumJS</a> (Apache 2.0). Its 3D seabed is built from
+        ETOPO 2022 (NOAA NCEI, public domain) and, in the 2014-17 search area, Geoscience Australia's 150 m MH370 bathymetry (CC BY 4.0), with depths
+        exaggerated so the shape shows (the label says by how much).</p>
       <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>:
         sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
       <div class="contact"><span>Questions, corrections or data:</span> <a href="mailto:frederik@lilani.dk" id="mailAddr">frederik@lilani.dk</a> <button type="button" class="supcopy" id="mailCopy" aria-label="Copy the email address">Copy</button></div>
@@ -574,6 +611,10 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
     <button class="iconbtn" id="embed" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></button>
   </div>
   <div class="card">
+    <button class="iconbtn" id="globeBtn" aria-label="Show the 3D globe" aria-pressed="false" title="Flat map / 3D globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
+    <button class="iconbtn" id="tilt" aria-label="Tilt the view to see the seabed in 3D" aria-pressed="false" title="Tilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l5-9 4 5 3-3 6 7z"/><path d="M12 3v4M10 5l2 2 2-2"/></svg></button>
+  </div>
+  <div class="card mtool">
     <button class="iconbtn" id="measure" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l2.5 2.5M13 6.5l1.8 1.8"/></svg></button>
   </div>
 </div>
@@ -627,6 +668,17 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
     <p class="tbnote">Steps: an hour on the flight night, then a day. With "Debris paths back to the arc" on, the range runs on to the last debris find (a week per step after 30 April 2014) and each path reaches its beach on the day the piece was found.</p>
   </div>
 </section>
+<!-- Globe view bar (in the time bar's place): the seabed's vertical exaggeration and what stays on the flat map -->
+<section id="gbar" class="card" aria-label="Globe">
+  <button type="button" class="tbpill" id="gbToggle" aria-expanded="false" aria-controls="gbBody"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="gbLabel">Globe · seabed depth ×15</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <div id="gbBody" hidden>
+    <div class="gbrow"><label for="gbExag">Depth ×<span id="gbX">15</span></label><input type="range" id="gbExag" min="1" max="40" step="1" value="15" aria-valuetext="15 times"><button type="button" class="tball" id="gbTrue" aria-pressed="false">True scale</button></div>
+    <p class="gbnote" id="gbWhy"></p>
+    <p class="gbnote">Land is drawn flat at sea level; outside 0-45°S, 78-116°E the globe is smooth. Lines and areas lie on the sea surface; the sonar searches, their contacts and the steep slopes lie on the seabed.</p>
+    <p class="gbnote"><b>Flat map only (for now):</b> the time slider, measuring, and the flight's label boxes (the globe shows their dots).</p>
+  </div>
+</section>
+<div id="gpp" class="gpp" role="dialog" aria-label="Details" hidden><button type="button" class="iconbtn gppx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="gppc"></div><span class="gpptip"></span></div>
 <div id="br"><div id="readout" class="card">34.50°S 92.00°E</div></div>
 <div id="busy" class="card" hidden>Loading layer</div>
 <div id="toast" class="card" role="status" hidden></div>
@@ -638,6 +690,8 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 // ?embed (an <iframe> on another site): the map without the panel; it neither reads nor writes the visitor's saved choices
 const EMBED = new URLSearchParams(location.search).has('embed');
 if (EMBED) document.documentElement.classList.add('embed');
+// MODE: 'flat' (Leaflet, the default) or 'globe' (CesiumJS, globe.js, loaded the first time it is opened)
+let MODE = 'flat';
 const store = { get(k) { if (EMBED && k !== 'theme') return null; try { return localStorage.getItem('mh370map.' + k); } catch { return null; } },
   set(k, v) { if (EMBED) return; try { localStorage.setItem('mh370map.' + k, v); } catch {} } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -647,7 +701,9 @@ const HOME = [[-34.5, 92], 6];
 const fromHash = () => { const m = location.hash.match(/^#(\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/); return m ? [[+m[2], +m[3]], +m[1]] : null; };
 // a shared link's layers (keys) and background, if it has them: they win over saved choices for this visit
 const LINK = (() => { const h = location.hash, l = h.match(/^#[\d.]+\/-?[\d.]+\/-?[\d.]+(?:\/[lb]=[\w.-]*)*?\/l=([\w.-]*)/), b = h.match(/^#[\d.]+\/-?[\d.]+\/-?[\d.]+(?:\/[lb]=[\w.-]*)*?\/b=([\w-]+)/);
-  return { keys: l ? new Set(l[1].split('.').filter(Boolean)) : null, base: b ? b[1] : null }; })();
+  // /g=1 (Globe view, top-down) or /g=1.<pitch>.<heading> (tilted): opens the 3D globe; links without it open the flat map
+  const g = h.match(/^#[\d.]+\/-?[\d.]+\/-?[\d.]+(?:\/[lb]=[\w.-]*)*\/g=1((?:\.-?\d+){0,2})/), gv = g ? g[1].split('.').slice(1).map(Number) : [];
+  return { keys: l ? new Set(l[1].split('.').filter(Boolean)) : null, base: b ? b[1] : null, globe: g ? { pitch: gv[0], heading: gv[1] } : null }; })();
 const json = (k, d) => { try { return JSON.parse(store.get(k)) ?? d; } catch { return d; } };
 const saved = { layers: json('layers', {}), shut: json('shut', []), view: json('view', null) };
 const start = fromHash() || saved.view || null;   // null: the default view below
@@ -657,7 +713,7 @@ const start = fromHash() || saved.view || null;   // null: the default view belo
 const DEFAULT_BOUNDS = L.latLngBounds([-41.5, 85], [9, 106]);
 const defaultPad = () => { const phone = matchMedia('(max-width: 720px)').matches, open = !phone && !EMBED && !document.getElementById('panel').classList.contains('closed');
   return phone ? { paddingTopLeft: L.point(16, 70), paddingBottomRight: L.point(64, 90) } : { paddingTopLeft: L.point(open ? 408 : 24, 60), paddingBottomRight: L.point(70, 80) }; };
-const fitDefault = opts => map.fitBounds(DEFAULT_BOUNDS, { ...defaultPad(), ...opts });
+const fitDefault = opts => MODE === 'globe' ? G.fit(DEFAULT_BOUNDS) : map.fitBounds(DEFAULT_BOUNDS, { ...defaultPad(), ...opts });
 // the map stays inside the region of the story (Malaysia, the search area off Perth, the debris coasts of Africa, with room
 // around them for popups) and
 // never zooms out so far that the region is smaller than the screen
@@ -706,8 +762,8 @@ map.options.zoomSnap = .5; fitMin(); if (start) map.setView(start[0], Math.max(s
 window.addEventListener('resize', () => { fitMin(); map.panInsideBounds(REGION, { animate: false }); });
 { const sc = L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map); $('#br').prepend(sc.getContainer()); }   // Leaflet keeps updating it in its new place
 map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-$('#zin').onclick = () => map.zoomIn(); $('#zout').onclick = () => map.zoomOut();
-$('#home').onclick = () => map.flyTo(HOME[0], HOME[1], { duration: .8 });
+$('#zin').onclick = () => MODE === 'globe' ? G.zoom(1) : map.zoomIn(); $('#zout').onclick = () => MODE === 'globe' ? G.zoom(-1) : map.zoomOut();
+$('#home').onclick = () => MODE === 'globe' ? G.flyTo(HOME[0], HOME[1]) : map.flyTo(HOME[0], HOME[1], { duration: .8 });
 // The link holds the view and, after it, the layers that are on and the background (owner 2026-12-01):
 //   #zoom/lat/lon/l=fl.hs.a7/b=relief   (l= the layers' short "key"s from index.json, in its order; empty: none on)
 // Old #zoom/lat/lon links keep working (saved choices, or the defaults); the layer part is written once the layer list
@@ -715,8 +771,11 @@ $('#home').onclick = () => map.flyTo(HOME[0], HOME[1], { duration: .8 });
 const layerKey = l => l.key || l.file.replace(/\.geojson$/, '');
 let layersReady = false;
 const linkTail = (location.hash.match(/^#[\d.]+\/-?[\d.]+\/-?[\d.]+((?:\/[lb]=[\w.-]*)*)/) || [])[1] || '';
-const hashNow = () => { const c = map.getCenter();
-  return `#${map.getZoom()}/${c.lat.toFixed(3)}/${c.lng.toFixed(3)}` + (layersReady ? `/l=${ALL.filter(l => active.has(l.file)).map(layerKey).join('.')}/b=${baseId}` : linkTail); };
+const hashNow = () => {
+  // in the Globe view the view part is the globe's (the point at the centre, as a flat-map zoom) and /g=… follows
+  const g = MODE === 'globe' && window.G ? G.view() : null, c = g ? g.center : map.getCenter(), z = g ? +g.zoom.toFixed(2) : map.getZoom();
+  return `#${z}/${c.lat.toFixed(3)}/${c.lng.toFixed(3)}` + (layersReady ? `/l=${ALL.filter(l => active.has(l.file)).map(layerKey).join('.')}/b=${baseId}` : linkTail)
+    + (g ? '/g=1' + (g.pitch > -88 ? `.${Math.round(g.pitch)}.${Math.round(g.heading)}` : '') : ''); };
 const writeHash = () => { if (layersReady) history.replaceState(null, '', hashNow()); };
 map.on('moveend', () => { history.replaceState(null, '', hashNow()); const c = map.getCenter(); store.set('view', JSON.stringify([[+c.lat.toFixed(3), +c.lng.toFixed(3)], map.getZoom()])); });
 const toastSay = (msg, b) => { const toast = $('#toast'); toast.textContent = msg; toast.hidden = false;
@@ -749,13 +808,14 @@ function setBase(id, visitOnly) {   // visitOnly: from a shared link, not saved
   if (base) map.removeLayer(base);
   base = b.make().addTo(map); base.bringToBack(); baseId = b.id; if (!visitOnly) store.set('base', b.id);
   $$('.base').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === b.id));
+  if (MODE === 'globe') G.base();
   writeHash();
 }
 $('#bases').innerHTML = BASES.map(b => `<button class="base" data-id="${b.id}" aria-pressed="false"><span class="img" style="background-image:url('${b.thumb}')"></span><span>${b.name}</span></button>`).join('');
 $$('.base').forEach(x => x.onclick = () => setBase(x.dataset.id));
 if (LINK.base && BASES.some(b => b.id === LINK.base)) setBase(LINK.base, true); else setBase(store.get('base') || 'relief');
 const measured = wms('GEBCO_LATEST_3', { format: 'image/png', transparent: true, opacity: .9 });
-$('#measured').onchange = e => { e.target.checked ? measured.addTo(map) : map.removeLayer(measured); store.set('measured', e.target.checked ? '1' : ''); };
+$('#measured').onchange = e => { e.target.checked ? measured.addTo(map) : map.removeLayer(measured); store.set('measured', e.target.checked ? '1' : ''); if (MODE === 'globe') G.base(); };
 if (store.get('measured') === '1') { $('#measured').checked = true; measured.addTo(map); }
 
 // interface theme
@@ -875,14 +935,26 @@ function style(colour, p) {
 const level = () => { const z = map.getZoom(); return z <= 7 ? 'lo' : z <= 9 ? 'mid' : z <= 11 ? 'hi' : 'full'; };
 const cache = {}, active = new Map();
 const busy = $('#busy'); let pending = 0;
+// the GeoJSON of a layer file at a detail level, fetched once (shared by the flat map and the Globe view)
+const raw = {};
+function fetchGJ(file, lv) {
+  const key = lv + '/' + file;
+  return raw[key] ||= (async () => {
+    pending++; busy.hidden = false;
+    try {
+      const res = await fetch(lv === 'full' ? 'layers/' + file : 'web/' + key.replace(/\.geojson$/, '.json'), FRESH);
+      if (!res.ok) throw new Error(key + ': HTTP ' + res.status);
+      return await res.json();
+    } catch (e) { delete raw[key]; throw e; } finally { if (!--pending) busy.hidden = true; }
+  })();
+}
 async function loadFile(file, colour, lv) {
   const key = lv + '/' + file;
   if (!cache[key]) {
     pending++; busy.hidden = false;
     try {
-      const res = await fetch(lv === 'full' ? 'layers/' + file : 'web/' + key.replace(/\.geojson$/, '.json'), FRESH);
-      if (!res.ok) throw new Error(key + ': HTTP ' + res.status);
-      const gj = await res.json();
+      const gj = await fetchGJ(file, lv);
+      if (cache[key]) return cache[key];
       const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
       cache[key] = L.geoJSON(gj, { style: f => style(colour, props(f)), smoothFactor: 1.5,
         pointToLayer: (f, ll) => f.properties.kind === 'event' ? callout(f.properties, ll) : props(f).kind === 'ship-now' ? shipIcon(props(f), ll) : L.circleMarker(ll, { radius: 6 }),
@@ -982,6 +1054,7 @@ function toggle(l, on) {
   const a = active.get(l.file);
   if (!on) { if (a && a.shown) map.removeLayer(a.shown); active.delete(l.file); }
   else if (!a) { active.set(l.file, { l, shown: null }); show(l.file); }
+  if (MODE === 'globe') G.sync();
   refresh();
 }
 map.on('zoomend', () => { for (const f of active.keys()) show(f); });
@@ -1040,7 +1113,7 @@ function rowFor(l) {
       if (b.dataset.d) g.d = b.dataset.d; if (b.dataset.s) g.s = b.dataset.s; store.set('gibs', JSON.stringify(g));
       // while the time slider chooses the day, picking a day moves the slider to the end of that day
       if (b.dataset.d && modisDay(g.s)) { setTimeAt(timeStopOfDay(b.dataset.d)); return; }
-      pickerSync(); show(l.file); });
+      pickerSync(); show(l.file); if (MODE === 'globe') G.sync(); });
     r.append(pk);
   }
   glossify(r.querySelector('.lname .sub'));   // a "?" after known terms in the note
@@ -1404,7 +1477,7 @@ $('#glossList').innerHTML = GLOSS.map(g => `<dt id="g-${g.id}">${esc(g.term)}</d
   document.addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('#gpop, .gq')) close(); }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); close(true); } }, true);
   document.addEventListener('scroll', () => close(), true);
-  map.on('movestart popupclose', () => close());
+  map.on('movestart popupclose', () => close()); document.addEventListener('globemovestart', () => close());
   $('#gpopAll').onclick = () => { const id = pop.dataset.g; close(); openP(true); $('.tabs button[data-tab="about"]').click();
     const dt = $('#g-' + id); if (dt) { dt.scrollIntoView({ block: 'center' }); dt.setAttribute('tabindex', '-1'); dt.focus(); } };
 }
@@ -1426,7 +1499,67 @@ if (EMBED) openP(false);
     $('#eCopy').textContent = ok ? 'Copied' : 'Selected: press Ctrl+C'; setTimeout(() => { $('#eCopy').textContent = 'Copy code'; }, 2000); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) { show(false); btn.focus(); } });
   map.on('moveend', () => { if (!card.hidden) $('#eCode').value = code(); });
+  document.addEventListener('globemove', () => { if (!card.hidden) $('#eCode').value = code(); });
 }
+
+// ---- Globe view (owner chose CesiumJS with a 3D seabed, 2026-12-01). Flat stays the default. CesiumJS (Apache 2.0) comes
+// from a pinned CDN version with SRI hashes, and with globe.js only the first time Globe is opened, so the flat map stays
+// fast. No Cesium ion, no keys: the same free base maps, and our own seabed tiles (src/terrain.js -> web/terrain/).
+// Switching keeps the view (centre and zoom <-> camera height) and the layers; the link records the mode (/g=1).
+const CESIUM = 'https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/';
+let globeLoad = null;
+const addTag = (tag, attrs) => new Promise((res, rej) => { const e = Object.assign(document.createElement(tag), attrs);
+  e.onload = res; e.onerror = () => rej(new Error('could not load ' + (attrs.src || attrs.href))); document.head.append(e); });
+const loadGlobe = () => globeLoad ||= (async () => {
+  window.CESIUM_BASE_URL = CESIUM;   // Cesium's workers and assets come from the same pinned version
+  await Promise.all([
+    addTag('link', { rel: 'stylesheet', href: CESIUM + 'Widgets/CesiumWidget/CesiumWidget.css', integrity: 'sha384-8Ks1t6G4x11950+T9lShhZ+d7qPxFg7sKXBwCy2LkRyHdWx4yD09qB3IiwGexpvZ', crossOrigin: 'anonymous' }),
+    addTag('script', { src: CESIUM + 'Cesium.js', integrity: 'sha384-MsL9BLNAnIOaKqfaH6xNODs0FmBa4Ol8wwzL5MJ+w3w+63xjOHH0MD8x1uZoKlZg', crossOrigin: 'anonymous' })]);
+  await addTag('script', { src: 'globe.js?v=1' });
+})().catch(e => { globeLoad = null; throw e; });
+const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
+const exagNow = () => +$('#gbExag').value;
+async function setMode(m, opt = {}) {
+  if (m === MODE || setMode.busy) return;
+  if (m === 'globe') {
+    if (!webgl()) { toastSay('The globe needs WebGL, which is switched off in this browser'); return; }
+    setMode.busy = true; busy.textContent = 'Loading the 3D globe'; busy.hidden = false;
+    try { await loadGlobe(); } catch (e) { console.error(e); toastSay('The globe could not load. Check the connection and try again'); return; }
+    finally { setMode.busy = false; busy.textContent = 'Loading layer'; busy.hidden = !pending; }
+    if (meas) measureEnd(true); map.closePopup(); unhot();
+    MODE = 'globe'; document.body.classList.add('globe');
+    try { G.open({ center: map.getCenter(), zoom: map.getZoom(), pitch: opt.pitch, heading: opt.heading }); }
+    catch (e) { console.error(e); MODE = 'flat'; document.body.classList.remove('globe'); toastSay('The globe could not start in this browser'); return; }
+  } else {
+    const v = G.close(); MODE = 'flat'; document.body.classList.remove('globe');
+    map.invalidateSize({ pan: false }); map.setView(v.center, Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), v.zoom)), { animate: false });
+    for (const f of active.keys()) show(f);
+  }
+  $$('#viewMode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === MODE)));
+  const gb = $('#globeBtn'); gb.setAttribute('aria-pressed', String(MODE === 'globe')); gb.setAttribute('aria-label', MODE === 'globe' ? 'Back to the flat map' : 'Show the 3D globe');
+  history.replaceState(null, '', hashNow()); updFull();
+}
+$('#globeBtn').onclick = () => setMode(MODE === 'globe' ? 'flat' : 'globe');
+$$('#viewMode button').forEach(b => b.onclick = () => setMode(b.dataset.v));
+$('#tilt').onclick = () => G.tilt();
+// the globe moved: the link, the saved view and the embed code follow (globe.js sends 'globemove')
+document.addEventListener('globemove', () => { history.replaceState(null, '', hashNow()); updFull();
+  const v = G.view(); store.set('view', JSON.stringify([[+v.center.lat.toFixed(3), +v.center.lng.toFixed(3)], Math.round(v.zoom * 2) / 2]));
+  $('#tilt').setAttribute('aria-pressed', String(v.pitch > -80)); });
+// the seabed's vertical exaggeration (honest label: at true scale 4-6 km of depth do not show on a 12,700 km globe)
+{
+  const r = $('#gbExag');
+  const set = (v, save) => { v = Math.max(1, Math.min(40, Math.round(v) || 15)); r.value = v; $('#gbX').textContent = v; r.setAttribute('aria-valuetext', v + ' times');
+    $('#gbLabel').textContent = v === 1 ? 'Globe · seabed at true scale' : `Globe · seabed depth ×${v}`; $('#gbTrue').setAttribute('aria-pressed', String(v === 1));
+    $('#gbWhy').textContent = v === 1 ? 'Depths at true scale. The seabed here is 4-6 km deep, which hardly shows on a globe 12,700 km across: raise the exaggeration to see its shape.'
+      : `Depths are drawn ${v} times deeper than they are, so the shape of the seabed shows (it is 4-6 km deep here, which hardly shows at true scale). Ridges and slopes look ${v} times steeper.`;
+    if (MODE === 'globe') G.exag(v); if (save) store.set('exag', String(v)); };
+  r.addEventListener('input', () => set(+r.value, true));
+  $('#gbTrue').onclick = () => set(+r.value === 1 ? 15 : 1, true);
+  $('#gbToggle').onclick = () => { const open = $('#gbBody').hidden; $('#gbBody').hidden = !open; $('#gbar').classList.toggle('open', open); $('#gbToggle').setAttribute('aria-expanded', String(open)); };
+  set(+(store.get('exag') || 15));
+}
+if (LINK.globe) setMode('globe', LINK.globe);
 
 // ---- Contact and the data download (About)
 $('#mailCopy').onclick = () => {
@@ -1491,6 +1624,7 @@ const TOUR = [
     if (EMBED || !layersReady) return;
     try { store.set('tour', 'seen'); } catch {}
     ask.hidden = true; document.body.classList.remove('asking');
+    if (MODE === 'globe') setMode('flat');   // the tour runs on the flat map
     if (measuring() || meas) measureEnd(true); map.closePopup();
     if (step < 0) before = { files: [...active.keys()], c: map.getCenter(), z: map.getZoom(), open: !$('#panel').classList.contains('closed'), tab: tabNow(), t: tIdx };
     opener = from || document.activeElement; setTimeAt(TALL);

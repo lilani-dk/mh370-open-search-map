@@ -1,0 +1,95 @@
+{
+ "format": "mh370-heightmap-1",
+ "tileSize": 65,
+ "tilingScheme": "geographic (Cesium), y from the north",
+ "maxLevel": 10,
+ "region": {
+  "west": 78,
+  "east": 116,
+  "north": 0,
+  "south": -45
+ },
+ "taper_deg": 1.5,
+ "roots": [
+  [
+   1,
+   0
+  ]
+ ],
+ "land": "set to sea level",
+ "levels": [
+  {
+   "level": 0,
+   "tiles": 1,
+   "bytes": 564,
+   "spacing_m": 313088
+  },
+  {
+   "level": 1,
+   "tiles": 2,
+   "bytes": 1785,
+   "spacing_m": 156544
+  },
+  {
+   "level": 2,
+   "tiles": 2,
+   "bytes": 5322,
+   "spacing_m": 78272
+  },
+  {
+   "level": 3,
+   "tiles": 6,
+   "bytes": 18882,
+   "spacing_m": 39136
+  },
+  {
+   "level": 4,
+   "tiles": 20,
+   "bytes": 69495,
+   "spacing_m": 19568
+  },
+  {
+   "level": 5,
+   "tiles": 64,
+   "bytes": 253017,
+   "spacing_m": 9784
+  },
+  {
+   "level": 6,
+   "tiles": 240,
+   "bytes": 863714,
+   "spacing_m": 4892
+  },
+  {
+   "level": 7,
+   "tiles": 896,
+   "bytes": 2798538,
+   "spacing_m": 2446
+  },
+  {
+   "level": 8,
+   "tiles": 1085,
+   "bytes": 2841328,
+   "spacing_m": 1223
+  },
+  {
+   "level": 9,
+   "tiles": 423,
+   "bytes": 1112943,
+   "spacing_m": 611
+  },
+  {
+   "level": 10,
+   "tiles": 665,
+   "bytes": 2007835,
+   "spacing_m": 306
+  }
+ ],
+ "files": 3404,
+ "bytes": 9973423,
+ "built": "2026-12-01",
+ "sources": [
+  "ETOPO 2022 v1 15 arc-second surface elevation, NOAA NCEI, doi:10.25921/fd45-gt74 (public domain)",
+  "Southern Indian Ocean (MH370) Bathymetry 2017 150m, Geoscience Australia (CC BY 4.0), level 10 only"
+ ]
+}

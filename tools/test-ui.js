@@ -6,6 +6,7 @@
 const fs = require('fs'), path = require('path');
 const BASE = process.argv[2] || 'http://localhost:8131/';
 const SHOTS = process.env.SHOTS || '';
+const GL = ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];   // WebGL in headless Chrome (software), for the Globe view
 const { open, sleep } = require(process.env.CHROME_HELPER || 'C:/Users/Rapand/Desktop/Coding/maskivo/tools/test/chrome');
 const fails = [], ok = m => console.log('  ok  ', m), bad = (m, d = '') => { fails.push(m); console.log('  FAIL', m, d); };
 const check = (cond, m, d) => cond ? ok(m) : bad(m, d);
@@ -40,7 +41,7 @@ async function shot(p, name) {
 }
 
 (async () => {
-  if (process.env.ONLY !== 'new') {   // ONLY=new: just the tour, glossary, share, embed, data and default-view checks
+  if (process.env.ONLY !== 'new' && process.env.ONLY !== 'globe') {   // ONLY=new: just the tour, glossary, share, embed, data and default-view checks; ONLY=globe: just the Globe view
   const p = await page(1400, 900);
   await p.eval(`document.querySelector('[data-clear]').click(); map.setView([-33, 95], 5); 0`); await sleep(800);
 
@@ -256,7 +257,7 @@ async function shot(p, name) {
 
   // ---------------- tour, glossary, share links, embed, data download, contact, default view (owner 2026-12-01)
   const fresh = async (q, width = 1400, height = 900) => {   // a first visit: no saved choices, no hash
-    const x = await open({ width, height });
+    const x = await open({ width, height, args: GL });
     await x.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__errs = []; addEventListener('error', e => __errs.push(String(e.message)));" });
     await x.goto(BASE); await sleep(800);
     await x.eval(`localStorage.clear(); history.replaceState(null, '', location.pathname); location.reload(); 0`); await sleep(4500);
@@ -265,6 +266,7 @@ async function shot(p, name) {
   const inView = (x, ll, padL = 0, padB = 0) => x.eval(`(() => { const c = map.latLngToContainerPoint(${JSON.stringify(ll)}), s = map.getSize(); return c.x >= ${padL} && c.x <= s.x && c.y >= 0 && c.y <= s.y - ${padB}; })()`);
   const KL = [2.75, 101.71], ARC39 = [-39.0, 87.8], IGARI = [6.94, 103.58];
 
+  if (process.env.ONLY !== 'globe') {
   console.log('default view');
   const d = await fresh();
   check(await inView(d, KL, 392) && await inView(d, ARC39, 392), 'first visit: Kuala Lumpur and the 7th arc end at 39°S in view, clear of the panel');
@@ -273,6 +275,14 @@ async function shot(p, name) {
   await d.eval(`map.setView([-35, 92], 7, { animate: false }); document.querySelector('.vchip[data-v="Overview"]').click(); 0`); await sleep(1500);
   check(await inView(d, KL, 392) && await inView(d, ARC39, 392), 'the "Overview" quick view goes back to the same view');
   if (SHOTS) { await d.eval(`setTheme('light'); 0`); await sleep(1500); await shot(d, 'default-desktop-light'); }
+  // the time bar stays where it is when the panel is closed (owner 2026-12-01: no jump), collapsed and opened
+  const tbox = () => d.eval(`JSON.stringify((r => [r.left, r.top, r.width, r.height].map(Math.round))(document.getElementById('tbar').getBoundingClientRect()))`);
+  for (const opened of [false, true]) {
+    if (opened) { await d.eval(`document.getElementById('tbToggle').click(); 0`); await sleep(300); }
+    const a = await tbox(); await d.eval(`openP(false); 0`); await sleep(400); const b = await tbox(); await d.eval(`openP(true); 0`); await sleep(400);
+    check(a === b, `time bar ${opened ? 'opened' : 'collapsed'}: same place with the panel open and closed ${a}`, b);
+  }
+  await d.eval(`document.getElementById('tbToggle').click(); 0`); await sleep(200);
 
   console.log('guided tour');
   await d.eval(`document.getElementById('tourNo').click(); 0`); await sleep(200);
@@ -399,6 +409,114 @@ async function shot(p, name) {
   check(!tiny2.length, 'no text under 12 px in the new parts', JSON.stringify(tiny2));
   const perrs = await ph.eval('__errs'); check(!perrs.length, 'no script errors (phone)', JSON.stringify(perrs));
   await ph.close();
+  }
+
+  // ---------------- Globe view (CesiumJS, owner 2026-12-01): opens lazily, draws the layers that are on, popups, switching
+  // back, links with /g=1, embed, phone. Headless Chrome draws WebGL in software (SwiftShader), so it is slow but real.
+  const gshot = async (x, name) => { if (!SHOTS) return; const { data } = await x.send('Page.captureScreenshot', { format: 'png' });
+    const f = path.join(SHOTS, `globe-${name}.png`); fs.writeFileSync(f, Buffer.from(data, 'base64')); console.log('  shot', f); };
+  const gready = async (x, ms = 60000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await x.eval(`window.G && MODE === 'globe' && G.stats().ready`)) return true; await sleep(250); } return false; };
+  const gstats = x => x.eval(`JSON.stringify(G.stats())`).then(JSON.parse);
+  const near = (a, b, t) => Math.abs(a - b) <= t;
+  console.log('globe');
+  const g = await fresh();
+  await g.eval(`document.getElementById('tourNo').click(); setTheme('light'); 0`);
+  check(await g.eval(`!window.Cesium && !window.G && !document.querySelector('script[src*="cesium"]')`), 'flat map by default: CesiumJS is not loaded');
+  const flat0 = JSON.parse(await g.eval(`JSON.stringify({ c: map.getCenter(), z: map.getZoom(), a: [...active.keys()].sort() })`));
+  await g.eval(`document.getElementById('globeBtn').click(); 0`);
+  check(await gready(g), 'Globe opens and draws (all layer data sources ready)');
+  check(await g.eval(`MODE === 'globe' && document.body.classList.contains('globe') && getComputedStyle(document.getElementById('globe')).display === 'block' && !!document.querySelector('#globe canvas')`), 'the globe canvas replaces the flat map');
+  check(await g.eval(`(s => !!s && s.integrity.startsWith('sha384-') && /cesium@1\\.147\\.0/.test(s.src))(document.querySelector('script[src*="Cesium.js"]'))`), 'CesiumJS from a pinned CDN version with an SRI hash');
+  let gs = await gstats(g);
+  console.log('  entities per layer:', JSON.stringify(gs.layers));
+  check(JSON.stringify(Object.keys(gs.layers).sort()) === JSON.stringify(flat0.a) && Object.values(gs.layers).every(n => n > 0), `the default layers are drawn (${flat0.a.length} layers, ${Object.values(gs.layers).reduce((a, b) => a + b, 0)} entities)`);
+  check(gs.layers['arc7.geojson'] === 3 && gs.layers['flight-path.geojson'] >= 10 && gs.layers['oi-ship-live.geojson'] >= 1, 'entity counts: 3 arcs, the flight path with its event dots, the ship');
+  const gv0 = JSON.parse(await g.eval(`JSON.stringify(G.view())`));
+  check(near(gv0.center.lat, flat0.c.lat, .02) && near(gv0.center.lng, flat0.c.lng, .02) && near(gv0.zoom, flat0.z, .05), `switching keeps the view (centre ${gv0.center.lat.toFixed(2)}, ${gv0.center.lng.toFixed(2)}, zoom ${gv0.zoom.toFixed(2)})`);
+  check(await g.eval(`/\\/b=relief\\/g=1$/.test(location.hash) && document.getElementById('globeBtn').getAttribute('aria-pressed') === 'true' && document.querySelector('#viewMode [data-v=globe]').getAttribute('aria-pressed') === 'true'`), 'the link records the mode (/g=1); the buttons show Globe', await g.eval('location.hash'));
+  check(await g.eval(`getComputedStyle(document.getElementById('tbar')).display === 'none' && document.getElementById('measure').offsetParent === null && getComputedStyle(document.getElementById('gbar')).display !== 'none'`), 'time slider and ruler hidden (flat map only); the globe bar shows');
+  await g.eval(`document.getElementById('gbToggle').click(); 0`); await sleep(300);
+  check(await g.eval(`/Flat map only/.test(document.getElementById('gbBody').textContent) && /15 times deeper/.test(document.getElementById('gbWhy').textContent)`), 'the globe bar says what is flat-map only and that depth is exaggerated ×15');
+  if (SHOTS) { await sleep(2500); await gshot(g, 'desktop-default-light'); }
+  // the search area's seabed in 3D: tilted, the sonar coverage and contacts on the seabed
+  await g.eval(`document.getElementById('gbToggle').click(); setLayer(byFile['sonar-contacts-2014-17.geojson'], true); setLayer(byFile['steep-patches.geojson'], true); G.look(-35.6, 92.6, 7.5, -38, 25); 0`);
+  await gready(g); await sleep(9000);
+  gs = await gstats(g);
+  const hgt = await g.eval(`(() => { const C = Cesium, h = G.widget.scene.globe.getHeight(C.Cartographic.fromDegrees(92.6, -35.6)); return h == null ? null : Math.round(h); })()`);
+  check(gs.terrainTiles > 20 && hgt != null && hgt < -1500, `the seabed is 3D: ${gs.terrainTiles} terrain tiles; at 35.6°S 92.6°E the surface is drawn at ${hgt} m (${Math.round(hgt / 15)} m depth ×15)`);
+  check(await g.eval(`G.view().pitch > -45 && G.view().pitch < -30 && document.getElementById('tilt').getAttribute('aria-pressed') === 'true'`), 'tilted view (the tilt button shows it)');
+  if (SHOTS) { await gshot(g, 'seabed-3d-light'); await g.eval(`setTheme('dark'); 0`); await sleep(400); await gshot(g, 'seabed-3d-dark'); await g.eval(`setTheme('light'); 0`); }
+  await g.eval(`(r => { r.value = 1; r.dispatchEvent(new Event('input', { bubbles: true })); })(document.getElementById('gbExag')); 0`); await sleep(300);
+  check(await g.eval(`G.stats().exaggeration === 1 && /true scale/.test(document.getElementById('gbLabel').textContent)`), 'exaggeration ×1 gives the true scale, and the label says so');
+  if (SHOTS) { await sleep(2500); await gshot(g, 'seabed-true-scale-light'); }
+  await g.eval(`(r => { r.value = 15; r.dispatchEvent(new Event('input', { bubbles: true })); })(document.getElementById('gbExag')); 0`); await sleep(4000);
+  // a popup on a point (a 2014-17 contact on the seabed), by a real click, once the terrain under it has finished loading
+  // (finer terrain tiles move a seabed dot on the screen)
+  for (let i = 0; i < 80 && !await g.eval('G.widget.scene.globe.tilesLoaded'); i++) await sleep(250);
+  await sleep(1000);
+  const cw = await g.eval(`(() => { const ds = G.widget.dataSources; for (let i = 0; i < ds.length; i++) { const d = ds.get(i); if (!d.show || !/contacts/.test(d.name)) continue;
+    for (const e of d.entities.values) { const w = G.winOf(e); if (w && w.x > 460 && w.x < 1300 && w.y > 120 && w.y < 780) return [w.x, w.y, e._p.what]; } } return null; })()`);
+  if (!cw) bad('no contact dot in view to click');
+  else {
+    await click(g, cw[0] + 3, cw[1] - 2); await sleep(800);
+    check(await g.eval(`!document.getElementById('gpp').hidden && document.querySelector('#gpp h4').textContent.startsWith(${JSON.stringify(cw[2].slice(0, 20))}) && !!document.querySelector('#gpp .pp dl dd') && !!document.querySelector('#gpp a.dl[href^="layers/sonar-contacts"]')`), `a click on a point opens its popup: "${cw[2]}"`);
+    check(await g.eval(`(() => { const r = document.getElementById('gpp').getBoundingClientRect(); return r.left >= 392 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; })()`), 'the popup sits clear of the panel, inside the window');
+    check(await g.eval(`document.querySelectorAll('#gpp .gq').length > 0`), 'the popup gets the glossary "?" marks');
+    if (SHOTS) { await gshot(g, 'popup-light'); await g.eval(`setTheme('dark'); 0`); await sleep(400); await gshot(g, 'popup-dark'); await g.eval(`setTheme('light'); 0`); }
+    for (const t of ['rawKeyDown', 'keyUp']) await g.send('Input.dispatchKeyEvent', { type: t, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await sleep(200);
+    check(await g.eval(`document.getElementById('gpp').hidden`), 'Esc closes it');
+  }
+  // heavy layers: the sonar re-scan (900 features) and the drift paths
+  await g.eval(`setLayer(byFile['sonar-scan.geojson'], true); setLayer(byFile['drift-paths.geojson'], true); 0`);
+  const t0 = Date.now(); const hr = await gready(g); const tb = Date.now() - t0; gs = await gstats(g);
+  check(hr && gs.layers['sonar-scan.geojson'] > 900 && gs.layers['drift-paths.geojson'] === 90, `heavy layers drawn in ${(tb / 1000).toFixed(1)} s: sonar re-scan ${gs.layers['sonar-scan.geojson']} entities, drift paths ${gs.layers['drift-paths.geojson']}`);
+  await g.eval(`setLayer(byFile['drift-paths.geojson'], false); 0`); await sleep(500);
+  check(!('drift-paths.geojson' in (await gstats(g)).layers) && await g.eval(`(() => { const ds = G.widget.dataSources; for (let i = 0; i < ds.length; i++) if (/drift-paths/.test(ds.get(i).name) && ds.get(i).show) return false; return true; })()`), 'a layer switched off leaves the globe');
+  // back to the flat map: same view, same layers
+  const gv1 = JSON.parse(await g.eval(`JSON.stringify(G.view())`)), act1 = await g.eval(`[...active.keys()].sort().join()`);
+  const glink = await g.eval(`location.href`);
+  await g.eval(`document.getElementById('globeBtn').click(); 0`); await sleep(2500);
+  const fl = JSON.parse(await g.eval(`JSON.stringify({ m: MODE, c: map.getCenter(), z: map.getZoom(), a: [...active.keys()].sort().join(), on: [...active.values()].every(a => a.shown && map.hasLayer(a.shown)), vis: getComputedStyle(document.getElementById('map')).visibility, h: location.hash })`));
+  check(fl.m === 'flat' && fl.vis === 'visible' && near(fl.c.lat, gv1.center.lat, .02) && near(fl.c.lng, gv1.center.lng, .02) && near(fl.z, gv1.zoom, .26), `back to the flat map at the same place (zoom ${gv1.zoom.toFixed(2)} -> ${fl.z})`);
+  check(fl.a === act1 && fl.on && !/\/g=/.test(fl.h), 'with the same layers on the map, and the link without /g=');
+  const gerrs = await g.eval('__errs'); check(!gerrs.length, 'no script errors (globe)', JSON.stringify(gerrs));
+  await g.close();
+  // a shared link with /g=1 opens the Globe view, tilted as it was
+  const gl = await open({ width: 1400, height: 900, args: GL });
+  await gl.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__errs = []; addEventListener('error', e => __errs.push(String(e.message)));" });
+  await gl.goto(BASE); await sleep(500); await gl.eval(`localStorage.setItem('mh370map.tour', 'seen'); 0`);
+  await gl.goto('about:blank'); await gl.goto(glink);
+  check(await gready(gl), 'a link with /g=1 opens the Globe view', glink.split('#')[1]);
+  const lv = JSON.parse(await gl.eval(`JSON.stringify({ v: G.view(), a: [...active.keys()].sort().join() })`));
+  check(lv.a === act1 && near(lv.v.center.lat, gv1.center.lat, .02) && near(lv.v.center.lng, gv1.center.lng, .02) && near(lv.v.pitch, gv1.pitch, 1.5) && near(lv.v.heading, gv1.heading, 1.5), `with its layers and view (pitch ${lv.v.pitch.toFixed(0)}°, heading ${lv.v.heading.toFixed(0)}°)`);
+  await gl.goto('about:blank'); await gl.goto(BASE + '#6/-34.500/92.000/l=a7.sv/b=ocean'); await sleep(4000);
+  check(await gl.eval(`MODE === 'flat' && !window.G && baseId === 'ocean'`), 'an old link without /g= opens the flat map');
+  const glerrs = await gl.eval('__errs'); check(!glerrs.length, 'no script errors (link)', JSON.stringify(glerrs));
+  await gl.close();
+  // embed with the globe
+  const ge = await open({ width: 640, height: 480, args: GL });
+  await ge.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__errs = []; addEventListener('error', e => __errs.push(String(e.message)));" });
+  await ge.goto(BASE + '?embed#5/-33.000/92.000/l=a7.sv.fl/b=relief/g=1');
+  check(await gready(ge) && await ge.eval(`getComputedStyle(document.getElementById('panel')).display === 'none' && /g=1/.test(document.getElementById('fullLink').href)`), 'embed mode can show the Globe; "Open the full map" keeps /g=1');
+  if (SHOTS) { await sleep(2500); await gshot(ge, 'embed-light'); }
+  await ge.close();
+  // phone
+  const gp = await fresh(undefined, 390, 844);
+  await gp.eval(`document.getElementById('tourNo').click(); setTheme('light'); 0`);
+  await gp.eval(`document.getElementById('globeBtn').click(); 0`);
+  check(await gready(gp), 'phone: Globe opens');
+  const pb2 = await gp.eval(`(() => { const r = document.getElementById('gbar').getBoundingClientRect(), c = document.querySelector('.ctl').getBoundingClientRect(); return [r.left, r.right, c.left, document.documentElement.scrollWidth]; })()`);
+  check(pb2[0] >= 16 && pb2[1] <= pb2[2] && pb2[3] <= 390, 'phone: the globe bar fits beside the map buttons', JSON.stringify(pb2));
+  if (SHOTS) { await sleep(3000); await gshot(gp, 'phone-light'); }
+  await gp.eval(`G.look(-35.6, 92.6, 6.5, -40, 20); setLayer(byFile['sonar-contacts-2014-17.geojson'], true); 0`); await gready(gp); await sleep(8000);
+  const pw = await gp.eval(`(() => { const ds = G.widget.dataSources; for (let i = 0; i < ds.length; i++) { const d = ds.get(i); if (!d.show || !/contacts/.test(d.name)) continue;
+    for (const e of d.entities.values) { const w = G.winOf(e); if (w && w.x > 40 && w.x < 330 && w.y > 300 && w.y < 700) return [w.x, w.y]; } } return null; })()`);
+  if (pw) { await click(gp, pw[0], pw[1]); await sleep(800);
+    check(await gp.eval(`(() => { const r = document.getElementById('gpp').getBoundingClientRect(); return !document.getElementById('gpp').hidden && r.left >= 0 && r.right <= 390 && r.top >= 0 && r.bottom <= innerHeight; })()`), 'phone: a tap opens the popup, inside the screen'); }
+  if (SHOTS) { await gshot(gp, 'phone-seabed-light'); await gp.eval(`setTheme('dark'); 0`); await sleep(400); await gshot(gp, 'phone-seabed-dark'); }
+  const gperrs = await gp.eval('__errs'); check(!gperrs.length, 'no script errors (globe phone)', JSON.stringify(gperrs));
+  await gp.close();
 
   console.log(fails.length ? `\n${fails.length} FAILED` : '\nall passed');
   process.exit(fails.length ? 1 : 0);
