@@ -2,7 +2,7 @@
 // arc (data/surface-paths.bin, src/surface-drift.js). For each sighting: the share of particles from each arc latitude that
 // were near it at its image time. A sighting no arc latitude can reach was almost certainly not MH370 debris; sightings that
 // can be reached say which latitudes they would fit.
-//   input   research_notes/satellite-sightings-2014.json (positions with sources; Geoscience Australia 2017 object tables)
+//   input   sources/satellite-sightings-2014.json (positions with sources; Geoscience Australia 2017 object tables)
 //   node src/sightings.js   -> sources/sightings.json
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -24,7 +24,8 @@ const td = (iso, hourUtc) => (Date.parse(iso + 'T00:00:00Z') - DAY0) / 864e5 + h
 const get = id => S.find(s => s.id === id);
 const PHR = S.filter(s => s.id.startsWith('FR-PHR')).flatMap(s => s.objects_detail.map(o => ({ ...o, scene: s.id })));
 const tests = [
-  { id: 'AU-DG-2014-03-16', what: 'Australia (DigitalGlobe), 16 Mar: two objects, ~24 m and ~5 m (position derived, ±50 km)', t: td('2014-03-16', 4), R: 100, pts: [[get('AU-DG-2014-03-16').lon, get('AU-DG-2014-03-16').lat]] },
+  // positions printed on the AGO/Defence sheets (corrected 2026-12-01; before: one derived point, 100 km radius)
+  { id: 'AU-DG-2014-03-16', what: 'Australia (DigitalGlobe), 16 Mar 0416Z: two objects, ~24 m at 43°58\'34"S 90°57\'37"E and ~5 m at 44°03\'02"S 91°13\'27"E', t: td('2014-03-16', 4 + 16 / 60), R: 50, pts: get('AU-DG-2014-03-16').objects_detail.map(o => [o.lon, o.lat]) },
   { id: 'CN-GF1-2014-03-18', what: 'China (Gaofen-1), 18 Mar ~04Z: one object ~22 x 13 m at 44°57\'S 90°13\'E', t: td('2014-03-18', 4), R: 50, pts: [[get('CN-GF1-2014-03-18').lon, get('CN-GF1-2014-03-18').lat]] },
   { id: 'FR-RADAR-2014-03-21', what: 'France (radar), ~21 Mar: detections in 34-35.5°S, 90-92°E (area only)', t: td('2014-03-21', 4), box: [90, -35.5, 92, -34] },
   { id: 'FR-PHR-probable', what: 'France (Pléiades), 23 Mar ~04Z: the 12 objects Geoscience Australia rated "probably man-made"', t: td('2014-03-23', 4), R: 50, pts: PHR.filter(o => o.origin_rating === 5).map(o => [o.lon, o.lat]) },
@@ -39,4 +40,4 @@ for (const T of tests) {
     lat_range: by.length ? [Math.max(...by.map(r => r.lat)), Math.min(...by.map(r => r.lat))] : null, by_lat: by });
   console.log(`${T.id.padEnd(22)} day ${T.t.toFixed(1)}  ${by.length ? `reachable from ${Math.abs(Math.max(...by.map(r => r.lat)))}-${Math.abs(Math.min(...by.map(r => r.lat)))}°S, best ${Math.abs(best.lat)}°S (${(best.share * 100).toFixed(1)} %), weighted mean ${Math.abs(mean).toFixed(2)}°S` : 'NOT reachable from any arc latitude 20-40°S'}`);
 }
-fs.writeFileSync(path.join(ROOT, 'sources', 'sightings.json'), JSON.stringify({ built: new Date().toISOString().slice(0, 10), drift: IDX.cfg, sources: 'research_notes/satellite-sightings-2014.json (Geoscience Australia 2017 object tables; SASTIND via Huanqiu; AMSA; ATSB Operational Search 2017)', tests: out }, null, 1) + '\n');
+fs.writeFileSync(path.join(ROOT, 'sources', 'sightings.json'), JSON.stringify({ built: new Date().toISOString().slice(0, 10), drift: IDX.cfg, sources: 'sources/satellite-sightings-2014.json (Geoscience Australia 2017 object tables; SASTIND via Huanqiu; AGO/Defence sheets via AMSA; ATSB Operational Search 2017)', tests: out }, null, 1) + '\n');

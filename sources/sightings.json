@@ -22,13 +22,13 @@
   "K_m2s": 1000,
   "seed": 314
  },
- "sources": "research_notes/satellite-sightings-2014.json (Geoscience Australia 2017 object tables; SASTIND via Huanqiu; AMSA; ATSB Operational Search 2017)",
+ "sources": "sources/satellite-sightings-2014.json (Geoscience Australia 2017 object tables; SASTIND via Huanqiu; AGO/Defence sheets via AMSA; ATSB Operational Search 2017)",
  "tests": [
   {
    "id": "AU-DG-2014-03-16",
-   "what": "Australia (DigitalGlobe), 16 Mar: two objects, ~24 m and ~5 m (position derived, ±50 km)",
-   "day": 8.17,
-   "radius_km": 100,
+   "what": "Australia (DigitalGlobe), 16 Mar 0416Z: two objects, ~24 m at 43°58'34\"S 90°57'37\"E and ~5 m at 44°03'02\"S 91°13'27\"E",
+   "day": 8.18,
+   "radius_km": 50,
    "reachable": false,
    "best_lat": null,
    "best_share": 0,

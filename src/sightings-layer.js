@@ -14,15 +14,27 @@ const features = [];
 const point = (s, t, extra = {}) => features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: {
   layer: 'sightings-2014', kind: 'sighting', what: t.what, reachable: t.reachable, reasoning: verdict(t), position_basis: s.position_quality,
   outcome: s.outcome, source: (s.sources || []).join(' ; '), method: 'observed', licence, ...extra } });
-point(S.find(s => s.id === 'AU-DG-2014-03-16'), res('AU-DG-2014-03-16'));
-point(S.find(s => s.id === 'CN-GF1-2014-03-18'), res('CN-GF1-2014-03-18'));
+// Published pictures are linked, not hosted (owner 2026-12-01: third-party copyright): picture_link, picture_label, picture_credit
+const GA_PDF = 'https://web.archive.org/web/2018id_/https://www.atsb.gov.au/media/5773373/mh370_satellite-imagery-geoscienceaust-report.pdf';
+const XINHUA = 'https://web.archive.org/web/20140322194956/http://news.xinhuanet.com/english/china/2014-03/22/c_133206426.htm';
+// Australia 16 Mar 2014: two objects at the positions printed on the AGO/Defence sheets (corrected 2026-12-01)
+const au = S.find(s => s.id === 'AU-DG-2014-03-16'), auT = res('AU-DG-2014-03-16');
+for (const o of au.objects_detail) point({ ...au, lon: o.lon, lat: o.lat }, { ...auT, what: `Australia (DigitalGlobe), 16 Mar 2014 0416Z: object ${o.object} of 2, ${o.size.replace('Approx ', '~').replace('m', ' m')} (printed position ${o.printed})` }, {
+  position_basis: `published exact (AGO/Defence sheet ${o.sheet}, released by AMSA 20 Mar 2014)`,
+  picture_link: o.sheet_url, picture_label: `See the picture: AMSA/Defence sheet, object ${o.object}`,
+  picture_credit: `Australian Government Department of Defence sheet ${o.sheet}, imagery © DigitalGlobe, via AMSA (archived)` });
+point(S.find(s => s.id === 'CN-GF1-2014-03-18'), res('CN-GF1-2014-03-18'), {
+  picture_link: XINHUA, picture_label: 'See the picture: Xinhua, 22 Mar 2014',
+  picture_credit: 'Photo source: Xinhua / SASTIND (Gaofen-1, 18 Mar 2014), via Xinhua (archived)' });
 // Pléiades objects (Geoscience Australia 2017, exact positions): probable ones bigger
 const phr = res('FR-PHR-probable'), phrAll = res('FR-PHR-all');
 for (const s of S.filter(s => s.id.startsWith('FR-PHR'))) for (const o of s.objects_detail) features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [o.lon, o.lat] }, properties: {
   layer: 'sightings-2014', kind: o.origin_rating === 5 ? 'sighting' : 'sighting-minor', reachable: true,
   what: `Pléiades 23 Mar 2014, ${o.image} object ${o.point}: ${o.origin_rating === 5 ? 'probably man-made' : o.origin_rating === 4 ? 'possibly man-made' : 'probably natural or unknown'} (${o.area_m2} m²)`,
   reasoning: o.origin_rating === 5 ? verdict(phr) : verdict(phrAll), position_basis: 'published exact (Geoscience Australia 2017, Tables 1-4)', method: 'observed',
-  source: 'Minchin et al., MH370 - Geoscience Australia satellite imagery analysis (ATSB, Aug 2017): https://web.archive.org/web/2018id_/https://www.atsb.gov.au/media/5773373/mh370_satellite-imagery-geoscienceaust-report.pdf', licence } });
+  source: 'Minchin et al., MH370 - Geoscience Australia satellite imagery analysis (ATSB, Aug 2017): ' + GA_PDF, licence,
+  picture_link: `${GA_PDF}#page=${o.ga_pdf_page}`, picture_label: `See the satellite picture: GA report, Figure ${o.ga_figure}, p. ${o.ga_printed_page}`,
+  picture_credit: '© CNES (French Military Intelligence Service), via Geoscience Australia Record 2017/13' } });
 // French radar area (approximate box)
 const rad = res('FR-RADAR-2014-03-21');
 features.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[90, -35.5], [92, -35.5], [92, -34], [90, -34], [90, -35.5]]] }, properties: {

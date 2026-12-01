@@ -3,15 +3,37 @@
   "id": "AU-DG-2014-03-16",
   "nation": "Australia (AMSA / Australian Geospatial-Intelligence Organisation); commercial imagery DigitalGlobe",
   "satellite": "WorldView-2 (DigitalGlobe), ~50 cm",
-  "image_utc": "2014-03-16 (time not published)",
-  "lat": -44,
-  "lon": 90.6,
-  "position_quality": "derived",
-  "position_note": "No official coordinates found in AMSA, ATSB or DigitalGlobe material. AMSA only said the revised area was 185 km SE of the original search area, and press said ~2,500 km SW of Perth. The lat/lon here is DERIVED (+/- ~50 km) from China's statement that its 18 March object (44deg57'S 90deg13'E) lay ~120 km south-by-west (南偏西) of the Australian objects: 120 km NNE of the Chinese point = 43.95S 90.79E; due N = 43.87S 90.22E. The often-quoted 44.03S 90.58E could NOT be traced to any primary source.",
+  "image_utc": "2014-03-16 04:16 UTC (printed on the AGO/Defence sheets: \"16 Mar 2014 0416Z/1216Local\")",
+  "lat": -43.976111,
+  "lon": 90.960278,
+  "position_quality": "published exact",
+  "position_note": "Published on the two Australian Government Department of Defence (Defence Imagery and Geospatial Organisation, now AGO) sheets AMSA posted on 20 March 2014 (\"Satellite images - Source: Australian Geospatial-Intelligence Organisation\"): Object 1 \"COORDS: 43:58:34S 090:57:37E\" (~24 m), Object 2 \"COORDS: 44:03:02S 091:13:27E\" (~5 m). lat/lon above = object 1; both objects in objects_detail. Corrected 2026-12-01: until then this entry used a DERIVED position (44.0S 90.6E, +/- ~50 km, from China's \"120 km south-by-west\" statement) because the sheets had not been found; object 1 lies 29 km and object 2 50 km from it. Check: the Chinese 18 March object (44deg57'S 90deg13'E) is 123 km south-west of object 1, as China said (\"about 120 km south by west\").",
+  "objects_detail": [
+   {
+    "object": 1,
+    "lat": -43.976111,
+    "lon": 90.960278,
+    "printed": "43:58:34S 090:57:37E",
+    "size": "Approx 24m",
+    "sheet": "DIGO-00718-01-14",
+    "sheet_url": "https://web.archive.org/web/20150210232041id_/http://www.amsa.gov.au/media/incidents/images/DIGO_00718_01_14.jpg"
+   },
+   {
+    "object": 2,
+    "lat": -44.050556,
+    "lon": 91.224167,
+    "printed": "44:03:02S 091:13:27E",
+    "size": "Approx 5m",
+    "sheet": "DIGO-00718-02-14",
+    "sheet_url": "https://web.archive.org/web/20150210232444id_/http://www.amsa.gov.au/media/incidents/images/DIGO_00718_02_14.jpg"
+   }
+  ],
   "objects": 2,
   "sizes": "largest ~24 m; second ~5 m",
   "released": "2014-03-20, Australian PM Tony Abbott in Parliament, then AMSA briefing (John Young)",
   "sources": [
+   "https://web.archive.org/web/20150210232041id_/http://www.amsa.gov.au/media/incidents/images/DIGO_00718_01_14.jpg",
+   "https://web.archive.org/web/20150210232444id_/http://www.amsa.gov.au/media/incidents/images/DIGO_00718_02_14.jpg",
    "http://web.archive.org/web/20140325011806/http://www.amsa.gov.au:80/media/incidents/mh370-search.asp",
    "https://www.space.com/25142-satellite-images-possible-flight-mh370-debris.html",
    "https://globalnews.ca/news/1220162/flight-mh370-u-s-company-provides-australia-satellite-imagery-of-possible-debris-of-missing-jet/",
@@ -19,6 +41,8 @@
    "https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf"
   ],
   "quotes": [
+   "AGO/Defence sheet DIGO-00718-01-14: \"Object 1 Possibly Associated With MH370 Search\", \"Indian Ocean\", \"COORDS: 43:58:34S 090:57:37E\", \"16 Mar 2014 0416Z/1216Local © DigitalGlobe Panchromatic\" / \"... Multispectral\", \"Approx 24m\"",
+   "AGO/Defence sheet DIGO-00718-02-14: \"Object 2 Possibly Associated With MH370 Search\", \"COORDS: 44:03:02S 091:13:27E\", \"16 Mar 2014 0416Z/1216Local\", \"Approx 5m\"",
    "AMSA image caption 20/03/2014: \"Satellite imagery provided to AMSA of objects that may be possible debris of the missing Malaysia Airlines Flight MH370 in a revised area 185 km to the south east of the original search area.\"",
    "DigitalGlobe (as quoted in press): images \"captured on March 16 by our WorldView-2 satellite at a resolution of approximately 50 cm\"",
    "Press: \"two pieces of possible wreckage ... about 2,500 kilometres (1,500 miles) southwest of Perth\"; largest \"24m\"",
@@ -30,7 +54,7 @@
   "id": "CN-GF1-2014-03-18",
   "nation": "China (SASTIND; analysis by China Centre for Resources Satellite Data and Application and CAS RADI)",
   "satellite": "Gaofen-1",
-  "image_utc": "2014-03-18 ~04:00 UTC (published \"3月18日上午12点左右\" = about 12:00 Beijing time; some English copy says \"12 a.m.\")",
+  "image_utc": "2014-03-18 ~04:00 UTC (SASTIND via Huanqiu: \"3月18日上午12点左右\" = about 12:00 noon Beijing time = ~04:00 UTC; Xinhua English rendered it \"around 12 a.m. on March 18 Beijing Time\", which would be midnight, 16:00 UTC on 17 March. Noon is right: 上午12点 is midday in Chinese usage (midnight would be 凌晨/午夜), Gaofen-1 is an optical satellite in a sun-synchronous orbit crossing the equator at about 10:30 local time, i.e. about 04:30 UTC at 90°E, and at local midnight the ocean is dark, so no optical picture could be taken; the published picture is a daylight image.)",
   "lat": -44.95,
   "lon": 90.2167,
   "position_quality": "published exact",
@@ -98,7 +122,10 @@
     "pixels": 154,
     "area_m2": 39,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 22,
+    "ga_pdf_page": 26,
+    "ga_printed_page": 25
    },
    {
     "image": "PHR_1",
@@ -108,7 +135,10 @@
     "pixels": 199,
     "area_m2": 51,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 23,
+    "ga_pdf_page": 27,
+    "ga_printed_page": 26
    },
    {
     "image": "PHR_1",
@@ -118,7 +148,10 @@
     "pixels": 179,
     "area_m2": 46,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 24,
+    "ga_pdf_page": 27,
+    "ga_printed_page": 26
    },
    {
     "image": "PHR_1",
@@ -128,7 +161,10 @@
     "pixels": 98,
     "area_m2": 25,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 25,
+    "ga_pdf_page": 27,
+    "ga_printed_page": 26
    },
    {
     "image": "PHR_1",
@@ -138,7 +174,10 @@
     "pixels": 193,
     "area_m2": 49,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 26,
+    "ga_pdf_page": 28,
+    "ga_printed_page": 27
    },
    {
     "image": "PHR_1",
@@ -148,7 +187,10 @@
     "pixels": 337,
     "area_m2": 86,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 27,
+    "ga_pdf_page": 28,
+    "ga_printed_page": 27
    },
    {
     "image": "PHR_1",
@@ -158,7 +200,10 @@
     "pixels": 254,
     "area_m2": 65,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 28,
+    "ga_pdf_page": 28,
+    "ga_printed_page": 27
    },
    {
     "image": "PHR_1",
@@ -168,7 +213,10 @@
     "pixels": 221,
     "area_m2": 56,
     "origin_rating": 1,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 29,
+    "ga_pdf_page": 29,
+    "ga_printed_page": 28
    },
    {
     "image": "PHR_1",
@@ -178,7 +226,10 @@
     "pixels": 209,
     "area_m2": 53,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 30,
+    "ga_pdf_page": 29,
+    "ga_printed_page": 28
    },
    {
     "image": "PHR_1",
@@ -188,7 +239,10 @@
     "pixels": 129,
     "area_m2": 33,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 31,
+    "ga_pdf_page": 29,
+    "ga_printed_page": 28
    },
    {
     "image": "PHR_1",
@@ -198,7 +252,10 @@
     "pixels": 207,
     "area_m2": 53,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 32,
+    "ga_pdf_page": 30,
+    "ga_printed_page": 29
    }
   ],
   "released": "Original French MoD analysis passed to the search in March 2014 (\"four possible objects\"); native images given to ATSB early 2017; GA reanalysis (Minchin et al. 2017) and CSIRO drift Part III released by ATSB 16 Aug 2017",
@@ -239,7 +296,10 @@
     "area_m2": 85,
     "origin_rating": 1,
     "also_detected_by_french_mod": false,
-    "note": "longitude 91.407116 printed displaced into the table header row in the PDF; assigned to point 1 (only unassigned value)"
+    "note": "longitude 91.407116 printed displaced into the table header row in the PDF; assigned to point 1 (only unassigned value)",
+    "ga_figure": 34,
+    "ga_pdf_page": 31,
+    "ga_printed_page": 30
    },
    {
     "image": "PHR_2",
@@ -249,7 +309,10 @@
     "pixels": 215,
     "area_m2": 55,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 35,
+    "ga_pdf_page": 31,
+    "ga_printed_page": 30
    },
    {
     "image": "PHR_2",
@@ -259,7 +322,10 @@
     "pixels": 131,
     "area_m2": 33,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 36,
+    "ga_pdf_page": 31,
+    "ga_printed_page": 30
    },
    {
     "image": "PHR_2",
@@ -269,7 +335,10 @@
     "pixels": 336,
     "area_m2": 86,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 37,
+    "ga_pdf_page": 32,
+    "ga_printed_page": 31
    },
    {
     "image": "PHR_2",
@@ -279,7 +348,10 @@
     "pixels": 631,
     "area_m2": 162,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 38,
+    "ga_pdf_page": 32,
+    "ga_printed_page": 31
    },
    {
     "image": "PHR_2",
@@ -289,7 +361,10 @@
     "pixels": 697,
     "area_m2": 179,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 39,
+    "ga_pdf_page": 32,
+    "ga_printed_page": 31
    },
    {
     "image": "PHR_2",
@@ -299,7 +374,10 @@
     "pixels": 581,
     "area_m2": 149,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 40,
+    "ga_pdf_page": 33,
+    "ga_printed_page": 32
    },
    {
     "image": "PHR_2",
@@ -309,7 +387,10 @@
     "pixels": 173,
     "area_m2": 44,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 41,
+    "ga_pdf_page": 33,
+    "ga_printed_page": 32
    },
    {
     "image": "PHR_2",
@@ -319,7 +400,10 @@
     "pixels": 250,
     "area_m2": 64,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 42,
+    "ga_pdf_page": 33,
+    "ga_printed_page": 32
    },
    {
     "image": "PHR_2",
@@ -329,7 +413,10 @@
     "pixels": 201,
     "area_m2": 53,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 43,
+    "ga_pdf_page": 34,
+    "ga_printed_page": 33
    },
    {
     "image": "PHR_2",
@@ -339,7 +426,10 @@
     "pixels": 199,
     "area_m2": 112,
     "origin_rating": 2,
-    "also_detected_by_french_mod": true
+    "also_detected_by_french_mod": true,
+    "ga_figure": 44,
+    "ga_pdf_page": 34,
+    "ga_printed_page": 33
    },
    {
     "image": "PHR_2",
@@ -350,7 +440,10 @@
     "area_m2": 41,
     "origin_rating": 4,
     "also_detected_by_french_mod": true,
-    "note": "latitude/longitude columns swapped in source table; corrected here"
+    "note": "latitude/longitude columns swapped in source table; corrected here",
+    "ga_figure": 45,
+    "ga_pdf_page": 34,
+    "ga_printed_page": 33
    }
   ],
   "released": "Original French MoD analysis passed to the search in March 2014 (\"four possible objects\"); native images given to ATSB early 2017; GA reanalysis (Minchin et al. 2017) and CSIRO drift Part III released by ATSB 16 Aug 2017",
@@ -390,7 +483,10 @@
     "pixels": 605,
     "area_m2": 153,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 47,
+    "ga_pdf_page": 35,
+    "ga_printed_page": 34
    },
    {
     "image": "PHR_3",
@@ -400,7 +496,10 @@
     "pixels": 94,
     "area_m2": 23,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 48,
+    "ga_pdf_page": 36,
+    "ga_printed_page": 35
    },
    {
     "image": "PHR_3",
@@ -410,7 +509,10 @@
     "pixels": 181,
     "area_m2": 45,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 49,
+    "ga_pdf_page": 36,
+    "ga_printed_page": 35
    },
    {
     "image": "PHR_3",
@@ -420,7 +522,10 @@
     "pixels": 263,
     "area_m2": 66,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 50,
+    "ga_pdf_page": 36,
+    "ga_printed_page": 35
    },
    {
     "image": "PHR_3",
@@ -430,7 +535,10 @@
     "pixels": 655,
     "area_m2": 165,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 51,
+    "ga_pdf_page": 37,
+    "ga_printed_page": 36
    },
    {
     "image": "PHR_3",
@@ -440,7 +548,10 @@
     "pixels": 320,
     "area_m2": 80,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 52,
+    "ga_pdf_page": 37,
+    "ga_printed_page": 36
    },
    {
     "image": "PHR_3",
@@ -450,7 +561,10 @@
     "pixels": 241,
     "area_m2": 60,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 53,
+    "ga_pdf_page": 37,
+    "ga_printed_page": 36
    },
    {
     "image": "PHR_3",
@@ -460,7 +574,10 @@
     "pixels": 544,
     "area_m2": 137,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 54,
+    "ga_pdf_page": 38,
+    "ga_printed_page": 37
    },
    {
     "image": "PHR_3",
@@ -470,7 +587,10 @@
     "pixels": 336,
     "area_m2": 85,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 55,
+    "ga_pdf_page": 38,
+    "ga_printed_page": 37
    },
    {
     "image": "PHR_3",
@@ -480,7 +600,10 @@
     "pixels": 111,
     "area_m2": 28,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 56,
+    "ga_pdf_page": 38,
+    "ga_printed_page": 37
    },
    {
     "image": "PHR_3",
@@ -490,7 +613,10 @@
     "pixels": 178,
     "area_m2": 45,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 57,
+    "ga_pdf_page": 39,
+    "ga_printed_page": 38
    }
   ],
   "released": "Original French MoD analysis passed to the search in March 2014 (\"four possible objects\"); native images given to ATSB early 2017; GA reanalysis (Minchin et al. 2017) and CSIRO drift Part III released by ATSB 16 Aug 2017",
@@ -530,7 +656,10 @@
     "pixels": 270,
     "area_m2": 68,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 59,
+    "ga_pdf_page": 40,
+    "ga_printed_page": 39
    },
    {
     "image": "PHR_4",
@@ -540,7 +669,10 @@
     "pixels": 277,
     "area_m2": 70,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 60,
+    "ga_pdf_page": 40,
+    "ga_printed_page": 39
    },
    {
     "image": "PHR_4",
@@ -550,7 +682,10 @@
     "pixels": 92,
     "area_m2": 23,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 61,
+    "ga_pdf_page": 40,
+    "ga_printed_page": 39
    },
    {
     "image": "PHR_4",
@@ -560,7 +695,10 @@
     "pixels": 173,
     "area_m2": 43,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 62,
+    "ga_pdf_page": 41,
+    "ga_printed_page": 40
    },
    {
     "image": "PHR_4",
@@ -570,7 +708,10 @@
     "pixels": 113,
     "area_m2": 28,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 63,
+    "ga_pdf_page": 41,
+    "ga_printed_page": 40
    },
    {
     "image": "PHR_4",
@@ -580,7 +721,10 @@
     "pixels": 100,
     "area_m2": 25,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 64,
+    "ga_pdf_page": 41,
+    "ga_printed_page": 40
    },
    {
     "image": "PHR_4",
@@ -590,7 +734,10 @@
     "pixels": 279,
     "area_m2": 70,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 65,
+    "ga_pdf_page": 42,
+    "ga_printed_page": 41
    },
    {
     "image": "PHR_4",
@@ -600,7 +747,10 @@
     "pixels": 309,
     "area_m2": 78,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 66,
+    "ga_pdf_page": 42,
+    "ga_printed_page": 41
    },
    {
     "image": "PHR_4",
@@ -610,7 +760,10 @@
     "pixels": 148,
     "area_m2": 37,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 67,
+    "ga_pdf_page": 42,
+    "ga_printed_page": 41
    },
    {
     "image": "PHR_4",
@@ -620,7 +773,10 @@
     "pixels": 208,
     "area_m2": 52,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 68,
+    "ga_pdf_page": 43,
+    "ga_printed_page": 42
    },
    {
     "image": "PHR_4",
@@ -630,7 +786,10 @@
     "pixels": 173,
     "area_m2": 43,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 69,
+    "ga_pdf_page": 43,
+    "ga_printed_page": 42
    },
    {
     "image": "PHR_4",
@@ -640,7 +799,10 @@
     "pixels": 109,
     "area_m2": 27,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 70,
+    "ga_pdf_page": 43,
+    "ga_printed_page": 42
    },
    {
     "image": "PHR_4",
@@ -650,7 +812,10 @@
     "pixels": 191,
     "area_m2": 48,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 71,
+    "ga_pdf_page": 44,
+    "ga_printed_page": 43
    },
    {
     "image": "PHR_4",
@@ -660,7 +825,10 @@
     "pixels": 98,
     "area_m2": 24,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 72,
+    "ga_pdf_page": 44,
+    "ga_printed_page": 43
    },
    {
     "image": "PHR_4",
@@ -670,7 +838,10 @@
     "pixels": 168,
     "area_m2": 42,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 73,
+    "ga_pdf_page": 44,
+    "ga_printed_page": 43
    },
    {
     "image": "PHR_4",
@@ -680,7 +851,10 @@
     "pixels": 145,
     "area_m2": 36,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 74,
+    "ga_pdf_page": 45,
+    "ga_printed_page": 44
    },
    {
     "image": "PHR_4",
@@ -690,7 +864,10 @@
     "pixels": 125,
     "area_m2": 31,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 75,
+    "ga_pdf_page": 45,
+    "ga_printed_page": 44
    },
    {
     "image": "PHR_4",
@@ -700,7 +877,10 @@
     "pixels": 274,
     "area_m2": 69,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 76,
+    "ga_pdf_page": 45,
+    "ga_printed_page": 44
    },
    {
     "image": "PHR_4",
@@ -710,7 +890,10 @@
     "pixels": 165,
     "area_m2": 41,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 77,
+    "ga_pdf_page": 46,
+    "ga_printed_page": 45
    },
    {
     "image": "PHR_4",
@@ -720,7 +903,10 @@
     "pixels": 117,
     "area_m2": 29,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 78,
+    "ga_pdf_page": 46,
+    "ga_printed_page": 45
    },
    {
     "image": "PHR_4",
@@ -730,7 +916,10 @@
     "pixels": 314,
     "area_m2": 79,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 79,
+    "ga_pdf_page": 46,
+    "ga_printed_page": 45
    },
    {
     "image": "PHR_4",
@@ -740,7 +929,10 @@
     "pixels": 298,
     "area_m2": 75,
     "origin_rating": 2,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 80,
+    "ga_pdf_page": 47,
+    "ga_printed_page": 46
    },
    {
     "image": "PHR_4",
@@ -750,7 +942,10 @@
     "pixels": 170,
     "area_m2": 43,
     "origin_rating": 3,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 81,
+    "ga_pdf_page": 47,
+    "ga_printed_page": 46
    },
    {
     "image": "PHR_4",
@@ -760,7 +955,10 @@
     "pixels": 138,
     "area_m2": 34,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 82,
+    "ga_pdf_page": 47,
+    "ga_printed_page": 46
    },
    {
     "image": "PHR_4",
@@ -770,7 +968,10 @@
     "pixels": 375,
     "area_m2": 94,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 83,
+    "ga_pdf_page": 48,
+    "ga_printed_page": 47
    },
    {
     "image": "PHR_4",
@@ -780,7 +981,10 @@
     "pixels": 196,
     "area_m2": 49,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 84,
+    "ga_pdf_page": 48,
+    "ga_printed_page": 47
    },
    {
     "image": "PHR_4",
@@ -790,7 +994,10 @@
     "pixels": 157,
     "area_m2": 39,
     "origin_rating": 5,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 85,
+    "ga_pdf_page": 48,
+    "ga_printed_page": 47
    },
    {
     "image": "PHR_4",
@@ -800,7 +1007,10 @@
     "pixels": 102,
     "area_m2": 25,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 86,
+    "ga_pdf_page": 49,
+    "ga_printed_page": 48
    },
    {
     "image": "PHR_4",
@@ -810,7 +1020,10 @@
     "pixels": 184,
     "area_m2": 38,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 87,
+    "ga_pdf_page": 49,
+    "ga_printed_page": 48
    },
    {
     "image": "PHR_4",
@@ -820,7 +1033,10 @@
     "pixels": 184,
     "area_m2": 46,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 88,
+    "ga_pdf_page": 49,
+    "ga_printed_page": 48
    },
    {
     "image": "PHR_4",
@@ -830,7 +1046,10 @@
     "pixels": 137,
     "area_m2": 34,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 89,
+    "ga_pdf_page": 50,
+    "ga_printed_page": 49
    },
    {
     "image": "PHR_4",
@@ -840,7 +1059,10 @@
     "pixels": 177,
     "area_m2": 44,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 90,
+    "ga_pdf_page": 50,
+    "ga_printed_page": 49
    },
    {
     "image": "PHR_4",
@@ -850,7 +1072,10 @@
     "pixels": 246,
     "area_m2": 62,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 91,
+    "ga_pdf_page": 50,
+    "ga_printed_page": 49
    },
    {
     "image": "PHR_4",
@@ -860,7 +1085,10 @@
     "pixels": 90,
     "area_m2": 22,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 92,
+    "ga_pdf_page": 51,
+    "ga_printed_page": 50
    },
    {
     "image": "PHR_4",
@@ -870,7 +1098,10 @@
     "pixels": 208,
     "area_m2": 52,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 93,
+    "ga_pdf_page": 51,
+    "ga_printed_page": 50
    },
    {
     "image": "PHR_4",
@@ -880,7 +1111,10 @@
     "pixels": 72,
     "area_m2": 18,
     "origin_rating": 4,
-    "also_detected_by_french_mod": false
+    "also_detected_by_french_mod": false,
+    "ga_figure": 94,
+    "ga_pdf_page": 51,
+    "ga_printed_page": 50
    }
   ],
   "released": "Original French MoD analysis passed to the search in March 2014 (\"four possible objects\"); native images given to ATSB early 2017; GA reanalysis (Minchin et al. 2017) and CSIRO drift Part III released by ATSB 16 Aug 2017",
