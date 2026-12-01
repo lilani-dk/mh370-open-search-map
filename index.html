@@ -453,7 +453,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
   body:not(.panel-closed) #globe .cesium-widget-credits { display: none; }
 }
 /* ---- Globe view (CesiumJS, globe.js; owner chose it 2026-12-01): the same layers on a 3D globe with the seabed in 3D ---- */
-#globe { position: fixed; inset: 0; background: #000; display: none; }
+#globe { position: fixed; inset: 0; background: #02030a; display: none; }
 body.globe #globe { display: block; }
 body.globe #map { visibility: hidden; }
 body.globe #tbar, body.globe .mtool, body.globe #mcard, body.globe #br .leaflet-control-scale { display: none !important; }
@@ -463,6 +463,9 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 #globe .cesium-widget-credits a { color: var(--muted); }
 #globe .cesium-credit-logoContainer img { height: 16px; vertical-align: -4px; }
 #globe canvas:focus { outline: none; }
+/* the animated space (space.js) sits behind Cesium's canvas, which is transparent around the Earth */
+#globe canvas.space { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#globe .cesium-widget { position: relative; z-index: 1; }
 /* our own popup on the globe, styled like the flat map's */
 .gpp { position: fixed; z-index: 999; width: 332px; max-width: calc(100vw - 32px); background: var(--panel-solid); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
 .gppc { margin: 14px 16px; max-height: min(420px, 60vh); overflow-y: auto; font-size: 13px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
@@ -1516,6 +1519,7 @@ const loadGlobe = () => globeLoad ||= (async () => {
     addTag('link', { rel: 'stylesheet', href: CESIUM + 'Widgets/CesiumWidget/CesiumWidget.css', integrity: 'sha384-8Ks1t6G4x11950+T9lShhZ+d7qPxFg7sKXBwCy2LkRyHdWx4yD09qB3IiwGexpvZ', crossOrigin: 'anonymous' }),
     addTag('script', { src: CESIUM + 'Cesium.js', integrity: 'sha384-MsL9BLNAnIOaKqfaH6xNODs0FmBa4Ol8wwzL5MJ+w3w+63xjOHH0MD8x1uZoKlZg', crossOrigin: 'anonymous' })]);
   await addTag('script', { src: 'globe.js?v=1' });
+  await addTag('script', { src: 'space.js?v=1' });   // the animated space behind the globe (owner 2026-12-01)
 })().catch(e => { globeLoad = null; throw e; });
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 const exagNow = () => +$('#gbExag').value;
@@ -1528,9 +1532,11 @@ async function setMode(m, opt = {}) {
     finally { setMode.busy = false; busy.textContent = 'Loading layer'; busy.hidden = !pending; }
     if (meas) measureEnd(true); map.closePopup(); unhot();
     MODE = 'globe'; document.body.classList.add('globe');
-    try { G.open({ center: map.getCenter(), zoom: map.getZoom(), pitch: opt.pitch, heading: opt.heading }); }
+    try { G.open({ center: map.getCenter(), zoom: map.getZoom(), pitch: opt.pitch, heading: opt.heading });
+      const S = window.MH370_SPACE; if (S) { S.mount($('#globe')); S.start(); } }
     catch (e) { console.error(e); MODE = 'flat'; document.body.classList.remove('globe'); toastSay('The globe could not start in this browser'); return; }
   } else {
+    window.MH370_SPACE?.stop();
     const v = G.close(); MODE = 'flat'; document.body.classList.remove('globe');
     map.invalidateSize({ pan: false }); map.setView(v.center, Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), v.zoom)), { animate: false });
     for (const f of active.keys()) show(f);

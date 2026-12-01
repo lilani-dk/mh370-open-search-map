@@ -267,11 +267,14 @@ window.G = (() => {
     // a plain text credit for CesiumJS instead of its "Cesium ion" logo: this map uses no ion services
     C.CreditDisplay.cesiumCredit = new C.Credit('<a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener">CesiumJS</a> (Apache 2.0)', true);
     widget = new C.CesiumWidget(host, { baseLayer: false, terrainProvider: new SeabedTerrain(), skyBox: false, requestRenderMode: true, maximumRenderTimeChange: Infinity,
-      scene3DOnly: true, msaaSamples: matchMedia('(pointer: coarse)').matches ? 1 : 4, useBrowserRecommendedResolution: true });
+      scene3DOnly: true, msaaSamples: matchMedia('(pointer: coarse)').matches ? 1 : 4, useBrowserRecommendedResolution: true,
+      contextOptions: { webgl: { alpha: true } } });   // a transparent canvas, so the space behind it shows
     scene = widget.scene; camera = scene.camera;
     const g = scene.globe;
     g.baseColor = C.Color.fromCssColorString('#0b1b2e'); g.showGroundAtmosphere = false; g.depthTestAgainstTerrain = false; g.tileCacheSize = 300;
-    scene.backgroundColor = C.Color.BLACK; scene.highDynamicRange = false;
+    // transparent around the Earth so the animated space (space.js) shows; a thin atmosphere glow at the Earth's edge
+    scene.backgroundColor = C.Color.TRANSPARENT; scene.highDynamicRange = false;
+    if (scene.skyAtmosphere) scene.skyAtmosphere.show = true;
     const sc = scene.screenSpaceCameraController; sc.minimumZoomDistance = 1500; sc.maximumZoomDistance = 3.5e7;
     exag();
     const handler = new C.ScreenSpaceEventHandler(scene.canvas);
