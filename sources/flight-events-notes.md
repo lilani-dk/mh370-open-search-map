@@ -30,6 +30,7 @@ Schema as requested, plus some extra keys: `meta`, `path_segments`, `handshakes[
   - South of Penang at 17:52:27: UGIB reading, not official. The official text says only "10 nm south of Penang Island".
   - Pulau Perak at 18:01:59: the island's coordinate.
   - VAMPI: no time.
+  - **Update 2026-12-01:** the map no longer draws these points as straight lines. It draws the radar track traced from DSTG Fig. 4.1, IGARI to 18:22, with estimated times. See `radar-traced.md`: about 2-3 km accuracy, traced from a published figure, not the radar data. The UGIB Penang readings lie 0.2-0.3 km from it, Pulau Perak 2.1 km, and E32 1.2 km from its end.
 
 ## Conflicts between sources
 - **Departure:** SIR and ATSB give 1642. 16:41:43 is the time of the first ACARS sample, which UGIB calls take-off.
