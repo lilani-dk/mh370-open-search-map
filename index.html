@@ -356,6 +356,55 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
 .news time { font: 500 12px var(--mono); color: var(--muted); }
 .newsmore { justify-self: start; border: 1px solid var(--line); background: none; color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 999px; }
 .newsmore:hover { background: var(--hover); }
+/* ---- guided tour, glossary, share/embed, data download, contact (owner-approved 2026-12-01) ---- */
+.tourbtn { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 2px 8px 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--accent-soft); color: var(--fg); cursor: pointer; text-align: left; }
+.tourbtn:hover { border-color: var(--accent); }
+.tourbtn > svg { flex: none; width: 28px; height: 28px; padding: 7px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); }
+.tourbtn b { display: block; font-size: 13.5px; } .tourbtn > span > span { font-size: 12px; color: var(--muted); }
+.about .tourbtn { width: 100%; margin: 0; }
+.mbtns .primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.mbtns .primary:hover:not(:disabled) { filter: brightness(1.08); }
+.tourbtn:focus-visible, .gq:focus-visible, .gall:focus-visible, .tourdots button:focus-visible, #fullLink:focus-visible, #eCode:focus-visible, .dlall:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the first-visit offer and the tour card: top centre of the free map area */
+#tourAsk, #tour { position: fixed; z-index: 1002; top: max(16px, env(safe-area-inset-top)); left: calc(392px + (100vw - 392px - 70px) / 2); transform: translateX(-50%); }
+body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw - 16px - 70px) / 2); }
+#tourAsk { width: min(340px, calc(100vw - 32px)); padding: 12px 14px; }
+#tourAsk p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); } #tourAsk p b { color: var(--fg); }
+#tour { width: min(400px, calc(100vw - 32px)); padding: 10px 14px 12px; }
+#tour h2 { margin: 2px 0 6px; font-size: 16px; line-height: 1.3; letter-spacing: -.01em; outline: none; }
+#tourBody p { margin: 0 0 6px; font-size: 13px; line-height: 1.5; color: var(--fg); }
+.tourn { font: 600 12px var(--mono); color: var(--accent); letter-spacing: .02em; }
+.tourfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.tourfoot .mbtns { margin: 0; flex: none; } .tourfoot .mbtns button { flex: none; padding: 6px 14px; }
+.tourdots { display: flex; gap: 2px; flex-wrap: wrap; }
+.tourdots button { width: 16px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 6px; }
+.tourdots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--track); }
+.tourdots button[aria-current="step"]::before { background: var(--accent); transform: scale(1.25); }
+/* glossary: a small "?" after a known term, and its popover */
+.gq { display: inline-grid; place-items: center; width: 17px; height: 17px; margin: 0 1px 0 3px; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+  background: var(--hover); color: var(--accent); font: 700 12px/1 Inter, system-ui, sans-serif; vertical-align: 1px; cursor: help; }
+.gq:hover, .gq[aria-expanded="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.gpop { position: fixed; z-index: 1500; width: min(290px, calc(100vw - 32px)); padding: 10px 12px; display: grid; gap: 4px;
+  background: var(--panel-solid); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.gpop b { font-size: 13px; } .gpop p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.gall { justify-self: start; border: 0; background: none; padding: 2px 0; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
+.gloss { margin: 0; display: grid; gap: 2px; }
+.gloss dt { font-size: 13px; font-weight: 600; color: var(--fg); margin-top: 6px; } .gloss dd { margin: 0; font-size: 12.5px; line-height: 1.45; }
+/* contact, data download */
+.contact { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 13px; }
+.contact a { user-select: text; } .contact .supcopy { padding: 5px 10px; font-size: 12px; }
+.dlall { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; } .dlall svg { width: 16px; height: 16px; }
+.dlnote { font-size: 12px; }
+/* embed code card, under the map buttons like the measuring card */
+#ecard { position: fixed; z-index: 1001; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 320px; padding: 10px 12px 12px 14px; }
+#eCode { width: 100%; resize: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--hover); color: var(--fg); font: 500 12px/1.4 var(--mono); }
+/* embed mode (?embed): no panel, no time bar, no share; a link to the full map instead */
+#fullLink { display: none; }
+.embed #panel, .embed #openPanel, .embed #tbar, .embed #share, .embed #embed, .embed #tourAsk, .embed #tour, .embed #ecard { display: none !important; }
+.embed #fullLink { display: block; position: fixed; z-index: 1000; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); padding: 8px 12px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; color: var(--fg); text-decoration: none; }
+.embed #fullLink:hover { color: var(--accent); }
 @media (max-width: 1100px) and (min-width: 721px) {
   /* not enough room between the panel and the scale: the time bar goes above the scale, on the right */
   #tbar, body.panel-closed #tbar { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; bottom: 80px; }
@@ -369,6 +418,10 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
   .tbticks { display: none; }
   .tbpop { top: calc(100% + 8px); bottom: auto; left: 0; right: auto; width: 100%; }
   #mcard { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); left: 16px; right: 16px; width: auto; }
+  #tourAsk, #tour, body.panel-closed #tourAsk, body.panel-closed #tour { left: 16px; right: 70px; width: auto; transform: none; }
+  #tour { max-height: 52vh; overflow-y: auto; }
+  body.touring #tbar, body.touring #tourAsk, body.asking #tbar { display: none; }
+  #ecard { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); left: 16px; right: 16px; width: auto; }
   .msegs { max-height: 72px; }
   body.measuring #br { display: none; }
 }
@@ -405,6 +458,7 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
   </div>
   <div class="scroll">
     <div data-pane="layers">
+      <button type="button" class="tourbtn" data-tour><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><b>Start here</b><span>A short guided tour of the map</span></span></button>
       <div class="views" id="views" role="group" aria-label="Quick views"></div>
       <label class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="lfind" placeholder="Find a layer: sonar, debris, ship…" aria-label="Find a layer"></label>
       <div class="onmap" id="onmap" aria-live="polite"></div>
@@ -445,6 +499,7 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
       </div>
       <p>An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc.
         Every shape carries its source, its method and how far to trust it.</p>
+      <button type="button" class="tourbtn" data-tour><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><b>Start here</b><span>A short guided tour of the map</span></span></button>
       <h3>What's new</h3>
       <div class="news" id="news"><p>Loading the latest changes…</p></div>
       <h3>How far to trust each layer</h3>
@@ -478,6 +533,11 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
         Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT.</p>
       <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>:
         sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
+      <div class="contact"><span>Questions, corrections or data:</span> <a href="mailto:frederik@lilani.dk" id="mailAddr">frederik@lilani.dk</a> <button type="button" class="supcopy" id="mailCopy" aria-label="Copy the email address">Copy</button></div>
+      <p><a class="dlall" id="dlAll" href="web/mh370-open-search-map-data.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all data (ZIP)</span></a><br>
+        <span class="dlnote" id="dlNote">Every layer as GeoJSON, with SOURCES.md, the data licence and the method notes.</span></p>
+      <h3 id="glossH">Glossary</h3>
+      <dl class="gloss" id="glossList" aria-labelledby="glossH"></dl>
     </div>
   </div>
   <div class="support" id="support">
@@ -506,6 +566,7 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
   <div class="card">
     <button class="iconbtn" id="home" aria-label="Back to the search area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     <button class="iconbtn" id="share" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+    <button class="iconbtn" id="embed" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></button>
   </div>
   <div class="card">
     <button class="iconbtn" id="measure" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l2.5 2.5M13 6.5l1.8 1.8"/></svg></button>
@@ -519,6 +580,29 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
   <div class="mtotal"><span>Total</span><b id="mTotal">0 km · 0 NM</b></div>
   <div class="mbtns"><button type="button" id="mUndo">Undo point</button><button type="button" id="mClear">Clear</button><button type="button" id="mDone">Done</button></div>
 </section>
+<!-- embed: an <iframe> snippet of this view and its layers (owner-approved 2026-12-01) -->
+<section id="ecard" class="card" aria-labelledby="eT" hidden>
+  <div class="mhead"><b id="eT">Embed this map</b><button type="button" class="iconbtn" id="eX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="mhint">Paste this into a web page: it shows this view and these layers, without the panel, with a link to the full map.</p>
+  <textarea id="eCode" readonly rows="4" aria-label="Embed code" spellcheck="false"></textarea>
+  <div class="mbtns"><button type="button" id="eCopy">Copy code</button></div>
+</section>
+<!-- in an embed: a link to the full map -->
+<a id="fullLink" class="card" href="./" target="_blank" rel="noopener">Open the full map ↗</a>
+<!-- guided tour (owner-approved 2026-12-01): a first-visit offer and the tour card -->
+<section id="tourAsk" class="card" aria-label="Guided tour" hidden>
+  <p><b>New here?</b> A short guided tour shows what the map holds, in 8 steps.</p>
+  <div class="mbtns"><button type="button" id="tourGo" class="primary">Start the tour</button><button type="button" id="tourNo">No thanks</button></div>
+</section>
+<section id="tour" class="card" role="dialog" aria-modal="false" aria-labelledby="tourT" hidden>
+  <div class="mhead"><span class="tourn" id="tourN"></span><button type="button" class="iconbtn" id="tourX" aria-label="Close the tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <h2 id="tourT" tabindex="-1"></h2>
+  <div id="tourBody"></div>
+  <div class="tourfoot"><div class="tourdots" id="tourDots" role="group" aria-label="Tour steps"></div>
+    <div class="mbtns"><button type="button" id="tourBack">Back</button><button type="button" id="tourNext" class="primary">Next</button></div></div>
+</section>
+<!-- glossary popover (owner-approved 2026-12-01) -->
+<div id="gpop" class="gpop" role="dialog" aria-labelledby="gpopT" hidden><b id="gpopT"></b><p id="gpopX"></p><button type="button" class="gall" id="gpopAll">All terms in About ›</button></div>
 <!-- time slider (owner-approved 2026-12-01): the map as it was on a day in March-April 2014; "All" shows everything -->
 <section id="tbar" class="card" aria-label="Time">
   <button type="button" class="tbpill" id="tbToggle" aria-expanded="false" aria-controls="tbBody"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tbLabel">Time: all dates</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -546,15 +630,29 @@ body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
 <script>
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const store = { get(k) { try { return localStorage.getItem('mh370map.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('mh370map.' + k, v); } catch {} } };
+// ?embed (an <iframe> on another site): the map without the panel; it neither reads nor writes the visitor's saved choices
+const EMBED = new URLSearchParams(location.search).has('embed');
+if (EMBED) document.documentElement.classList.add('embed');
+const store = { get(k) { if (EMBED && k !== 'theme') return null; try { return localStorage.getItem('mh370map.' + k); } catch { return null; } },
+  set(k, v) { if (EMBED) return; try { localStorage.setItem('mh370map.' + k, v); } catch {} } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // view: from the link (#zoom/lat/lon) or the default
 const HOME = [[-34.5, 92], 6];
 const fromHash = () => { const m = location.hash.match(/^#(\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/); return m ? [[+m[2], +m[3]], +m[1]] : null; };
+// a shared link's layers (keys) and background, if it has them: they win over saved choices for this visit
+const LINK = (() => { const h = location.hash, l = h.match(/^#[\d.]+\/-?[\d.]+\/-?[\d.]+(?:\/[lb]=[\w.-]*)*?\/l=([\w.-]*)/), b = h.match(/^#[\d.]+\/-?[\d.]+\/-?[\d.]+(?:\/[lb]=[\w.-]*)*?\/b=([\w-]+)/);
+  return { keys: l ? new Set(l[1].split('.').filter(Boolean)) : null, base: b ? b[1] : null }; })();
 const json = (k, d) => { try { return JSON.parse(store.get(k)) ?? d; } catch { return d; } };
 const saved = { layers: json('layers', {}), shut: json('shut', []), view: json('view', null) };
-const start = fromHash() || saved.view || HOME;
+const start = fromHash() || saved.view || null;   // null: the default view below
+// The default view (owner 2026-12-01): zoomed out so the default layers are all in view, from Kuala Lumpur and IGARI in
+// the north to the 7th arc and the fitted routes' end points near 38-39°S, clear of the panel (desktop) or the bottom bar
+// (phone). Used on a first visit, after "Reset to defaults" and by the "Overview" quick view.
+const DEFAULT_BOUNDS = L.latLngBounds([-41.5, 85], [9, 106]);
+const defaultPad = () => { const phone = matchMedia('(max-width: 720px)').matches, open = !phone && !EMBED && !document.getElementById('panel').classList.contains('closed');
+  return phone ? { paddingTopLeft: L.point(16, 70), paddingBottomRight: L.point(64, 90) } : { paddingTopLeft: L.point(open ? 408 : 24, 60), paddingBottomRight: L.point(70, 80) }; };
+const fitDefault = opts => map.fitBounds(DEFAULT_BOUNDS, { ...defaultPad(), ...opts });
 // the map stays inside the region of the story (Malaysia, the search area off Perth, the debris coasts of Africa, with room
 // around them for popups) and
 // never zooms out so far that the region is smaller than the screen
@@ -599,19 +697,29 @@ map.getContainer().addEventListener('mousemove', ev => {
 map.getContainer().addEventListener('mouseleave', unhot);
 map.on('zoomstart movestart layerremove', unhot);
 const fitMin = () => map.setMinZoom(Math.ceil(map.getBoundsZoom(REGION, true) * 2) / 2);
-map.options.zoomSnap = .5; fitMin(); map.setView(start[0], Math.max(start[1], map.getMinZoom()));
+map.options.zoomSnap = .5; fitMin(); if (start) map.setView(start[0], Math.max(start[1], map.getMinZoom())); else fitDefault({ animate: false });
 window.addEventListener('resize', () => { fitMin(); map.panInsideBounds(REGION, { animate: false }); });
 { const sc = L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map); $('#br').prepend(sc.getContainer()); }   // Leaflet keeps updating it in its new place
 map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 $('#zin').onclick = () => map.zoomIn(); $('#zout').onclick = () => map.zoomOut();
 $('#home').onclick = () => map.flyTo(HOME[0], HOME[1], { duration: .8 });
-const hashNow = () => { const c = map.getCenter(); return `#${map.getZoom()}/${c.lat.toFixed(3)}/${c.lng.toFixed(3)}`; };
+// The link holds the view and, after it, the layers that are on and the background (owner 2026-12-01):
+//   #zoom/lat/lon/l=fl.hs.a7/b=relief   (l= the layers' short "key"s from index.json, in its order; empty: none on)
+// Old #zoom/lat/lon links keep working (saved choices, or the defaults); the layer part is written once the layer list
+// has loaded, so a shared link's layers are never overwritten before they are used.
+const layerKey = l => l.key || l.file.replace(/\.geojson$/, '');
+let layersReady = false;
+const linkTail = (location.hash.match(/^#[\d.]+\/-?[\d.]+\/-?[\d.]+((?:\/[lb]=[\w.-]*)*)/) || [])[1] || '';
+const hashNow = () => { const c = map.getCenter();
+  return `#${map.getZoom()}/${c.lat.toFixed(3)}/${c.lng.toFixed(3)}` + (layersReady ? `/l=${ALL.filter(l => active.has(l.file)).map(layerKey).join('.')}/b=${baseId}` : linkTail); };
+const writeHash = () => { if (layersReady) history.replaceState(null, '', hashNow()); };
 map.on('moveend', () => { history.replaceState(null, '', hashNow()); const c = map.getCenter(); store.set('view', JSON.stringify([[+c.lat.toFixed(3), +c.lng.toFixed(3)], map.getZoom()])); });
+const toastSay = (msg, b) => { const toast = $('#toast'); toast.textContent = msg; toast.hidden = false;
+  if (b) b.style.color = 'var(--accent)'; clearTimeout(toast._t); toast._t = setTimeout(() => { if (b) b.style.color = ''; toast.hidden = true; }, 1800); };
 $('#share').onclick = async e => {
-  const url = location.href.split('#')[0] + hashNow(), b = e.currentTarget, toast = $('#toast');
+  const url = location.href.split('#')[0] + hashNow(), b = e.currentTarget;
   let ok = true; try { await navigator.clipboard.writeText(url); } catch { ok = false; }   // the address bar also holds the view
-  toast.textContent = ok ? 'Link to this view copied' : 'Copy the link from the address bar'; toast.hidden = false;
-  b.style.color = 'var(--accent)'; clearTimeout(toast._t); toast._t = setTimeout(() => { b.style.color = ''; toast.hidden = true; }, 1800);
+  toastSay(ok ? 'Link to this view and its layers copied' : 'Copy the link from the address bar', b);
 };
 const fmt = (v, p, n) => Math.abs(v).toFixed(2) + '°' + (v < 0 ? n : p);
 map.on('mousemove', e => { $('#readout').textContent = `${fmt(e.latlng.lat, 'N', 'S')} ${fmt(L.Util.wrapNum(e.latlng.lng, [-180, 180], true), 'E', 'W')}`; });
@@ -631,15 +739,16 @@ const BASES = [
   { id: 'ocean', name: 'Ocean', dark: false, thumb: ESRI + 'Ocean/World_Ocean_Base/MapServer/tile/3/4/6', make: () => L.tileLayer(ESRI + 'Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 10, attribution: 'Tiles &copy; Esri, GEBCO, NOAA, National Geographic, Garmin, HERE and others' }) },
 ];
 let base = null, baseId = null;
-function setBase(id) {
+function setBase(id, visitOnly) {   // visitOnly: from a shared link, not saved
   const b = BASES.find(x => x.id === id) || BASES[0];
   if (base) map.removeLayer(base);
-  base = b.make().addTo(map); base.bringToBack(); baseId = b.id; store.set('base', b.id);
+  base = b.make().addTo(map); base.bringToBack(); baseId = b.id; if (!visitOnly) store.set('base', b.id);
   $$('.base').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === b.id));
+  writeHash();
 }
 $('#bases').innerHTML = BASES.map(b => `<button class="base" data-id="${b.id}" aria-pressed="false"><span class="img" style="background-image:url('${b.thumb}')"></span><span>${b.name}</span></button>`).join('');
 $$('.base').forEach(x => x.onclick = () => setBase(x.dataset.id));
-setBase(store.get('base') || 'relief');
+if (LINK.base && BASES.some(b => b.id === LINK.base)) setBase(LINK.base, true); else setBase(store.get('base') || 'relief');
 const measured = wms('GEBCO_LATEST_3', { format: 'image/png', transparent: true, opacity: .9 });
 $('#measured').onchange = e => { e.target.checked ? measured.addTo(map) : map.removeLayer(measured); store.set('measured', e.target.checked ? '1' : ''); };
 if (store.get('measured') === '1') { $('#measured').checked = true; measured.addTo(map); }
@@ -839,7 +948,8 @@ map.on('popupopen', e => {
   if (e.popup._adjustPan) e.popup._adjustPan();
   // a header image changes the popup's height once it loads: re-measure and pan again
   const img = e.popup.getElement() && e.popup.getElement().querySelector('.ph img');
-  if (img && !img.complete) img.addEventListener('load', () => { e.popup.update(); if (e.popup._adjustPan) e.popup._adjustPan(); }, { once: true });
+  if (img && !img.complete) img.addEventListener('load', () => { e.popup.update(); glossPopup(e.popup); if (e.popup._adjustPan) e.popup._adjustPan(); }, { once: true });
+  glossPopup(e.popup);
 });
 // lightbox: our own full-size picture viewer (click the picture, the backdrop or ×, or press Esc to close)
 let lbLast = null;
@@ -898,11 +1008,13 @@ function refresh() {
     : '<span class="lbl">Nothing on the map. Pick a quick view or a layer.</span>';
   const cur = Object.entries(VIEWS).find(([, f]) => f.length === on.length && f.every(x => active.has(x)));
   $$('.vchip').forEach(b => b.setAttribute('aria-pressed', String(!!cur && b.dataset.v === cur[0])));
+  writeHash();
 }
 function openInfo(l) {
   const [cls, name, what] = BADGE[l.badge] || BADGE.obs;
   $('#drawerBody').innerHTML = `<h3>${esc(l.title)}<span class="lb ${cls}">${name}</span></h3><p>${esc(l.note || '')}</p><p>${esc(what)} Click any shape on the map for its own source, date and how far to trust it.</p>` +
     `<div class="links">${l.doc ? `<a href="${GH + esc(l.doc)}" target="_blank" rel="noopener">How it was made ↗</a>` : ''}<a href="layers/${esc(l.file)}" target="_blank" rel="noopener">Download GeoJSON ↗</a></div>`;
+  glossify($('#drawerBody p'));
   $('#drawer').hidden = false; $('#drawerX').focus();
 }
 $('#drawerX').onclick = () => { $('#drawer').hidden = true; };
@@ -924,17 +1036,18 @@ function rowFor(l) {
       pickerSync(); show(l.file); });
     r.append(pk);
   }
+  glossify(r.querySelector('.lname .sub'));   // a "?" after known terms in the note
   const input = r.querySelector('input'); (rowsOf[l.file] ||= []).push(input);
   input.addEventListener('change', () => setLayer(l, input.checked));
   r.querySelector('.linfo').addEventListener('click', e => { e.stopPropagation(); openInfo(l); });
-  r.addEventListener('click', e => { if (e.target.closest('.sw, .linfo, .gpick')) return; input.checked = !input.checked; setLayer(l, input.checked); });
+  r.addEventListener('click', e => { if (e.target.closest('.sw, .linfo, .gpick, .gq')) return; input.checked = !input.checked; setLayer(l, input.checked); });
   return r;
 }
 document.addEventListener('click', e => {
   const off = e.target.closest('[data-off]'); if (off && byFile[off.dataset.off]) { setLayer(byFile[off.dataset.off], false); return; }
   if (e.target.closest('[data-more]')) { onmapAll = !onmapAll; refresh(); $('#onmap [data-more]')?.focus(); return; }
   if (e.target.closest('[data-clear]')) { for (const l of ALL) setLayer(l, false); return; }
-  const v = e.target.closest('.vchip'); if (v) { const want = new Set(VIEWS[v.dataset.v]); for (const l of ALL) setLayer(l, want.has(l.file)); }
+  const v = e.target.closest('.vchip'); if (v) { const want = new Set(VIEWS[v.dataset.v]); for (const l of ALL) setLayer(l, want.has(l.file)); if (v.dataset.v === 'Overview') fitDefault(); }
 });
 $('#lfind').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase(); let any = false;
@@ -960,8 +1073,11 @@ $('#lfind').addEventListener('input', e => {
     if (det.length) { const d = document.createElement('details'); d.className = 'ldet'; d.innerHTML = `<summary>Details: ${det.length} technical layers ›</summary>`; det.forEach(l => d.append(rowFor(l))); rows.append(d); }
     box.append(grp);
   }
+  if (LINK.keys) for (const l of ALL) l.on = LINK.keys.has(layerKey(l));   // a shared link: exactly its layers, not saved
+  layersReady = true;
   for (const l of ALL) if (l.on) toggle(l, true);
   refresh();
+  document.dispatchEvent(new Event('layersready'));
 })();
 // ---- Evidence tab (src/evidence.js -> web/evidence.json)
 (async () => {
@@ -1218,6 +1334,179 @@ $('#mUndo').onclick = () => { if (measuring() && meas.pts.length) { meas.pts.pop
     const b = box.querySelector('.newsmore'); if (b) b.onclick = () => { draw(!all); box.querySelector('.newsmore').focus(); }; };
   draw(false);
 })();
+
+// ---- Glossary (owner-approved 2026-12-01): plain explanations of the map's terms. In popups, layer notes and the layer
+// drawer, the first use of a term gets a small "?" that opens the explanation in our own popover (at most one per term
+// in each popup or note); the whole list is in About. Facts as in the layers and sources/*.md.
+const GLOSS = [
+  ['bto', 'BTO (burst timing offset)', /\bBTO\b/, 'A timing value Inmarsat logged for each signal from the aircraft. With the known delays taken out, it gives the distance between the aircraft and the satellite: each handshake arc is drawn from it.'],
+  ['bfo', 'BFO (burst frequency offset)', /\bBFO\b/, 'The small shift in the radio frequency of each signal, also logged by Inmarsat. It depends mostly on how the aircraft moved relative to the satellite: it showed the aircraft heading north-west at 18:25 UTC and south by 18:40.'],
+  ['arc7', '7th arc', /\b7th arc\b/i, 'The ring of possible positions at the distance of the aircraft\'s last satellite signal, at 00:19 UTC on 8 March 2014. The aircraft probably ran out of fuel and came down close to it, so every search follows it.'],
+  ['handshake', 'Handshake', /\bhandshakes?\b/i, 'A short automatic exchange between the aircraft\'s satellite unit and the Inmarsat ground station: a log-on, or an hourly check when nothing else had been sent. The seven from 18:25 UTC on give the seven arcs.'],
+  ['inmarsat', 'Inmarsat', /\bInmarsat\b/, 'The satellite operator whose satellite over the Indian Ocean relayed the aircraft\'s satellite link. Its logs of those signals are the only data on the flight after the last radar contact.'],
+  ['acars', 'ACARS', /\bACARS\b/, 'Aircraft Communications Addressing and Reporting System: a data link that sends short messages and position reports from the aircraft. MH370\'s last ACARS report was at 17:07 UTC.'],
+  ['primary', 'Primary radar', /\bprimary(?: \(military\))? radar\b/i, 'Radar that sees an aircraft by the echo of its own signal, without any help from the aircraft. Military primary radar followed MH370 after its transponder fell silent; the last position is from 18:22 UTC.'],
+  ['secondary', 'Secondary radar', /\bsecondary radar\b/i, 'Radar that relies on the aircraft\'s transponder to reply with its identity and height. It lost MH370 near IGARI at about 17:21 UTC, when the transponder stopped replying.'],
+  ['transponder', 'Transponder', /\btransponder\b/i, 'The aircraft\'s radio that answers secondary radar with its identity and height. MH370\'s went silent near IGARI at about 17:21 UTC.'],
+  ['igari', 'IGARI', /\bIGARI\b/, 'A waypoint over the South China Sea, near the boundary between Malaysian and Vietnamese air traffic control. MH370 passed it at 17:20 UTC; its transponder signal was lost moments later.'],
+  ['deeptow', 'Deep-tow side-scan sonar', /\bdeep-tow\b|\btowed sonar\b/i, 'A sonar towed on a long cable close to the seabed. It sends sound out to both sides and records the echoes, mapping a wide strip on each pass: one of the sonar types of the 2014-17 search.'],
+  ['auv', 'AUV', /\bAUVs?\b|\bunderwater drone\b/i, 'Autonomous underwater vehicle: an uncrewed underwater drone that follows a set course near the seabed with its own sonar. In 2014-17 it filled gaps in steep terrain.'],
+  ['sas', 'SAS (synthetic aperture sonar)', /\bSAS\b|\bsynthetic aperture sonar\b/i, 'A sonar that combines many pings as it moves, to build a sharper picture than ordinary side-scan. In the 2014-17 search it was used from Dong Hai Jiu 101 and Go Phoenix.'],
+  ['contact', 'Sonar contact classes', /\bClass [123]\b/, 'How the 2014-17 search graded sonar echoes: Class 1 of high interest, Class 2 only possibly related, Class 3 unlikely. There were 2 Class 1 (a shipwreck and a rock field), 41 Class 2 and 618 Class 3; the Class 3 list is not public.'],
+  ['drift', 'Drift model', /\bdrift (?:model|fit)\b/i, 'A computer model that moves virtual floating particles with the ocean currents and the wind, to test where debris from each point on the 7th arc could wash up, and when. Ours is open: the method is in sources/drift.md.'],
+  ['windage', 'Windage', /\bwindage\b/i, 'How much the wind pushes a floating object on top of the current, given as a share of the wind speed (for example 1.5% of the wind). Pieces that ride higher in the water have more.'],
+  ['modis', 'MODIS', /\bMODIS\b/, 'Cameras on NASA\'s Terra and Aqua satellites that picture the whole Earth every day, at up to 250 m per pixel: far too coarse to see debris, but they show the cloud and the sea on each day.'],
+  ['ais', 'AIS', /\bAIS\b/, 'Automatic Identification System: ships broadcast their position, speed and identity by radio. Global Fishing Watch collects these signals; the map uses them to show where ships were.'],
+  ['hpd', 'Remaining probability (HPD)', /\bremaining probability\b|\bHPD\b/i, 'The published estimates of where the aircraft lies, minus what each search covered (allowing for what it could have missed). The contours are the smallest areas holding 50, 80 and 95% of what is left (HPD: highest probability density).'],
+  ['traced', 'Traced', /\btraced\b/i, 'Drawn by us from a published map or figure, so the shape is approximate.'],
+  ['model', 'Model', /\bmodel(?:led)?\b/i, 'Calculated, by us or by others, from published numbers: only as good as its assumptions. Click a shape for its method.'],
+].map(([id, term, re, text]) => ({ id, term, re, text }));
+const GBY = Object.fromEntries(GLOSS.map(g => [g.id, g]));
+// common words that get no inline "?" (owner 2026-12-01: too many marks); they stay in the About glossary and the badges explain them
+const INLINE_OFF = new Set(['traced', 'model']);
+function glossify(root) {
+  if (!root || root.querySelector('.gq')) return;
+  const used = new Set(), nodes = [], walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT,
+    { acceptNode: n => n.parentElement.closest('a, button, dt, .tags, .cap, time, code, .gpick') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (let node of nodes) for (;;) {   // the earliest term not yet used in this text, then the rest of it
+    let best = null;
+    for (const g of GLOSS) { if (used.has(g.id) || INLINE_OFF.has(g.id)) continue; const m = g.re.exec(node.data); if (m && (!best || m.index < best.m.index)) best = { g, m }; }
+    if (!best) break;
+    used.add(best.g.id);
+    const rest = node.splitText(best.m.index + best.m[0].length), b = document.createElement('button');
+    b.type = 'button'; b.className = 'gq'; b.dataset.g = best.g.id; b.textContent = '?';
+    b.setAttribute('aria-label', 'What is ' + best.g.term + '?'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'gpop');
+    node.parentNode.insertBefore(b, rest); node = rest;
+  }
+}
+const glossPopup = p => { const el = p.getElement && p.getElement(); if (el) glossify(el.querySelector('.pp')); };
+$('#glossList').innerHTML = GLOSS.map(g => `<dt id="g-${g.id}">${esc(g.term)}</dt><dd>${esc(g.text)}</dd>`).join('');
+{
+  const pop = $('#gpop'); let from = null;
+  const close = refocus => { if (pop.hidden) return; pop.hidden = true; if (from) { from.setAttribute('aria-expanded', 'false'); if (refocus) from.focus(); } from = null; };
+  const open = b => {
+    close(); const g = GBY[b.dataset.g]; if (!g) return;
+    $('#gpopT').textContent = g.term; $('#gpopX').textContent = g.text; pop.dataset.g = g.id; pop.hidden = false;
+    from = b; b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = Math.max(16, Math.min(innerWidth - w - 16, r.left - 24)) + 'px';
+    pop.style.top = (r.bottom + 6 + h > innerHeight - 8 ? Math.max(8, r.top - 6 - h) : r.bottom + 6) + 'px';
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('.gq'); if (!b) return; e.preventDefault(); e.stopPropagation(); from === b ? close() : open(b); }, true);
+  document.addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('#gpop, .gq')) close(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); close(true); } }, true);
+  document.addEventListener('scroll', () => close(), true);
+  map.on('movestart popupclose', () => close());
+  $('#gpopAll').onclick = () => { const id = pop.dataset.g; close(); openP(true); $('.tabs button[data-tab="about"]').click();
+    const dt = $('#g-' + id); if (dt) { dt.scrollIntoView({ block: 'center' }); dt.setAttribute('tabindex', '-1'); dt.focus(); } };
+}
+
+// ---- Embed (owner-approved 2026-12-01): index.html?embed#view/l=…/b=… shows the map without the panel, with a link to the
+// full map; the Embed button copies an <iframe> of the current view and layers
+const fullUrl = () => location.origin + location.pathname;
+const updFull = () => { $('#fullLink').href = fullUrl() + hashNow(); };
+map.on('moveend', updFull); document.addEventListener('layersready', updFull); map.on('layeradd layerremove', () => { clearTimeout(updFull._t); updFull._t = setTimeout(updFull, 200); });
+if (EMBED) openP(false);
+{
+  const card = $('#ecard'), btn = $('#embed');
+  const code = () => `<iframe src="${fullUrl()}?embed${hashNow()}" width="100%" height="480" style="border:0;border-radius:12px" title="MH370 open search map" loading="lazy" allowfullscreen></iframe>`;
+  const show = on => { card.hidden = !on; btn.setAttribute('aria-expanded', String(on)); btn.setAttribute('aria-pressed', String(on)); if (on) { $('#eCode').value = code(); $('#eCode').focus(); $('#eCode').select(); } };
+  btn.onclick = () => show(card.hidden);
+  $('#eX').onclick = () => { show(false); btn.focus(); };
+  $('#eCopy').onclick = async () => { const t = $('#eCode'); t.value = code(); let ok = true;
+    try { await navigator.clipboard.writeText(t.value); } catch { ok = false; t.focus(); t.select(); }
+    $('#eCopy').textContent = ok ? 'Copied' : 'Selected: press Ctrl+C'; setTimeout(() => { $('#eCopy').textContent = 'Copy code'; }, 2000); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) { show(false); btn.focus(); } });
+  map.on('moveend', () => { if (!card.hidden) $('#eCode').value = code(); });
+}
+
+// ---- Contact and the data download (About)
+$('#mailCopy').onclick = () => {
+  const b = $('#mailCopy'), addr = $('#mailAddr').textContent.trim(), done = ok => { b.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
+  const pick = () => { const r = document.createRange(); r.selectNodeContents($('#mailAddr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => done(true), () => { pick(); done(false); }); else { pick(); done(false); }
+};
+(async () => { try { const B = await (await fetch('web/data-bundle.json', FRESH)).json();
+  $('#dlAll span').textContent = `Download all data (ZIP, ${(B.bytes / 1048576).toFixed(1)} MB)`;
+  $('#dlNote').textContent = `All ${B.files} files: every layer as GeoJSON, with SOURCES.md, the data licence and the method notes. Built ${B.built}.`; } catch {} })();
+
+// ---- Guided tour "Start here" (owner-approved 2026-12-01): 8 short steps that move the map and set the layers. Offered once
+// on a first visit (a small card, not a modal); "Start here" in the panel and in About. Closing it (×, Esc, Done) puts back
+// the layers, view, panel, tab and time the visitor had before. The texts use only facts shown in the layers and sources.
+const TOUR = [
+  { t: 'The flight, and where contact was lost', f: ['flight-path.geojson'], b: [[1.5, 99], [8.5, 106]],
+    p: ['MH370 took off from Kuala Lumpur at 16:42 UTC on 7 March 2014 (00:42 on 8 March, Malaysia time). Its last ACARS report came at 17:07 UTC.',
+      'At 17:21, near the waypoint IGARI, its transponder went silent, and air traffic control\'s secondary radar lost it. Click a box on the map for its sources.'] },
+  { t: 'Radar, and the turn south', f: ['flight-path.geojson', 'handshake-arcs.geojson'], b: [[-1, 92], [9, 106]],
+    p: ['Military primary radar, which needs no transponder, followed the aircraft as it turned back across the peninsula, passed Penang at about 17:52 and flew on north-west.',
+      'The last radar position is from 18:22 UTC. The satellite data show that it then turned south, somewhere between 18:25 and 18:40.'] },
+  { t: 'The satellite arcs and the 7th arc', f: ['flight-path.geojson', 'handshake-arcs.geojson', 'flight-paths.geojson', 'arc7.geojson'], b: [[-41, 82], [10, 106]],
+    p: ['From 18:25 to 00:19 UTC the aircraft\'s satellite unit still exchanged short signals (handshakes) with an Inmarsat satellite. Each gives only the distance to the satellite, so it places the aircraft on a ring: an arc.',
+      'The last, at 00:19, is the 7th arc: the aircraft probably ran out of fuel and came down near it. Our fitted steady-autopilot routes end near 38-39°S.'] },
+  { t: 'The searches: 2014-17, 2018, 2025-26', f: ['arc7.geojson', 'atsb-2014-2017-all-coverage.geojson', 'oi-2018-coverage-traced.geojson', 'oi-2025-zone.geojson'], b: [[-40, 82], [-22, 104]],
+    p: ['From 2014 to 2017 a search led by Australia, with Malaysia and China, covered 120,604 km² of seabed along the 7th arc with sonar (blue).',
+      'In 2018 Ocean Infinity searched along the arc, mostly further north: 104,097 km² as traced from Malaysia\'s weekly maps (violet). Its new search began in 2025; only the target zone is published (pink outline). The aircraft has not been found.'] },
+  { t: 'The debris, and how it drifted', f: ['arc7.geojson', 'debris.geojson', 'drift-paths.geojson'], b: [[-38, 28], [0, 110]],
+    p: ['From July 2015, pieces of the aircraft washed up on the shores of the western Indian Ocean: the map shows 17 items, placed by beach.',
+      'Our open drift model sends floating particles from the 7th arc across the ocean; the lines show how pieces could have reached each beach. Taken alone, the finds point to 25.5-32°S on the arc.'] },
+  { t: 'Weighing the evidence', tab: 'evidence', f: ['arc7.geojson', 'debris.geojson', 'drift-arc.geojson', 'sightings-2014.geojson', 'estimates-official.geojson'], b: [[-42, 82], [-20, 106]],
+    p: ['The Evidence tab puts the lines of evidence (satellite data, drift, sightings and more) on one curve along the 7th arc. Switch factors on and off to see how much each one moves the answer.',
+      'It is not an official estimate: the factors share some assumptions, so the curve shows where the evidence points, not a precise probability.'] },
+  { t: 'Where it could still be', f: ['arc7.geojson', 'atsb-2014-2017-all-coverage.geojson', 'residual-hpd.geojson', 'our-suggestion.geojson'], b: [[-40, 86], [-28, 100]],
+    p: ['Remaining probability takes the published estimates and removes what the searches covered: its contours hold 50, 80 and 95% of what is left.',
+      'Our suggestion for where to look next starts at 35.73°S 92.99°E. It is our own assessment, not an official one: click it for the reasoning and caveats.'] },
+  { t: 'Explore on your own', view: 'Overview',
+    p: ['Open Layers to switch any layer on or off, or pick a quick view. Click any shape for its source and how far to trust it.',
+      'The clock shows the map as it was on a day in 2014, the ruler measures distances, and the link button copies a link to this exact view with its layers.'] },
+];
+{
+  const card = $('#tour'), ask = $('#tourAsk'), phone = () => matchMedia('(max-width: 720px)').matches;
+  let step = -1, before = null, opener = null;
+  const setOn = files => { const want = new Set(files); for (const l of ALL) if (active.has(l.file) !== want.has(l.file)) toggle(l, want.has(l.file)); };   // not saved
+  const tabNow = () => ($('.tabs button[aria-selected="true"]') || {}).dataset?.tab || 'layers';
+  const goTab = t => { const b = $(`.tabs button[data-tab="${t}"]`); if (b && tabNow() !== t) b.click(); };
+  const padFor = () => { const r = card.getBoundingClientRect(), open = !$('#panel').classList.contains('closed') && !phone();
+    return { paddingTopLeft: L.point(open ? 408 : 24, r.bottom + 12), paddingBottomRight: L.point(70, phone() ? 96 : 70) }; };
+  $('#tourDots').innerHTML = TOUR.map((s, i) => `<button type="button" data-i="${i}" aria-label="Step ${i + 1}: ${esc(s.t)}"></button>`).join('');
+  function go(i) {
+    step = Math.max(0, Math.min(TOUR.length - 1, i)); const s = TOUR[step];
+    $('#tourN').textContent = `Step ${step + 1} of ${TOUR.length}`; $('#tourT').textContent = s.t;
+    $('#tourBody').innerHTML = s.p.map(x => `<p>${esc(x)}</p>`).join('');
+    $$('#tourDots button').forEach((b, k) => k === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+    $('#tourBack').disabled = step === 0; $('#tourNext').textContent = step === TOUR.length - 1 ? 'Done' : 'Next';
+    setOn(s.view ? VIEWS[s.view] || [] : s.f);
+    if (s.tab) { openP(true); goTab(s.tab); } else { goTab(before.tab === 'evidence' ? 'layers' : before.tab); if (phone()) openP(false); else openP(before.open || false); }
+    requestAnimationFrame(() => { if (s.view) fitDefault(); else map.fitBounds(s.b, padFor()); });
+    $('#tourT').focus();
+  }
+  function start(from) {
+    if (EMBED || !layersReady) return;
+    try { store.set('tour', 'seen'); } catch {}
+    ask.hidden = true; document.body.classList.remove('asking');
+    if (measuring() || meas) measureEnd(true); map.closePopup();
+    if (step < 0) before = { files: [...active.keys()], c: map.getCenter(), z: map.getZoom(), open: !$('#panel').classList.contains('closed'), tab: tabNow(), t: tIdx };
+    opener = from || document.activeElement; setTimeAt(TALL);
+    card.hidden = false; document.body.classList.add('touring'); go(0);
+  }
+  function end() {
+    if (step < 0) return; step = -1; card.hidden = true; document.body.classList.remove('touring');
+    setOn(before.files); goTab(before.tab); openP(before.open); map.setView(before.c, before.z, { animate: false }); setTimeAt(Math.min(before.t, TALL));
+    // focus back where the tour was started, or on the map if that button is no longer shown
+    if (opener && opener.focus && opener.offsetParent) opener.focus(); else map.getContainer().focus(); opener = null;
+  }
+  window.tourStart = start; window.tourEnd = end;   // for the tests
+  document.addEventListener('click', e => { const b = e.target.closest('[data-tour]'); if (b) start(b); });
+  $('#tourNext').onclick = () => step < 0 ? 0 : step === TOUR.length - 1 ? end() : go(step + 1);
+  $('#tourBack').onclick = () => step > 0 && go(step - 1);
+  $('#tourX').onclick = () => end();
+  $('#tourDots').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b && step >= 0) go(+b.dataset.i); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && step >= 0 && !$('#lb') && !document.querySelector('dialog[open]') && $('#gpop').hidden) end(); });
+  // the offer: once, on a first visit (not in an embed, not when a shared link set the layers)
+  $('#tourGo').onclick = () => start($('[data-tour]'));
+  $('#tourNo').onclick = () => { store.set('tour', 'seen'); ask.hidden = true; document.body.classList.remove('asking'); };
+  document.addEventListener('layersready', () => { if (!EMBED && !LINK.keys && !store.get('tour')) { ask.hidden = false; document.body.classList.add('asking'); } });
+}
 </script>
 <script>
 // Support dialog (owner 2026-12-01): our own <dialog>, never the browser's alert/prompt

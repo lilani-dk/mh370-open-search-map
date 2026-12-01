@@ -40,6 +40,7 @@ async function shot(p, name) {
 }
 
 (async () => {
+  if (process.env.ONLY !== 'new') {   // ONLY=new: just the tour, glossary, share, embed, data and default-view checks
   const p = await page(1400, 900);
   await p.eval(`document.querySelector('[data-clear]').click(); map.setView([-33, 95], 5); 0`); await sleep(800);
 
@@ -251,6 +252,153 @@ async function shot(p, name) {
   await shot(m, 'phone-about-dark'); await m.eval(`setTheme('light'); 0`); await sleep(300); await shot(m, 'phone-about-light');
   const merrs = await m.eval('__errs'); check(!merrs.length, 'no script errors (phone)', JSON.stringify(merrs));
   await m.close();
+  }
+
+  // ---------------- tour, glossary, share links, embed, data download, contact, default view (owner 2026-12-01)
+  const fresh = async (q, width = 1400, height = 900) => {   // a first visit: no saved choices, no hash
+    const x = await open({ width, height });
+    await x.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__errs = []; addEventListener('error', e => __errs.push(String(e.message)));" });
+    await x.goto(BASE); await sleep(800);
+    await x.eval(`localStorage.clear(); history.replaceState(null, '', location.pathname); location.reload(); 0`); await sleep(4500);
+    return x;
+  };
+  const inView = (x, ll, padL = 0, padB = 0) => x.eval(`(() => { const c = map.latLngToContainerPoint(${JSON.stringify(ll)}), s = map.getSize(); return c.x >= ${padL} && c.x <= s.x && c.y >= 0 && c.y <= s.y - ${padB}; })()`);
+  const KL = [2.75, 101.71], ARC39 = [-39.0, 87.8], IGARI = [6.94, 103.58];
+
+  console.log('default view');
+  const d = await fresh();
+  check(await inView(d, KL, 392) && await inView(d, ARC39, 392), 'first visit: Kuala Lumpur and the 7th arc end at 39°S in view, clear of the panel');
+  check(await d.eval(`!document.getElementById('tourAsk').hidden`), 'first visit: the tour is offered (small card)');
+  check(await d.eval(`/^#[\\d.]+\\/-?[\\d.]+\\/-?[\\d.]+\\/l=[\\w.]+\\/b=relief$/.test(location.hash)`), 'the address bar holds view, layers and background', await d.eval('location.hash'));
+  await d.eval(`map.setView([-35, 92], 7, { animate: false }); document.querySelector('.vchip[data-v="Overview"]').click(); 0`); await sleep(1500);
+  check(await inView(d, KL, 392) && await inView(d, ARC39, 392), 'the "Overview" quick view goes back to the same view');
+  if (SHOTS) { await d.eval(`setTheme('light'); 0`); await sleep(1500); await shot(d, 'default-desktop-light'); }
+
+  console.log('guided tour');
+  await d.eval(`document.getElementById('tourNo').click(); 0`); await sleep(200);
+  check(await d.eval(`document.getElementById('tourAsk').hidden && localStorage.getItem('mh370map.tour') === 'seen'`), '"No thanks" hides the offer and remembers it');
+  await d.eval(`setLayer(byFile['debris.geojson'], true); map.setView([-30, 70], 5, { animate: false }); document.querySelector('.tabs [data-tab=style]').click(); 0`); await sleep(1500);
+  const pre = await d.eval(`JSON.stringify({ a: [...active.keys()].sort(), c: [map.getCenter().lat.toFixed(3), map.getCenter().lng.toFixed(3)], z: map.getZoom(), tab: document.querySelector('.tabs [aria-selected=true]').dataset.tab })`);
+  await d.eval(`document.querySelector('[data-pane=layers] [data-tour]').click(); 0`); await sleep(1500);
+  check(await d.eval(`!document.getElementById('tour').hidden && document.activeElement === document.getElementById('tourT') && document.getElementById('tourN').textContent === 'Step 1 of 8'`), '"Start here" opens step 1 of 8, focus on its title');
+  check(await d.eval(`[...active.keys()].join() === 'flight-path.geojson'`) && await inView(d, IGARI) && await inView(d, KL), 'step 1: the flight only, Kuala Lumpur and IGARI in view');
+  if (SHOTS) await shot(d, 'tour-step1-light');
+  await d.eval(`document.getElementById('tourNext').click(); document.getElementById('tourNext').click(); 0`); await sleep(1500);
+  check(await d.eval(`active.has('handshake-arcs.geojson') && active.has('arc7.geojson') && document.getElementById('tourN').textContent === 'Step 3 of 8'`) && await inView(d, ARC39), 'step 3: the arcs and the 7th arc, all in view');
+  await d.eval(`document.querySelector('#tourDots [data-i="5"]').click(); 0`); await sleep(1500);
+  check(await d.eval(`document.querySelector('.tabs [aria-selected=true]').dataset.tab === 'evidence' && !document.getElementById('panel').classList.contains('closed') && document.querySelector('#tourDots [aria-current=step]').dataset.i === '5'`), 'a step dot jumps to step 6: the Evidence tab opens');
+  if (SHOTS) { await d.eval(`setTheme('dark'); 0`); await sleep(400); await shot(d, 'tour-step6-dark'); await d.eval(`setTheme('light'); 0`); }
+  await d.eval(`document.querySelector('#tourDots [data-i="3"]').click(); 0`); await sleep(1200);
+  const s4 = await d.eval(`[...active.keys()].sort().join()`);
+  check(s4 === ['arc7.geojson', 'atsb-2014-2017-all-coverage.geojson', 'oi-2018-coverage-traced.geojson', 'oi-2025-zone.geojson'].join(), 'step 4: the three searches', s4);
+  for (let i = 0; i < 5; i++) { await d.eval(`document.getElementById('tourNext').click(); 0`); await sleep(150); }   // step 4 to 8, then Done
+  await sleep(1500);
+  const post = await d.eval(`JSON.stringify({ a: [...active.keys()].sort(), c: [map.getCenter().lat.toFixed(3), map.getCenter().lng.toFixed(3)], z: map.getZoom(), tab: document.querySelector('.tabs [aria-selected=true]').dataset.tab })`);
+  check(await d.eval(`document.getElementById('tour').hidden`) && post === pre, 'Done: the layers, view and tab from before the tour are back', post);
+  check(await d.eval(`document.activeElement === document.getElementById('map')`), 'focus goes to the map when "Start here" is no longer shown (the Map style tab is back)');
+  await d.eval(`document.querySelector('.tabs [data-tab=layers]').click(); document.querySelector('[data-pane=layers] [data-tour]').click(); 0`); await sleep(800);
+  await d.eval(`document.getElementById('tourX').click(); 0`); await sleep(600);
+  check(await d.eval(`document.activeElement.matches('[data-pane=layers] [data-tour]')`), 'closing returns focus to "Start here"');
+  await d.eval(`document.querySelector('[data-pane=layers] [data-tour]').click(); 0`); await sleep(800);
+  for (const t of ['rawKeyDown', 'keyUp']) await d.send('Input.dispatchKeyEvent', { type: t, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(800);
+  check(await d.eval(`document.getElementById('tour').hidden && JSON.stringify([...active.keys()].sort()) === ${JSON.stringify(JSON.stringify(JSON.parse(pre).a))}`), 'Esc closes the tour and restores the layers');
+  check(!JSON.parse(await d.eval(`JSON.stringify(Object.keys(JSON.parse(localStorage.getItem('mh370map.layers') || '{}')))`)).some(f => /flight-paths|oi-2025-zone|residual/.test(f)), 'the tour saves none of its layers');
+
+  console.log('glossary');
+  const g1 = await d.eval(`(() => { const r = [...document.querySelectorAll('.lrow')].find(x => /handshake/.test(x.querySelector('.sub')?.textContent || '')); const q = r && r.querySelectorAll('.gq[data-g=handshake]'); return q ? q.length : -1; })()`);
+  check(g1 === 1, 'a layer note gets one "?" after "handshake"');
+  const hsOn = await d.eval(`active.has('handshake-arcs.geojson')`);
+  await d.eval(`document.querySelector('.tabs [data-tab=layers]').click(); document.querySelector('.lrow .gq[data-g=handshake]').scrollIntoView({ block: 'center' }); 0`); await sleep(400);
+  await d.eval(`(b => { b.focus(); b.click(); })(document.querySelector('.lrow .gq[data-g=handshake]')); 0`); await sleep(300);
+  check(await d.eval(`!document.getElementById('gpop').hidden && document.getElementById('gpopT').textContent === 'Handshake' && active.has('handshake-arcs.geojson') === ${hsOn}`), '"?" opens the explanation in our popover, without switching the layer');
+  for (const t of ['rawKeyDown', 'keyUp']) await d.send('Input.dispatchKeyEvent', { type: t, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(200);
+  check(await d.eval(`document.getElementById('gpop').hidden && document.activeElement.matches('.gq[data-g=handshake]')`), 'Esc closes it, focus back on "?"');
+  await on(d, 'sonar-contacts-2014-17.geojson'); await sleep(2500);
+  await d.eval(`(() => { let s; active.get('sonar-contacts-2014-17.geojson').shown.eachLayer(l => { s = s || l; }); map.setView(s.getLatLng(), 8, { animate: false }); })(); 0`); await sleep(2500);
+  await d.eval(`(() => { let s; active.get('sonar-contacts-2014-17.geojson').shown.eachLayer(l => { s = s || l; }); s.openPopup(); })(); 0`); await sleep(800);
+  const pq = JSON.parse(await d.eval(`JSON.stringify([...document.querySelectorAll('.leaflet-popup .gq')].map(b => b.dataset.g))`));
+  check(pq.includes('contact') && new Set(pq).size === pq.length, `a popup gets "?" after known terms, once each (${pq.join(', ')})`);
+  await d.eval(`document.querySelector('.leaflet-popup .gq[data-g=contact]').click(); 0`); await sleep(300);
+  check(await d.eval(`!document.getElementById('gpop').hidden && /618 Class 3/.test(document.getElementById('gpopX').textContent)`), 'the popup "?" explains the contact classes');
+  if (SHOTS) { await shot(d, 'glossary-popup-light'); await d.eval(`setTheme('dark'); 0`); await sleep(300); await shot(d, 'glossary-popup-dark'); await d.eval(`setTheme('light'); 0`); }
+  await click(d, 1000, 850); await d.eval(`map.closePopup(); 0`);
+  check(await d.eval(`document.getElementById('gpop').hidden`), 'a click outside closes it');
+  await d.eval(`document.querySelector('.tabs [data-tab=about]').click(); 0`); await sleep(200);
+  check(await d.eval(`document.querySelectorAll('#glossList dt').length`) >= 15, 'About lists the glossary');
+
+  console.log('contact and data download');
+  check(await d.eval(`document.getElementById('mailAddr').getAttribute('href') === 'mailto:frederik@lilani.dk' && !!document.getElementById('mailCopy')`), 'About: contact email with mailto and Copy');
+  const dl = await d.eval(`fetch(document.getElementById('dlAll').getAttribute('href'), { method: 'HEAD' }).then(r => r.status + ' ' + r.headers.get('content-length'))`);
+  check(/^200/.test(dl) && /MB/.test(await d.eval(`document.getElementById('dlAll').textContent`)), `"Download all data (ZIP)" link works (${await d.eval(`document.getElementById('dlAll').textContent`)})`);
+  {
+    const zf = path.join(__dirname, '..', 'web', 'mh370-open-search-map-data.zip'), z = fs.readFileSync(zf), meta = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'web', 'data-bundle.json'), 'utf8'));
+    const e = z.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06])), n = z.readUInt16LE(e + 10); let o = z.readUInt32LE(e + 16); const names = [];
+    for (let i = 0; i < n; i++) { const nl = z.readUInt16LE(o + 28), xl = z.readUInt16LE(o + 30), cl = z.readUInt16LE(o + 32); names.push(z.toString('utf8', o + 46, o + 46 + nl)); o += 46 + nl + xl + cl; }
+    const geo = fs.readdirSync(path.join(__dirname, '..', 'layers')).filter(f => f.endsWith('.geojson'));
+    check(z.length < 25 * 1048576 && n === meta.files && geo.every(f => names.includes('mh370-open-search-map-data/layers/' + f)) && ['SOURCES.md', 'LICENSE-DATA.md', 'sources/drift.md'].every(f => names.includes('mh370-open-search-map-data/' + f)),
+      `ZIP: ${n} files (${(z.length / 1048576).toFixed(1)} MB), every layer, SOURCES.md, LICENSE-DATA.md and the method notes`);
+  }
+
+  console.log('share links');
+  await d.eval(`document.querySelector('[data-clear]').click(); setLayer(byFile['debris.geojson'], true); setLayer(byFile['sightings-2014.geojson'], true); document.querySelector('.base[data-id=ocean]').click(); map.setView([-25, 70], 4, { animate: false }); 0`); await sleep(1500);
+  const link = await d.eval(`location.href.split('#')[0] + hashNow()`);
+  check(/\/l=db\.si\/b=ocean$/.test(link) && (await d.eval('location.href')) === link, `share link holds the layers and background: ${link.split('#')[1]}`);
+  // someone else opens it, with other saved choices
+  const o2 = await open({ width: 1400, height: 900 });
+  await o2.goto(BASE); await sleep(600);
+  await o2.eval(`localStorage.setItem('mh370map.layers', JSON.stringify({ 'arc7.geojson': true, 'glide-band.geojson': true })); localStorage.setItem('mh370map.base', 'dark'); 0`);
+  await o2.goto('about:blank'); await o2.goto(link); await sleep(4500);
+  check(await o2.eval(`[...active.keys()].sort().join() === 'debris.geojson,sightings-2014.geojson' && baseId === 'ocean' && map.getZoom() === 4`), 'opening it turns on exactly its layers and background, over saved choices');
+  check(await o2.eval(`localStorage.getItem('mh370map.base') === 'dark' && document.getElementById('tourAsk').hidden`), 'the visit does not overwrite saved choices; no tour offer on a shared link');
+  await o2.goto('about:blank'); await o2.goto(BASE + '#6/-34.500/92.000'); await sleep(4500);
+  check(await o2.eval(`active.has('glide-band.geojson') && active.has('arc7.geojson') && baseId === 'dark' && map.getZoom() === 6`), 'an old #zoom/lat/lon link still works (saved layers, its view)');
+  await o2.close();
+
+  console.log('embed');
+  await d.eval(`document.getElementById('embed').click(); 0`); await sleep(300);
+  const code = await d.eval(`document.getElementById('eCode').value`);
+  check(!await d.eval(`document.getElementById('ecard').hidden`) && /^<iframe src="http:\/\/localhost:8131\/\?embed#4\/.*\/l=db\.si\/b=ocean" /.test(code), 'Embed gives an <iframe> of this view and its layers', code);
+  if (SHOTS) await shot(d, 'embed-card-light');
+  for (const t of ['rawKeyDown', 'keyUp']) await d.send('Input.dispatchKeyEvent', { type: t, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(200);
+  check(await d.eval(`document.getElementById('ecard').hidden`), 'Esc closes the embed card');
+  const derrs = await d.eval('__errs'); check(!derrs.length, 'no script errors', JSON.stringify(derrs));
+  await d.close();
+  const em = await open({ width: 640, height: 480 });
+  await em.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__errs = []; addEventListener('error', e => __errs.push(String(e.message)));" });
+  await em.goto(code.match(/src="([^"]+)"/)[1]); await sleep(4500);
+  check(await em.eval(`getComputedStyle(document.getElementById('panel')).display === 'none' && getComputedStyle(document.getElementById('openPanel')).display === 'none' && getComputedStyle(document.getElementById('tbar')).display === 'none'`), 'embed: no panel, no time bar');
+  check(await em.eval(`[...active.keys()].sort().join() === 'debris.geojson,sightings-2014.geojson' && baseId === 'ocean'`), 'embed: the link\'s layers and background');
+  check(await em.eval(`(a => getComputedStyle(a).display !== 'none' && /\\/l=db\\.si\\/b=ocean$/.test(a.href) && !/embed/.test(a.href) && a.target === '_blank')(document.getElementById('fullLink'))`), 'embed: "Open the full map" link to the same view');
+  check(await em.eval(`getComputedStyle(document.querySelector('.leaflet-control-attribution')).display !== 'none'`), 'embed: attribution shown');
+  check(await em.eval(`localStorage.length === 0 && document.getElementById('tourAsk').hidden`), 'embed: saves nothing, no tour offer');
+  const eerrs = await em.eval('__errs'); check(!eerrs.length, 'no script errors (embed)', JSON.stringify(eerrs));
+  if (SHOTS) { await em.eval(`setTheme('light'); 0`); await sleep(300); await shot(em, 'embed-light'); await em.eval(`setTheme('dark'); 0`); await sleep(300); await shot(em, 'embed-dark'); }
+  await em.close();
+
+  console.log('phone (390 px): default view, tour, glossary');
+  const ph = await fresh(undefined, 390, 844);
+  check(await inView(ph, KL, 0, 90) && await inView(ph, ARC39, 0, 90), 'phone first visit: Kuala Lumpur and the 7th arc end in view, above the bottom bar');
+  const ak = await ph.eval(`(() => { const r = document.getElementById('tourAsk').getBoundingClientRect(), c = document.querySelector('.ctl').getBoundingClientRect(); return [r.left, r.right, c.left, !document.getElementById('tourAsk').hidden]; })()`);
+  check(ak[3] && ak[0] >= 16 && ak[1] <= ak[2], 'phone: the tour offer fits beside the map buttons', JSON.stringify(ak));
+  if (SHOTS) { await ph.eval(`setTheme('light'); 0`); await sleep(1000); await shot(ph, 'default-phone-light'); }
+  await ph.eval(`document.getElementById('tourGo').click(); 0`); await sleep(1500);
+  await ph.eval(`document.getElementById('tourNext').click(); document.getElementById('tourNext').click(); 0`); await sleep(1500);
+  const tb = await ph.eval(`(() => { const r = document.getElementById('tour').getBoundingClientRect(); return [r.left, r.right, r.bottom, innerHeight, document.documentElement.scrollWidth]; })()`);
+  check(tb[0] >= 16 && tb[1] <= 374 && tb[2] < tb[3] * .6 && tb[4] <= 390, 'phone: the tour card fits at the top', JSON.stringify(tb));
+  check(await inView(ph, ARC39, 0, 90), 'phone: step 3 shows the 7th arc end');
+  if (SHOTS) { await shot(ph, 'tour-phone-light'); await ph.eval(`setTheme('dark'); 0`); await sleep(400); await shot(ph, 'tour-phone-dark'); }
+  await ph.eval(`document.getElementById('tourX').click(); document.getElementById('openPanel').click(); document.querySelector('.tabs [data-tab=about]').click(); 0`); await sleep(600);
+  await ph.eval(`document.querySelector('.about .gq, #glossList').scrollIntoView({ block: 'start' }); 0`); await sleep(300);
+  if (SHOTS) { await shot(ph, 'about-glossary-phone-dark'); await ph.eval(`setTheme('light'); 0`); await sleep(300); await shot(ph, 'about-glossary-phone-light'); }
+  await ph.eval(`document.querySelector('.contact').scrollIntoView({ block: 'center' }); 0`); await sleep(300);
+  if (SHOTS) await shot(ph, 'about-contact-phone-light');
+  const tiny2 = await ph.eval(`[...document.querySelectorAll('#tour *, #tourAsk *, #gpop *, .gloss *, .contact *, .tourbtn *, #ecard *, .dlnote')].filter(e => e.offsetParent && e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).map(e => e.className || e.tagName)`);
+  check(!tiny2.length, 'no text under 12 px in the new parts', JSON.stringify(tiny2));
+  const perrs = await ph.eval('__errs'); check(!perrs.length, 'no script errors (phone)', JSON.stringify(perrs));
+  await ph.close();
 
   console.log(fails.length ? `\n${fails.length} FAILED` : '\nall passed');
   process.exit(fails.length ? 1 : 0);
