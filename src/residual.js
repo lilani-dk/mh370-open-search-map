@@ -7,6 +7,8 @@
 //   residual  = prior x survival, normalised
 // Outputs: web/residual.png (+ web/residual.json: bounds, colour scale, numbers) and layers/residual-hpd.geojson (the
 // smallest areas holding 50, 80 and 95% of the remaining probability).
+// A search entry with "off": true is kept in the config for comparison but not applied; "kinds" limits a layer to the
+// features whose properties.kind is listed.
 //   node src/residual.js [config.json]
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -15,6 +17,7 @@ const { rasterise, coarsen } = require('./raster');
 const { dp } = require('./simplify');
 const ROOT = path.join(__dirname, '..'), L = f => path.join(ROOT, 'layers', f);
 const CFG = JSON.parse(fs.readFileSync(process.argv[2] || path.join(ROOT, 'sources', 'residual-config.json'), 'utf8'));
+CFG.searches = CFG.searches.filter(s => !s.off);
 const [W0, S0, E0, N0] = CFG.box, STEP = CFG.cell, K = 8;
 const W = Math.round((E0 - W0) / STEP), H = Math.round((N0 - S0) / STEP), rad = Math.PI / 180;
 const cellLat = r => N0 - (r + 0.5) * STEP, cellLon = c => W0 + (c + 0.5) * STEP;
@@ -50,7 +53,7 @@ const kmBetween = (lo1, la1, lo2, la2) => { const x = (lo2 - lo1) * Math.cos((la
   const fineBox = [W0, S0, W0 + W * STEP, S0 + H * STEP];
   for (const s of CFG.searches) {
     const fc = JSON.parse(fs.readFileSync(L(s.file)));
-    const { W: fw, H: fh, grid } = rasterise(fc.features.filter(f => /Polygon/.test(f.geometry.type)).map(f => f.geometry), fineBox, STEP / K);
+    const { W: fw, H: fh, grid } = rasterise(fc.features.filter(f => /Polygon/.test(f.geometry.type) && (!s.kinds || s.kinds.includes(f.properties.kind))).map(f => f.geometry), fineBox, STEP / K);
     // effective detection per cell = mean over its K x K fine pixels of (covered ? POD of that pixel : 0)
     const eff = new Float64Array(W * H), stat = { file: s.file, pod: s.pod };
     if (s.terrain) {
@@ -86,7 +89,7 @@ const kmBetween = (lo1, la1, lo2, la2) => { const x = (lo2 - lo1) * Math.cos((la
     f.properties.area_km2 = Math.round(area(f) / 1e6);
     return f;
   });
-  const assumptions = `Prior: ${CFG.components.map(c => `${c.id} ${c.weight}`).join(', ')}. Detection: ${CFG.searches.map(s => `${s.file.replace('.geojson', '')} ${s.pod}${s.terrain ? ` (steepest ${s.terrain.lpd_km2} km2: ${s.terrain.pod_lpd})` : ''}`).join(', ')}. Config: ${CFG.name}`;
+  const assumptions = `Prior: ${CFG.components.map(c => `${c.id} ${c.weight}`).join(', ')}. Detection: ${CFG.searches.map(s => `${s.file.replace('.geojson', '')}${s.kinds ? ` [${s.kinds.join(', ')}]` : ''} ${s.pod}${s.terrain ? ` (steepest ${s.terrain.lpd_km2} km2: ${s.terrain.pod_lpd})` : ''}`).join(', ')}. Config: ${CFG.name}`;
   for (const f of hpd) Object.assign(f.properties, { confidence: 'A model, not a finding: it is only as good as the stated assumptions, which you can change in the config and rerun', inputs: assumptions, licence: 'CC BY 4.0' });
   fs.writeFileSync(L('residual-hpd.geojson'), JSON.stringify({ type: 'FeatureCollection', features: hpd }) + '\n');
 

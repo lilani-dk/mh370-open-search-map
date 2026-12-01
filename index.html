@@ -711,6 +711,9 @@ function style(colour, p) {
   // the 2014-17 search's own published contacts (GA): Class 1 larger; a square-ish look via a thick dark ring
   if (p.kind === 'sonar-contact') { const c1 = /1/.test(String(p.class)); return { radius: c1 ? 8 : 6, color: '#0f172a', weight: 2.5, fillColor: c1 ? '#f97316' : '#facc15', fillOpacity: 1 }; }
   if (p.kind === 'sonar-flag') { const c = { 'unexplained': '#e879f9', 'rock/geology': '#a8a29e', 'mosaic artefact': '#94a3b8' }[p.label] || '#60a5fa'; return { radius: p.label === 'unexplained' ? 7 : 5, color: '#fff', weight: 1.5, fillColor: c, fillOpacity: 1 }; }
+  // OI 2018: what was covered (traced) vs the Site 4 north end with no published map
+  if (p.kind === 'covered' && p.layer === 'oi-2018-coverage-traced') return { color: colour, weight: 1.2, dashArray: '5 4', fillColor: colour, fillOpacity: .3 };
+  if (p.kind === 'reported-unmapped') return { color: colour, weight: 1.5, dashArray: '2 6', lineCap: 'round', fillColor: colour, fillOpacity: .06 };
   if (p.kind === 'band-cell') return { color: colour, weight: .5, opacity: .5, fillColor: '#e9ecef', fillOpacity: p.cloud == null ? 0 : .08 + .62 * p.cloud };   // cloud at 00:22 UTC
   if (p.kind === 'path') return { color: colour, weight: 3.5, opacity: .95, dashArray: p.method === 'published' ? null : '2 7', lineCap: 'round' };
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };

@@ -47,9 +47,12 @@
 - **Ocean Infinity, "Conclusion of current search for Malaysian Airlines flight MH370", 29 May 2018:** "over 112,000 km²".
   That is about 6,000 km² more than the 27 May total, which suggests Site 4 was finished, but no map confirms it. (This quote
   was read from the archived document during research; an independent check on 30 November 2026 could not re-fetch it.)
-- All 18 weekly updates (30 January to 29 May 2018) are archived at the same address (`download=108` to `151`). Every one
-  shades whole site boxes as searched. No map of the actual sonar swaths, or of gaps inside the boxes, has been published by
-  Malaysia or Ocean Infinity, and no vector outline or sonar data of the 2018 search is public (checked 30 November 2026).
+- All 18 weekly updates (30 January to 29 May 2018) are archived at the same address (`download=108` to `151`). Diagram 1
+  of each shades whole site boxes, but from Update #6 each also has one small map per site with the surveyed area shaded
+  (progress maps, incl. coverage outside the boxes from #9). Those are traced in `src/trace-oi-2018-coverage.js`
+  (layer `oi-2018-coverage-traced`, maps of #10, SHA-256 c5ec6e4c39215db3b9041095f0cab686806ab5a1787ee9a5c80b58cde7e7d7c8,
+  and #18; method, fit errors and areas in `sources/oi-2018-traced.md`). No vector outline or sonar data of the 2018
+  search, and no map of gaps inside the shading, has been published (checked 1 December 2026).
 
 ## Ocean Infinity 2025-2027 (method `approximate`, `src/oi-2025.js`)
 

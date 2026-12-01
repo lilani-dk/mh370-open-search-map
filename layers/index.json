@@ -16,7 +16,7 @@
       "The searches": [
           "arc7.geojson",
           "atsb-2014-2017-all-coverage.geojson",
-          "oi-2018-sites.geojson",
+          "oi-2018-coverage-traced.geojson",
           "oi-2025-zone.geojson",
           "atsb-2014-2017-gaps.geojson"
       ],
@@ -59,6 +59,7 @@
       "layers": [
         { "file": "atsb-2014-2017-all-coverage.geojson", "since": "2014-10-06", "title": "All sonar coverage", "colour": "#1f6feb", "on": true, "note": "Everything the sonar covered, overlaps counted once", "badge": "obs", "swatch": "area", "doc": "SOURCES.md" },
         { "file": "oi-2018-sites.geojson", "since": "2018-01-22", "title": "Search sites 1 to 4 (traced)", "colour": "#7048e8", "on": false, "note": "Site boxes as reported, not the exact sonar coverage", "badge": "tr", "swatch": "area", "doc": "SOURCES.md" },
+        { "file": "oi-2018-coverage-traced.geojson", "since": "2018-01-22", "title": "Ocean Infinity 2018: seabed covered (traced)", "colour": "#7048e8", "on": false, "note": "Traced from Malaysia's weekly 2018 coverage maps: 104,097 km2 (reported 106,200). Dotted: Site 4 north end, being searched on 27 May, with no published map", "badge": "tr", "swatch": "area", "doc": "sources/oi-2018-traced.md" },
         { "file": "oi-2025-zone.geojson", "since": "2025-02-23", "title": "2025-27 target zone (as described)", "colour": "#be4bdb", "on": false, "note": "Boundary only: no map of the 2025-26 search is published", "badge": "tr", "swatch": "box", "doc": "SOURCES.md" },
         { "file": "atsb-2014-2017-gaps.geojson", "since": "2014-10-06", "title": "Gaps inside the search (derived)", "colour": "#e03131", "on": false, "note": "Uncovered strips up to ~6 km wide between pieces of coverage", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },
         { "file": "steep-patches.geojson", "since": "2014-10-06", "title": "Steep seabed where wreckage could have been missed", "colour": "#ff922b", "on": false, "note": "The 40 steep patches inside the 2014-17 search that hold the most of what is left; #1 is the known unscanned slope at 34.53°S 93.84°E", "badge": "mod", "swatch": "area", "doc": "SOURCES.md" },

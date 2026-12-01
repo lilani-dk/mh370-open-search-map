@@ -58,11 +58,12 @@ actually covered.
 | `steep-patches` | The 40 steep seabed patches inside the 2014-17 search that hold the most of what is left; the ATSB rated complex seabed at 50-90% detection. #1 (34.52°S 93.84°E) matches the known unscanned slope. Our placement of the ATSB lower-detection areas, not their official outlines: [sources/terrain.md](sources/terrain.md) | derived | |
 | `vbd-search-ships` | Ship lights seen from space (VIIRS Boat Detection, Earth Observation Group, CC BY 4.0) in the 2025-27 zone during the 2025-26 search windows; the circle (34.1-34.7°S, 94.1-94.9°E) is one lone ship back on 5 nights, probably where Ocean Infinity searched in January 2026, not confirmed. Method and tests: [sources/satellite-tests.md](sources/satellite-tests.md) | observed / derived | |
 | `our-suggestion` | **Our suggestion** (Frederik Lilani and Claude): where we would look next, 35.4-36.0°S 92.7-93.4°E, starting at 35.69°S 93.03°E; our assessment, reasoning and caveats in [sources/suggestion.md](sources/suggestion.md) | derived (our assessment) | ~2,800 km² |
+| `oi-2018-coverage-traced` | Ocean Infinity 2018: seabed covered by 27 May 2018, traced from the per-site coverage maps of Malaysia's updates #10 and #18, incl. areas outside the boxes; plus the unmapped north end of Site 4 (3,181 km², kind reported-unmapped). Used by the model: [sources/oi-2018-traced.md](sources/oi-2018-traced.md) | traced | 104,097 km² |
 | `oi-2018-sites` | Ocean Infinity 2018 search, Sites 1 to 4 as drawn in Malaysia's update of 24 April 2018: the site boxes, not the exact sonar coverage | traced | 108,077 km² |
 | `oi-2025-zone` | Ocean Infinity 2025-27: the target zone as described (33-36°S, ±45 NM from the arc), boundary only; no map of the 2025-26 search is published (7,571 km² searched, 7,428.54 km² left to June 2027) | approximate (extent) | 79,934 km² zone |
 
 Rebuild them (Node 18+): `npm install`, then `node src/fetch-official.js`, `node src/trace-coverage.js`,
-`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js`, `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js`, `node src/likely.js`, `node src/slope.js` (before the model: it reads the slope), `node src/residual.js`, `node src/suggestion.js`, `node src/steep-patches.js`, `node src/gfw-track.js` (needs GFW_TOKEN), `node src/vbd-ships.js` (after `node src/fetch-vbd.js`, see the script) then `node src/vbd-images.js`, `node src/debris-images.js` (before `node src/likely.js`) and, for the viewer, `node src/build-web.js`.
+`node src/union-2014-2017.js`, `node src/seventh-arc.js`, `node src/trace-oi-2018.js` then `node src/trace-oi-2018-coverage.js` (reads the site boxes), `node src/flight.js`, `node src/oi-2025.js`, `node src/gaps-2014-2017.js`, `node src/likely.js`, `node src/slope.js` (before the model: it reads the slope), `node src/residual.js`, `node src/suggestion.js`, `node src/steep-patches.js`, `node src/gfw-track.js` (needs GFW_TOKEN), `node src/vbd-ships.js` (after `node src/fetch-vbd.js`, see the script) then `node src/vbd-images.js`, `node src/debris-images.js` (before `node src/likely.js`) and, for the viewer, `node src/build-web.js`.
 
 **Tracing method:** the raster layer is fetched as transparent PNG tiles at about 100 m per pixel, every fully opaque pixel
 counts as covered, and the outlines are made with marching squares and simplified to ~150 m, so gaps smaller than about
@@ -95,7 +96,8 @@ north up to 32.5°S is an assumption; 25 NM wide), the CSIRO drift point (35.6°
 objects in the Pleiades satellite images were debris, with nearby locations within ~50 km east of and parallel to the arc
 also possible; modelled here as a round 50 km spread, a simplification), the Independent Group 2020 point and Blelly &
 Marchand 2023; WSPR and outlier claims get zero.
-Each cell is then reduced by the searches: detection 95% for 2014-17 (the ATSB's figure) and 80% assumed for the 2018 boxes.
+Each cell is then reduced by the searches: detection 95% for 2014-17 (the ATSB's figure) and 80% assumed for the 2018 covered seabed
+(traced from the weekly coverage maps, [sources/oi-2018-traced.md](sources/oi-2018-traced.md); the site boxes are kept in the config, switched off).
 With these defaults the searches have covered 64% of the starting probability, and half of what remains lies in about
 3,465 km² at 35.4-36.1°S, 92.7-93.5°E, where the drift and glide estimates overlap. This follows from the choices; change
 the config and rerun to see how it moves. The 2025-26 search is not applied because its area is not published.
@@ -113,7 +115,8 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
 
 1. **2014–2017 search:** done (above), with the gaps inside it derived from the coverage (822 km², about 0.7%). Sonar shadows
    inside swaths are not in the public data.
-2. **Ocean Infinity 2018:** done (above), traced from the government figure. Still open: the gaps in the real 2018 coverage.
+2. **Ocean Infinity 2018:** done (above), traced from the government figure. The covered seabed is now traced from the per-site coverage maps
+   (`src/trace-oi-2018-coverage.js`, [sources/oi-2018-traced.md](sources/oi-2018-traced.md)). Still open: data holes inside the shading, which no published map shows.
 3. **Ocean Infinity 2025–2027:** the zone as described is added (`src/oi-2025.js`). Neither the 7,571 km² searched in
    2025–26 nor the 7,428.54 km² left under the contract to June 2027 has been published as a map; they are added if one appears.
 4. **The 7th arc:** done (above), derived from the published satellite timing data, with the ±25 NM band.
