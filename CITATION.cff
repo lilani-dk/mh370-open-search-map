@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this map, its data or its analyses, please cite it as below."
+title: "MH370 open search map"
+abstract: >-
+  An open, reproducible map of every underwater search for Malaysia Airlines flight MH370 (2014-2026) and the evidence
+  behind them, as sourced GeoJSON layers, with open analyses: flight route reconstruction, debris drift, an automated
+  re-scan of the public sonar mosaics and tests of new ideas.
+authors:
+  - alias: "lilani-dk"
+type: software
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/lilani-dk/mh370-open-search-map"
+url: "https://lilani-dk.github.io/mh370-open-search-map/"
+license: MIT
+keywords:
+  - MH370
+  - search
+  - open data
+  - GeoJSON
+  - Leaflet
+  - sonar
+  - drift model
