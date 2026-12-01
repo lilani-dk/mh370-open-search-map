@@ -1,0 +1,66 @@
+{
+ "generated": "2026-12-01",
+ "history": "https://github.com/lilani-dk/mh370-open-search-map/commits/main",
+ "changes": [
+  {
+   "date": "2026-12-01",
+   "text": "Sonar: flag #33 unexplained (far-range edge), seabed check; official 2014-17 contacts layer"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Sightings: links to the published satellite pictures; AU positions as printed"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Hover and click-near also for the flight's event dots and the ship icon"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Dots: click or tap near a dot opens it, hover highlight; sonar zoom in between"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Sonar full-size view: a 500 m close-up (each square one 5 m pixel)"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Sonar pictures in the re-scan popups (1 km close-up, 3 km full size)"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Sonar re-scan layer; predicted sail path as its own layer; no stale data"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Search ship: estimated en-route line to the 2025-26 search zone"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Glide band, northern late-turn route, 2014 catalogue pictures; FUNDING link"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Support box at the bottom of the panel with an ETH donation popup"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Social preview image: share tags on the map page and a README header"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Explain why the routes and the remaining probability disagree"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Open flight path reconstruction: routes through arcs 2-6"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Ship route by sea between AIS positions; on-map pills collapse after 3"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "18:25 log-on dot on the drawn line where it crosses arc 1; Terra ~03 UTC"
+  }
+ ]
+}

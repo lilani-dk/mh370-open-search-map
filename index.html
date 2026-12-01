@@ -203,7 +203,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .cl-dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; transition: transform .12s, box-shadow .12s; }
 /* hover (the dot a click would open): event dots grow with a white ring; other icon markers (the ship) get a glow */
 .cl.hot .cl-dot { transform: scale(1.45); box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 2px 8px rgba(0,0,0,.5); }
-.leaflet-marker-icon.hot:not(.cl) { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(255,255,255,.7)); }
+/* the ship (owner 2026-12-01: no glow, a solid 2 px white line that follows the icon's shape) */
+.leaflet-marker-icon.hot:not(.cl) svg { filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
 .cl-line { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .cl-line line { stroke: #fff; stroke-width: 1.5; opacity: .85; filter: drop-shadow(0 0 1px rgba(0,0,0,.8)); }
 .cl-box { position: absolute; transform: translate(0, -50%); width: max-content; max-width: 230px; padding: 7px 11px 8px; border-radius: 12px; cursor: pointer;
@@ -304,6 +305,67 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp .tags .m-derived, .pp .tags .m-model { color: var(--mod); background: var(--mod-bg); }
 .pp .pf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .pp .pf .dl { margin: 0; }
+
+/* ---- time slider, measuring tool, what's new (owner-approved 2026-12-01) ---- */
+/* time bar: bottom centre of the free map area (between the panel and the scale/coordinates), a pill until opened */
+#tbar { position: fixed; z-index: 1000; bottom: 30px; left: calc(392px + (100vw - 392px - 300px) / 2); transform: translateX(-50%); padding: 3px; border-radius: 14px; max-width: calc(100vw - 32px); }
+body.panel-closed #tbar { left: calc(16px + (100vw - 16px - 300px) / 2); }
+#tbar.open { width: min(480px, calc(100vw - 392px - 316px)); min-width: 320px; }
+body.panel-closed #tbar.open { width: min(480px, calc(100vw - 332px)); }
+.tbpill { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 6px 10px; border-radius: 11px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tbpill:hover { background: var(--hover); }
+.tbpill svg { width: 17px; height: 17px; flex: none; } .tbpill span { flex: 1; text-align: left; font-variant-numeric: tabular-nums; }
+.tbpill .chev { width: 14px; height: 14px; color: var(--faint); transition: transform .2s; }
+#tbar.open .tbpill .chev { transform: rotate(180deg); }
+#tbar.dated .tbpill { color: var(--accent); }   /* the map is filtered by date */
+#tbar.dated:not(.open) { border-color: var(--accent); }
+.tbrow { display: flex; align-items: center; gap: 2px; padding: 2px 6px 0 2px; }
+.tbrow .iconbtn { width: 34px; height: 34px; color: var(--fg); flex: none; } .tbrow .iconbtn svg { width: 16px; height: 16px; }
+.tbrow input[type="range"] { flex: 1; min-width: 0; margin: 0 6px; height: 28px; accent-color: var(--accent); cursor: pointer; }
+.tball { flex: none; border: 1px solid var(--line); background: var(--panel-solid); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.tball[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.tbticks { display: flex; justify-content: space-between; padding: 0 64px 0 112px; font: 500 12px/1.2 var(--mono); color: var(--faint); }
+.tbnote { margin: 6px 10px 6px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.tbpill:focus-visible, .tball:focus-visible, .tbrow input:focus-visible, .mbtns button:focus-visible, .ctl .iconbtn:focus-visible, .newsmore:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* measuring tool */
+.ctl .iconbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+#mcard { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 280px; padding: 10px 12px 12px 14px; }
+.mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .mhead b { font-size: 14px; }
+.mhead .iconbtn { width: 30px; height: 30px; }
+.mhint { margin: 0 0 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.msegs { list-style: none; margin: 0; padding: 0; max-height: 140px; overflow-y: auto; display: grid; gap: 3px; font: 500 12px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.msegs li { display: flex; justify-content: space-between; gap: 8px; } .msegs li span:first-child { color: var(--muted); }
+.mtotal { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+.mtotal b { font: 600 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+.mbtns { display: flex; gap: 6px; margin-top: 10px; }
+.mbtns button { flex: 1; border: 1px solid var(--line); background: var(--hover); border-radius: 9px; padding: 6px 4px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.mbtns button:hover:not(:disabled) { border-color: var(--muted); } .mbtns button:disabled { opacity: .45; cursor: default; }
+#map.measuring, #map.measuring .leaflet-interactive, #map.measuring .leaflet-marker-icon, #map.measuring .cl-dot, #map.measuring .cl-box { cursor: crosshair !important; }
+#map.measuring:focus-visible::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid var(--accent); border-radius: 50%; z-index: 900; pointer-events: none; }
+.mlab { width: 0 !important; height: 0 !important; }
+.mlab span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 2px 7px; border-radius: 7px; font: 600 12px/1.3 var(--mono); color: var(--fg); background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+/* what's new (About tab) */
+.news { display: grid; gap: 8px; }
+.news ol { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--line); display: grid; gap: 7px; }
+.news li { display: grid; gap: 1px; color: var(--fg); font-size: 12.5px; line-height: 1.4; }
+.news time { font: 500 12px var(--mono); color: var(--muted); }
+.newsmore { justify-self: start; border: 1px solid var(--line); background: none; color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 999px; }
+.newsmore:hover { background: var(--hover); }
+@media (max-width: 1100px) and (min-width: 721px) {
+  /* not enough room between the panel and the scale: the time bar goes above the scale, on the right */
+  #tbar, body.panel-closed #tbar { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; bottom: 80px; }
+  #tbar.open, body.panel-closed #tbar.open { width: min(440px, calc(100vw - 424px)); }
+}
+@media (max-width: 720px) {
+  #tbar, body.panel-closed #tbar { top: max(16px, env(safe-area-inset-top)); bottom: auto; left: max(16px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 86px); }
+  #tbar.open, body.panel-closed #tbar.open { width: calc(100vw - 86px); min-width: 0; }
+  .tbrow { flex-wrap: wrap; } .tbrow input[type="range"] { order: -1; flex-basis: 100%; margin: 0 6px; }
+  .tbrow .tball { margin-left: auto; }
+  .tbticks { display: none; }
+  #mcard { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); left: 16px; right: 16px; width: auto; }
+  .msegs { max-height: 72px; }
+  body.measuring #br { display: none; }
+}
 @media (max-width: 720px) {
   #panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62vh; border-radius: 18px 18px 0 0; border-bottom: 0;
     padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
@@ -377,6 +439,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
       </div>
       <p>An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc.
         Every shape carries its source, its method and how far to trust it.</p>
+      <h3>What's new</h3>
+      <div class="news" id="news"><p>Loading the latest changes…</p></div>
       <h3>How far to trust each layer</h3>
       <div class="legend lkeys">
         <div><span class="lb obs">Observed</span><span>Measured or reported by the agency or source that holds it (sonar coverage, AIS, debris finds)</span></div>
@@ -437,7 +501,33 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
     <button class="iconbtn" id="home" aria-label="Back to the search area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     <button class="iconbtn" id="share" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
   </div>
+  <div class="card">
+    <button class="iconbtn" id="measure" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l2.5 2.5M13 6.5l1.8 1.8"/></svg></button>
+  </div>
 </div>
+<!-- measuring tool (owner-approved 2026-12-01): great-circle distances in km and NM -->
+<section id="mcard" class="card" aria-label="Measure distance" hidden>
+  <div class="mhead"><b>Measure distance</b><button type="button" class="iconbtn" id="mX" aria-label="Close the measuring tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="mhint" id="mHint" aria-live="polite"></p>
+  <ol class="msegs" id="mSegs" aria-label="Segments"></ol>
+  <div class="mtotal"><span>Total</span><b id="mTotal">0 km · 0 NM</b></div>
+  <div class="mbtns"><button type="button" id="mUndo">Undo point</button><button type="button" id="mClear">Clear</button><button type="button" id="mDone">Done</button></div>
+</section>
+<!-- time slider (owner-approved 2026-12-01): the map as it was on a day in March-April 2014; "All" shows everything -->
+<section id="tbar" class="card" aria-label="Time">
+  <button type="button" class="tbpill" id="tbToggle" aria-expanded="false" aria-controls="tbBody"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tbLabel">Time: all dates</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <div id="tbBody" hidden>
+    <div class="tbrow">
+      <button type="button" class="iconbtn" id="tbPrev" aria-label="One step back"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" class="iconbtn" id="tbPlay" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="tbPlayI" d="M7 4l13 8-13 8z"/></svg></button>
+      <button type="button" class="iconbtn" id="tbNext" aria-label="One step forward"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <input type="range" id="tbRange" min="0" step="1" aria-label="Show the map as of">
+      <button type="button" class="tball" id="tbAll" aria-pressed="true">All</button>
+    </div>
+    <div class="tbticks" aria-hidden="true"><span>7 Mar 2014</span><span>30 Apr</span></div>
+    <p class="tbnote" id="tbNote" aria-live="polite"></p>
+  </div>
+</section>
 <div id="br"><div id="readout" class="card">34.50°S 92.00°E</div></div>
 <div id="busy" class="card" hidden>Loading layer</div>
 <div id="toast" class="card" role="status" hidden></div>
@@ -464,6 +554,10 @@ const map = L.map('map', { preferCanvas: true, zoomControl: false, maxBounds: RE
 // tap within NEAR px of a dot opens that dot's popup first, whatever lies on top; the cursor shows it when near. Caught in
 // the capture phase on the map container, before the canvas hands the click to the topmost shape.
 const NEAR = matchMedia('(pointer: coarse)').matches ? 20 : 12;
+// set by the time slider (null: everything) and the measuring tool (null: off); both are declared up here because the
+// handlers below and gibs() read them
+let tNow = null, meas = null;
+const measuring = () => !!meas && !meas.done;
 const nearestDot = ev => {
   const r = map.getContainer().getBoundingClientRect(), pt = L.point(ev.clientX - r.left, ev.clientY - r.top);
   let best = null, bd = NEAR;
@@ -473,6 +567,7 @@ const nearestDot = ev => {
   return best;
 };
 map.getContainer().addEventListener('click', ev => {
+  if (measuring()) return;   // the measuring tool takes every click on the map
   if (ev.target.closest('.leaflet-popup, .leaflet-control, .leaflet-marker-icon, .ocallout')) return;   // popups, controls, labels keep their own clicks
   const dot = nearestDot(ev); if (!dot) return;
   ev.stopPropagation(); ev.preventDefault(); dot.openPopup(dot.getLatLng());
@@ -481,7 +576,7 @@ map.getContainer().addEventListener('click', ev => {
 let hot = null;
 const unhot = () => { if (hot) { if (hot instanceof L.Marker) hot.getElement()?.classList.remove('hot'); else { hot.setStyle(hot._was); hot.setRadius(hot._was.radius); } hot = null; } map.getContainer().classList.remove('neardot'); };
 map.getContainer().addEventListener('mousemove', ev => {
-  if (ev.buttons) return;   // not while dragging the map
+  if (ev.buttons || measuring()) return;   // not while dragging the map or measuring
   const dot = nearestDot(ev);
   if (dot === hot) return;
   unhot();
@@ -662,7 +757,7 @@ async function loadFile(file, colour, lv) {
       const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
       cache[key] = L.geoJSON(gj, { style: f => style(colour, props(f)), smoothFactor: 1.5,
         pointToLayer: (f, ll) => f.properties.kind === 'event' ? callout(f.properties, ll) : props(f).kind === 'ship-now' ? shipIcon(props(f), ll) : L.circleMarker(ll, { radius: 6 }),
-        onEachFeature: (f, lay) => lay.bindPopup(() => props(f).kind === 'event' ? eventPopup(props(f), file) : popup(props(f), file), { maxWidth: 360, maxHeight: 420 }) });
+        onEachFeature: (f, lay) => { lay._p = props(f); lay.bindPopup(() => props(f).kind === 'event' ? eventPopup(props(f), file) : popup(props(f), file), { maxWidth: 360, maxHeight: 420 }); } });
     } finally { if (!--pending) busy.hidden = true; }
   }
   return cache[key];
@@ -673,7 +768,14 @@ async function loadFile(file, colour, lv) {
 // GitHub Pages lets browsers reuse files for 10 minutes; 'no-cache' makes them ask first (a 304 when unchanged), so every
 // zoom level shows the same, newest data right after an update (owner 2026-12-01: lines missing on some zoom levels)
 const FRESH = { cache: 'no-cache' };
-const gibs = () => { const g = json('gibs', null) || {}; return { d: g.d || '2014-03-08', s: g.s || 'Aqua' }; };
+const gibs = () => { const g = json('gibs', null) || {}, s = g.s || 'Aqua', md = modisDay(s); return { d: md && md !== 'none' ? md : g.d || '2014-03-08', s }; };
+// the time slider picks the MODIS day while it stands on 8-14 March (the newest pass before that moment: Terra ~03 UTC,
+// Aqua ~07 UTC); before the first pass the tiles are hidden ('none'); after 14 March, or on "all", the picker decides (null)
+function modisDay(sat) {
+  if (tNow == null) return null;
+  const d = new Date(tNow - (sat === 'Terra' ? 3 : 7) * 36e5).toISOString().slice(0, 10);
+  return d < '2014-03-08' ? 'none' : d > '2014-03-14' ? null : d;
+}
 // black stripes are orbit gaps: the satellite recorded nothing there that day, so nothing is shown (owner 2026-12-01: no filling in)
 const gibsUrl = (sat, d) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_${sat}_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;
 async function load(l, lv) {
@@ -742,6 +844,8 @@ async function show(file) {
   const a = active.get(file); if (!a) return;
   let lay; try { lay = await load(a.l, level()); } catch (e) { console.error(e); return; }
   if (active.get(file) !== a) return;
+  if (a.l.tiles && modisDay(gibs().s) === 'none') { if (a.shown) map.removeLayer(a.shown); a.shown = null; return; }   // before the first pass
+  applyTime(lay, a.l);
   if (a.shown !== lay) { if (a.shown) map.removeLayer(a.shown); a.shown = lay.addTo(map); }
 }
 function toggle(l, on) {
@@ -800,10 +904,11 @@ function rowFor(l) {
     const days = l.dates || [], cur = gibs(), pk = document.createElement('div'); pk.className = 'gpick';
     pk.innerHTML = `<span class="lab">Day (2014) and satellite: pick the clearest view</span>` + days.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === cur.d}">${+d.slice(8)} Mar</button>`).join('') +
       `<span class="sep"></span><button type="button" data-s="Terra" aria-pressed="${cur.s === 'Terra'}">Terra ~03 UTC</button><button type="button" data-s="Aqua" aria-pressed="${cur.s === 'Aqua'}">Aqua ~07 UTC</button>`;
-    pk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = gibs();
+    pk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = { d: '2014-03-08', s: 'Aqua', ...json('gibs', null) };   // the saved pick, not the slider's day
       if (b.dataset.d) g.d = b.dataset.d; if (b.dataset.s) g.s = b.dataset.s; store.set('gibs', JSON.stringify(g));
-      pk.querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === g.d)); pk.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === g.s));
-      show(l.file); });
+      // while the time slider chooses the day, picking a day moves the slider to the end of that day
+      if (b.dataset.d && modisDay(g.s)) { setTimeAt(timeStopOfDay(b.dataset.d)); return; }
+      pickerSync(); show(l.file); });
     r.append(pk);
   }
   const input = r.querySelector('input'); (rowsOf[l.file] ||= []).push(input);
@@ -871,6 +976,200 @@ $('#lfind').addEventListener('input', e => {
   }
   $('#factors').addEventListener('change', e => { const i = e.target.closest('[data-f]'); if (!i) return; i.checked ? on.add(i.dataset.f) : on.delete(i.dataset.f); store.set('factors', JSON.stringify([...on])); draw(); });
   draw();
+})();
+
+// ---- Time slider (owner-approved 2026-12-01). Stops: every hour of the flight night (7 Mar 16:00 to 8 Mar 01:00 UTC),
+// then the end of each day to 30 April 2014, then "all" (the default, not saved, not in the link). A shape is hidden while
+// its own date lies after the slider; shapes without a date stay. Dates come from the layers' own properties (time_utc,
+// found, date, from_utc, seen_utc, dates, nights_seen, eta_utc, year, a callout's time, a date in the title), or from the
+// layer's "since" in index.json (when that whole search began). Drift paths and the 2014 ship track are cut back instead.
+const HOUR = 36e5, DAY = 864e5, CRASH = Date.UTC(2014, 2, 8, 0, 19);
+const STOPS = [];
+for (let h = 16; h <= 25; h++) STOPS.push({ t: Date.UTC(2014, 2, 7, h), hour: true });
+for (let d = Date.UTC(2014, 2, 8); d <= Date.UTC(2014, 3, 30); d += DAY) STOPS.push({ t: d + DAY - 60e3 });   // 23:59 UTC
+const TALL = STOPS.length;   // the "all" position
+let tIdx = TALL;
+const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+const isoT = s => { const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : null; };
+const nightT = s => { const m = String(s).match(/(\d{2}):(\d{2})/); return m ? Date.UTC(2014, 2, +m[1] >= 12 ? 7 : 8, +m[1], +m[2]) : null; };   // the flight night, UTC
+const textT = s => { const m = String(s).match(/\b(\d{1,2}) (Mar|Apr)[a-z]*\.?(?:,? (\d{4}))?(?:,? (\d{2}):?(\d{2}) ?(?:UTC|Z))?/);
+  return m ? Date.UTC(m[3] ? +m[3] : 2014, MON[m[2].toLowerCase()], +m[1], +(m[4] || 0), +(m[5] || 0)) : null; };
+function timeOf(p, s) {
+  if (p.kind === 'drift-path' || p.kind === 'ship-path') return 'cut';
+  for (const k of ['time_utc', 'found', 'date', 'from_utc', 'seen_utc', 'dates', 'nights_seen', 'eta_utc']) if (p[k] != null) { const t = isoT(p[k]); if (t != null) return t; }
+  if (p.kind === 'event') {   // a callout: the flight's ("16:42") or a ship's (first event "04:14 (2014-03-12)")
+    if (/^\d{2}:\d{2}/.test(p.time || '')) return nightT(p.time);
+    const m = /(\d{2}:\d{2}) \((\d{4}-\d{2}-\d{2})\)/.exec((p.events && p.events[0] && p.events[0].time_utc) || ''); if (m) return isoT(m[2] + ' ' + m[1]); }
+  if (p.year) return Date.UTC(+p.year, 11, 31);   // a year only: counted from the end of that year
+  const w = p.what || '', hm = s instanceof L.CircleMarker && w.match(/\((\d{2}:\d{2}) UTC\)/);   // a flight-night dot: "Arc 1 (18:25 UTC)"
+  return hm ? nightT(hm[1]) : textT(w);
+}
+const along = (lls, frac) => {   // the first part of a line, by length
+  const d = [0]; for (let i = 1; i < lls.length; i++) d.push(d[i - 1] + lls[i - 1].distanceTo(lls[i]));
+  const want = frac * d[d.length - 1], out = [lls[0]];
+  for (let i = 1; i < lls.length; i++) { if (d[i] <= want) { out.push(lls[i]); continue; }
+    const f = (want - d[i - 1]) / (d[i] - d[i - 1] || 1); out.push(L.latLng(lls[i - 1].lat + f * (lls[i].lat - lls[i - 1].lat), lls[i - 1].lng + f * (lls[i].lng - lls[i - 1].lng))); break; }
+  return out;
+};
+function timeGeo(g, l) {
+  if (!g._tAll) {   // first time: every shape and its date, kept so hidden shapes can come back
+    g._tAll = g.getLayers(); const since = l.since ? isoT(l.since) : null, items = {};
+    for (const s of g._tAll) { const p = s._p || {}; s._t = timeOf(p, s); if (p.item && typeof s._t === 'number') items[p.item] = s._t; }
+    for (const s of g._tAll) { const p = s._p || {};
+      if (s._t == null && p.kind === 'debris-uncertainty') { const it = (p.what || '').split(': ').slice(1).join(': '); if (items[it] != null) s._t = items[it]; }   // the find's date
+      if (s._t == null) s._t = since;
+      if (s._t === 'cut') { s._orig = s.getLatLngs().slice();
+        if (p.kind === 'ship-path') s._ev = g._tAll.filter(x => x._p && x._p.kind === 'ship-event' && x._p.ship === p.ship).map(x => ({ t: isoT(x._p.from_utc), ll: x.getLatLng() })).sort((a, b) => a.t - b.t); } }
+    g._tTimed = g._tAll.filter(s => s._t != null).length;
+  }
+  let hidden = 0;
+  for (const s of g._tAll) {
+    let on = tNow == null || s._t == null || (s._t !== 'cut' && s._t <= tNow);
+    if (s._t === 'cut') {
+      let lls = s._orig;
+      if (tNow != null && s._p.kind === 'drift-path') { const f = (tNow - CRASH) / (s._p.days_adrift * DAY); lls = f <= 0 ? [] : f >= 1 ? s._orig : along(s._orig, f); }   // model paths: about even progress
+      if (tNow != null && s._ev) lls = s._ev.filter(e => e.t <= tNow).map(e => e.ll);   // the ship's own events so far
+      on = lls.length > 1; if (on && lls !== s._cur) { s._cur = lls; s.setLatLngs(lls); }
+    }
+    if (!on) hidden++;
+    if (on && !g.hasLayer(s)) g.addLayer(s); else if (!on && g.hasLayer(s)) g.removeLayer(s);
+  }
+  return hidden;
+}
+// walks a shown layer (a GeoJSON layer, or a group of them with an image); returns [hidden shapes, shapes with a date]
+function applyTime(lay, l) {
+  if (lay instanceof L.GeoJSON) { const h = timeGeo(lay, l); return [h, lay._tTimed]; }
+  let h = 0, n = 0;
+  if (lay instanceof L.LayerGroup) lay.eachLayer(c => { const [a, b] = applyTime(c, l); h += a; n += b; });
+  return [h, n];
+}
+const tLabel = i => { if (i >= TALL) return 'all dates'; const s = STOPS[i], d = new Date(s.t);
+  const day = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return s.hour ? `${day}, ${String(d.getUTCHours()).padStart(2, '0')}:00 UTC` : day; };
+const timeStopOfDay = d => { const i = STOPS.findIndex(s => !s.hour && new Date(s.t).toISOString().slice(0, 10) === d); return i < 0 ? TALL : i; };
+function pickerSync() { const g = gibs(); $$('.gpick [data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === g.d)); $$('.gpick [data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === g.s)); }
+function timeNote() {
+  let hidden = 0, react = 0;
+  for (const [f, a] of active) { if (a.l.tiles) { if (tNow != null) react++; continue; } if (!a.shown) continue; const [h, n] = applyTime(a.shown, a.l); hidden += h; if (n) react++; }
+  $('#tbNote').textContent = tNow == null ? 'Everything is shown. Move the slider to see the map as it was on a day in March and April 2014: layers with dates (sightings, the aerial search, ships, drift, the flight night) follow it.'
+    : `The map as of ${tLabel(tIdx)}: ${hidden.toLocaleString('en')} shape${hidden === 1 ? '' : 's'} from later ${hidden === 1 ? 'is' : 'are'} hidden, in ${react} of the ${active.size} layers on the map. Layers without dates stay as they are.`;
+}
+function setTimeAt(i) {
+  tIdx = Math.max(0, Math.min(TALL, i)); tNow = tIdx >= TALL ? null : STOPS[tIdx].t;
+  const r = $('#tbRange'), lab = tLabel(tIdx); r.value = tIdx; r.setAttribute('aria-valuetext', lab);
+  $('#tbLabel').textContent = tNow == null ? 'Time: all dates' : 'Time: ' + lab;
+  $('#tbAll').setAttribute('aria-pressed', String(tNow == null)); $('#tbar').classList.toggle('dated', tNow != null);
+  for (const [f, a] of active) if (a.l.tiles) show(f);
+  pickerSync(); timeNote();   // timeNote() applies the time to every other layer on the map
+}
+{
+  const r = $('#tbRange'); r.max = TALL; r.value = TALL;
+  let timer = null;
+  const play = on => { clearInterval(timer); timer = null; $('#tbPlay').setAttribute('aria-label', on ? 'Pause' : 'Play');
+    $('#tbPlayI').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z');
+    if (!on) return; if (tIdx >= TALL - 1) setTimeAt(0);
+    timer = setInterval(() => { if (tIdx >= TALL - 1) return play(false); setTimeAt(tIdx + 1); }, 700); };
+  $('#tbToggle').onclick = () => { const open = $('#tbBody').hidden; $('#tbBody').hidden = !open; $('#tbar').classList.toggle('open', open); $('#tbToggle').setAttribute('aria-expanded', String(open)); if (open) timeNote(); else play(false); };
+  r.addEventListener('input', () => { play(false); setTimeAt(+r.value); });
+  $('#tbPrev').onclick = () => { play(false); setTimeAt(tIdx - 1); };
+  $('#tbNext').onclick = () => { play(false); setTimeAt(tIdx + 1); };
+  $('#tbAll').onclick = () => { play(false); setTimeAt(TALL); };
+  $('#tbPlay').onclick = () => play(!timer);
+  setTimeAt(TALL);
+}
+// layers switched on while the slider is set follow it (show() applies the time); keep the note current
+map.on('layeradd layerremove', () => { if (!$('#tbBody').hidden) { clearTimeout(timeNote._t); timeNote._t = setTimeout(timeNote, 150); } });
+
+// ---- Measuring tool (owner-approved 2026-12-01): click points for a great-circle path; segment and total length in km
+// and NM. While it is on, it takes every click on the map (no popups, no dot magnet); Esc or Done ends it, × removes it.
+const EARTH_KM = 6371.0088, NM_KM = 1.852, rad = d => d * Math.PI / 180;
+const gcKm = (a, b) => { const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2; return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(h))); };
+function gcLine(a, b) {   // points along the great circle, every ~25 km, longitudes kept continuous
+  const km = gcKm(a, b), n = Math.min(200, Math.max(1, Math.ceil(km / 25))), out = [];
+  const v = p => [Math.cos(rad(p.lat)) * Math.cos(rad(p.lng)), Math.cos(rad(p.lat)) * Math.sin(rad(p.lng)), Math.sin(rad(p.lat))];
+  const A = v(a), B = v(b), w = km / EARTH_KM, sw = Math.sin(w);
+  for (let i = 0; i <= n; i++) { const f = i / n, ka = sw ? Math.sin((1 - f) * w) / sw : 1 - f, kb = sw ? Math.sin(f * w) / sw : f;
+    const x = ka * A[0] + kb * B[0], y = ka * A[1] + kb * B[1], z = ka * A[2] + kb * B[2];
+    let lng = Math.atan2(y, x) * 180 / Math.PI; const prev = out.length ? out[out.length - 1].lng : a.lng; lng += 360 * Math.round((prev - lng) / 360);
+    out.push(L.latLng(Math.atan2(z, Math.hypot(x, y)) * 180 / Math.PI, lng)); }
+  return out;
+}
+const fmtKm = km => `${km.toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km · ${(km / NM_KM).toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} NM`;
+map.createPane('measure').style.zIndex = 640;
+function measureDraw() {
+  const m = meas; m.group.clearLayers();
+  const segs = m.pts.slice(1).map((p, i) => gcKm(m.pts[i], p)), total = segs.reduce((a, b) => a + b, 0);
+  m.pts.slice(1).forEach((p, i) => { const line = gcLine(m.pts[i], p);
+    L.polyline(line, { pane: 'measure', interactive: false, color: '#fff', weight: 6, opacity: .85 }).addTo(m.group);
+    L.polyline(line, { pane: 'measure', interactive: false, color: '#ff2d6f', weight: 3 }).addTo(m.group);
+    L.marker(line[Math.floor(line.length / 2)], { pane: 'measure', interactive: false, keyboard: false,
+      icon: L.divIcon({ className: 'mlab', html: `<span>${segs[i].toLocaleString('en', { maximumFractionDigits: segs[i] < 100 ? 1 : 0 })} km</span>`, iconSize: null }) }).addTo(m.group); });
+  m.pts.forEach((p, i) => L.circleMarker(p, { pane: 'measure', interactive: false, radius: i === 0 ? 6 : 5, color: '#fff', weight: 2, fillColor: '#ff2d6f', fillOpacity: 1 }).addTo(m.group));
+  m.live = null;
+  $('#mSegs').innerHTML = segs.map((s, i) => `<li><span>${i + 1}.</span><span>${fmtKm(s)}</span></li>`).join('');
+  $('#mTotal').textContent = fmtKm(total); $('#mTotal').dataset.km = total.toFixed(3);
+  $('#mUndo').disabled = !m.pts.length || m.done; $('#mClear').disabled = !m.pts.length; $('#mDone').disabled = m.done;
+  $('#mHint').textContent = m.done ? 'Finished. Press the ruler to measure again, or × to remove the line.'
+    : m.pts.length ? 'Click to add the next point. Esc or Done ends.' : 'Click the map to add points (Enter adds the map centre). Esc or Done ends.';
+}
+function measureStart() {
+  measureEnd(true); map.closePopup(); unhot();
+  meas = { pts: [], group: L.layerGroup().addTo(map), done: false, live: null };
+  $('#map').classList.add('measuring'); document.body.classList.add('measuring'); map.doubleClickZoom.disable();
+  $('#mcard').hidden = false; $('#measure').setAttribute('aria-pressed', 'true');
+  if (matchMedia('(max-width: 720px)').matches) openP(false);
+  measureDraw();
+}
+function measureFinish() {   // stop adding points, keep the line and the numbers
+  if (!measuring()) return; meas.done = true; if (meas.liveLine) meas.liveLine.remove();
+  $('#map').classList.remove('measuring'); map.doubleClickZoom.enable(); $('#measure').setAttribute('aria-pressed', 'false'); measureDraw();
+}
+function measureEnd(quiet) {
+  if (!meas) return; meas.group.remove(); if (meas.liveLine) meas.liveLine.remove(); meas = null;
+  $('#map').classList.remove('measuring'); document.body.classList.remove('measuring'); map.doubleClickZoom.enable();
+  $('#mcard').hidden = true; $('#measure').setAttribute('aria-pressed', 'false'); if (!quiet) $('#measure').focus();
+}
+const measureAdd = ll => { meas.pts.push(L.latLng(ll.lat, ll.lng)); measureDraw(); };
+$('#measure').onclick = () => measuring() ? measureFinish() : measureStart();
+$('#mX').onclick = () => measureEnd();
+$('#mDone').onclick = () => measureFinish();
+$('#mClear').onclick = () => { if (!meas) return; meas.pts = []; if (meas.liveLine) meas.liveLine.remove(); if (meas.done) measureStart(); else measureDraw(); };
+$('#mUndo').onclick = () => { if (measuring() && meas.pts.length) { meas.pts.pop(); if (meas.liveLine) meas.liveLine.remove(); measureDraw(); } };
+{
+  const box = map.getContainer(); let down = null;
+  box.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; }, true);
+  // capture phase, before Leaflet and the dot magnet: a click adds a point and goes no further
+  box.addEventListener('click', ev => {
+    if (!measuring() || ev.target.closest('.leaflet-control')) return;
+    ev.stopPropagation(); ev.preventDefault();
+    if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 6) return;   // that was a drag
+    measureAdd(map.mouseEventToLatLng(ev));
+  }, true);
+  box.addEventListener('dblclick', ev => { if (measuring()) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+  // a dashed line from the last point to the pointer, with the distance in the hint
+  box.addEventListener('mousemove', ev => {
+    if (!measuring() || !meas.pts.length || ev.buttons) return;
+    const a = meas.pts[meas.pts.length - 1], b = map.mouseEventToLatLng(ev), line = gcLine(a, b);
+    if (!meas.liveLine) meas.liveLine = L.polyline(line, { pane: 'measure', interactive: false, color: '#ff2d6f', weight: 2, dashArray: '4 6' }).addTo(map); else meas.liveLine.setLatLngs(line);
+    $('#mHint').textContent = `Next point: ${fmtKm(gcKm(a, b))}. Esc or Done ends.`;
+  }, { passive: true });
+  box.addEventListener('keydown', e => { if (measuring() && e.key === 'Enter' && e.target === box) { e.preventDefault(); measureAdd(map.getCenter()); } });
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !meas || $('#lb') || document.querySelector('dialog[open]')) return;
+    if (measuring()) measureFinish(); else measureEnd(); });
+}
+
+// ---- What's new (About tab): the latest commits of the repository (src/changes.js -> web/changes.json), newest first
+(async () => {
+  const box = $('#news'), FEW = 6, ALLH = '<p><a href="https://github.com/lilani-dk/mh370-open-search-map/commits/main" target="_blank" rel="noopener">Full history on GitHub ↗</a></p>';
+  let C; try { C = await (await fetch('web/changes.json', FRESH)).json(); } catch { box.innerHTML = ALLH; return; }
+  const list = (C.changes || []).slice(0, 15);
+  const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  // the date once for each day's run of changes
+  const items = n => list.slice(0, n).map((c, i) => `<li>${i && c.date === list[i - 1].date ? '' : `<time datetime="${esc(c.date)}">${esc(day(c.date))}</time>`}<span>${esc(c.text)}</span></li>`).join('');
+  const draw = all => { box.innerHTML = `<ol aria-label="Recent changes, newest first">${items(all ? list.length : FEW)}</ol>` +
+    (list.length > FEW ? `<button type="button" class="newsmore" aria-expanded="${all}">${all ? 'Show fewer' : `Show ${list.length - FEW} more`}</button>` : '') + ALLH;
+    const b = box.querySelector('.newsmore'); if (b) b.onclick = () => { draw(!all); box.querySelector('.newsmore').focus(); }; };
+  draw(false);
 })();
 </script>
 <script>

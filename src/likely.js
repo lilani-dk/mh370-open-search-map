@@ -49,10 +49,15 @@ for (const e of SRC.estimates) {
     }
   } else throw new Error('type ' + e.type);
 }
+// photos (src/debris-images.js): hosted only when freely licensed (image, image_full, image_credit), else a link to the
+// archived source page (picture_link, picture_label, picture_credit)
+const PIC = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'debris-images.json'), 'utf8')).items;
+const pic = id => { const x = PIC[id]; if (!x) return {};
+  return x.hosted ? { image: x.image, image_full: x.image_full, image_credit: x.image_credit } : { picture_link: x.picture_link, picture_label: x.picture_label, picture_credit: x.picture_credit }; };
 const debris = SRC.debris.filter(d => d.lat != null).map(d => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [d.lon, d.lat] }, properties: {
   layer: 'debris', kind: 'debris', what: `Debris: ${d.item}`, item: d.item, found: d.found, place: `${d.place}, ${d.country}`, classification: d.classification,
   class: /^Confirmed/.test(d.classification) ? 'confirmed' : /^Almost/.test(d.classification) ? 'almost' : /^Highly/.test(d.classification) ? 'highly' : 'likely',
-  method: 'approximate', image: d.image, image_full: d.image_full, image_credit: d.image_credit, uncertainty_km: d.uncertainty_km, position_basis: d.position_basis, position_sources: d.position_sources, notes: d.notes, source: d.source, page: d.page, licence } }));
+  method: 'approximate', ...pic(d.id), uncertainty_km: d.uncertainty_km, position_basis: d.position_basis, position_sources: d.position_sources, notes: d.notes, source: d.source, page: d.page, licence } }));
 // a rough position (uncertainty_km) also gets a circle showing how far off it may be
 for (const d of SRC.debris) if (d.lat != null && d.uncertainty_km) {
   const ring = [];

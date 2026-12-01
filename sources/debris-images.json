@@ -1,0 +1,189 @@
+{
+ "built_by": "src/debris-images.js",
+ "rule": "Hosted only if the printed credit makes the photo ATSB's own (CC BY 3.0 AU) or it is in a CC BY 4.0 Geoscience Australia record without another note; all other photos are linked at their archived source page.",
+ "sources": {
+  "os2017": {
+   "title": "ATSB, The Operational Search for MH370 (3 Oct 2017)",
+   "url": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf",
+   "sha256": "bb6ccea27d83d42caeaea2dfaad9c8b0b8e9e12c7e75c103fbf0e09628509bf3"
+  },
+  "upd3": {
+   "title": "ATSB, MH370 Debris examination update 3 (AE-2014-054, amended)",
+   "url": "https://web.archive.org/web/20201104102831id_/https://www.atsb.gov.au/media/5773387/debris-examination-update-3_amended.pdf",
+   "sha256": "8bb4a72808ade8a1df3a0a685cc68700269077062dcc20a68a2f47138047fbfc"
+  },
+  "upd5": {
+   "title": "ATSB, MH370 Debris examination update 5 (AE-2014-054, amended)",
+   "url": "https://web.archive.org/web/20200429185549id_/https://www.atsb.gov.au/media/5773388/debris-examination-update-5_amended.pdf",
+   "sha256": "8b301cdec473deca3673d1edbb08dffd4ce0f2b453226eb6bc878ae5a5a333e6"
+  },
+  "upd2016": {
+   "title": "ATSB, MH370 - Search and debris examination update (2 Nov 2016, amended Aug 2017)",
+   "url": "https://web.archive.org/web/20210830222929id_/https://www.atsb.gov.au/media/5773389/ae-2014-054_mh370-search-and-debris-update_aug2017.pdf",
+   "sha256": "c3f82b030894ba81f27866c5918cbb79f42c68a77aefc96e467ad855a30c46a5"
+  },
+  "my2018": {
+   "title": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+   "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf",
+   "sha256": "369b511262cca74dc8b00bd2f272471760f59755acb6d1189b9cf4068c9c1b82"
+  }
+ },
+ "items": {
+  "item-01": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20210830222929id_/https://www.atsb.gov.au/media/5773389/ae-2014-054_mh370-search-and-debris-update_aug2017.pdf#page=13",
+   "picture_label": "See the photo: ATSB search and debris update (Nov 2016), Figure 7, p. 9",
+   "picture_credit": "Source: Bureau d'Enquetes et d'Analyses (BEA), as printed by the ATSB. Third-party copyright, not covered by the ATSB's CC licence"
+  },
+  "item-02": {
+   "hosted": true,
+   "image": "images/debris/item-02.webp",
+   "image_full": "images/debris/item-02-full.webp",
+   "image_credit": "Photo: ATSB (printed \"Source: ATSB\"). ATSB, The Operational Search for MH370 (3 Oct 2017), Figure 78, p. 104 (PDF p. 113). Licence: CC BY 3.0 AU.",
+   "image_source": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf#page=113",
+   "caption": "Figure 78: Right wing flap track fairing section",
+   "printed_credit": "Source: ATSB",
+   "licence": "CC BY 3.0 AU (creativecommons.org/licenses/by/3.0/au/), per the ATSB publication's licence page",
+   "embedded_px": "886x513",
+   "bytes": 36870
+  },
+  "item-03": {
+   "hosted": true,
+   "image": "images/debris/item-03.webp",
+   "image_full": "images/debris/item-03-full.webp",
+   "image_credit": "Photo: ATSB (printed \"Source: ATSB\"). ATSB, The Operational Search for MH370 (3 Oct 2017), Figure 79, p. 105 (PDF p. 114). Licence: CC BY 3.0 AU.",
+   "image_source": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf#page=114",
+   "caption": "Figure 79: Right horizontal stabilizer panel section",
+   "printed_credit": "Source: ATSB",
+   "licence": "CC BY 3.0 AU (creativecommons.org/licenses/by/3.0/au/), per the ATSB publication's licence page",
+   "embedded_px": "886x591",
+   "bytes": 38026
+  },
+  "item-04": {
+   "hosted": true,
+   "image": "images/debris/item-04.webp",
+   "image_full": "images/debris/item-04-full.webp",
+   "image_credit": "Photo: ATSB (printed \"Source: ATSB\"). ATSB, The Operational Search for MH370 (3 Oct 2017), Figure 77, p. 104 (PDF p. 113). Licence: CC BY 3.0 AU.",
+   "image_source": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf#page=113",
+   "caption": "Figure 77: Engine cowling section",
+   "printed_credit": "Source: ATSB",
+   "licence": "CC BY 3.0 AU (creativecommons.org/licenses/by/3.0/au/), per the ATSB publication's licence page",
+   "embedded_px": "886x591",
+   "bytes": 32926
+  },
+  "item-05": {
+   "hosted": true,
+   "image": "images/debris/item-05.webp",
+   "image_full": "images/debris/item-05-full.webp",
+   "image_credit": "Photo: Geoscience Australia, Record 2017/11 (Tran et al. 2017), Figure 3b, p. 53, printed as Appendix G of ATSB, The Operational Search for MH370 (3 Oct 2017), PDF p. 364. No per-figure credit printed; © Commonwealth of Australia (Geoscience Australia) 2017. Licence: CC BY 4.0.",
+   "image_source": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf#page=364",
+   "caption": "Figure 3 b): external facing section of Item 5 (Door R1 stowage closet panel)",
+   "printed_credit": "no per-figure credit printed; Record page: © Commonwealth of Australia (Geoscience Australia) 2017",
+   "licence": "CC BY 4.0 (creativecommons.org/licenses/by/4.0/), per the Record's licence page (PDF p.313: \"With the exception of the Commonwealth Coat of Arms and where otherwise noted, this product is provided under a Creative Commons Attribution 4.0 International Licence\")",
+   "embedded_px": "649x613",
+   "bytes": 26744
+  },
+  "item-06": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=3",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 6, p. 3",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-08": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=4",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 8, p. 4",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-09": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=5",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 9, p. 5",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-10": {
+   "hosted": true,
+   "image": "images/debris/item-10.webp",
+   "image_full": "images/debris/item-10-full.webp",
+   "image_credit": "Photo: ATSB (printed \"Source: ATSB\"). ATSB, MH370 Debris examination update 5 (AE-2014-054, amended), Figure 1, p. 1 (PDF p. 3). Licence: CC BY 3.0 AU.",
+   "image_source": "https://web.archive.org/web/20200429185549id_/https://www.atsb.gov.au/media/5773388/debris-examination-update-5_amended.pdf#page=3",
+   "caption": "Figure 1: Left outboard flap trailing edge section showing part identification numbers",
+   "printed_credit": "Source: ATSB",
+   "licence": "CC BY 3.0 AU (creativecommons.org/licenses/by/3.0/au/), per the ATSB publication's licence page",
+   "embedded_px": "890x542",
+   "bytes": 78592
+  },
+  "item-11": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=6",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 11, p. 6",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-15": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=8",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 15, p. 8",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-16": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=8",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 16, p. 8",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-18": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=9",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 18, p. 9",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-19": {
+   "hosted": true,
+   "image": "images/debris/item-19.webp",
+   "image_full": "images/debris/item-19-full.webp",
+   "image_credit": "Photo: ATSB (printed \"Source: ATSB\"). ATSB, The Operational Search for MH370 (3 Oct 2017), Figure 81, p. 106 (PDF p. 115). Licence: CC BY 3.0 AU.",
+   "image_source": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf#page=115",
+   "caption": "Figure 81: Right outboard flap section",
+   "printed_credit": "Source: ATSB",
+   "licence": "CC BY 3.0 AU (creativecommons.org/licenses/by/3.0/au/), per the ATSB publication's licence page",
+   "embedded_px": "886x591",
+   "bytes": 76670
+  },
+  "item-20": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=10",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 20, p. 10",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-22": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=11",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 22, p. 11",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-26": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=13",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 26, p. 13",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-27": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=14",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 27, p. 14",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-07": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=4",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 7, p. 4",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  },
+  "item-12": {
+   "hosted": false,
+   "picture_link": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=6",
+   "picture_label": "See the photos: Malaysian debris summary (30 Dec 2018), item 12, p. 6",
+   "picture_credit": "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Ministry of Transport, Malaysia (no per-photo credit or licence printed)"
+  }
+ }
+}

@@ -14,8 +14,10 @@ Each feature's `source`, `traced_from` or `derived_from` property says what it w
 
 ## Pictures not under CC BY
 
-Popup pictures carry their own credit in the feature's `image_credit` property and keep their own rights. One is not freely
-licensed at all:
+Popup pictures carry their own credit in the feature's `image_credit` property and keep their own rights. The debris photos
+in `images/debris/` are the ATSB's own (CC BY 3.0 AU, https://creativecommons.org/licenses/by/3.0/au/) or Geoscience
+Australia's (item 5, CC BY 4.0); attribute them as their `image_credit` says. Debris photos held by third parties are not
+hosted, only linked (`picture_link`). One picture is not freely licensed at all:
 
 - `images/ship/armada-86-05.webp` and `armada-86-05-full.webp`: photo of ARMADA 86 05, © Simon Oates, via MarineTraffic
   (https://www.marinetraffic.com/en/ais/details/ships/shipid:9754405). Shown with credit; no freely licensed photo of the ship

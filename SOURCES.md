@@ -108,10 +108,18 @@
 
 ## Pictures in the popups (`images/`, WebP)
 
-- **Debris photos** (`src/debris-images.js`): Malaysian ICAO Annex 13 Safety Investigation Team for MH370, *Summary of Possible
-  MH370 Debris Recovered* (updated 30 December 2018), https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf
-  (SHA-256 369b5112…1b82). Government of Malaysia publication, reproduced with credit for non-commercial research; the CC BY
-  licence of this repository does not extend to these photos. Each popup names the item and page.
+- **Debris photos** (`src/debris-images.js`, record `sources/debris-images.json`; owner 2026-12-01: host only freely licensed
+  photos, link the rest). Hosted (6 items): photos printed "Source: ATSB" in ATSB, *The Operational Search for MH370* (3 Oct
+  2017, Figures 77, 78, 79, 81) and *MH370 Debris examination update 5* (Figure 1), CC BY 3.0 AU under the ATSB licence page
+  ("With the exception of the Coat of Arms, ATSB logo, and photos and graphics in which a third party holds copyright, this
+  publication is licensed under a Creative Commons Attribution 3.0 Australia licence"); and item 5 from Geoscience Australia
+  Record 2017/11 (Tran et al. 2017, Figure 3b; Appendix G of the same ATSB report), CC BY 4.0. Linked, not hosted: the
+  flaperon (ATSB search and debris update, Nov 2016, Figure 7, "Source: Bureau d'Enquetes et d'Analyses (BEA)") and every
+  other item, at its page in the Malaysian ICAO Annex 13 Safety Investigation Team's *Summary of Possible MH370 Debris
+  Recovered* (updated 30 December 2018; archived copy, SHA-256 369b5112…1b82), which prints no licence. Not used because the
+  credit names a third party: ATSB Debris examination update 1 Figure 4 ("ATSB, Boeing"), update 2 Figures 1-2 ("Malaysian
+  MOT / ATSB") and 3 ("Schalk Lückhoff"), *The Operational Search* Figure 80 ("ATSB and Ministry of Transport Malaysia").
+  All PDFs are archived web.archive.org copies, checked by SHA-256 in the script.
 - **Ship-light pictures** (`src/vbd-images.js`): NASA LAADS DAAC, VIIRS Day/Night Band VNP02DNB/VNP03DNB collection 2 (NASA data,
   free to use), cropped around each VBD detection; lights from VBD (Earth Observation Group, CC BY 4.0).
 
