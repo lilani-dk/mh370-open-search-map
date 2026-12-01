@@ -4,6 +4,18 @@
  "changes": [
   {
    "date": "2026-12-01",
+   "text": "Guided tour, glossary, share links with layers, data ZIP, embed, contact; zoomed-out default view"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "CITATION.cff for v1.0.0"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-01",
    "text": "Default layers; time slider runs to the last debris find with the drift paths on; info popover"
   },
   {
@@ -49,18 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Sonar re-scan layer; predicted sail path as its own layer; no stale data"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Search ship: estimated en-route line to the 2025-26 search zone"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Glide band, northern late-turn route, 2014 catalogue pictures; FUNDING link"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Support box at the bottom of the panel with an ETH donation popup"
   }
  ]
 }
