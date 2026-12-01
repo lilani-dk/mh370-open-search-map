@@ -200,7 +200,10 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .raster { image-rendering: auto; }
 /* tracking callouts */
 .cl { position: absolute; width: 0; height: 0; }
-.cl-dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; }
+.cl-dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; transition: transform .12s, box-shadow .12s; }
+/* hover (the dot a click would open): event dots grow with a white ring; other icon markers (the ship) get a glow */
+.cl.hot .cl-dot { transform: scale(1.45); box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 2px 8px rgba(0,0,0,.5); }
+.leaflet-marker-icon.hot:not(.cl) { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(255,255,255,.7)); }
 .cl-line { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .cl-line line { stroke: #fff; stroke-width: 1.5; opacity: .85; filter: drop-shadow(0 0 1px rgba(0,0,0,.8)); }
 .cl-box { position: absolute; transform: translate(0, -50%); width: max-content; max-width: 230px; padding: 7px 11px 8px; border-radius: 12px; cursor: pointer;
@@ -464,7 +467,8 @@ const NEAR = matchMedia('(pointer: coarse)').matches ? 20 : 12;
 const nearestDot = ev => {
   const r = map.getContainer().getBoundingClientRect(), pt = L.point(ev.clientX - r.left, ev.clientY - r.top);
   let best = null, bd = NEAR;
-  map.eachLayer(l => { if (!(l instanceof L.CircleMarker) || !l.getPopup || !l.getPopup()) return;
+  // plain dots (circle markers) and icon markers with a popup: the flight's event dots (incl. those on the arcs), the ship
+  map.eachLayer(l => { if (!(l instanceof L.CircleMarker || l instanceof L.Marker) || !l.getPopup || !l.getPopup()) return;
     const d = map.latLngToContainerPoint(l.getLatLng()).distanceTo(pt); if (d <= bd) { bd = d; best = l; } });
   return best;
 };
@@ -475,15 +479,16 @@ map.getContainer().addEventListener('click', ev => {
 }, true);
 // Hover (owner 2026-12-01): the dot a click would open grows and gets a bright ring, so it is clear which one it is
 let hot = null;
-const unhot = () => { if (hot) { hot.setStyle(hot._was); hot.setRadius(hot._was.radius); hot = null; } map.getContainer().classList.remove('neardot'); };
+const unhot = () => { if (hot) { if (hot instanceof L.Marker) hot.getElement()?.classList.remove('hot'); else { hot.setStyle(hot._was); hot.setRadius(hot._was.radius); } hot = null; } map.getContainer().classList.remove('neardot'); };
 map.getContainer().addEventListener('mousemove', ev => {
   if (ev.buttons) return;   // not while dragging the map
   const dot = nearestDot(ev);
   if (dot === hot) return;
   unhot();
   if (!dot) return;
-  const o = dot.options; dot._was = { radius: o.radius, weight: o.weight, color: o.color };
-  dot.setStyle({ weight: Math.max(3, (o.weight || 1) + 1.5), color: '#ffffff' }); dot.setRadius((o.radius || 6) + 4); dot.bringToFront();
+  if (dot instanceof L.Marker) dot.getElement()?.classList.add('hot');   // icon markers: CSS (.cl.hot, .leaflet-marker-icon.hot)
+  else { const o = dot.options; dot._was = { radius: o.radius, weight: o.weight, color: o.color };
+    dot.setStyle({ weight: Math.max(3, (o.weight || 1) + 1.5), color: '#ffffff' }); dot.setRadius((o.radius || 6) + 4); dot.bringToFront(); }
   hot = dot; map.getContainer().classList.add('neardot');
 }, { passive: true });
 map.getContainer().addEventListener('mouseleave', unhot);
