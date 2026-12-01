@@ -157,6 +157,33 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp .ph .zoom { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 15px; }
 .pp .ph:hover .zoom, .pp .ph:focus-visible .zoom { background: var(--accent); }
 .pp .cap { font-size: 10.5px; line-height: 1.35; color: var(--faint); margin: 0 0 10px; }
+/* Support box and dialog (owner 2026-12-01): yellow on both themes, dark text for contrast */
+:root { --sup-bg: #fde68a; --sup-fg: #3b2a00; --sup-btn: #1f2937; --sup-btn-fg: #fff; --sup-line: rgba(59,42,0,.18); }
+.support { display: flex; align-items: center; gap: 10px; margin: 0 10px 10px; padding: 10px 10px 10px 12px; border-radius: 12px; background: var(--sup-bg); color: var(--sup-fg); }
+.support > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.support strong { font-size: 13px; }
+.support span { font-size: 11.5px; line-height: 1.3; opacity: .85; }
+.supbtn { display: inline-flex; align-items: center; gap: 6px; flex: none; border: 0; border-radius: 999px; padding: 8px 13px; background: var(--sup-btn); color: var(--sup-btn-fg); font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; }
+.supbtn svg { width: 15px; height: 15px; color: #f87171; }
+.supbtn:hover { filter: brightness(1.15); }
+.supbtn:focus-visible, .supcopy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.supdlg { width: min(420px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); }
+.supdlg::backdrop { background: rgba(5,8,14,.6); backdrop-filter: blur(2px); }
+.supdlg p { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.suphead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.suphead h2 { margin: 0; font-size: 18px; }
+.supopt { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 12px; }
+.supname { display: flex; align-items: center; gap: 10px; }
+.supname > div { display: grid; gap: 2px; } .supname span { font-size: 12px; color: var(--muted); }
+.supcoin { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #627eea; color: #fff; font-size: 18px; font-weight: 700; }
+.supqr { justify-self: center; width: 188px; height: 188px; padding: 10px; border-radius: 10px; background: #fff; }
+.supqr svg { width: 100%; height: 100%; display: block; }
+.supqr:empty::after { content: "QR code loading"; display: grid; place-items: center; height: 100%; color: #555; font-size: 12px; }
+.supaddr { display: flex; gap: 8px; align-items: center; }
+.supaddr code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 500 12.5px/1.4 var(--mono, ui-monospace, monospace); padding: 8px 10px; border-radius: 8px; background: var(--hover); color: var(--fg); user-select: all; }
+.supcopy { flex: none; border: 1px solid var(--line); background: none; color: var(--fg); border-radius: 8px; padding: 8px 12px; font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; }
+.supcopy:hover { background: var(--hover); }
+.supwarn { font-size: 12px !important; }
 #lb { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: rgba(5,8,14,.88); backdrop-filter: blur(4px); cursor: zoom-out; }
 #lb figure { margin: 0; display: grid; gap: 10px; justify-items: center; max-width: min(1600px, 100%); }
 #lb img { max-width: 100%; max-height: calc(100vh - 110px); border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); background: #111; cursor: default; }
@@ -379,8 +406,22 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
         sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
     </div>
   </div>
+  <div class="support" id="support">
+    <div><strong>Keep this map open and free</strong><span>No ads, no tracking. Support the work if it helped you.</span></div>
+    <button type="button" class="supbtn" id="supOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Support me</button>
+  </div>
   <div id="drawer" role="dialog" aria-label="About this layer" hidden><button class="iconbtn x" id="drawerX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="drawerBody"></div></div>
 </aside>
+<dialog id="supDlg" class="supdlg" aria-labelledby="supT">
+  <div class="suphead"><h2 id="supT">Support the map</h2><button type="button" class="iconbtn" id="supX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p>The map, its data and every analysis stay free and open. A donation pays for the time and the data downloads behind them. Thank you.</p>
+  <div class="supopt">
+    <div class="supname"><span class="supcoin" aria-hidden="true">Ξ</span><div><strong>Ethereum (ETH)</strong><span>Ethereum network only</span></div></div>
+    <div class="supqr" id="supQr" role="img" aria-label="QR code for the Ethereum address"></div>
+    <div class="supaddr"><code id="supAddr">0xED4702aB642640F1AFAC6F2CEBa08E6497af66a4</code><button type="button" class="supcopy" id="supCopy">Copy</button></div>
+    <p class="supwarn">Send ETH on the Ethereum network (mainnet) only. Coins sent on another network or to a wrong address cannot be recovered.</p>
+  </div>
+</dialog>
 <button id="openPanel" class="card" aria-label="Show layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Layers</button>
 
 <div class="ctl">
@@ -773,6 +814,33 @@ $('#lfind').addEventListener('input', e => {
   }
   $('#factors').addEventListener('change', e => { const i = e.target.closest('[data-f]'); if (!i) return; i.checked ? on.add(i.dataset.f) : on.delete(i.dataset.f); store.set('factors', JSON.stringify([...on])); draw(); });
   draw();
+})();
+</script>
+<script>
+// Support dialog (owner 2026-12-01): our own <dialog>, never the browser's alert/prompt
+(() => {
+  const dlg = document.getElementById('supDlg'), open = document.getElementById('supOpen'), addr = document.getElementById('supAddr').textContent.trim();
+  let qrDone = false;
+  const drawQr = () => {
+    if (qrDone) return; qrDone = true;
+    const go = () => { try { const q = qrcode(0, 'M'); q.addData(addr); q.make(); document.getElementById('supQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { qrDone = false; } };
+    if (window.qrcode) return go();
+    const sc = document.createElement('script'); sc.src = 'https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';
+    sc.integrity = 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k'; sc.crossOrigin = 'anonymous';
+    sc.onload = go; sc.onerror = () => { qrDone = false; document.getElementById('supQr').hidden = true; };
+    document.head.appendChild(sc);
+  };
+  open.addEventListener('click', () => { dlg.showModal(); drawQr(); });
+  document.getElementById('supX').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
+  dlg.addEventListener('close', () => open.focus());
+  const copy = document.getElementById('supCopy');
+  copy.addEventListener('click', () => {
+    const done = ok => { copy.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(() => { copy.textContent = 'Copy'; }, 2000); };
+    const pick = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('supAddr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => done(true), () => { pick(); done(false); });
+    else { pick(); done(false); }
+  });
 })();
 </script>
 </body>
