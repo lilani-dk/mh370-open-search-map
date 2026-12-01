@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-01",
+   "text": "Default layers; time slider runs to the last debris find with the drift paths on; info popover"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-01",
    "text": "Ocean Infinity 2018: seabed covered, traced from Malaysia's weekly maps; model rerun"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Support box at the bottom of the panel with an ETH donation popup"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Social preview image: share tags on the map page and a README header"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Explain why the routes and the remaining probability disagree"
   }
  ]
 }
