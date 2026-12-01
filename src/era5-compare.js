@@ -1,7 +1,7 @@
-// ERA5 wind check, part 2: adds two blocks to sources/flight-paths-era5.json -> comparison_vs_ncep
+// ERA5 vs NCEP wind check, part 2: adds two blocks to sources/flight-paths.json (ERA5, the main run) -> comparison_vs_ncep
 //   fixed_path_check: each best path (R1 fit and ERA5 fit, parameters held fixed) flown through both wind fields
 //   manoeuvre_and_combined_prior: the along-arc route prior as src/combined.js builds it, from the R1 and ERA5 manoeuvre fits
-//   node src/era5-compare.js   (after node src/flight-paths.js --era5 and node src/flight-manoeuvre.js --era5)
+//   node src/era5-compare.js   (after node src/flight-paths.js [--ncep] and node src/flight-manoeuvre.js [--ncep])
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -9,7 +9,7 @@ const FP = require('./flight-paths.js'), MODES = ['CTT', 'CMT', 'CTH', 'CMH', 'L
 
 async function fixedPathCheck() {
   FP.init(); const E = await require('./era5.js').load(), out = { note: 'Each best path (parameters held fixed) flown through both wind fields: how far the wind change alone moves the 00:19:29 position, without refitting' };
-  for (const [src, file] of [['ncep_params', 'sources/flight-paths.json'], ['era5_params', 'sources/flight-paths-era5.json']]) { const j = J(file); out[src] = {};
+  for (const [src, file] of [['ncep_params', 'sources/flight-paths-ncep.json'], ['era5_params', 'sources/flight-paths.json']]) { const j = J(file); out[src] = {};
     for (const m of MODES) { const q = j.main[m].params, ang = q[Object.keys(q).find(k => /angle|course/.test(k))], o = { wind: true, ft: 35000, bias: 150, bfoSd: 7 };
       const p = { mode: m, v1: q.pre_turn_ground_speed_kt, tTurn: FP.secs(q.turn_time_utc), theta: ang, speed: q.mach };
       FP.setWind(null); const a = FP.score(p, o); FP.setWind(E.wx); const b = FP.score(p, o); FP.setWind(null);
@@ -31,16 +31,16 @@ function prior(FM, fams) {   // as src/combined.js famP / alongArcWeights ('mano
     shares: Object.fromEntries(BANDS.map(([a, b]) => [`${-a}-${+(-b).toFixed(1)}S`, +(Ls.reduce((s, l, i) => s + (l <= a && l > b ? w[i] : 0), 0) / tot).toFixed(4)])) };
 }
 function combinedPrior() {
-  const N = J('sources/flight-manoeuvre.json'), E = J('sources/flight-manoeuvre-era5.json');
+  const N = J('sources/flight-manoeuvre-ncep.json'), E = J('sources/flight-manoeuvre.json');
   const best = FM => Object.fromEntries(Object.keys(FM.families).map(f => { const b = FM.families[f].by_mode.reduce((a, x) => x.bic < a.bic ? x : a);
     return [f, { mode: b.mode, chi2: b.chi2, bic: b.bic, delta_bic: b.delta_bic, crossing: b.crossing, params: b.params }]; }));
-  return { note: 'Along-arc route prior as src/combined.js builds it (P(L) = sum over families and modes of exp(-(profile chi2(L) + k ln 15 - BICmin)/2), 0.05 deg steps 20-41 S), from sources/flight-manoeuvre.json (R1) and sources/flight-manoeuvre-era5.json (ERA5). Prior only: no evidence factors, no searches. src/combined.js was NOT rerun.',
+  return { note: 'Along-arc route prior as src/combined.js builds it (P(L) = sum over families and modes of exp(-(profile chi2(L) + k ln 15 - BICmin)/2), 0.05 deg steps 20-41 S), from sources/flight-manoeuvre-ncep.json (R1) and sources/flight-manoeuvre.json (ERA5). Prior only: no evidence factors, no searches (src/combined.js uses the ERA5 file since 2026-12-01; sources/combined.md has the full before/after).',
     manoeuvre_bic: { ncep: prior(N, Object.keys(N.families)), era5: prior(E, Object.keys(E.families)) }, route_only: { ncep: prior(N, ['none']), era5: prior(E, ['none']) },
     best_by_family: { ncep: best(N), era5: best(E) } };
 }
 
 (async () => {
-  const f = path.join(ROOT, 'sources', 'flight-paths-era5.json'), r = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const f = path.join(ROOT, 'sources', 'flight-paths.json'), r = JSON.parse(fs.readFileSync(f, 'utf8'));
   r.comparison_vs_ncep.fixed_path_check = await fixedPathCheck();
   r.comparison_vs_ncep.manoeuvre_and_combined_prior = combinedPrior();
   fs.writeFileSync(f, JSON.stringify(r, null, 1) + '\n');

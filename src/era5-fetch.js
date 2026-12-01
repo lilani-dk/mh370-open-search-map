@@ -1,7 +1,7 @@
 // Download ERA5 pressure-level wind + temperature for the night of 7-8 March 2014 (Copernicus Climate Data Store, CDS API).
 //   node src/era5-fetch.js        -> data/era5/era5-pl-2014-03-07-08.nc (git-ignored)
 // Needs a free CDS account with the ERA5 licence accepted, and the API key in ~/.cdsapirc ("key: ..."). The key is read here
-// only and is never printed. Used by src/flight-paths.js --era5 and src/flight-manoeuvre.js --era5 (wind-data sensitivity).
+// only and is never printed. Used by src/flight-paths.js and src/flight-manoeuvre.js (ERA5 is their default wind since 2026-12-01).
 // ERA5: Hersbach et al. (2020), doi:10.24381/cds.bd0915c6 (pressure levels, hourly, 0.25 deg).
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');

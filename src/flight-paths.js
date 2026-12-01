@@ -2,8 +2,10 @@
 // through arcs 1-6 to the 7th arc, and where do they cross it?
 //   node src/flight-paths.js            -> sources/flight-paths.json, data/flight-paths-draft.geojson
 //   node src/flight-paths.js --check    -> only the model self-checks (BFO vs JON Table 9, WMM2010 test values, arcs)
-//   node src/flight-paths.js --era5     -> same fit with ERA5 wind/temperature (src/era5.js; data from src/era5-fetch.js)
-//                                          -> sources/flight-paths-era5.json (with a comparison to flight-paths.json); no GeoJSON
+//   node src/flight-paths.js --ncep     -> same fit with NCEP/NCAR R1 wind (the earlier main run, kept as the comparison)
+//                                          -> sources/flight-paths-ncep.json; no GeoJSON
+// Wind and temperature: ERA5 (hourly, 0.25 deg; src/era5.js, data from node src/era5-fetch.js which needs a free CDS
+// account) by default since 2026-12-01; the default run also writes comparison_vs_ncep (vs flight-paths-ncep.json).
 // Inputs (all published, cited in sources/flight-paths-inputs.json): BTO/BFO JON Table 6; satellite JON Table 4; BFO model
 // JON Eq. 2 / DSTG Eqs. 5.6-5.9 with deltaF_sat+AFC from JON Table 9; noise DSTG ch.5; autopilot modes DSTG Sect. 6.3.
 // Free data fetched into data/fp-src/ (git-ignored) when missing: NCEP/NCAR Reanalysis 1 wind + temperature (NOAA PSL OPeNDAP),
@@ -130,7 +132,7 @@ function parseNcep(txt, v) {
   if (k !== out.length) throw new Error(`NCEP ${v}: parsed ${k} values`);
   return out;
 }
-let WX = null, ERA5 = null;   // ERA5: set by --era5 (src/era5.js); default R1
+let WX = null, ERA5 = null;   // ERA5 (src/era5.js): loaded by default when run as a script; --ncep keeps R1 only
 function loadWx() {
   const get = v => parseNcep(fs.readFileSync(path.join(DATA, `ncep-${v}.txt`), 'utf8'), v);
   WX = { u: get('uwnd'), v: get('vwnd'), T: get('air'), t0: secs('18:00:00'), dt: 6 * 3600, lev: [300, 250, 200] };
@@ -138,7 +140,7 @@ function loadWx() {
 // pressure (hPa) of an ISA pressure altitude (ft)
 const isaP = ft => { const h = ft * FT; return h <= 11000 ? 1013.25 * (1 - 2.25577e-5 * h) ** 5.25588 : 226.32 * Math.exp(-(h - 11000) / 6341.62); };
 function wx(t, lat, lon, pHpa) {   // {u, v} m/s (east, north), T kelvin; bilinear in space, linear in time and in log p
-  if (WX.e5) return WX.e5(t, lat, lon, pHpa);   // --era5: ERA5 hourly 0.25 deg (src/era5.js), same interpolation
+  if (WX.e5) return WX.e5(t, lat, lon, pHpa);   // ERA5 hourly 0.25 deg (default; src/era5.js), same interpolation
   const ft = Math.max(0, Math.min(1.999, (t - WX.t0) / WX.dt)), it = Math.floor(ft), at = ft - it;
   const lp = Math.log(pHpa), L = WX.lev.map(Math.log);
   let il = lp >= L[1] ? 0 : 1, al = (lp - L[il]) / (L[il + 1] - L[il]); al = Math.max(0, Math.min(1, al));
@@ -369,7 +371,8 @@ function run() {
   const t0 = Date.now(), log = s => console.log(s), MAIN = { wind: true, ft: 35000, bias: 150, bfoSd: 7 };
   const result = { meta: { built: new Date().toISOString().slice(0, 10), script: 'src/flight-paths.js', inputs: 'sources/flight-paths-inputs.json', write_up: 'sources/flight-paths.md',
     status: 'DRAFT for review: not on the map', main_config: `35,000 ft, ${ERA5 ? 'ERA5 (hourly, 0.25 deg, 10 levels 700-150 hPa)' : 'NCEP/NCAR R1'} wind and temperature, constant Mach, BFO bias 150 Hz fixed, BFO s.d. 7 Hz, BTO s.d. 29/62 us, JON message set`,
-    ...(ERA5 ? { wind_data: ERA5.info, note: 'Wind-data sensitivity run (node src/flight-paths.js --era5): identical to the main run except the wind/temperature source; sensitivity runs skipped. Compare with sources/flight-paths.json.' } : {}) },
+    wind_data: ERA5 ? ERA5.info : 'NCEP/NCAR Reanalysis 1, 6-hourly, 2.5 deg, 300/250/200 hPa (data/fp-src/ncep-*.txt)',
+    ...(ERA5 ? {} : { note: 'NCEP comparison run (node src/flight-paths.js --ncep); the main result is sources/flight-paths.json (ERA5).' }) },
     checks: checks(), main: {}, sensitivity: {} };
   log('MAIN run'); const best = {};
   for (const m of MODES) best[m] = fitMode(m, MAIN, log);
@@ -407,17 +410,17 @@ function run() {
   // sensitivity runs (best fit per mode only)
   const SENS = { no_wind_constant_tas: { ...MAIN, wind: false }, fl300: { ...MAIN, ft: 30000 }, fl390: { ...MAIN, ft: 39000 },
     bias_fitted_prior_25hz: { ...MAIN, fitBias: true }, bfo_sd_4_3hz: { ...MAIN, bfoSd: 4.3 }, dstg_message_set: { ...MAIN, dstgSet: true } };
-  if (!ERA5) for (const [k, opt] of Object.entries(SENS)) { log('SENSITIVITY ' + k); result.sensitivity[k] = {};
+  for (const [k, opt] of Object.entries(SENS)) { log('SENSITIVITY ' + k); result.sensitivity[k] = {};
     for (const m of MODES) { const b = fitMode(m, opt, log), d = describe(m, b.x, opt); delete d.track; result.sensitivity[k][m] = d; } }
-  if (ERA5) result.comparison_vs_ncep = compareNcep(result);
+  if (ERA5 && fs.existsSync(path.join(ROOT, 'sources', 'flight-paths-ncep.json'))) result.comparison_vs_ncep = compareNcep(result);
   result.runtime_s = Math.round((Date.now() - t0) / 1000);
-  fs.writeFileSync(path.join(ROOT, 'sources', ERA5 ? 'flight-paths-era5.json' : 'flight-paths.json'), JSON.stringify(result, null, 1) + '\n');
-  if (!ERA5) writeGeo(result, family);
+  fs.writeFileSync(path.join(ROOT, 'sources', ERA5 ? 'flight-paths.json' : 'flight-paths-ncep.json'), JSON.stringify(result, null, 1) + '\n');
+  if (ERA5) writeGeo(result, family);
   log(`done in ${result.runtime_s} s`);
 }
-// --era5: per mode, the ERA5 result next to the R1 result in sources/flight-paths.json (main fit, posterior, free start)
+// per mode, the ERA5 result next to the R1 result in sources/flight-paths-ncep.json (main fit, posterior, free start)
 function compareNcep(e) {
-  const n = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'flight-paths.json'), 'utf8')), ang = p => p[Object.keys(p).find(k => /angle|course/.test(k))];
+  const n = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'flight-paths-ncep.json'), 'utf8')), ang = p => p[Object.keys(p).find(k => /angle|course/.test(k))];
   const row = d => ({ chi2: d.chi2, chi2_bto: d.chi2_bto, chi2_bfo: d.chi2_bfo, weight: d.weight, mach: d.params.mach, pre_turn_ground_speed_kt: d.params.pre_turn_ground_speed_kt, turn_utc: d.params.turn_time_utc, angle_deg: ang(d.params),
     mean_gs_after_turn_kt: d.mean_ground_speed_after_turn_kt, at_bounds: d.at_bounds, crossing: { lat: d.end_00_19_29.lat, lon: d.end_00_19_29.lon }, lat_95: [d.crossing_lat_posterior.p2_5, d.crossing_lat_posterior.p97_5], lat_median: d.crossing_lat_posterior.median });
   const by_mode = {};
@@ -455,10 +458,10 @@ module.exports = { bto, bfoParts, sat, declination, simulate, score, secs, hhmm,
 // ---------------- main ----------------
 if (require.main === module) (async () => {
   await fetchInputs(); WMM = loadWMM(); buildDecl(); loadWx();
-  if (process.argv.includes('--era5')) { ERA5 = await require('./era5.js').load(); WX.e5 = ERA5.wx; console.log('wind/temperature: ERA5', JSON.stringify(ERA5.info)); }
+  if (!process.argv.includes('--ncep')) { ERA5 = await require('./era5.js').load(); WX.e5 = ERA5.wx; console.log('wind/temperature: ERA5', JSON.stringify(ERA5.info)); }
   for (const l of checks()) console.log(l);
   if (process.argv.includes('--check')) return;
-  if (process.argv.includes('--meridian')) { const o = { wind: true, ft: 35000, bias: 150, bfoSd: 7 }, fp = path.join(ROOT, 'sources', 'flight-paths.json'), r = JSON.parse(fs.readFileSync(fp, 'utf8')); r.meridian_93_7875_test = meridianTest(o); console.log(JSON.stringify(r.meridian_93_7875_test)); fs.writeFileSync(fp, JSON.stringify(r, null, 1) + '\n'); return; }
+  if (process.argv.includes('--meridian')) { const o = { wind: true, ft: 35000, bias: 150, bfoSd: 7 }, fp = path.join(ROOT, 'sources', ERA5 ? 'flight-paths.json' : 'flight-paths-ncep.json'), r = JSON.parse(fs.readFileSync(fp, 'utf8')); r.meridian_93_7875_test = meridianTest(o); console.log(JSON.stringify(r.meridian_93_7875_test)); fs.writeFileSync(fp, JSON.stringify(r, null, 1) + '\n'); return; }
   if (process.argv.includes('--free')) { const o = { wind: true, ft: 35000, bias: 150, bfoSd: 7 }; for (const m of MODES) { const d = fitFree(m, o); delete d.track; console.log(m, d.chi2, d.n_measurements, d.arc2_lat, d.mach, JSON.stringify(d.end_00_19_29)); } return; }
   if (process.argv.includes('--probe')) { const o = { wind: true, ft: 35000, bias: 150, bfoSd: 7 }; let t = Date.now(); for (let i = 0; i < 200; i++) score({ mode: 'CMH', v1: 480, tTurn: secs('18:35:00'), theta: 185, speed: 0.8 }, o); console.log('ms/path', (Date.now() - t) / 200); const ms = process.argv.slice(3); if (ms[0] === 'profile') { for (let M = 0.72; M <= 0.8601; M += 0.01) { const b = fitMode(ms[1], o, null, +M.toFixed(2)); console.log(M.toFixed(2), b.f.toFixed(1)); } return; } for (const m of (ms.length ? ms : ['CTT'])) { t = Date.now(); const b = fitMode(m, o, console.log); console.log(JSON.stringify(describe(m, b.x, o).at_messages)); console.log('s', (Date.now() - t) / 1000); } return; }
   run();

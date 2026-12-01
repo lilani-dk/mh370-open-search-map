@@ -1,5 +1,5 @@
-// ERA5 pressure-level wind + temperature (hourly, 0.25 deg) as a drop-in for the NCEP/NCAR R1 lookup in src/flight-paths.js
-// and src/flight-manoeuvre.js (option --era5). File from src/era5-fetch.js: data/era5/era5-pl-2014-03-07-08.nc (netCDF4 = HDF5,
+// ERA5 pressure-level wind + temperature (hourly, 0.25 deg): the default wind of src/flight-paths.js
+// and src/flight-manoeuvre.js (NCEP/NCAR R1 with --ncep). File from src/era5-fetch.js: data/era5/era5-pl-2014-03-07-08.nc (netCDF4 = HDF5,
 // read with h5wasm). Same interpolation as the R1 path: bilinear in lat/lon, linear in time, linear in log(pressure).
 'use strict';
 const path = require('path'), fs = require('fs');

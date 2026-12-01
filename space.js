@@ -1,6 +1,5 @@
 // Animated space behind the globe (owner 2026-12-01: "full animated space"): a canvas BEHIND Cesium's transparent canvas.
-// Drawn by us, no images: twinkling stars in three depths, a soft Milky Way band, a few faint galaxies and nebulae, a
-// small far-off planet with a ring, a slow satellite, and a shooting star every 2-3 minutes. It runs at most ~30 fps, stops
+// Drawn by us, no images: twinkling stars in three depths, a soft Milky Way band with faint nebula glows, a slow satellite, and a shooting star every 2-3 minutes. It runs at most ~30 fps, stops
 // when the globe view or the tab is hidden, and holds still (no motion, no shooting stars) when the viewer asks for reduced
 // motion. It only paints the background, so the globe (requestRenderMode) is not rendered more often.
 (() => {
@@ -26,8 +25,8 @@
     neb = Array.from({ length: 11 }, (_, i) => { const s = rnd(-.45, .45) * len, off = rnd(-.06, .06) * H;
       return { x: cxm + Math.cos(ang) * s - Math.sin(ang) * off, y: cym + Math.sin(ang) * s + Math.cos(ang) * off, r: rnd(.08, .18) * Math.max(W, H),
         c: [[120, 140, 255], [190, 120, 255], [90, 190, 255], [255, 150, 200]][i % 4], a: rnd(.05, .1) }; });
-    gal = Array.from({ length: 4 }, () => ({ x: rnd(.08, .92) * W, y: rnd(.08, .92) * H, r: rnd(14, 30), rot: Math.random() * Math.PI, tilt: rnd(.25, .55), a: rnd(.35, .6) }));
-    planet = { x: W * rnd(.78, .9), y: H * rnd(.12, .25), r: Math.max(9, Math.min(W, H) * .018) };
+    gal = Array.from({ length: 0 }, () => ({ x: rnd(.08, .92) * W, y: rnd(.08, .92) * H, r: rnd(14, 30), rot: Math.random() * Math.PI, tilt: rnd(.25, .55), a: rnd(.35, .6) }));
+    planet = null;   // owner 2026-12-01: no planet and no galaxy disks (too in the face)
   }
   let planet = null;
 

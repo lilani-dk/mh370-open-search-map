@@ -32,9 +32,11 @@ check: a 17:1 glide from 35,000-40,000 ft gives 98-112 NM in still air (2.8 NM p
 
 1. **Start points.** Every 0.25° along the ATSB reference 7th arc (40,000 ft search datum), 20-40°S. The route track there
    comes from the best-weighted profile fit at that latitude in `sources/flight-manoeuvre.json`:
-   - 153-157° north of 30°S (second-turn CMH paths);
-   - 165-173° at 31-34°S (CMT/CTH);
+   - 151-161° at 25-30°S (second-turn CMH/CTH paths);
+   - 165-167° at 31-34°S (second-turn CMT);
    - 181-195° at 35-40°S (CTT/LNAV).
+
+   The route fit uses ERA5 winds since 1 December 2026 (`sources/flight-paths.md`, "Wind check").
 2. **End-of-flight kernels** (each normalised to 1 per start point, on a 0.05° grid, 80-108°E, 16-46°S):
    - **uncontrolled**: the DSTG/ATSB kernel, a uniform 15 NM disc with a Gaussian fall-off (sd 30 NM) beyond, in all
      directions. This is the reference.
@@ -79,41 +81,46 @@ Glide scenarios: P(missed) and where the unsearched part lies.
 
 | Weighting | Kernel | P(missed by all searches) | unsearched share, distance from the arc: 0-25 / 25-40 / 40-70 / 70-100 / >100 NM | unsearched share by latitude: 30-33 / 33-36 / 36-40 / 40-46°S |
 |---|---|---|---|---|
-| route | uncontrolled (reference) | 0.44 | 23 / 22 / 46 / 9 / 1 % | 0 / 0 / 84 / 16 % |
-| route | **any100** | **0.64** | 11 / 12 / **47 / 29** / 0 % | 0 / 0 / 82 / 18 % |
-| route | ahead100 | 0.56 | 15 / 11 / 56 / 18 / 0 % | 0 / 0 / 51 / 49 % |
-| route | any140 | 0.75 | 8 / 8 / 32 / 29 / 23 % | 0 / 2 / 74 / 24 % |
-| manoeuvre families | **any100** | **0.62** | 10 / 12 / 48 / 30 / 0 % | 1 / 5 / 79 / 15 % |
-| manoeuvre families | ahead100 | 0.54 | 14 / 10 / 58 / 18 / 0 % | 1 / 1 / 57 / 41 % |
-| manoeuvre families | any140 | 0.74 | 7 / 8 / 32 / 29 / 24 % | 1 / 7 / 72 / 20 % |
-| manoeuvre x drift | **any100** | **0.73** | 10 / 21 / 43 / 26 / 0 % | 70 / 11 / 1 / 0 % (+18 % at 16-30°S) |
-| manoeuvre x drift | ahead100 | 0.75 | 10 / 20 / 47 / 23 / 0 % | 71 / 26 / 2 / 0 % |
-| drift only | any100 | 0.83 | 18 / 21 / 38 / 23 / 0 % | 16 / 0.7 / 0 / 0 % (+83 % at 16-30°S) |
+| route | uncontrolled (reference) | 0.39 | 17 / 20 / 52 / 10 / 1 % | 0 / 0.5 / 90 / 10 % |
+| route | **any100** | **0.60** | 8 / 11 / **50 / 31** / 0 % | 0 / 1 / 88 / 11 % |
+| route | ahead100 | 0.50 | 11 / 8 / 61 / 19 / 0 % | 0 / 0 / 66 / 34 % |
+| route | any140 | 0.72 | 6 / 7 / 33 / 30 / 24 % | 0 / 5 / 79 / 17 % |
+| manoeuvre families | **any100** | **0.59** | 7 / 11 / 50 / 32 / 0 % | 1 / 8 / 83 / 9 % |
+| manoeuvre families | ahead100 | 0.49 | 10 / 7 / 63 / 20 / 0 % | 1 / 1 / 72 / 27 % |
+| manoeuvre families | any140 | 0.71 | 5 / 7 / 33 / 30 / 25 % | 1 / 12 / 75 / 13 % |
+| manoeuvre x drift | **any100** | **0.73** | 10 / 21 / 43 / 26 / 0 % | 79 / 12 / 1 / 0 % (+8 % at 16-30°S) |
+| manoeuvre x drift | ahead100 | 0.74 | 11 / 21 / 48 / 21 / 0 % | 70 / 27 / 2 / 0 % |
+| drift only | any100 | 0.85 | 20 / 21 / 37 / 22 / 0 % | 16 / 0.9 / 0 / 0 % (+83 % at 16-30°S) |
+
+Route fit with ERA5 winds (since 1 December 2026). With the earlier NCEP R1 winds the route-weighted rows were about
+0.03-0.06 higher in P(missed) (route any100 0.64, manoeuvre families any100 0.62) and put 15-18 % of the unsearched part
+south of 40°S instead of 9-11 %. The drift-only row does not use the route fit; its small change (0.83 → 0.85) comes from
+the updated `sources/drift-results.json`.
 
 - **A piloted glide mostly ends outside the searched strip.** Under the main glide kernel (any direction, ≤ 100 NM), only
-  31 % of the prior lies within 25 NM of the arc. For the route weighting, **0.64** of the glide probability was never
-  searched, against 0.44 for the no-pilot kernel.
-- **Three quarters of the unsearched glide probability is 40-100 NM from the arc.** That is 47 % + 29 % for the route
-  weighting, and 48 % + 30 % for the manoeuvre families. Both sides of the arc share it (54 % on the north-west side,
+  31 % of the prior lies within 25 NM of the arc. For the route weighting, **0.60** of the glide probability was never
+  searched, against 0.39 for the no-pilot kernel.
+- **Four fifths of the unsearched glide probability is 40-100 NM from the arc.** That is 50 % + 31 % for the route
+  weighting, and 50 % + 32 % for the manoeuvre families. Both sides of the arc share it (54 % on the north-west side,
   46 % south-east), because the direction is unknown.
-- **Glide straight on.** With the manoeuvre-family weighting, a glide straight on (ahead100) leaves 97 % of the
-  unsearched part south-east of the arc. 41 % of it lies south of 40°S (49 % with the route weighting): the 38-39°S paths
-  head 188-195°, so a 100 NM glide carries them past the southern end of the searched zone. The top boxes are 39-40°S
-  87-88°E (14 %) and 40-41°S 85-86°E (13 %).
+- **Glide straight on.** With the manoeuvre-family weighting, a glide straight on (ahead100) leaves 98 % of the
+  unsearched part south-east of the arc. 27 % of it lies south of 40°S (34 % with the route weighting): the 37.5-38.5°S
+  paths head 185-195°, so a 100 NM glide carries them towards the southern end of the searched zone. The top boxes are
+  39-40°S 87-88°E (14 %), 39-40°S 88-89°E (13 %) and 38-39°S 89-90°E (12 %).
 - **Where, for the satellite-based weightings.** Mostly 36-40°S, beside the 2014-17 search. The top 1° boxes for
-  manoeuvre families / any100 are 37-38°S 86-88°E (6.6-6.7 % each), 38-39°S 85-86°E (6.0 %) and 39-40°S 87-89°E
-  (5-6 %). These are the strips outside the searched width on both sides.
-- **With the drift fit, the glide band moves to 30-33°S** (70 % of the unsearched part). Its top boxes are 30-31°S 96-97°E
-  (8.0 %), 32-33°S 97-98°E (7.2 %) and 31-32°S 95-99°E (5.9-7.1 %). These are 40-100 NM either side of the arc where
-  the 2018 search did not reach.
-- **The no-pilot reference.** The DSTG/ATSB kernel leaves 0.44 unsearched under the route weighting. That is mostly the
+  manoeuvre families / any100 are 37-38°S 87-88°E (7.4 %), 36-37°S 88-89°E (6.4 %), 38-39°S 89-90°E (6.1 %) and
+  37-38°S 86-87°E (6.0 %). These are the strips outside the searched width on both sides.
+- **With the drift fit, the glide band moves to 30-33°S** (79 % of the unsearched part). Its top boxes are 30-31°S 96-97°E
+  (9.4 %), 32-33°S 97-98°E (9.3 %), 31-32°S 95-96°E (8.8 %) and 31-32°S 98-99°E (7.8 %). These are 40-100 NM either side
+  of the arc where the 2018 search did not reach.
+- **The no-pilot reference.** The DSTG/ATSB kernel leaves 0.39 unsearched under the route weighting. That is mostly the
   kernel's 30 NM Gaussian tail beyond the searched width, and the unsearched arc south of 39.5°S.
 
 **Draft layer** `data/glide-band-draft.geojson`:
 
 - **`unsearched-hpd`:** MultiPolygons holding 50, 80 and 95 % of the unsearched glide probability, for four scenarios
   (route|any100, manoeuvre_families|any100, manoeuvre_x_drift|any100, manoeuvre_families|ahead100).
-- **`unsearched-cell`:** 146 cells of 0.5° with their share, for manoeuvre_families|any100; cells below 0.1 % are left out.
+- **`unsearched-cell`:** 148 cells of 0.5° with their share, for manoeuvre_families|any100; cells below 0.1 % are left out.
 
 ## Limits and cautions
 

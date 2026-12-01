@@ -569,7 +569,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
         The contours hold 50, 80 and 95% of what remains. It is a model, only as good as these choices, which are listed in
         <code>sources/residual-config.json</code> and can be changed and rerun. WSPR claims get no weight.</p>
       <h3>Why the routes and the remaining probability disagree</h3>
-      <p>The layer "Likely routes through arcs 2-6" asks where a steady autopilot flight would have ended: about 38-39°S. "Remaining probability" asks where the aircraft could still be after the searches: that stretch was searched in 2014-17, so most of its weight is gone and what is left lies 3-4° further north. Either the aircraft is in the searched stretch and was missed (95% detection, lower on steep seabed), or it did not fly steadily after the turn: a late turn, slow-down or height change before 19:41 moves the end north, towards 33-35°S, where the drift studies, the French satellite objects and the 2025-26 search point. The data cannot yet tell these apart.</p>
+      <p>The layer "Likely routes through arcs 2-6" asks where a steady autopilot flight would have ended: about 37.5-38.5°S. "Remaining probability" asks where the aircraft could still be after the searches: that stretch was searched in 2014-17, so most of its weight is gone and what is left lies about 3° further north. Either the aircraft is in the searched stretch and was missed (95% detection, lower on steep seabed), or it did not fly steadily after the turn: a late turn, slow-down or height change before 19:41 moves the end north, towards 33-35°S, where the drift studies, the French satellite objects and the 2025-26 search point. The data cannot yet tell these apart.</p>
       <h3>Data and code</h3>
       <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China).
         Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT.</p>
@@ -711,7 +711,7 @@ const json = (k, d) => { try { return JSON.parse(store.get(k)) ?? d; } catch { r
 const saved = { layers: json('layers', {}), shut: json('shut', []), view: json('view', null) };
 const start = fromHash() || saved.view || null;   // null: the default view below
 // The default view (owner 2026-12-01): zoomed out so the default layers are all in view, from Kuala Lumpur and IGARI in
-// the north to the 7th arc and the fitted routes' end points near 38-39°S, clear of the panel (desktop) or the bottom bar
+// the north to the 7th arc and the fitted routes' end points near 37.5-38.5°S, clear of the panel (desktop) or the bottom bar
 // (phone). Used on a first visit, after "Reset to defaults" and by the "Overview" quick view.
 const DEFAULT_BOUNDS = L.latLngBounds([-41.5, 85], [9, 106]);
 const defaultPad = () => { const phone = matchMedia('(max-width: 720px)').matches, open = !phone && !EMBED && !document.getElementById('panel').classList.contains('closed');
@@ -1519,7 +1519,7 @@ const loadGlobe = () => globeLoad ||= (async () => {
     addTag('link', { rel: 'stylesheet', href: CESIUM + 'Widgets/CesiumWidget/CesiumWidget.css', integrity: 'sha384-8Ks1t6G4x11950+T9lShhZ+d7qPxFg7sKXBwCy2LkRyHdWx4yD09qB3IiwGexpvZ', crossOrigin: 'anonymous' }),
     addTag('script', { src: CESIUM + 'Cesium.js', integrity: 'sha384-MsL9BLNAnIOaKqfaH6xNODs0FmBa4Ol8wwzL5MJ+w3w+63xjOHH0MD8x1uZoKlZg', crossOrigin: 'anonymous' })]);
   await addTag('script', { src: 'globe.js?v=1' });
-  await addTag('script', { src: 'space.js?v=1' });   // the animated space behind the globe (owner 2026-12-01)
+  await addTag('script', { src: 'space.js?v=2' });   // the animated space behind the globe (owner 2026-12-01)
 })().catch(e => { globeLoad = null; throw e; });
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 const exagNow = () => +$('#gbExag').value;
@@ -1589,7 +1589,7 @@ const TOUR = [
       'The last radar position is from 18:22 UTC. The satellite data show that it then turned south, somewhere between 18:25 and 18:40.'] },
   { t: 'The satellite arcs and the 7th arc', f: ['flight-path.geojson', 'handshake-arcs.geojson', 'flight-paths.geojson', 'arc7.geojson'], b: [[-41, 82], [10, 106]],
     p: ['From 18:25 to 00:19 UTC the aircraft\'s satellite unit still exchanged short signals (handshakes) with an Inmarsat satellite. Each gives only the distance to the satellite, so it places the aircraft on a ring: an arc.',
-      'The last, at 00:19, is the 7th arc: the aircraft probably ran out of fuel and came down near it. Our fitted steady-autopilot routes end near 38-39°S.'] },
+      'The last, at 00:19, is the 7th arc: the aircraft probably ran out of fuel and came down near it. Our fitted steady-autopilot routes end near 37.5-38.5°S.'] },
   { t: 'The searches: 2014-17, 2018, 2025-26', f: ['arc7.geojson', 'atsb-2014-2017-all-coverage.geojson', 'oi-2018-coverage-traced.geojson', 'oi-2025-zone.geojson'], b: [[-40, 82], [-22, 104]],
     p: ['From 2014 to 2017 a search led by Australia, with Malaysia and China, covered 120,604 km² of seabed along the 7th arc with sonar (blue).',
       'In 2018 Ocean Infinity searched along the arc, mostly further north: 104,097 km² as traced from Malaysia\'s weekly maps (violet). Its new search began in 2025; only the target zone is published (pink outline). The aircraft has not been found.'] },

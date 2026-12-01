@@ -14,7 +14,7 @@
    "cell_deg": 0.02,
    "cells": 1820000
   },
-  "route_profile_reproduction_max_rel_error": 0.0019,
+  "route_profile_reproduction_max_rel_error": 0.0025,
   "coverage_cache": {
    "built": "2026-12-01T17:15:44.670Z",
    "RW": 850,
@@ -55,7 +55,7 @@
    },
    "seconds": 33.334
   },
-  "runtime_s": 37
+  "runtime_s": 36
  },
  "config": {
   "name": "combined v1 (2026-12-01)",
@@ -172,44 +172,44 @@
   }
  },
  "result": {
-  "prob_missed_by_all_searches": 0.4459,
-  "prob_found_if_there": 0.5541,
+  "prob_missed_by_all_searches": 0.4005,
+  "prob_found_if_there": 0.5995,
   "removed_by_campaign_prior_with_evidence": {
-   "atsb": 0.5173,
-   "oi18": 0.0306,
+   "atsb": 0.5588,
+   "oi18": 0.0336,
    "oi18u": 0,
-   "oi25": 0.0062
+   "oi25": 0.0071
   },
   "where_the_probability_is": {
    "atsb": {
-    "prior_with_evidence": 0.5467,
-    "posterior": 0.0721
+    "prior_with_evidence": 0.5905,
+    "posterior": 0.0858
    },
    "oi18": {
-    "prior_with_evidence": 0.0417,
-    "posterior": 0.0181
+    "prior_with_evidence": 0.0461,
+    "posterior": 0.0222
    },
    "oi25": {
-    "prior_with_evidence": 0.0093,
-    "posterior": 0.0048
+    "prior_with_evidence": 0.0105,
+    "posterior": 0.0061
    },
    "never": {
-    "prior_with_evidence": 0.4078,
-    "posterior": 0.9058
+    "prior_with_evidence": 0.3591,
+    "posterior": 0.887
    },
    "far_band": {
     "prior_with_evidence": 0.0007,
     "posterior": 0.0008
    },
    "gaps_2014_17": {
-    "prior_with_evidence": 0.0018,
-    "posterior": 0.0022
+    "prior_with_evidence": 0.0016,
+    "posterior": 0.002
    }
   },
   "hpd_km2": {
-   "0.5": 68594,
-   "0.8": 180681,
-   "0.95": 393083
+   "0.5": 65682,
+   "0.8": 178325,
+   "0.95": 383230
   },
   "by_distance_from_arc_nm": {
    "bands": [
@@ -222,23 +222,23 @@
    "prior": [
     0.4812,
     0.2274,
-    0.2413,
+    0.2412,
     0.0478,
     0.0023
    ],
    "prior_with_evidence": [
-    0.485,
-    0.228,
-    0.2381,
-    0.0467,
+    0.4862,
+    0.2282,
+    0.237,
+    0.0463,
     0.0023
    ],
    "posterior": [
-    0.1957,
-    0.2056,
-    0.4889,
-    0.1046,
-    0.0052
+    0.1439,
+    0.1962,
+    0.5385,
+    0.1155,
+    0.0058
    ]
   },
   "along_arc": {
@@ -365,59 +365,59 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0.00001,
     0.00001,
     0.00002,
-    0.00004,
     0.00005,
-    0.00007,
-    0.00008,
-    0.00009,
-    0.00009,
-    0.0001,
-    0.00014,
-    0.00022,
+    0.00011,
+    0.00021,
     0.00036,
-    0.00054,
+    0.00055,
     0.00074,
-    0.0009,
-    0.00098,
-    0.00098,
-    0.0009,
-    0.00078,
-    0.00066,
-    0.00054,
-    0.00043,
-    0.00033,
-    0.0003,
+    0.00089,
+    0.00099,
+    0.00103,
+    0.00101,
+    0.00096,
+    0.00087,
+    0.00075,
+    0.00059,
     0.00042,
-    0.00082,
-    0.00167,
-    0.00304,
-    0.00486,
-    0.00692,
-    0.00903,
-    0.01117,
-    0.01357,
-    0.01718,
-    0.02223,
-    0.03047,
-    0.04253,
-    0.05795,
-    0.0747,
-    0.08934,
-    0.09869,
-    0.10064,
-    0.09559,
-    0.08516,
-    0.07134,
-    0.05626,
-    0.04147,
-    0.02775,
-    0.01618,
-    0.00782,
-    0.00293,
+    0.00027,
+    0.00021,
+    0.00033,
     0.00078,
-    0.00012,
+    0.00178,
+    0.00351,
+    0.00605,
+    0.00934,
+    0.01331,
+    0.01798,
+    0.02348,
+    0.03111,
+    0.04054,
+    0.05356,
+    0.06927,
+    0.0849,
+    0.09658,
+    0.1008,
+    0.09683,
+    0.08651,
+    0.07291,
+    0.0585,
+    0.04468,
+    0.0321,
+    0.02137,
+    0.01281,
+    0.00666,
+    0.0029,
+    0.00102,
+    0.00027,
+    0.00004,
     0
    ],
    "prior_with_evidence": [
@@ -449,64 +449,64 @@
     0,
     0,
     0,
-    0,
-    0,
     0.00001,
+    0.00001,
+    0.00003,
     0.00004,
-    0.00005,
-    0.00006,
-    0.00011,
-    0.00013,
-    0.00019,
-    0.00032,
-    0.00051,
-    0.00064,
-    0.0006,
-    0.00048,
-    0.00059,
-    0.0008,
-    0.0012,
-    0.00132,
-    0.00133,
-    0.00146,
-    0.00194,
-    0.00242,
+    0.00002,
+    0.00001,
+    0.00001,
+    0.00001,
+    0.00001,
+    0.00003,
+    0.00007,
+    0.00016,
+    0.0003,
+    0.00047,
+    0.00083,
     0.00121,
-    0.00273,
-    0.00282,
-    0.00191,
-    0.00163,
-    0.00128,
-    0.00087,
-    0.0025,
-    0.00582,
-    0.01113,
-    0.02049,
-    0.03386,
-    0.03235,
-    0.02726,
-    0.01558,
-    0.0181,
-    0.02265,
-    0.02887,
-    0.03898,
-    0.05064,
-    0.05699,
-    0.06446,
-    0.07466,
-    0.08017,
-    0.08038,
-    0.06978,
-    0.05985,
-    0.05389,
-    0.045,
-    0.03409,
-    0.02289,
-    0.01335,
-    0.00645,
-    0.00242,
-    0.00064,
-    0.0001,
+    0.00168,
+    0.00166,
+    0.00148,
+    0.00149,
+    0.00186,
+    0.00231,
+    0.00119,
+    0.00281,
+    0.00295,
+    0.00193,
+    0.00147,
+    0.00096,
+    0.00056,
+    0.00182,
+    0.00509,
+    0.01092,
+    0.02181,
+    0.03859,
+    0.04012,
+    0.03668,
+    0.02304,
+    0.0288,
+    0.03771,
+    0.04842,
+    0.06301,
+    0.07591,
+    0.07695,
+    0.07663,
+    0.07751,
+    0.07231,
+    0.06355,
+    0.04901,
+    0.03778,
+    0.03102,
+    0.0236,
+    0.01615,
+    0.00971,
+    0.00505,
+    0.0022,
+    0.00077,
+    0.00021,
+    0.00003,
     0
    ],
    "posterior": [
@@ -537,66 +537,66 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
+    0.00001,
+    0.00001,
     0.00002,
     0.00005,
     0.00007,
-    0.00008,
-    0.00015,
-    0.00018,
-    0.00028,
+    0.00004,
+    0.00002,
+    0.00002,
+    0.00002,
+    0.00002,
+    0.00004,
+    0.0001,
+    0.00026,
     0.00047,
-    0.00076,
-    0.00097,
-    0.00091,
-    0.0007,
-    0.00086,
-    0.00114,
-    0.00172,
-    0.00191,
-    0.00165,
-    0.00179,
-    0.00244,
-    0.00309,
-    0.00156,
-    0.00337,
-    0.00346,
-    0.00234,
-    0.00197,
-    0.00148,
-    0.00093,
-    0.0026,
-    0.00538,
-    0.01007,
-    0.01967,
-    0.03075,
-    0.02941,
-    0.02501,
-    0.01268,
-    0.01387,
-    0.01717,
-    0.02195,
-    0.02875,
-    0.03736,
-    0.04223,
-    0.04832,
-    0.0563,
-    0.06115,
-    0.06211,
-    0.05596,
-    0.05047,
-    0.05458,
-    0.10057,
-    0.07645,
-    0.05133,
-    0.02993,
-    0.01446,
-    0.00543,
-    0.00144,
-    0.00022,
-    0.00001
+    0.00073,
+    0.00131,
+    0.00194,
+    0.00273,
+    0.00272,
+    0.00207,
+    0.00205,
+    0.00262,
+    0.00327,
+    0.0017,
+    0.00384,
+    0.00404,
+    0.00265,
+    0.00202,
+    0.00127,
+    0.00066,
+    0.00206,
+    0.00515,
+    0.01093,
+    0.02315,
+    0.03878,
+    0.0403,
+    0.03712,
+    0.02062,
+    0.02433,
+    0.03172,
+    0.04111,
+    0.0522,
+    0.06312,
+    0.06439,
+    0.06502,
+    0.06614,
+    0.06233,
+    0.05552,
+    0.04436,
+    0.03587,
+    0.03506,
+    0.05873,
+    0.04034,
+    0.02425,
+    0.01262,
+    0.00549,
+    0.00193,
+    0.00051,
+    0.00008,
+    0
    ]
   },
   "factors_on": [
@@ -611,28 +611,28 @@
   {
    "rank": 1,
    "centre": {
-    "lat": -37.92,
-    "lon": 87.08
+    "lat": -36.98,
+    "lon": 88.76
    },
    "bbox": [
-    86.98,
-    -38,
-    87.18,
-    -37.84
+    88.66,
+    -37.06,
+    88.86,
+    -36.9
    ],
-   "area_km2": 311,
-   "share_of_posterior": 0.0035,
-   "share_of_prior_with_evidence": 0.00157,
-   "density_vs_mean": 16.4,
-   "arc_lat": -38.46,
-   "from_arc_km": -70.4,
-   "from_arc_nm": -38,
+   "area_km2": 315,
+   "share_of_posterior": 0.0042,
+   "share_of_prior_with_evidence": 0.00172,
+   "density_vs_mean": 19.5,
+   "arc_lat": -37.5,
+   "from_arc_km": -70,
+   "from_arc_nm": -37.8,
    "side": "north-west",
-   "mean_survive": 0.991,
+   "mean_survive": 0.983,
    "unpiloted_share_of_prior": 1,
    "covered_km2": {
-    "atsb": 3,
-    "atsb_lpd": 1,
+    "atsb": 6,
+    "atsb_lpd": 0,
     "far_band": 0,
     "oi18": 0,
     "oi25": 0,
@@ -641,370 +641,52 @@
    },
    "factors_at_L": {
     "drift": 0.054,
-    "aerial": 0.615,
+    "aerial": 0.844,
     "french": 0.5,
     "barnacle": 0.5,
     "sound": 1
    },
    "nearest_flag": {
-    "rank": 286,
+    "rank": 302,
     "label": "not triaged (rank > 40)",
-    "lat": -37.99948,
-    "lon": 87.47226,
-    "km": 35.5
+    "lat": -37.06094,
+    "lon": 88.89577,
+    "km": 15
    },
    "nearest_contact": {
-    "id": "FD0177",
+    "id": "FE0133_2R_AUV2_ROV",
     "class": 2,
-    "km": 97.8
+    "km": 52.5
    },
-   "status": "never searched (99% unsearched)",
+   "status": "never searched (98% unsearched)",
    "stays_in_top10": "29 of 34 runs"
   },
   {
    "rank": 2,
    "centre": {
-    "lat": -39.22,
-    "lon": 87.98
+    "lat": -37.46,
+    "lon": 87.92
    },
    "bbox": [
-    87.88,
-    -39.3,
-    88.08,
-    -39.14
+    87.82,
+    -37.54,
+    88.02,
+    -37.38
    ],
-   "area_km2": 305,
-   "share_of_posterior": 0.0034,
-   "share_of_prior_with_evidence": 0.00156,
-   "density_vs_mean": 16.5,
-   "arc_lat": -38.54,
-   "from_arc_km": 92.5,
-   "from_arc_nm": 50,
-   "side": "south-east",
-   "mean_survive": 0.983,
-   "unpiloted_share_of_prior": 0.67,
-   "covered_km2": {
-    "atsb": 5,
-    "atsb_lpd": 0,
-    "far_band": 0,
-    "oi18": 0,
-    "oi25": 0,
-    "gap": 0,
-    "steep": 0
-   },
-   "factors_at_L": {
-    "drift": 0.054,
-    "aerial": 0.612,
-    "french": 0.5,
-    "barnacle": 0.5,
-    "sound": 1
-   },
-   "nearest_flag": {
-    "rank": 307,
-    "label": "not triaged (rank > 40)",
-    "lat": -39.1827,
-    "lon": 87.77985,
-    "km": 17.8
-   },
-   "nearest_contact": {
-    "id": "HH0023",
-    "class": 2,
-    "km": 58.9
-   },
-   "status": "never searched (98% unsearched)",
-   "stays_in_top10": "28 of 34 runs"
-  },
-  {
-   "rank": 3,
-   "centre": {
-    "lat": -37.66,
-    "lon": 87.56
-   },
-   "bbox": [
-    87.46,
-    -37.74,
-    87.66,
-    -37.58
-   ],
-   "area_km2": 312,
-   "share_of_posterior": 0.0034,
-   "share_of_prior_with_evidence": 0.00152,
-   "density_vs_mean": 15.8,
-   "arc_lat": -38.19,
+   "area_km2": 313,
+   "share_of_posterior": 0.0039,
+   "share_of_prior_with_evidence": 0.00159,
+   "density_vs_mean": 18.4,
+   "arc_lat": -37.99,
    "from_arc_km": -70.5,
    "from_arc_nm": -38.1,
    "side": "north-west",
-   "mean_survive": 0.99,
+   "mean_survive": 0.994,
    "unpiloted_share_of_prior": 1,
    "covered_km2": {
     "atsb": 3,
     "atsb_lpd": 0,
-    "far_band": 0,
-    "oi18": 0,
-    "oi25": 0,
-    "gap": 0,
-    "steep": 0
-   },
-   "factors_at_L": {
-    "drift": 0.054,
-    "aerial": 0.621,
-    "french": 0.5,
-    "barnacle": 0.5,
-    "sound": 1
-   },
-   "nearest_flag": {
-    "rank": 286,
-    "label": "not triaged (rank > 40)",
-    "lat": -37.99948,
-    "lon": 87.47226,
-    "km": 38.3
-   },
-   "nearest_contact": {
-    "id": "FE0006_3R_AUV2",
-    "class": 2,
-    "km": 70.3
-   },
-   "status": "never searched (99% unsearched)",
-   "stays_in_top10": "28 of 34 runs"
-  },
-  {
-   "rank": 4,
-   "centre": {
-    "lat": -39.68,
-    "lon": 85.48
-   },
-   "bbox": [
-    85.38,
-    -39.76,
-    85.58,
-    -39.6
-   ],
-   "area_km2": 303,
-   "share_of_posterior": 0.0033,
-   "share_of_prior_with_evidence": 0.00148,
-   "density_vs_mean": 16,
-   "arc_lat": -39.53,
-   "from_arc_km": 20.4,
-   "from_arc_nm": 11,
-   "side": "south-east",
-   "mean_survive": 0.999,
-   "unpiloted_share_of_prior": 0.83,
-   "covered_km2": {
-    "atsb": 0,
-    "atsb_lpd": 0,
-    "far_band": 0,
-    "oi18": 0,
-    "oi25": 0,
-    "gap": 0,
-    "steep": 0
-   },
-   "factors_at_L": {
-    "drift": 0.054,
-    "aerial": 0.594,
-    "french": 0.5,
-    "barnacle": 0.5,
-    "sound": 1
-   },
-   "nearest_flag": {
-    "rank": 232,
-    "label": "not triaged (rank > 40)",
-    "lat": -39.67012,
-    "lon": 85.72803,
-    "km": 21.3
-   },
-   "nearest_contact": {
-    "id": "FD0309",
-    "class": 2,
-    "km": 43.1
-   },
-   "status": "never searched (100% unsearched)",
-   "stays_in_top10": "30 of 34 runs"
-  },
-  {
-   "rank": 5,
-   "centre": {
-    "lat": -38.96,
-    "lon": 88.46
-   },
-   "bbox": [
-    88.36,
-    -39.04,
-    88.56,
-    -38.88
-   ],
-   "area_km2": 306,
-   "share_of_posterior": 0.0033,
-   "share_of_prior_with_evidence": 0.00149,
-   "density_vs_mean": 15.6,
-   "arc_lat": -38.28,
-   "from_arc_km": 92.4,
-   "from_arc_nm": 49.9,
-   "side": "south-east",
-   "mean_survive": 0.978,
-   "unpiloted_share_of_prior": 0.7,
-   "covered_km2": {
-    "atsb": 7,
-    "atsb_lpd": 0,
-    "far_band": 0,
-    "oi18": 0,
-    "oi25": 0,
-    "gap": 0,
-    "steep": 0
-   },
-   "factors_at_L": {
-    "drift": 0.054,
-    "aerial": 0.612,
-    "french": 0.5,
-    "barnacle": 0.5,
-    "sound": 1
-   },
-   "nearest_flag": {
-    "rank": 148,
-    "label": "not triaged (rank > 40)",
-    "lat": -38.94582,
-    "lon": 88.13729,
-    "km": 28
-   },
-   "nearest_contact": {
-    "id": "FE0013_3R_AUV2",
-    "class": 2,
-    "km": 70.6
-   },
-   "status": "never searched (98% unsearched)",
-   "stays_in_top10": "28 of 34 runs"
-  },
-  {
-   "rank": 6,
-   "centre": {
-    "lat": -38.18,
-    "lon": 86.6
-   },
-   "bbox": [
-    86.5,
-    -38.26,
-    86.7,
-    -38.1
-   ],
-   "area_km2": 310,
-   "share_of_posterior": 0.0032,
-   "share_of_prior_with_evidence": 0.00147,
-   "density_vs_mean": 15.2,
-   "arc_lat": -38.72,
-   "from_arc_km": -69.5,
-   "from_arc_nm": -37.5,
-   "side": "north-west",
-   "mean_survive": 0.977,
-   "unpiloted_share_of_prior": 1,
-   "covered_km2": {
-    "atsb": 7,
-    "atsb_lpd": 0,
-    "far_band": 0,
-    "oi18": 0,
-    "oi25": 0,
-    "gap": 0,
-    "steep": 0
-   },
-   "factors_at_L": {
-    "drift": 0.054,
-    "aerial": 0.594,
-    "french": 0.5,
-    "barnacle": 0.5,
-    "sound": 1
-   },
-   "nearest_flag": {
-    "rank": 103,
-    "label": "not triaged (rank > 40)",
-    "lat": -38.46015,
-    "lon": 86.85732,
-    "km": 38.3
-   },
-   "nearest_contact": {
-    "id": "FD0177",
-    "class": 2,
-    "km": 63.5
-   },
-   "status": "never searched (98% unsearched)",
-   "stays_in_top10": "28 of 34 runs"
-  },
-  {
-   "rank": 7,
-   "centre": {
-    "lat": -39.48,
-    "lon": 87.5
-   },
-   "bbox": [
-    87.4,
-    -39.56,
-    87.6,
-    -39.4
-   ],
-   "area_km2": 304,
-   "share_of_posterior": 0.0032,
-   "share_of_prior_with_evidence": 0.00143,
-   "density_vs_mean": 15.3,
-   "arc_lat": -38.78,
-   "from_arc_km": 93.5,
-   "from_arc_nm": 50.5,
-   "side": "south-east",
-   "mean_survive": 0.993,
-   "unpiloted_share_of_prior": 0.64,
-   "covered_km2": {
-    "atsb": 2,
-    "atsb_lpd": 0,
-    "far_band": 0,
-    "oi18": 0,
-    "oi25": 0,
-    "gap": 0,
-    "steep": 0
-   },
-   "factors_at_L": {
-    "drift": 0.054,
-    "aerial": 0.58,
-    "french": 0.5,
-    "barnacle": 0.5,
-    "sound": 1
-   },
-   "nearest_flag": {
-    "rank": 26,
-    "label": "rock/geology",
-    "lat": -39.41975,
-    "lon": 87.38474,
-    "km": 11.9
-   },
-   "nearest_contact": {
-    "id": "HH0024",
-    "class": 2,
-    "km": 24.9
-   },
-   "status": "never searched (99% unsearched)",
-   "stays_in_top10": "25 of 34 runs"
-  },
-  {
-   "rank": 8,
-   "centre": {
-    "lat": -37.4,
-    "lon": 88.04
-   },
-   "bbox": [
-    87.94,
-    -37.48,
-    88.14,
-    -37.32
-   ],
-   "area_km2": 313,
-   "share_of_posterior": 0.0031,
-   "share_of_prior_with_evidence": 0.00141,
-   "density_vs_mean": 14.5,
-   "arc_lat": -37.92,
-   "from_arc_km": -69.8,
-   "from_arc_nm": -37.7,
-   "side": "north-west",
-   "mean_survive": 0.979,
-   "unpiloted_share_of_prior": 1,
-   "covered_km2": {
-    "atsb": 7,
-    "atsb_lpd": 0,
-    "far_band": 0,
+    "far_band": 3,
     "oi18": 0,
     "oi25": 0,
     "gap": 0,
@@ -1022,18 +704,18 @@
     "label": "not triaged (rank > 40)",
     "lat": -37.70579,
     "lon": 88.40809,
-    "km": 46.9
+    "km": 50.9
    },
    "nearest_contact": {
     "id": "FE0104_2R_AUV2",
     "class": 2,
-    "km": 50.7
+    "km": 58.9
    },
-   "status": "never searched (98% unsearched)",
-   "stays_in_top10": "22 of 34 runs"
+   "status": "never searched (99% unsearched)",
+   "stays_in_top10": "29 of 34 runs"
   },
   {
-   "rank": 9,
+   "rank": 3,
    "centre": {
     "lat": -38.7,
     "lon": 88.94
@@ -1045,15 +727,15 @@
     -38.62
    ],
    "area_km2": 307,
-   "share_of_posterior": 0.003,
-   "share_of_prior_with_evidence": 0.00135,
-   "density_vs_mean": 14.2,
+   "share_of_posterior": 0.0038,
+   "share_of_prior_with_evidence": 0.00155,
+   "density_vs_mean": 18.1,
    "arc_lat": -38.03,
    "from_arc_km": 93,
    "from_arc_nm": 50.2,
    "side": "south-east",
    "mean_survive": 0.986,
-   "unpiloted_share_of_prior": 0.73,
+   "unpiloted_share_of_prior": 0.68,
    "covered_km2": {
     "atsb": 4,
     "atsb_lpd": 0,
@@ -1083,30 +765,295 @@
     "km": 62.8
    },
    "status": "never searched (99% unsearched)",
-   "stays_in_top10": "21 of 34 runs"
+   "stays_in_top10": "31 of 34 runs"
   },
   {
-   "rank": 10,
+   "rank": 4,
    "centre": {
-    "lat": -37.12,
-    "lon": 88.52
+    "lat": -36.7,
+    "lon": 89.22
    },
    "bbox": [
-    88.42,
-    -37.2,
-    88.62,
-    -37.04
+    89.12,
+    -36.78,
+    89.32,
+    -36.62
    ],
-   "area_km2": 314,
-   "share_of_posterior": 0.0027,
-   "share_of_prior_with_evidence": 0.00124,
-   "density_vs_mean": 12.8,
-   "arc_lat": -37.64,
+   "area_km2": 316,
+   "share_of_posterior": 0.0038,
+   "share_of_prior_with_evidence": 0.00154,
+   "density_vs_mean": 17.5,
+   "arc_lat": -37.22,
+   "from_arc_km": -70.2,
+   "from_arc_nm": -37.9,
+   "side": "north-west",
+   "mean_survive": 0.987,
+   "unpiloted_share_of_prior": 1,
+   "covered_km2": {
+    "atsb": 4,
+    "atsb_lpd": 0,
+    "far_band": 0,
+    "oi18": 0,
+    "oi25": 0,
+    "gap": 0,
+    "steep": 0
+   },
+   "factors_at_L": {
+    "drift": 0.054,
+    "aerial": 0.964,
+    "french": 0.5,
+    "barnacle": 0.5,
+    "sound": 1
+   },
+   "nearest_flag": {
+    "rank": 7,
+    "label": "rock/geology",
+    "lat": -36.74915,
+    "lon": 89.36578,
+    "km": 14.1
+   },
+   "nearest_contact": {
+    "id": "FE0133_2R_AUV2_ROV",
+    "class": 2,
+    "km": 35.4
+   },
+   "status": "never searched (99% unsearched)",
+   "stays_in_top10": "26 of 34 runs"
+  },
+  {
+   "rank": 5,
+   "centre": {
+    "lat": -38.18,
+    "lon": 89.82
+   },
+   "bbox": [
+    89.72,
+    -38.26,
+    89.92,
+    -38.1
+   ],
+   "area_km2": 310,
+   "share_of_posterior": 0.0037,
+   "share_of_prior_with_evidence": 0.00154,
+   "density_vs_mean": 17.7,
+   "arc_lat": -37.52,
+   "from_arc_km": 92.2,
+   "from_arc_nm": 49.8,
+   "side": "south-east",
+   "mean_survive": 0.977,
+   "unpiloted_share_of_prior": 0.75,
+   "covered_km2": {
+    "atsb": 8,
+    "atsb_lpd": 0,
+    "far_band": 0,
+    "oi18": 0,
+    "oi25": 0,
+    "gap": 0,
+    "steep": 0
+   },
+   "factors_at_L": {
+    "drift": 0.054,
+    "aerial": 0.825,
+    "french": 0.5,
+    "barnacle": 0.5,
+    "sound": 1
+   },
+   "nearest_flag": {
+    "rank": 241,
+    "label": "not triaged (rank > 40)",
+    "lat": -38.19534,
+    "lon": 89.4184,
+    "km": 35.2
+   },
+   "nearest_contact": {
+    "id": "FD0302_ROV",
+    "class": 2,
+    "km": 31.1
+   },
+   "status": "never searched (97% unsearched)",
+   "stays_in_top10": "30 of 34 runs"
+  },
+  {
+   "rank": 6,
+   "centre": {
+    "lat": -38.96,
+    "lon": 88.46
+   },
+   "bbox": [
+    88.36,
+    -39.04,
+    88.56,
+    -38.88
+   ],
+   "area_km2": 306,
+   "share_of_posterior": 0.0036,
+   "share_of_prior_with_evidence": 0.00149,
+   "density_vs_mean": 17.3,
+   "arc_lat": -38.28,
+   "from_arc_km": 92.4,
+   "from_arc_nm": 49.9,
+   "side": "south-east",
+   "mean_survive": 0.978,
+   "unpiloted_share_of_prior": 0.65,
+   "covered_km2": {
+    "atsb": 7,
+    "atsb_lpd": 0,
+    "far_band": 0,
+    "oi18": 0,
+    "oi25": 0,
+    "gap": 0,
+    "steep": 0
+   },
+   "factors_at_L": {
+    "drift": 0.054,
+    "aerial": 0.612,
+    "french": 0.5,
+    "barnacle": 0.5,
+    "sound": 1
+   },
+   "nearest_flag": {
+    "rank": 148,
+    "label": "not triaged (rank > 40)",
+    "lat": -38.94582,
+    "lon": 88.13729,
+    "km": 28
+   },
+   "nearest_contact": {
+    "id": "FE0013_3R_AUV2",
+    "class": 2,
+    "km": 70.6
+   },
+   "status": "never searched (98% unsearched)",
+   "stays_in_top10": "26 of 34 runs"
+  },
+  {
+   "rank": 7,
+   "centre": {
+    "lat": -37.74,
+    "lon": 87.42
+   },
+   "bbox": [
+    87.32,
+    -37.82,
+    87.52,
+    -37.66
+   ],
+   "area_km2": 311,
+   "share_of_posterior": 0.0035,
+   "share_of_prior_with_evidence": 0.00143,
+   "density_vs_mean": 16.6,
+   "arc_lat": -38.27,
    "from_arc_km": -70.1,
    "from_arc_nm": -37.9,
    "side": "north-west",
-   "mean_survive": 0.986,
+   "mean_survive": 0.99,
    "unpiloted_share_of_prior": 1,
+   "covered_km2": {
+    "atsb": 5,
+    "atsb_lpd": 0,
+    "far_band": 3,
+    "oi18": 0,
+    "oi25": 0,
+    "gap": 0,
+    "steep": 0
+   },
+   "factors_at_L": {
+    "drift": 0.054,
+    "aerial": 0.612,
+    "french": 0.5,
+    "barnacle": 0.5,
+    "sound": 1
+   },
+   "nearest_flag": {
+    "rank": 286,
+    "label": "not triaged (rank > 40)",
+    "lat": -37.99948,
+    "lon": 87.47226,
+    "km": 29.1
+   },
+   "nearest_contact": {
+    "id": "FE0006_3R_AUV2",
+    "class": 2,
+    "km": 78
+   },
+   "status": "never searched (98% unsearched)",
+   "stays_in_top10": "24 of 34 runs"
+  },
+  {
+   "rank": 8,
+   "centre": {
+    "lat": -37.9,
+    "lon": 90.28
+   },
+   "bbox": [
+    90.18,
+    -37.98,
+    90.38,
+    -37.82
+   ],
+   "area_km2": 311,
+   "share_of_posterior": 0.0034,
+   "share_of_prior_with_evidence": 0.0014,
+   "density_vs_mean": 16,
+   "arc_lat": -37.25,
+   "from_arc_km": 92.1,
+   "from_arc_nm": 49.7,
+   "side": "south-east",
+   "mean_survive": 0.976,
+   "unpiloted_share_of_prior": 0.77,
+   "covered_km2": {
+    "atsb": 9,
+    "atsb_lpd": 0,
+    "far_band": 1,
+    "oi18": 0,
+    "oi25": 0,
+    "gap": 0,
+    "steep": 0
+   },
+   "factors_at_L": {
+    "drift": 0.054,
+    "aerial": 0.963,
+    "french": 0.5,
+    "barnacle": 0.5,
+    "sound": 1
+   },
+   "nearest_flag": {
+    "rank": 315,
+    "label": "not triaged (rank > 40)",
+    "lat": -37.45571,
+    "lon": 90.31136,
+    "km": 49.2
+   },
+   "nearest_contact": {
+    "id": "FE0090_ROV",
+    "class": 2,
+    "km": 46.2
+   },
+   "status": "never searched (97% unsearched)",
+   "stays_in_top10": "19 of 34 runs"
+  },
+  {
+   "rank": 9,
+   "centre": {
+    "lat": -39.22,
+    "lon": 87.98
+   },
+   "bbox": [
+    87.88,
+    -39.3,
+    88.08,
+    -39.14
+   ],
+   "area_km2": 305,
+   "share_of_posterior": 0.0033,
+   "share_of_prior_with_evidence": 0.00137,
+   "density_vs_mean": 16,
+   "arc_lat": -38.54,
+   "from_arc_km": 92.5,
+   "from_arc_nm": 50,
+   "side": "south-east",
+   "mean_survive": 0.983,
+   "unpiloted_share_of_prior": 0.62,
    "covered_km2": {
     "atsb": 5,
     "atsb_lpd": 0,
@@ -1118,65 +1065,118 @@
    },
    "factors_at_L": {
     "drift": 0.054,
-    "aerial": 0.735,
+    "aerial": 0.612,
     "french": 0.5,
     "barnacle": 0.5,
     "sound": 1
    },
    "nearest_flag": {
-    "rank": 105,
+    "rank": 307,
     "label": "not triaged (rank > 40)",
-    "lat": -37.14953,
-    "lon": 88.82872,
-    "km": 27.6
+    "lat": -39.1827,
+    "lon": 87.77985,
+    "km": 17.8
    },
    "nearest_contact": {
-    "id": "FE0104_2R_AUV2",
+    "id": "HH0023",
     "class": 2,
-    "km": 50.3
+    "km": 58.9
    },
    "status": "never searched (98% unsearched)",
-   "stays_in_top10": "21 of 34 runs"
+   "stays_in_top10": "22 of 34 runs"
+  },
+  {
+   "rank": 10,
+   "centre": {
+    "lat": -38,
+    "lon": 86.94
+   },
+   "bbox": [
+    86.84,
+    -38.08,
+    87.04,
+    -37.92
+   ],
+   "area_km2": 310,
+   "share_of_posterior": 0.0031,
+   "share_of_prior_with_evidence": 0.00126,
+   "density_vs_mean": 14.5,
+   "arc_lat": -38.54,
+   "from_arc_km": -69.8,
+   "from_arc_nm": -37.7,
+   "side": "north-west",
+   "mean_survive": 0.982,
+   "unpiloted_share_of_prior": 1,
+   "covered_km2": {
+    "atsb": 6,
+    "atsb_lpd": 0,
+    "far_band": 0,
+    "oi18": 0,
+    "oi25": 0,
+    "gap": 0,
+    "steep": 0
+   },
+   "factors_at_L": {
+    "drift": 0.054,
+    "aerial": 0.612,
+    "french": 0.5,
+    "barnacle": 0.5,
+    "sound": 1
+   },
+   "nearest_flag": {
+    "rank": 286,
+    "label": "not triaged (rank > 40)",
+    "lat": -37.99948,
+    "lon": 87.47226,
+    "km": 46.7
+   },
+   "nearest_contact": {
+    "id": "FD0177",
+    "class": 2,
+    "km": 85.7
+   },
+   "status": "never searched (98% unsearched)",
+   "stays_in_top10": "23 of 34 runs"
   }
  ],
  "best_by_band": [
   {
    "band": "20-30 S",
-   "band_share_of_posterior": 0.003,
+   "band_share_of_posterior": 0.0007,
    "best": {
     "rank": 1,
     "centre": {
-     "lat": -30.16,
-     "lon": 98.72
+     "lat": -30.18,
+     "lon": 98.7
     },
     "bbox": [
-     98.62,
-     -30.24,
-     98.82,
-     -30.08
+     98.6,
+     -30.26,
+     98.8,
+     -30.1
     ],
-    "area_km2": 341,
-    "share_of_posterior": 0.0001,
-    "share_of_prior_with_evidence": 0.00004,
-    "density_vs_mean": 0.4,
-    "arc_lat": -29.91,
-    "from_arc_km": 47.4,
-    "from_arc_nm": 25.6,
+    "area_km2": 340,
+    "share_of_posterior": 0,
+    "share_of_prior_with_evidence": 0.00001,
+    "density_vs_mean": 0.1,
+    "arc_lat": -29.93,
+    "from_arc_km": 47.2,
+    "from_arc_nm": 25.5,
     "side": "south-east",
-    "mean_survive": 0.997,
-    "unpiloted_share_of_prior": 0.8,
+    "mean_survive": 0.995,
+    "unpiloted_share_of_prior": 0.93,
     "covered_km2": {
      "atsb": 0,
      "atsb_lpd": 0,
      "far_band": 0,
-     "oi18": 1,
+     "oi18": 2,
      "oi25": 0,
      "gap": 0,
      "steep": 0
     },
     "factors_at_L": {
-     "drift": 0.738,
-     "aerial": 0.282,
+     "drift": 0.753,
+     "aerial": 0.273,
      "french": 0.5,
      "barnacle": 0.82,
      "sound": 1
@@ -1186,19 +1186,19 @@
      "label": "not triaged (rank > 40)",
      "lat": -32.90297,
      "lon": 95.34983,
-     "km": 440.7
+     "km": 437.8
     },
     "nearest_contact": {
      "id": "GP-038_ROV",
      "class": 2,
-     "km": 538.1
+     "km": 535.2
     },
-    "status": "never searched (100% unsearched)"
+    "status": "never searched (99% unsearched)"
    }
   },
   {
    "band": "30-33 S",
-   "band_share_of_posterior": 0.0211,
+   "band_share_of_posterior": 0.0254,
    "best": {
     "rank": 1,
     "centre": {
@@ -1214,7 +1214,7 @@
     "area_km2": 329,
     "share_of_posterior": 0.0003,
     "share_of_prior_with_evidence": 0.00012,
-    "density_vs_mean": 1.2,
+    "density_vs_mean": 1.3,
     "arc_lat": -32.92,
     "from_arc_km": 66.5,
     "from_arc_nm": 35.9,
@@ -1254,7 +1254,7 @@
   },
   {
    "band": "33-36.5 S",
-   "band_share_of_posterior": 0.1596,
+   "band_share_of_posterior": 0.2131,
    "best": {
     "rank": 1,
     "centre": {
@@ -1268,15 +1268,15 @@
      -36.2
     ],
     "area_km2": 318,
-    "share_of_posterior": 0.0021,
-    "share_of_prior_with_evidence": 0.00098,
-    "density_vs_mean": 9.8,
+    "share_of_posterior": 0.003,
+    "share_of_prior_with_evidence": 0.00126,
+    "density_vs_mean": 14,
     "arc_lat": -35.79,
     "from_arc_km": 73.1,
     "from_arc_nm": 39.5,
     "side": "south-east",
     "mean_survive": 0.965,
-    "unpiloted_share_of_prior": 0.81,
+    "unpiloted_share_of_prior": 0.84,
     "covered_km2": {
      "atsb": 0,
      "atsb_lpd": 0,
@@ -1310,32 +1310,32 @@
   },
   {
    "band": "36.5-41.5 S",
-   "band_share_of_posterior": 0.8162,
+   "band_share_of_posterior": 0.7608,
    "best": {
     "rank": 1,
     "centre": {
-     "lat": -37.92,
-     "lon": 87.08
+     "lat": -36.98,
+     "lon": 88.76
     },
     "bbox": [
-     86.98,
-     -38,
-     87.18,
-     -37.84
+     88.66,
+     -37.06,
+     88.86,
+     -36.9
     ],
-    "area_km2": 311,
-    "share_of_posterior": 0.0035,
-    "share_of_prior_with_evidence": 0.00157,
-    "density_vs_mean": 16.4,
-    "arc_lat": -38.46,
-    "from_arc_km": -70.4,
-    "from_arc_nm": -38,
+    "area_km2": 315,
+    "share_of_posterior": 0.0042,
+    "share_of_prior_with_evidence": 0.00172,
+    "density_vs_mean": 19.5,
+    "arc_lat": -37.5,
+    "from_arc_km": -70,
+    "from_arc_nm": -37.8,
     "side": "north-west",
-    "mean_survive": 0.991,
+    "mean_survive": 0.983,
     "unpiloted_share_of_prior": 1,
     "covered_km2": {
-     "atsb": 3,
-     "atsb_lpd": 1,
+     "atsb": 6,
+     "atsb_lpd": 0,
      "far_band": 0,
      "oi18": 0,
      "oi25": 0,
@@ -1344,24 +1344,24 @@
     },
     "factors_at_L": {
      "drift": 0.054,
-     "aerial": 0.615,
+     "aerial": 0.844,
      "french": 0.5,
      "barnacle": 0.5,
      "sound": 1
     },
     "nearest_flag": {
-     "rank": 286,
+     "rank": 302,
      "label": "not triaged (rank > 40)",
-     "lat": -37.99948,
-     "lon": 87.47226,
-     "km": 35.5
+     "lat": -37.06094,
+     "lon": 88.89577,
+     "km": 15
     },
     "nearest_contact": {
-     "id": "FD0177",
+     "id": "FE0133_2R_AUV2_ROV",
      "class": 2,
-     "km": 97.8
+     "km": 52.5
     },
-    "status": "never searched (99% unsearched)"
+    "status": "never searched (98% unsearched)"
    }
   }
  ],
@@ -1375,13 +1375,13 @@
   "cell_far_band_fraction": 0.047,
   "cell_survive": 0.195,
   "survive_inside_band": 0.1,
-  "density_cell_vs_median_searched": 0.49,
-  "density_in_band_vs_median_searched": 0.25,
-  "percentile_cell_among_searched": 24.2,
-  "percentile_band_among_searched": 11,
-  "density_in_band_vs_95hpd_threshold": 0.43,
+  "density_cell_vs_median_searched": 0.39,
+  "density_in_band_vs_median_searched": 0.2,
+  "percentile_cell_among_searched": 13,
+  "percentile_band_among_searched": 10.7,
+  "density_in_band_vs_95hpd_threshold": 0.36,
   "density_in_band_vs_50hpd_threshold": 0.03,
-  "posterior_in_a_1km2_patch_of_band": 1.41e-7,
+  "posterior_in_a_1km2_patch_of_band": 1.33e-7,
   "searched_cells_counted": 30653,
   "in_top_leads": false
  },
@@ -1418,161 +1418,161 @@
   {
    "id": "default",
    "label": "Default",
-   "missed": 0.4459,
-   "never_searched_share": 0.906,
-   "atsb_share": 0.072,
-   "hpd80_km2": 180681,
-   "top10_mass": 0.0321,
+   "missed": 0.4005,
+   "never_searched_share": 0.887,
+   "atsb_share": 0.086,
+   "hpd80_km2": 178325,
+   "top10_mass": 0.0365,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0042
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "w0.5",
    "label": "No-pilot weight w = 0.5",
-   "missed": 0.4845,
-   "never_searched_share": 0.92,
-   "atsb_share": 0.062,
-   "hpd80_km2": 162082,
-   "top10_mass": 0.0394,
+   "missed": 0.4344,
+   "never_searched_share": 0.904,
+   "atsb_share": 0.075,
+   "hpd80_km2": 160430,
+   "top10_mass": 0.0437,
    "top1": {
-    "lat": -39.38,
-    "lon": 87.7,
-    "share": 0.005
+    "lat": -39.02,
+    "lon": 88.38,
+    "share": 0.0055
    },
-   "default_leads_in_top10": 4
+   "default_leads_in_top10": 5
   },
   {
    "id": "w0.7",
    "label": "w = 0.7",
-   "missed": 0.4621,
-   "never_searched_share": 0.912,
-   "atsb_share": 0.068,
-   "hpd80_km2": 175436,
-   "top10_mass": 0.0334,
+   "missed": 0.4146,
+   "never_searched_share": 0.894,
+   "atsb_share": 0.081,
+   "hpd80_km2": 173306,
+   "top10_mass": 0.0376,
    "top1": {
-    "lat": -39.28,
-    "lon": 87.88,
-    "share": 0.0041
+    "lat": -38.84,
+    "lon": 88.7,
+    "share": 0.0045
    },
-   "default_leads_in_top10": 6
+   "default_leads_in_top10": 8
   },
   {
    "id": "w0.95",
    "label": "w = 0.95",
-   "missed": 0.4354,
-   "never_searched_share": 0.901,
-   "atsb_share": 0.075,
-   "hpd80_km2": 180885,
-   "top10_mass": 0.0332,
+   "missed": 0.3913,
+   "never_searched_share": 0.882,
+   "atsb_share": 0.089,
+   "hpd80_km2": 178722,
+   "top10_mass": 0.0373,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.004
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0047
    },
    "default_leads_in_top10": 8
   },
   {
    "id": "w1",
    "label": "w = 1 (no piloted glide)",
-   "missed": 0.4302,
-   "never_searched_share": 0.899,
-   "atsb_share": 0.077,
-   "hpd80_km2": 179466,
-   "top10_mass": 0.0346,
+   "missed": 0.3869,
+   "never_searched_share": 0.879,
+   "atsb_share": 0.091,
+   "hpd80_km2": 177449,
+   "top10_mass": 0.0386,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0042
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.005
    },
-   "default_leads_in_top10": 6
+   "default_leads_in_top10": 7
   },
   {
    "id": "glide-any100",
    "label": "Piloted glide any direction 100 NM",
-   "missed": 0.4596,
-   "never_searched_share": 0.91,
-   "atsb_share": 0.068,
-   "hpd80_km2": 193803,
-   "top10_mass": 0.0313,
+   "missed": 0.4184,
+   "never_searched_share": 0.893,
+   "atsb_share": 0.079,
+   "hpd80_km2": 187062,
+   "top10_mass": 0.0351,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0038
+    "lat": -36.96,
+    "lon": 88.78,
+    "share": 0.0045
    },
-   "default_leads_in_top10": 8
+   "default_leads_in_top10": 7
   },
   {
    "id": "glide-any140",
    "label": "Piloted glide any direction 140 NM",
-   "missed": 0.4776,
-   "never_searched_share": 0.916,
-   "atsb_share": 0.063,
-   "hpd80_km2": 250258,
-   "top10_mass": 0.0288,
+   "missed": 0.4383,
+   "never_searched_share": 0.901,
+   "atsb_share": 0.073,
+   "hpd80_km2": 246619,
+   "top10_mass": 0.0319,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.96,
+    "lon": 88.78,
+    "share": 0.0041
    },
-   "default_leads_in_top10": 6
+   "default_leads_in_top10": 7
   },
   {
    "id": "unpiloted-fpr",
    "label": "No-pilot kernel narrow (sd 9.7 NM)",
-   "missed": 0.2147,
-   "never_searched_share": 0.771,
-   "atsb_share": 0.206,
-   "hpd80_km2": 95404,
-   "top10_mass": 0.0742,
+   "missed": 0.1557,
+   "never_searched_share": 0.664,
+   "atsb_share": 0.304,
+   "hpd80_km2": 110563,
+   "top10_mass": 0.0588,
    "top1": {
     "lat": -39.58,
     "lon": 85.34,
-    "share": 0.0221
+    "share": 0.0157
    },
    "default_leads_in_top10": 2
   },
   {
    "id": "route-only",
    "label": "Manoeuvre off (route fit, no event)",
-   "missed": 0.4729,
-   "never_searched_share": 0.93,
-   "atsb_share": 0.07,
-   "hpd80_km2": 108233,
-   "top10_mass": 0.0427,
+   "missed": 0.4075,
+   "never_searched_share": 0.91,
+   "atsb_share": 0.09,
+   "hpd80_km2": 109946,
+   "top10_mass": 0.0513,
    "top1": {
-    "lat": -39.68,
-    "lon": 85.48,
-    "share": 0.0047
+    "lat": -37.46,
+    "lon": 87.92,
+    "share": 0.0059
    },
-   "default_leads_in_top10": 7
+   "default_leads_in_top10": 9
   },
   {
    "id": "lat20-40",
    "label": "Along-arc prior cut at 40 S",
-   "missed": 0.4287,
-   "never_searched_share": 0.899,
-   "atsb_share": 0.077,
-   "hpd80_km2": 167290,
-   "top10_mass": 0.0344,
+   "missed": 0.3941,
+   "never_searched_share": 0.884,
+   "atsb_share": 0.088,
+   "hpd80_km2": 168963,
+   "top10_mass": 0.0374,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0037
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0043
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "pub-marginal",
    "label": "Published estimates on the arc + our kernels (3 factors off)",
-   "missed": 0.5221,
+   "missed": 0.5218,
    "never_searched_share": 0.865,
    "atsb_share": 0.033,
-   "hpd80_km2": 261251,
-   "top10_mass": 0.0375,
+   "hpd80_km2": 261987,
+   "top10_mass": 0.0374,
    "top1": {
     "lat": -34.46,
     "lon": 92.52,
@@ -1598,330 +1598,330 @@
   {
    "id": "drift0",
    "label": "Drift off (beta 0)",
-   "missed": 0.4456,
-   "never_searched_share": 0.916,
-   "atsb_share": 0.075,
-   "hpd80_km2": 153716,
-   "top10_mass": 0.0356,
+   "missed": 0.3956,
+   "never_searched_share": 0.897,
+   "atsb_share": 0.091,
+   "hpd80_km2": 153009,
+   "top10_mass": 0.0414,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0039
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0048
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "drift0.1",
    "label": "Drift beta 0.1",
-   "missed": 0.4454,
-   "never_searched_share": 0.913,
-   "atsb_share": 0.074,
-   "hpd80_km2": 161489,
-   "top10_mass": 0.0346,
+   "missed": 0.3967,
+   "never_searched_share": 0.894,
+   "atsb_share": 0.089,
+   "hpd80_km2": 160525,
+   "top10_mass": 0.0399,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0038
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0046
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "drift0.5",
    "label": "Drift beta 0.5",
-   "missed": 0.4568,
-   "never_searched_share": 0.883,
-   "atsb_share": 0.061,
-   "hpd80_km2": 257295,
-   "top10_mass": 0.0288,
+   "missed": 0.4214,
+   "never_searched_share": 0.866,
+   "atsb_share": 0.07,
+   "hpd80_km2": 240250,
+   "top10_mass": 0.0343,
    "top1": {
-    "lat": -34.82,
-    "lon": 92.02,
-    "share": 0.0046
+    "lat": -34.86,
+    "lon": 91.98,
+    "share": 0.0055
    },
    "default_leads_in_top10": 6
   },
   {
    "id": "drift1",
    "label": "Drift beta 1 (as published)",
-   "missed": 0.5705,
-   "never_searched_share": 0.846,
-   "atsb_share": 0.013,
-   "hpd80_km2": 142887,
-   "top10_mass": 0.0624,
+   "missed": 0.5528,
+   "never_searched_share": 0.838,
+   "atsb_share": 0.016,
+   "hpd80_km2": 137070,
+   "top10_mass": 0.0594,
    "top1": {
-    "lat": -30.24,
-    "lon": 98.64,
-    "share": 0.0124
+    "lat": -31.5,
+    "lon": 97.5,
+    "share": 0.0109
    },
    "default_leads_in_top10": 0
   },
   {
    "id": "aerial0.25",
    "label": "Aerial POD 0.25",
-   "missed": 0.4537,
-   "never_searched_share": 0.907,
-   "atsb_share": 0.069,
-   "hpd80_km2": 194146,
-   "top10_mass": 0.0334,
+   "missed": 0.4089,
+   "never_searched_share": 0.888,
+   "atsb_share": 0.082,
+   "hpd80_km2": 200450,
+   "top10_mass": 0.0368,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0036
+    "lat": -37.46,
+    "lon": 87.92,
+    "share": 0.004
    },
    "default_leads_in_top10": 8
   },
   {
    "id": "aerial0.75",
    "label": "Aerial POD 0.75",
-   "missed": 0.4389,
-   "never_searched_share": 0.902,
-   "atsb_share": 0.074,
-   "hpd80_km2": 176057,
-   "top10_mass": 0.0299,
+   "missed": 0.3936,
+   "never_searched_share": 0.883,
+   "atsb_share": 0.088,
+   "hpd80_km2": 166483,
+   "top10_mass": 0.0389,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0032
+    "lat": -36.86,
+    "lon": 88.96,
+    "share": 0.0049
    },
-   "default_leads_in_top10": 10
+   "default_leads_in_top10": 6
   },
   {
    "id": "aerial-off",
    "label": "Aerial search off",
-   "missed": 0.4624,
-   "never_searched_share": 0.906,
-   "atsb_share": 0.066,
-   "hpd80_km2": 211119,
-   "top10_mass": 0.0335,
+   "missed": 0.4195,
+   "never_searched_share": 0.888,
+   "atsb_share": 0.077,
+   "hpd80_km2": 220270,
+   "top10_mass": 0.0359,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -37.46,
+    "lon": 87.92,
+    "share": 0.004
    },
    "default_leads_in_top10": 8
   },
   {
    "id": "french-off",
    "label": "French objects off",
-   "missed": 0.4479,
-   "never_searched_share": 0.911,
-   "atsb_share": 0.073,
-   "hpd80_km2": 176957,
-   "top10_mass": 0.0337,
+   "missed": 0.4001,
+   "never_searched_share": 0.892,
+   "atsb_share": 0.087,
+   "hpd80_km2": 178106,
+   "top10_mass": 0.0388,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0037
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0045
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "french0.8",
    "label": "French objects q = 0.8",
-   "missed": 0.4411,
-   "never_searched_share": 0.893,
-   "atsb_share": 0.071,
-   "hpd80_km2": 178110,
-   "top10_mass": 0.0337,
+   "missed": 0.4014,
+   "never_searched_share": 0.874,
+   "atsb_share": 0.083,
+   "hpd80_km2": 170143,
+   "top10_mass": 0.0404,
    "top1": {
     "lat": -34.88,
     "lon": 91.96,
-    "share": 0.0045
+    "share": 0.0055
    },
-   "default_leads_in_top10": 6
+   "default_leads_in_top10": 5
   },
   {
    "id": "radar-on",
    "label": "French objects + radar box (q 0.5)",
-   "missed": 0.4429,
-   "never_searched_share": 0.898,
-   "atsb_share": 0.072,
-   "hpd80_km2": 178998,
-   "top10_mass": 0.0319,
+   "missed": 0.4011,
+   "never_searched_share": 0.879,
+   "atsb_share": 0.084,
+   "hpd80_km2": 173005,
+   "top10_mass": 0.0384,
    "top1": {
-    "lat": -34.88,
-    "lon": 91.96,
-    "share": 0.0038
+    "lat": -34.9,
+    "lon": 91.92,
+    "share": 0.0048
    },
-   "default_leads_in_top10": 7
+   "default_leads_in_top10": 6
   },
   {
    "id": "weak-off",
    "label": "Barnacle and sound off",
-   "missed": 0.4448,
-   "never_searched_share": 0.907,
-   "atsb_share": 0.073,
-   "hpd80_km2": 171023,
-   "top10_mass": 0.0327,
+   "missed": 0.3986,
+   "never_searched_share": 0.888,
+   "atsb_share": 0.087,
+   "hpd80_km2": 167785,
+   "top10_mass": 0.0372,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0036
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0043
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "evidence-off",
    "label": "All evidence factors off",
-   "missed": 0.4562,
-   "never_searched_share": 0.922,
-   "atsb_share": 0.073,
-   "hpd80_km2": 138264,
-   "top10_mass": 0.0396,
+   "missed": 0.4048,
+   "never_searched_share": 0.904,
+   "atsb_share": 0.089,
+   "hpd80_km2": 144154,
+   "top10_mass": 0.0445,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0042
+    "lat": -37.46,
+    "lon": 87.92,
+    "share": 0.0049
    },
    "default_leads_in_top10": 8
   },
   {
    "id": "atsb0.9",
    "label": "2014-17 POD 0.90",
-   "missed": 0.4725,
-   "never_searched_share": 0.855,
-   "atsb_share": 0.124,
-   "hpd80_km2": 206446,
-   "top10_mass": 0.0303,
+   "missed": 0.4291,
+   "never_searched_share": 0.828,
+   "atsb_share": 0.147,
+   "hpd80_km2": 202747,
+   "top10_mass": 0.0341,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0033
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0039
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "atsb0.99",
    "label": "2014-17 POD 0.99",
-   "missed": 0.4247,
-   "never_searched_share": 0.951,
-   "atsb_share": 0.026,
-   "hpd80_km2": 157124,
-   "top10_mass": 0.0337,
+   "missed": 0.3775,
+   "never_searched_share": 0.941,
+   "atsb_share": 0.031,
+   "hpd80_km2": 149999,
+   "top10_mass": 0.0386,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0037
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0045
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "lpd0.6",
    "label": "Steep-ground POD 0.6",
-   "missed": 0.4482,
-   "never_searched_share": 0.901,
-   "atsb_share": 0.077,
-   "hpd80_km2": 181272,
-   "top10_mass": 0.0319,
+   "missed": 0.403,
+   "never_searched_share": 0.881,
+   "atsb_share": 0.091,
+   "hpd80_km2": 178448,
+   "top10_mass": 0.0362,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0042
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "far0",
    "label": "Far-range band POD 0",
-   "missed": 0.4462,
-   "never_searched_share": 0.905,
-   "atsb_share": 0.073,
-   "hpd80_km2": 180613,
-   "top10_mass": 0.0321,
+   "missed": 0.4007,
+   "never_searched_share": 0.887,
+   "atsb_share": 0.086,
+   "hpd80_km2": 178243,
+   "top10_mass": 0.0364,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0042
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "far0.95",
    "label": "Far-range band POD 0.95 (= no band)",
-   "missed": 0.4457,
-   "never_searched_share": 0.906,
-   "atsb_share": 0.072,
-   "hpd80_km2": 180716,
-   "top10_mass": 0.0321,
+   "missed": 0.4002,
+   "never_searched_share": 0.887,
+   "atsb_share": 0.085,
+   "hpd80_km2": 178361,
+   "top10_mass": 0.0366,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0042
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "oi18-0.6",
    "label": "OI 2018 POD 0.6",
-   "missed": 0.4534,
-   "never_searched_share": 0.891,
-   "atsb_share": 0.071,
-   "hpd80_km2": 184150,
-   "top10_mass": 0.0316,
+   "missed": 0.4087,
+   "never_searched_share": 0.869,
+   "atsb_share": 0.085,
+   "hpd80_km2": 181212,
+   "top10_mass": 0.0357,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0034
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0041
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "oi18-0.95",
    "label": "OI 2018 POD 0.95",
-   "missed": 0.4403,
-   "never_searched_share": 0.917,
-   "atsb_share": 0.073,
-   "hpd80_km2": 174611,
-   "top10_mass": 0.0325,
+   "missed": 0.3943,
+   "never_searched_share": 0.901,
+   "atsb_share": 0.087,
+   "hpd80_km2": 172553,
+   "top10_mass": 0.037,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0043
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "oi18u-on",
    "label": "OI 2018 north Site 4 counted",
-   "missed": 0.4459,
-   "never_searched_share": 0.906,
-   "atsb_share": 0.072,
-   "hpd80_km2": 180681,
-   "top10_mass": 0.0321,
+   "missed": 0.4005,
+   "never_searched_share": 0.887,
+   "atsb_share": 0.086,
+   "hpd80_km2": 178321,
+   "top10_mass": 0.0365,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0042
    },
    "default_leads_in_top10": 10
   },
   {
    "id": "oi25-0.5",
    "label": "OI 2025-26 POD 0.5",
-   "missed": 0.4483,
-   "never_searched_share": 0.902,
-   "atsb_share": 0.072,
-   "hpd80_km2": 181169,
-   "top10_mass": 0.0319,
+   "missed": 0.4031,
+   "never_searched_share": 0.882,
+   "atsb_share": 0.085,
+   "hpd80_km2": 178283,
+   "top10_mass": 0.0362,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0042
    },
-   "default_leads_in_top10": 10
+   "default_leads_in_top10": 9
   },
   {
    "id": "oi25-0.95",
    "label": "OI 2025-26 POD 0.95",
-   "missed": 0.4448,
-   "never_searched_share": 0.908,
-   "atsb_share": 0.072,
-   "hpd80_km2": 179510,
-   "top10_mass": 0.0322,
+   "missed": 0.3991,
+   "never_searched_share": 0.89,
+   "atsb_share": 0.086,
+   "hpd80_km2": 177136,
+   "top10_mass": 0.0366,
    "top1": {
-    "lat": -37.92,
-    "lon": 87.08,
-    "share": 0.0035
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0042
    },
    "default_leads_in_top10": 10
   }
@@ -1934,47 +1934,47 @@
   },
   {
    "rank": 2,
-   "kept_in": 28,
+   "kept_in": 29,
    "of": 34
   },
   {
    "rank": 3,
-   "kept_in": 28,
+   "kept_in": 31,
    "of": 34
   },
   {
    "rank": 4,
-   "kept_in": 30,
+   "kept_in": 26,
    "of": 34
   },
   {
    "rank": 5,
-   "kept_in": 28,
+   "kept_in": 30,
    "of": 34
   },
   {
    "rank": 6,
-   "kept_in": 28,
+   "kept_in": 26,
    "of": 34
   },
   {
    "rank": 7,
-   "kept_in": 25,
+   "kept_in": 24,
    "of": 34
   },
   {
    "rank": 8,
-   "kept_in": 22,
+   "kept_in": 19,
    "of": 34
   },
   {
    "rank": 9,
-   "kept_in": 21,
+   "kept_in": 22,
    "of": 34
   },
   {
    "rank": 10,
-   "kept_in": 21,
+   "kept_in": 23,
    "of": 34
   }
  ]
