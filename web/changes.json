@@ -4,6 +4,18 @@
  "changes": [
   {
    "date": "2026-12-01",
+   "text": "Routes on ERA5 winds; combined model and glide band rebuilt; calmer space background"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Globe: animated space background (stars, Milky Way, galaxies, a planet, shooting stars)"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-01",
    "text": "Globe view with a 3D seabed (CesiumJS); ERA5 wind check of the route fit; date bar fixed"
   },
   {
@@ -49,18 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Time slider, measure tool, What's new; licence-clean debris photos; ship hover outline"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Sonar: flag #33 unexplained (far-range edge), seabed check; official 2014-17 contacts layer"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Sightings: links to the published satellite pictures; AU positions as printed"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Hover and click-near also for the flight's event dots and the ship icon"
   }
  ]
 }
