@@ -563,6 +563,15 @@ function style(colour, p) {
   if (p.kind === 'fp-best') return { color: p.colour, weight: 3, opacity: .95 };
   if (p.kind === 'fp-arc') return { radius: 5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
   if (p.kind === 'fp-cross') return { radius: 8, color: '#fff', weight: 2.5, fillColor: p.colour, fillOpacity: 1 };
+  if (p.kind === 'fp-north') return { color: p.colour, weight: 2.5, opacity: .95, dashArray: '8 6' };
+  if (p.kind === 'fp-north-turn') return { radius: 5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
+  if (p.kind === 'fp-cross-north') return { radius: 7, color: '#fff', weight: 2, fillColor: p.colour, fillOpacity: 1, dashArray: '3 2' };
+  // glide band: amber contours (50/80/95 % of the unsearched glide probability)
+  if (p.kind === 'glide-hpd') return { color: '#f59e0b', weight: p.level === 0.5 ? 2.5 : p.level === 0.8 ? 1.8 : 1.2, dashArray: p.level === 0.95 ? '5 5' : null, fillColor: '#f59e0b', fillOpacity: p.level === 0.5 ? .2 : p.level === 0.8 ? .1 : .05 };
+  // 2014 catalogue pictures: optical solid, radar dashed, each mission in its own colour
+  if (p.kind === 'cat-area') return { color: '#e5e7eb', weight: 1, opacity: .7, dashArray: '3 5', fill: false };
+  if (p.kind === 'cat-optical') return { color: p.colour, weight: 1.2, fillColor: p.colour, fillOpacity: .08 };
+  if (p.kind === 'cat-radar') return { color: p.colour, weight: 1.2, dashArray: '5 4', fillColor: p.colour, fillOpacity: .05 };
   if (p.kind === 'band-cell') return { color: colour, weight: .5, opacity: .5, fillColor: '#e9ecef', fillOpacity: p.cloud == null ? 0 : .08 + .62 * p.cloud };   // cloud at 00:22 UTC
   if (p.kind === 'path') return { color: colour, weight: 3.5, opacity: .95, dashArray: p.method === 'published' ? null : '2 7', lineCap: 'round' };
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
@@ -831,6 +840,8 @@ $('#lfind').addEventListener('input', e => {
     document.head.appendChild(sc);
   };
   open.addEventListener('click', () => { dlg.showModal(); drawQr(); });
+  // a link to the map with #support (the repository's FUNDING link) opens the dialog at once
+  if (location.hash === '#support') { dlg.showModal(); drawQr(); }
   document.getElementById('supX').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
   dlg.addEventListener('close', () => open.focus());

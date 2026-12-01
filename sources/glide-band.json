@@ -1,0 +1,1908 @@
+{
+ "meta": {
+  "built": "2026-12-01",
+  "script": "src/glide-band.js",
+  "write_up": "sources/glide-band.md",
+  "status": "DRAFT for review: not on the map",
+  "grid": {
+   "box": [
+    80,
+    -46,
+    108,
+    -16
+   ],
+   "cell_deg": 0.05
+  },
+  "arc": "ATSB reference 7th arc (40,000 ft); start points every 0.25 deg, 20-40 S",
+  "survive": "data/survive-grid.json (sources/residual-config.json searches)"
+ },
+ "kernels": {
+  "uncontrolled": {
+   "what": "No pilot: DSTG/ATSB indicative descent kernel, uniform disc 15 NM + Gaussian sd 30 NM beyond, all directions",
+   "src": "Davey et al. 2016 (DSTG), p.95; ATSB advice"
+  },
+  "any100": {
+   "dmax": 100,
+   "dir": "any",
+   "what": "Piloted glide, any direction, up to 100 NM from the arc, uniform over the reachable area",
+   "src": "ATSB Definition of Underwater Search Areas, 3 Dec 2015, p.14 (\"from the 7th arc ... around 110 NM ... around 100 NM is a more realistic value\"; \"the direction of a potential glide is unknown\"); DSTG 2016 p.95 (\"approximately 100 nm after 00:19\"); First Principles Review 2016 p.17 (100 NM area)"
+  },
+  "ahead100": {
+   "dmax": 100,
+   "dir": "ahead",
+   "half": 33,
+   "what": "Piloted glide straight on along the route track at the arc, up to 100 NM, corridor +-33 NM",
+   "src": "Distance as any100; corridor half-width 33 NM from Ulich, Godfrey, Iannello, Banks 2020 p.56 (area A2, \"+/-33 NM wide\")"
+  },
+  "any140": {
+   "dmax": 140,
+   "dir": "any",
+   "what": "Piloted glide, any direction, up to 140 NM (the longest published figure)",
+   "src": "Ulich, Godfrey, Iannello, Banks 2020 p.56 (area A3, 140 NM radius); cf. ATSB June 2014 Table 1 p.35: 120 NM from FL350, and ATSB Operational Search 2017 p.100: ~120 NM from 40,000 ft in a powered descent"
+  }
+ },
+ "weights": {
+  "route": "Our no-manoeuvre route fit (src/flight-paths.js model), profile likelihood by crossing latitude",
+  "manoeuvre_families": "All route families of src/flight-manoeuvre.js (none, second turn, speed change, step climb/descent), BIC-weighted",
+  "manoeuvre_x_drift": "Manoeuvre families x our debris drift fit (sources/drift-results.json, as the Evidence tab)",
+  "drift_only": "Our debris drift fit alone (no satellite route weighting)"
+ },
+ "start_tracks": [
+  {
+   "lat": -20,
+   "lon": 104.554,
+   "track_deg": 180,
+   "from": "null/null"
+  },
+  {
+   "lat": -21,
+   "lon": 104.123,
+   "track_deg": 180,
+   "from": "null/null"
+  },
+  {
+   "lat": -22,
+   "lon": 103.632,
+   "track_deg": 180,
+   "from": "null/null"
+  },
+  {
+   "lat": -23,
+   "lon": 103.107,
+   "track_deg": 180,
+   "from": "null/null"
+  },
+  {
+   "lat": -24,
+   "lon": 102.547,
+   "track_deg": 180,
+   "from": "null/null"
+  },
+  {
+   "lat": -25,
+   "lon": 101.948,
+   "track_deg": 153.5,
+   "from": "turn/CMH"
+  },
+  {
+   "lat": -26,
+   "lon": 101.307,
+   "track_deg": 154,
+   "from": "turn/CMH"
+  },
+  {
+   "lat": -27,
+   "lon": 100.622,
+   "track_deg": 154.5,
+   "from": "turn/CMH"
+  },
+  {
+   "lat": -28,
+   "lon": 99.889,
+   "track_deg": 155.2,
+   "from": "turn/CMH"
+  },
+  {
+   "lat": -29,
+   "lon": 99.103,
+   "track_deg": 156.1,
+   "from": "turn/CMH"
+  },
+  {
+   "lat": -30,
+   "lon": 98.26,
+   "track_deg": 156.7,
+   "from": "turn/CMH"
+  },
+  {
+   "lat": -31,
+   "lon": 97.353,
+   "track_deg": 164.9,
+   "from": "turn/CMT"
+  },
+  {
+   "lat": -32,
+   "lon": 96.376,
+   "track_deg": 165.9,
+   "from": "turn/CMT"
+  },
+  {
+   "lat": -33,
+   "lon": 95.32,
+   "track_deg": 166.4,
+   "from": "turn/CMT"
+  },
+  {
+   "lat": -34,
+   "lon": 94.174,
+   "track_deg": 172.6,
+   "from": "turn/CTH"
+  },
+  {
+   "lat": -35,
+   "lon": 92.926,
+   "track_deg": 181.2,
+   "from": "speed/CTT"
+  },
+  {
+   "lat": -36,
+   "lon": 91.56,
+   "track_deg": 183.5,
+   "from": "speed/LNAV"
+  },
+  {
+   "lat": -37,
+   "lon": 90.052,
+   "track_deg": 185.9,
+   "from": "speed/LNAV"
+  },
+  {
+   "lat": -38,
+   "lon": 88.374,
+   "track_deg": 187.3,
+   "from": "none/CTT"
+  },
+  {
+   "lat": -39,
+   "lon": 86.482,
+   "track_deg": 191.5,
+   "from": "none/LNAV"
+  },
+  {
+   "lat": -40,
+   "lon": 84.312,
+   "track_deg": 194.7,
+   "from": "none/LNAV"
+  }
+ ],
+ "scenarios": {
+  "route|uncontrolled": {
+   "weight": "route",
+   "kernel": "uncontrolled",
+   "prob_missed_by_all_searches": 0.4404,
+   "prob_within_25nm_of_arc": 0.5029,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.5029,
+     "unsearched": 0.101,
+     "share_of_unsearched": 0.2293
+    },
+    {
+     "band": "25-40",
+     "prior": 0.233,
+     "unsearched": 0.0951,
+     "share_of_unsearched": 0.2159
+    },
+    {
+     "band": "40-70",
+     "prior": 0.2223,
+     "unsearched": 0.2026,
+     "share_of_unsearched": 0.4599
+    },
+    {
+     "band": "70-100",
+     "prior": 0.039,
+     "unsearched": 0.039,
+     "share_of_unsearched": 0.0885
+    },
+    {
+     "band": ">100",
+     "prior": 0.0028,
+     "unsearched": 0.0028,
+     "share_of_unsearched": 0.0064
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0006,
+     "unsearched": 0.0006,
+     "share_of_unsearched": 0.0013
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.9271,
+     "unsearched": 0.3681,
+     "share_of_unsearched": 0.8357
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0.0723,
+     "unsearched": 0.0718,
+     "share_of_unsearched": 0.1631
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.569,
+    "east_se": 0.431
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "39-40 S, 84-85 E",
+     "share_of_unsearched": 0.093
+    },
+    {
+     "box": "37-38 S, 87-88 E",
+     "share_of_unsearched": 0.087
+    },
+    {
+     "box": "39-40 S, 85-86 E",
+     "share_of_unsearched": 0.084
+    },
+    {
+     "box": "38-39 S, 85-86 E",
+     "share_of_unsearched": 0.083
+    },
+    {
+     "box": "38-39 S, 86-87 E",
+     "share_of_unsearched": 0.069
+    },
+    {
+     "box": "39-40 S, 87-88 E",
+     "share_of_unsearched": 0.054
+    },
+    {
+     "box": "40-41 S, 85-86 E",
+     "share_of_unsearched": 0.053
+    },
+    {
+     "box": "40-41 S, 84-85 E",
+     "share_of_unsearched": 0.049
+    }
+   ]
+  },
+  "route|any100": {
+   "weight": "route",
+   "kernel": "any100",
+   "prob_missed_by_all_searches": 0.6359,
+   "prob_within_25nm_of_arc": 0.3136,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.3136,
+     "unsearched": 0.0703,
+     "share_of_unsearched": 0.1106
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1813,
+     "unsearched": 0.0792,
+     "share_of_unsearched": 0.1245
+    },
+    {
+     "band": "40-70",
+     "prior": 0.3176,
+     "unsearched": 0.2989,
+     "share_of_unsearched": 0.47
+    },
+    {
+     "band": "70-100",
+     "prior": 0.1875,
+     "unsearched": 0.1875,
+     "share_of_unsearched": 0.2949
+    },
+    {
+     "band": ">100",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0023,
+     "unsearched": 0.0021,
+     "share_of_unsearched": 0.0034
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.882,
+     "unsearched": 0.5184,
+     "share_of_unsearched": 0.8153
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0.1157,
+     "unsearched": 0.1153,
+     "share_of_unsearched": 0.1813
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.539,
+    "east_se": 0.461
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "37-38 S, 86-87 E",
+     "share_of_unsearched": 0.075
+    },
+    {
+     "box": "38-39 S, 85-86 E",
+     "share_of_unsearched": 0.072
+    },
+    {
+     "box": "37-38 S, 87-88 E",
+     "share_of_unsearched": 0.071
+    },
+    {
+     "box": "39-40 S, 88-89 E",
+     "share_of_unsearched": 0.067
+    },
+    {
+     "box": "39-40 S, 87-88 E",
+     "share_of_unsearched": 0.059
+    },
+    {
+     "box": "39-40 S, 84-85 E",
+     "share_of_unsearched": 0.047
+    },
+    {
+     "box": "40-41 S, 86-87 E",
+     "share_of_unsearched": 0.045
+    },
+    {
+     "box": "38-39 S, 89-90 E",
+     "share_of_unsearched": 0.044
+    }
+   ]
+  },
+  "route|ahead100": {
+   "weight": "route",
+   "kernel": "ahead100",
+   "prob_missed_by_all_searches": 0.564,
+   "prob_within_25nm_of_arc": 0.3408,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.3408,
+     "unsearched": 0.0866,
+     "share_of_unsearched": 0.1535
+    },
+    {
+     "band": "25-40",
+     "prior": 0.2067,
+     "unsearched": 0.0633,
+     "share_of_unsearched": 0.1123
+    },
+    {
+     "band": "40-70",
+     "prior": 0.3538,
+     "unsearched": 0.3153,
+     "share_of_unsearched": 0.559
+    },
+    {
+     "band": "70-100",
+     "prior": 0.0988,
+     "unsearched": 0.0988,
+     "share_of_unsearched": 0.1751
+    },
+    {
+     "band": ">100",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.7217,
+     "unsearched": 0.2871,
+     "share_of_unsearched": 0.509
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0.2783,
+     "unsearched": 0.2769,
+     "share_of_unsearched": 0.4909
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.034,
+    "east_se": 0.966
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "40-41 S, 85-86 E",
+     "share_of_unsearched": 0.158
+    },
+    {
+     "box": "39-40 S, 87-88 E",
+     "share_of_unsearched": 0.154
+    },
+    {
+     "box": "40-41 S, 86-87 E",
+     "share_of_unsearched": 0.113
+    },
+    {
+     "box": "40-41 S, 84-85 E",
+     "share_of_unsearched": 0.107
+    },
+    {
+     "box": "39-40 S, 88-89 E",
+     "share_of_unsearched": 0.104
+    },
+    {
+     "box": "39-40 S, 85-86 E",
+     "share_of_unsearched": 0.065
+    },
+    {
+     "box": "39-40 S, 86-87 E",
+     "share_of_unsearched": 0.055
+    },
+    {
+     "box": "38-39 S, 88-89 E",
+     "share_of_unsearched": 0.04
+    }
+   ]
+  },
+  "route|any140": {
+   "weight": "route",
+   "kernel": "any140",
+   "prob_missed_by_all_searches": 0.7488,
+   "prob_within_25nm_of_arc": 0.225,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.225,
+     "unsearched": 0.0584,
+     "share_of_unsearched": 0.078
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1331,
+     "unsearched": 0.0616,
+     "share_of_unsearched": 0.0823
+    },
+    {
+     "band": "40-70",
+     "prior": 0.2507,
+     "unsearched": 0.2376,
+     "share_of_unsearched": 0.3173
+    },
+    {
+     "band": "70-100",
+     "prior": 0.2154,
+     "unsearched": 0.2154,
+     "share_of_unsearched": 0.2877
+    },
+    {
+     "band": ">100",
+     "prior": 0.1758,
+     "unsearched": 0.1758,
+     "share_of_unsearched": 0.2347
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0174,
+     "unsearched": 0.0166,
+     "share_of_unsearched": 0.0221
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.805,
+     "unsearched": 0.5549,
+     "share_of_unsearched": 0.7411
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0.1776,
+     "unsearched": 0.1773,
+     "share_of_unsearched": 0.2367
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.52,
+    "east_se": 0.48
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "37-38 S, 86-87 E",
+     "share_of_unsearched": 0.053
+    },
+    {
+     "box": "39-40 S, 88-89 E",
+     "share_of_unsearched": 0.05
+    },
+    {
+     "box": "37-38 S, 85-86 E",
+     "share_of_unsearched": 0.045
+    },
+    {
+     "box": "38-39 S, 85-86 E",
+     "share_of_unsearched": 0.045
+    },
+    {
+     "box": "37-38 S, 87-88 E",
+     "share_of_unsearched": 0.041
+    },
+    {
+     "box": "40-41 S, 87-88 E",
+     "share_of_unsearched": 0.04
+    },
+    {
+     "box": "40-41 S, 86-87 E",
+     "share_of_unsearched": 0.038
+    },
+    {
+     "box": "39-40 S, 89-90 E",
+     "share_of_unsearched": 0.037
+    }
+   ]
+  },
+  "manoeuvre_families|uncontrolled": {
+   "weight": "manoeuvre_families",
+   "kernel": "uncontrolled",
+   "prob_missed_by_all_searches": 0.4233,
+   "prob_within_25nm_of_arc": 0.5033,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.5033,
+     "unsearched": 0.0874,
+     "share_of_unsearched": 0.2064
+    },
+    {
+     "band": "25-40",
+     "prior": 0.2328,
+     "unsearched": 0.0916,
+     "share_of_unsearched": 0.2163
+    },
+    {
+     "band": "40-70",
+     "prior": 0.2221,
+     "unsearched": 0.2026,
+     "share_of_unsearched": 0.4786
+    },
+    {
+     "band": "70-100",
+     "prior": 0.039,
+     "unsearched": 0.039,
+     "share_of_unsearched": 0.092
+    },
+    {
+     "band": ">100",
+     "prior": 0.0028,
+     "unsearched": 0.0028,
+     "share_of_unsearched": 0.0067
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.0004,
+     "unsearched": 0.0003,
+     "share_of_unsearched": 0.0006
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.0069,
+     "unsearched": 0.0038,
+     "share_of_unsearched": 0.009
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0363,
+     "unsearched": 0.0181,
+     "share_of_unsearched": 0.0427
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.8987,
+     "unsearched": 0.3438,
+     "share_of_unsearched": 0.8122
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0.0577,
+     "unsearched": 0.0574,
+     "share_of_unsearched": 0.1355
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.572,
+    "east_se": 0.428
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "37-38 S, 87-88 E",
+     "share_of_unsearched": 0.082
+    },
+    {
+     "box": "39-40 S, 84-85 E",
+     "share_of_unsearched": 0.077
+    },
+    {
+     "box": "38-39 S, 85-86 E",
+     "share_of_unsearched": 0.07
+    },
+    {
+     "box": "39-40 S, 85-86 E",
+     "share_of_unsearched": 0.07
+    },
+    {
+     "box": "38-39 S, 86-87 E",
+     "share_of_unsearched": 0.06
+    },
+    {
+     "box": "39-40 S, 87-88 E",
+     "share_of_unsearched": 0.047
+    },
+    {
+     "box": "40-41 S, 85-86 E",
+     "share_of_unsearched": 0.044
+    },
+    {
+     "box": "37-38 S, 86-87 E",
+     "share_of_unsearched": 0.042
+    }
+   ]
+  },
+  "manoeuvre_families|any100": {
+   "weight": "manoeuvre_families",
+   "kernel": "any100",
+   "prob_missed_by_all_searches": 0.6233,
+   "prob_within_25nm_of_arc": 0.3138,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.3138,
+     "unsearched": 0.0607,
+     "share_of_unsearched": 0.0973
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1812,
+     "unsearched": 0.0764,
+     "share_of_unsearched": 0.1225
+    },
+    {
+     "band": "40-70",
+     "prior": 0.3175,
+     "unsearched": 0.2988,
+     "share_of_unsearched": 0.4793
+    },
+    {
+     "band": "70-100",
+     "prior": 0.1875,
+     "unsearched": 0.1875,
+     "share_of_unsearched": 0.3008
+    },
+    {
+     "band": ">100",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.0005,
+     "unsearched": 0.0004,
+     "share_of_unsearched": 0.0006
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.0065,
+     "unsearched": 0.0047,
+     "share_of_unsearched": 0.0075
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0442,
+     "unsearched": 0.0309,
+     "share_of_unsearched": 0.0496
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.8558,
+     "unsearched": 0.4947,
+     "share_of_unsearched": 0.7937
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0.093,
+     "unsearched": 0.0926,
+     "share_of_unsearched": 0.1486
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.539,
+    "east_se": 0.461
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "37-38 S, 87-88 E",
+     "share_of_unsearched": 0.067
+    },
+    {
+     "box": "37-38 S, 86-87 E",
+     "share_of_unsearched": 0.066
+    },
+    {
+     "box": "38-39 S, 85-86 E",
+     "share_of_unsearched": 0.06
+    },
+    {
+     "box": "39-40 S, 88-89 E",
+     "share_of_unsearched": 0.059
+    },
+    {
+     "box": "39-40 S, 87-88 E",
+     "share_of_unsearched": 0.05
+    },
+    {
+     "box": "38-39 S, 89-90 E",
+     "share_of_unsearched": 0.046
+    },
+    {
+     "box": "36-37 S, 88-89 E",
+     "share_of_unsearched": 0.042
+    },
+    {
+     "box": "39-40 S, 84-85 E",
+     "share_of_unsearched": 0.038
+    }
+   ]
+  },
+  "manoeuvre_families|ahead100": {
+   "weight": "manoeuvre_families",
+   "kernel": "ahead100",
+   "prob_missed_by_all_searches": 0.542,
+   "prob_within_25nm_of_arc": 0.3408,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.3408,
+     "unsearched": 0.0735,
+     "share_of_unsearched": 0.1356
+    },
+    {
+     "band": "25-40",
+     "prior": 0.2064,
+     "unsearched": 0.0555,
+     "share_of_unsearched": 0.1024
+    },
+    {
+     "band": "40-70",
+     "prior": 0.3537,
+     "unsearched": 0.3139,
+     "share_of_unsearched": 0.5791
+    },
+    {
+     "band": "70-100",
+     "prior": 0.0991,
+     "unsearched": 0.0991,
+     "share_of_unsearched": 0.1828
+    },
+    {
+     "band": ">100",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.0002,
+     "unsearched": 0.0001,
+     "share_of_unsearched": 0.0002
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.0044,
+     "unsearched": 0.0027,
+     "share_of_unsearched": 0.0051
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0121,
+     "unsearched": 0.0054,
+     "share_of_unsearched": 0.01
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.7591,
+     "unsearched": 0.3107,
+     "share_of_unsearched": 0.5733
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0.2242,
+     "unsearched": 0.223,
+     "share_of_unsearched": 0.4115
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.03,
+    "east_se": 0.97
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "39-40 S, 87-88 E",
+     "share_of_unsearched": 0.137
+    },
+    {
+     "box": "40-41 S, 85-86 E",
+     "share_of_unsearched": 0.133
+    },
+    {
+     "box": "39-40 S, 88-89 E",
+     "share_of_unsearched": 0.102
+    },
+    {
+     "box": "40-41 S, 86-87 E",
+     "share_of_unsearched": 0.096
+    },
+    {
+     "box": "40-41 S, 84-85 E",
+     "share_of_unsearched": 0.088
+    },
+    {
+     "box": "38-39 S, 89-90 E",
+     "share_of_unsearched": 0.063
+    },
+    {
+     "box": "39-40 S, 85-86 E",
+     "share_of_unsearched": 0.054
+    },
+    {
+     "box": "39-40 S, 86-87 E",
+     "share_of_unsearched": 0.047
+    }
+   ]
+  },
+  "manoeuvre_families|any140": {
+   "weight": "manoeuvre_families",
+   "kernel": "any140",
+   "prob_missed_by_all_searches": 0.7381,
+   "prob_within_25nm_of_arc": 0.2251,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.2251,
+     "unsearched": 0.0503,
+     "share_of_unsearched": 0.0681
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1331,
+     "unsearched": 0.0594,
+     "share_of_unsearched": 0.0805
+    },
+    {
+     "band": "40-70",
+     "prior": 0.2506,
+     "unsearched": 0.2373,
+     "share_of_unsearched": 0.3214
+    },
+    {
+     "band": "70-100",
+     "prior": 0.2154,
+     "unsearched": 0.2154,
+     "share_of_unsearched": 0.2918
+    },
+    {
+     "band": ">100",
+     "prior": 0.1758,
+     "unsearched": 0.1758,
+     "share_of_unsearched": 0.2382
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.0007,
+     "unsearched": 0.0006,
+     "share_of_unsearched": 0.0008
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.006,
+     "unsearched": 0.0048,
+     "share_of_unsearched": 0.0065
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0662,
+     "unsearched": 0.0544,
+     "share_of_unsearched": 0.0737
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.7826,
+     "unsearched": 0.5341,
+     "share_of_unsearched": 0.7236
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0.1445,
+     "unsearched": 0.1443,
+     "share_of_unsearched": 0.1954
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.521,
+    "east_se": 0.479
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "37-38 S, 86-87 E",
+     "share_of_unsearched": 0.048
+    },
+    {
+     "box": "39-40 S, 88-89 E",
+     "share_of_unsearched": 0.045
+    },
+    {
+     "box": "37-38 S, 87-88 E",
+     "share_of_unsearched": 0.039
+    },
+    {
+     "box": "37-38 S, 85-86 E",
+     "share_of_unsearched": 0.038
+    },
+    {
+     "box": "38-39 S, 85-86 E",
+     "share_of_unsearched": 0.038
+    },
+    {
+     "box": "36-37 S, 87-88 E",
+     "share_of_unsearched": 0.035
+    },
+    {
+     "box": "39-40 S, 89-90 E",
+     "share_of_unsearched": 0.035
+    },
+    {
+     "box": "36-37 S, 88-89 E",
+     "share_of_unsearched": 0.034
+    }
+   ]
+  },
+  "manoeuvre_x_drift|uncontrolled": {
+   "weight": "manoeuvre_x_drift",
+   "kernel": "uncontrolled",
+   "prob_missed_by_all_searches": 0.5729,
+   "prob_within_25nm_of_arc": 0.5064,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.5064,
+     "unsearched": 0.1155,
+     "share_of_unsearched": 0.2016
+    },
+    {
+     "band": "25-40",
+     "prior": 0.2324,
+     "unsearched": 0.197,
+     "share_of_unsearched": 0.3438
+    },
+    {
+     "band": "40-70",
+     "prior": 0.2194,
+     "unsearched": 0.2186,
+     "share_of_unsearched": 0.3817
+    },
+    {
+     "band": "70-100",
+     "prior": 0.039,
+     "unsearched": 0.039,
+     "share_of_unsearched": 0.068
+    },
+    {
+     "band": ">100",
+     "prior": 0.0028,
+     "unsearched": 0.0028,
+     "share_of_unsearched": 0.0049
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.1606,
+     "unsearched": 0.0992,
+     "share_of_unsearched": 0.1732
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.7421,
+     "unsearched": 0.4237,
+     "share_of_unsearched": 0.7395
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0926,
+     "unsearched": 0.0477,
+     "share_of_unsearched": 0.0832
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.0047,
+     "unsearched": 0.0023,
+     "share_of_unsearched": 0.004
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.482,
+    "east_se": 0.518
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "31-32 S, 97-98 E",
+     "share_of_unsearched": 0.093
+    },
+    {
+     "box": "30-31 S, 98-99 E",
+     "share_of_unsearched": 0.088
+    },
+    {
+     "box": "31-32 S, 95-96 E",
+     "share_of_unsearched": 0.078
+    },
+    {
+     "box": "31-32 S, 96-97 E",
+     "share_of_unsearched": 0.073
+    },
+    {
+     "box": "29-30 S, 97-98 E",
+     "share_of_unsearched": 0.071
+    },
+    {
+     "box": "30-31 S, 96-97 E",
+     "share_of_unsearched": 0.068
+    },
+    {
+     "box": "32-33 S, 97-98 E",
+     "share_of_unsearched": 0.067
+    },
+    {
+     "box": "32-33 S, 96-97 E",
+     "share_of_unsearched": 0.065
+    }
+   ]
+  },
+  "manoeuvre_x_drift|any100": {
+   "weight": "manoeuvre_x_drift",
+   "kernel": "any100",
+   "prob_missed_by_all_searches": 0.7297,
+   "prob_within_25nm_of_arc": 0.3156,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.3156,
+     "unsearched": 0.0719,
+     "share_of_unsearched": 0.0986
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1813,
+     "unsearched": 0.1555,
+     "share_of_unsearched": 0.2132
+    },
+    {
+     "band": "40-70",
+     "prior": 0.3145,
+     "unsearched": 0.3137,
+     "share_of_unsearched": 0.4299
+    },
+    {
+     "band": "70-100",
+     "prior": 0.1885,
+     "unsearched": 0.1885,
+     "share_of_unsearched": 0.2584
+    },
+    {
+     "band": ">100",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.1733,
+     "unsearched": 0.1333,
+     "share_of_unsearched": 0.1827
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.6999,
+     "unsearched": 0.5079,
+     "share_of_unsearched": 0.6961
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.1192,
+     "unsearched": 0.0837,
+     "share_of_unsearched": 0.1147
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.0076,
+     "unsearched": 0.0047,
+     "share_of_unsearched": 0.0065
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.488,
+    "east_se": 0.512
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "30-31 S, 96-97 E",
+     "share_of_unsearched": 0.08
+    },
+    {
+     "box": "32-33 S, 97-98 E",
+     "share_of_unsearched": 0.072
+    },
+    {
+     "box": "31-32 S, 95-96 E",
+     "share_of_unsearched": 0.071
+    },
+    {
+     "box": "31-32 S, 98-99 E",
+     "share_of_unsearched": 0.067
+    },
+    {
+     "box": "31-32 S, 97-98 E",
+     "share_of_unsearched": 0.059
+    },
+    {
+     "box": "29-30 S, 97-98 E",
+     "share_of_unsearched": 0.049
+    },
+    {
+     "box": "30-31 S, 98-99 E",
+     "share_of_unsearched": 0.047
+    },
+    {
+     "box": "30-31 S, 99-100 E",
+     "share_of_unsearched": 0.042
+    }
+   ]
+  },
+  "manoeuvre_x_drift|ahead100": {
+   "weight": "manoeuvre_x_drift",
+   "kernel": "ahead100",
+   "prob_missed_by_all_searches": 0.7448,
+   "prob_within_25nm_of_arc": 0.3004,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.3004,
+     "unsearched": 0.0754,
+     "share_of_unsearched": 0.1013
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1802,
+     "unsearched": 0.1518,
+     "share_of_unsearched": 0.2039
+    },
+    {
+     "band": "40-70",
+     "prior": 0.3504,
+     "unsearched": 0.3486,
+     "share_of_unsearched": 0.468
+    },
+    {
+     "band": "70-100",
+     "prior": 0.1681,
+     "unsearched": 0.1681,
+     "share_of_unsearched": 0.2256
+    },
+    {
+     "band": ">100",
+     "prior": 0.0009,
+     "unsearched": 0.0009,
+     "share_of_unsearched": 0.0012
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.019,
+     "unsearched": 0.0088,
+     "share_of_unsearched": 0.0118
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.7326,
+     "unsearched": 0.5323,
+     "share_of_unsearched": 0.7147
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.2306,
+     "unsearched": 0.1914,
+     "share_of_unsearched": 0.257
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.0179,
+     "unsearched": 0.0123,
+     "share_of_unsearched": 0.0165
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.014,
+    "east_se": 0.986
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "32-33 S, 97-98 E",
+     "share_of_unsearched": 0.165
+    },
+    {
+     "box": "30-31 S, 98-99 E",
+     "share_of_unsearched": 0.13
+    },
+    {
+     "box": "33-34 S, 96-97 E",
+     "share_of_unsearched": 0.125
+    },
+    {
+     "box": "32-33 S, 96-97 E",
+     "share_of_unsearched": 0.115
+    },
+    {
+     "box": "31-32 S, 98-99 E",
+     "share_of_unsearched": 0.108
+    },
+    {
+     "box": "31-32 S, 97-98 E",
+     "share_of_unsearched": 0.07
+    },
+    {
+     "box": "30-31 S, 99-100 E",
+     "share_of_unsearched": 0.047
+    },
+    {
+     "box": "33-34 S, 97-98 E",
+     "share_of_unsearched": 0.045
+    }
+   ]
+  },
+  "manoeuvre_x_drift|any140": {
+   "weight": "manoeuvre_x_drift",
+   "kernel": "any140",
+   "prob_missed_by_all_searches": 0.8051,
+   "prob_within_25nm_of_arc": 0.2263,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.2263,
+     "unsearched": 0.0511,
+     "share_of_unsearched": 0.0635
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1333,
+     "unsearched": 0.1143,
+     "share_of_unsearched": 0.142
+    },
+    {
+     "band": "40-70",
+     "prior": 0.2493,
+     "unsearched": 0.2485,
+     "share_of_unsearched": 0.3087
+    },
+    {
+     "band": "70-100",
+     "prior": 0.216,
+     "unsearched": 0.216,
+     "share_of_unsearched": 0.2683
+    },
+    {
+     "band": ">100",
+     "prior": 0.1752,
+     "unsearched": 0.1752,
+     "share_of_unsearched": 0.2176
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.2102,
+     "unsearched": 0.1771,
+     "share_of_unsearched": 0.22
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.6172,
+     "unsearched": 0.4931,
+     "share_of_unsearched": 0.6126
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.1629,
+     "unsearched": 0.1279,
+     "share_of_unsearched": 0.1589
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.0097,
+     "unsearched": 0.0069,
+     "share_of_unsearched": 0.0085
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.49,
+    "east_se": 0.51
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "30-31 S, 96-97 E",
+     "share_of_unsearched": 0.053
+    },
+    {
+     "box": "31-32 S, 98-99 E",
+     "share_of_unsearched": 0.052
+    },
+    {
+     "box": "30-31 S, 95-96 E",
+     "share_of_unsearched": 0.044
+    },
+    {
+     "box": "32-33 S, 97-98 E",
+     "share_of_unsearched": 0.044
+    },
+    {
+     "box": "29-30 S, 96-97 E",
+     "share_of_unsearched": 0.04
+    },
+    {
+     "box": "32-33 S, 98-99 E",
+     "share_of_unsearched": 0.04
+    },
+    {
+     "box": "31-32 S, 95-96 E",
+     "share_of_unsearched": 0.04
+    },
+    {
+     "box": "31-32 S, 97-98 E",
+     "share_of_unsearched": 0.036
+    }
+   ]
+  },
+  "drift_only|uncontrolled": {
+   "weight": "drift_only",
+   "kernel": "uncontrolled",
+   "prob_missed_by_all_searches": 0.7211,
+   "prob_within_25nm_of_arc": 0.5047,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.5047,
+     "unsearched": 0.2344,
+     "share_of_unsearched": 0.3251
+    },
+    {
+     "band": "25-40",
+     "prior": 0.232,
+     "unsearched": 0.2234,
+     "share_of_unsearched": 0.3098
+    },
+    {
+     "band": "40-70",
+     "prior": 0.2213,
+     "unsearched": 0.2213,
+     "share_of_unsearched": 0.3069
+    },
+    {
+     "band": "70-100",
+     "prior": 0.0391,
+     "unsearched": 0.0391,
+     "share_of_unsearched": 0.0542
+    },
+    {
+     "band": ">100",
+     "prior": 0.0028,
+     "unsearched": 0.0028,
+     "share_of_unsearched": 0.0039
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.7999,
+     "unsearched": 0.6023,
+     "share_of_unsearched": 0.8353
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.1911,
+     "unsearched": 0.1143,
+     "share_of_unsearched": 0.1585
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0089,
+     "unsearched": 0.0045,
+     "share_of_unsearched": 0.0062
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.0001,
+     "unsearched": 0,
+     "share_of_unsearched": 0.0001
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.474,
+    "east_se": 0.526
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "25-26 S, 101-102 E",
+     "share_of_unsearched": 0.085
+    },
+    {
+     "box": "27-28 S, 99-100 E",
+     "share_of_unsearched": 0.077
+    },
+    {
+     "box": "27-28 S, 100-101 E",
+     "share_of_unsearched": 0.068
+    },
+    {
+     "box": "28-29 S, 100-101 E",
+     "share_of_unsearched": 0.066
+    },
+    {
+     "box": "25-26 S, 102-103 E",
+     "share_of_unsearched": 0.056
+    },
+    {
+     "box": "26-27 S, 101-102 E",
+     "share_of_unsearched": 0.049
+    },
+    {
+     "box": "24-25 S, 101-102 E",
+     "share_of_unsearched": 0.048
+    },
+    {
+     "box": "27-28 S, 101-102 E",
+     "share_of_unsearched": 0.046
+    }
+   ]
+  },
+  "drift_only|any100": {
+   "weight": "drift_only",
+   "kernel": "any100",
+   "prob_missed_by_all_searches": 0.8312,
+   "prob_within_25nm_of_arc": 0.3148,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.3148,
+     "unsearched": 0.1524,
+     "share_of_unsearched": 0.1834
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1807,
+     "unsearched": 0.1744,
+     "share_of_unsearched": 0.2098
+    },
+    {
+     "band": "40-70",
+     "prior": 0.3155,
+     "unsearched": 0.3154,
+     "share_of_unsearched": 0.3795
+    },
+    {
+     "band": "70-100",
+     "prior": 0.189,
+     "unsearched": 0.189,
+     "share_of_unsearched": 0.2273
+    },
+    {
+     "band": ">100",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.807,
+     "unsearched": 0.6881,
+     "share_of_unsearched": 0.8279
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.1824,
+     "unsearched": 0.1357,
+     "share_of_unsearched": 0.1633
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0105,
+     "unsearched": 0.0072,
+     "share_of_unsearched": 0.0087
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.0001,
+     "unsearched": 0.0001,
+     "share_of_unsearched": 0.0001
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.484,
+    "east_se": 0.516
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "27-28 S, 101-102 E",
+     "share_of_unsearched": 0.055
+    },
+    {
+     "box": "26-27 S, 99-100 E",
+     "share_of_unsearched": 0.051
+    },
+    {
+     "box": "26-27 S, 101-102 E",
+     "share_of_unsearched": 0.05
+    },
+    {
+     "box": "28-29 S, 100-101 E",
+     "share_of_unsearched": 0.048
+    },
+    {
+     "box": "27-28 S, 99-100 E",
+     "share_of_unsearched": 0.042
+    },
+    {
+     "box": "26-27 S, 100-101 E",
+     "share_of_unsearched": 0.042
+    },
+    {
+     "box": "25-26 S, 100-101 E",
+     "share_of_unsearched": 0.038
+    },
+    {
+     "box": "25-26 S, 101-102 E",
+     "share_of_unsearched": 0.036
+    }
+   ]
+  },
+  "drift_only|ahead100": {
+   "weight": "drift_only",
+   "kernel": "ahead100",
+   "prob_missed_by_all_searches": 0.8541,
+   "prob_within_25nm_of_arc": 0.2965,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.2965,
+     "unsearched": 0.1532,
+     "share_of_unsearched": 0.1794
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1778,
+     "unsearched": 0.1754,
+     "share_of_unsearched": 0.2053
+    },
+    {
+     "band": "40-70",
+     "prior": 0.3481,
+     "unsearched": 0.3479,
+     "share_of_unsearched": 0.4073
+    },
+    {
+     "band": "70-100",
+     "prior": 0.1766,
+     "unsearched": 0.1766,
+     "share_of_unsearched": 0.2068
+    },
+    {
+     "band": ">100",
+     "prior": 0.001,
+     "unsearched": 0.001,
+     "share_of_unsearched": 0.0012
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.71,
+     "unsearched": 0.621,
+     "share_of_unsearched": 0.7271
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.2698,
+     "unsearched": 0.217,
+     "share_of_unsearched": 0.2541
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0198,
+     "unsearched": 0.0157,
+     "share_of_unsearched": 0.0184
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.0004,
+     "unsearched": 0.0003,
+     "share_of_unsearched": 0.0004
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.025,
+    "east_se": 0.975
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "28-29 S, 100-101 E",
+     "share_of_unsearched": 0.188
+    },
+    {
+     "box": "26-27 S, 102-103 E",
+     "share_of_unsearched": 0.087
+    },
+    {
+     "box": "30-31 S, 98-99 E",
+     "share_of_unsearched": 0.072
+    },
+    {
+     "box": "31-32 S, 98-99 E",
+     "share_of_unsearched": 0.069
+    },
+    {
+     "box": "25-26 S, 102-103 E",
+     "share_of_unsearched": 0.069
+    },
+    {
+     "box": "28-29 S, 101-102 E",
+     "share_of_unsearched": 0.066
+    },
+    {
+     "box": "27-28 S, 100-101 E",
+     "share_of_unsearched": 0.06
+    },
+    {
+     "box": "29-30 S, 100-101 E",
+     "share_of_unsearched": 0.056
+    }
+   ]
+  },
+  "drift_only|any140": {
+   "weight": "drift_only",
+   "kernel": "any140",
+   "prob_missed_by_all_searches": 0.8814,
+   "prob_within_25nm_of_arc": 0.2259,
+   "by_distance_from_arc_nm": [
+    {
+     "band": "0-25",
+     "prior": 0.2259,
+     "unsearched": 0.1121,
+     "share_of_unsearched": 0.1272
+    },
+    {
+     "band": "25-40",
+     "prior": 0.1326,
+     "unsearched": 0.1279,
+     "share_of_unsearched": 0.1451
+    },
+    {
+     "band": "40-70",
+     "prior": 0.2498,
+     "unsearched": 0.2498,
+     "share_of_unsearched": 0.2834
+    },
+    {
+     "band": "70-100",
+     "prior": 0.2164,
+     "unsearched": 0.2164,
+     "share_of_unsearched": 0.2455
+    },
+    {
+     "band": ">100",
+     "prior": 0.1753,
+     "unsearched": 0.1753,
+     "share_of_unsearched": 0.1989
+    }
+   ],
+   "by_latitude": [
+    {
+     "band": "16-30 S",
+     "prior": 0.8123,
+     "unsearched": 0.7291,
+     "share_of_unsearched": 0.8272
+    },
+    {
+     "band": "30-33 S",
+     "prior": 0.1728,
+     "unsearched": 0.1405,
+     "share_of_unsearched": 0.1594
+    },
+    {
+     "band": "33-36 S",
+     "prior": 0.0146,
+     "unsearched": 0.0116,
+     "share_of_unsearched": 0.0131
+    },
+    {
+     "band": "36-40 S",
+     "prior": 0.0003,
+     "unsearched": 0.0003,
+     "share_of_unsearched": 0.0003
+    },
+    {
+     "band": "40-46 S",
+     "prior": 0,
+     "unsearched": 0,
+     "share_of_unsearched": 0
+    }
+   ],
+   "unsearched_side": {
+    "west_nw": 0.487,
+    "east_se": 0.513
+   },
+   "top_1deg_boxes": [
+    {
+     "box": "26-27 S, 101-102 E",
+     "share_of_unsearched": 0.039
+    },
+    {
+     "box": "27-28 S, 101-102 E",
+     "share_of_unsearched": 0.035
+    },
+    {
+     "box": "26-27 S, 99-100 E",
+     "share_of_unsearched": 0.033
+    },
+    {
+     "box": "25-26 S, 100-101 E",
+     "share_of_unsearched": 0.032
+    },
+    {
+     "box": "29-30 S, 100-101 E",
+     "share_of_unsearched": 0.03
+    },
+    {
+     "box": "28-29 S, 98-99 E",
+     "share_of_unsearched": 0.03
+    },
+    {
+     "box": "27-28 S, 98-99 E",
+     "share_of_unsearched": 0.03
+    },
+    {
+     "box": "28-29 S, 100-101 E",
+     "share_of_unsearched": 0.03
+    }
+   ]
+  }
+ }
+}

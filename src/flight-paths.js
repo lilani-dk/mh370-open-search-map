@@ -428,7 +428,9 @@ function writeGeo(result, family) {
   fs.writeFileSync(path.join(ROOT, 'data', 'flight-paths-draft.geojson'), JSON.stringify({ type: 'FeatureCollection', features: F }) + '\n');
 }
 
-module.exports = { bto, bfoParts, sat, declination, simulate, score, secs, hhmm, MEAS, TEND, KT, NM };
+module.exports = { bto, bfoParts, sat, declination, simulate, score, secs, hhmm, MEAS, TEND, KT, NM,
+  // for src/flight-manoeuvre.js: load WMM + declination grid + R1 wind once, and the path building blocks
+  init: () => { if (!WMM) { WMM = loadWMM(); buildDecl(); loadWx(); } }, decl: (la, lo) => decl(la, lo), preTurn, groundVel, step, bearing, gcKm, isaP, soundMs, ecef, enu, IN, T_LO, T_HI, START, T0 };
 
 // ---------------- main ----------------
 if (require.main === module) (async () => {

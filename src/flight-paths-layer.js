@@ -28,7 +28,24 @@ for (const f of g.features) {
   q.licence = 'CC BY 4.0';
   out.push({ type: 'Feature', geometry: f.geometry, properties: q });
 }
+// The northern alternative (src/flight-manoeuvre.js, owner 2026-12-01): the best route with one late second turn that
+// ends north of 35°S. It fits worse (chi-square 8.5 vs 6.2; BIC +7.7 with the extra freedom counted), so it is dashed.
+{ const M = path.join(R, 'data', 'flight-manoeuvre-draft.geojson');
+  if (fs.existsSync(M)) {
+    const m = JSON.parse(fs.readFileSync(M, 'utf8')).features.filter(f => f.properties.family === 'turn' && f.properties.mode === 'CMT');
+    const line = m.find(f => f.properties.kind === 'best-north-path'), cross = m.find(f => f.properties.kind === 'arc7-crossing'), ev = m.find(f => f.properties.kind === 'event-point');
+    if (!line || !cross || !ev) throw new Error('northern route missing in ' + M);
+    const [lo, la] = cross.geometry.coordinates, chi = (+line.properties.chi2).toFixed(1), dbic = (+line.properties.delta_bic).toFixed(1);
+    const base = { layer: 'flight-paths', mode: 'magnetic track with a late second turn', colour: '#a3e635', method: 'derived', caveats,
+      reasoning: 'Tested because the drift evidence and the French satellite objects point north of the searched stretch. With one extra event, only a second turn late in the flight (about 20:41) reaches 30-33°S; any event before 19:41 cannot. Combined with our drift fit, most of the probability lands at 30-33°S, but satellite data and drift only meet in the tails of both.',
+      source: 'src/flight-manoeuvre.js; sources/flight-manoeuvre.md (same data and model as the other routes, one extra event, BIC penalty)', licence: 'CC BY 4.0' };
+    out.push({ type: 'Feature', geometry: line.geometry, properties: { ...base, kind: 'fp-north', what: 'Northern alternative: a late second turn',
+      note: `Fits the satellite data worse than the steady routes (chi-square ${chi} for 15 measurements against 6.2; ${dbic} worse once the extra turn is counted). Ends at ${fmt(la, lo)}.` } });
+    out.push({ type: 'Feature', geometry: ev.geometry, properties: { ...base, kind: 'fp-north-turn', what: 'Northern alternative: where the second turn happens', note: 'A turn of about 6 degrees to the left, around 20:41 UTC (handshake 3). Not observed: the fit needs it to end north.' } });
+    out.push({ type: 'Feature', geometry: cross.geometry, properties: { ...base, kind: 'fp-cross-north', what: 'Northern alternative: end of flight (00:19 UTC)', note: `${fmt(la, lo)}. Fits worse than the red and cyan routes.` } });
+  }
+}
 // family paths first so the best paths and dots draw on top
-out.sort((a, b) => ['fp-family', 'fp-best', 'fp-arc', 'fp-cross'].indexOf(a.properties.kind) - ['fp-family', 'fp-best', 'fp-arc', 'fp-cross'].indexOf(b.properties.kind));
+out.sort((a, b) => ['fp-family', 'fp-north', 'fp-best', 'fp-arc', 'fp-north-turn', 'fp-cross', 'fp-cross-north'].indexOf(a.properties.kind) - ['fp-family', 'fp-north', 'fp-best', 'fp-arc', 'fp-north-turn', 'fp-cross', 'fp-cross-north'].indexOf(b.properties.kind));
 fs.writeFileSync(R + 'layers/flight-paths.geojson', JSON.stringify({ type: 'FeatureCollection', features: out }) + '\n');
 console.log(out.length, out.filter(f => f.properties.kind === 'fp-arc').map(f => f.properties.what).slice(0, 7));
