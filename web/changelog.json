@@ -3,6 +3,13 @@
   "entries": [
     {
       "date": "2026-12-02",
+      "type": "feature",
+      "title": "Timeline: dates on the line, one card per day",
+      "text": "On wide screens each date now sits on the centre line as the anchor for its card, and entries from the same day share one card with a \"Show more\" button. Fixed: an empty stretch of line could appear after opening the night of the flight and scrolling back up.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-02",
       "type": "analysis",
       "title": "WSPR: the showcase flight, tested",
       "text": "The WSPR authors present Qatar Airways QTR901 (Perth to Doha, 1 November 2022) as proof that WSPR tracks a Boeing 777. I found its real track in free ADS-B data and tested it with their own anomaly measure, fixed in advance: the links the plane crossed look no different from links crossing 351 fake copies of its track (AUC 0.4925, chance is 0.5, 0.57-0.58 claimed). None of the links in their table marked as \"present\" crosses the real plane on the direct path away from the stations. The WSPR points stay at zero weight. Details: github.com/lilani-dk/wspr-aircraft-blind-test/blob/main/RESULTS-QTR901.md",

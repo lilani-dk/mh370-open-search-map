@@ -113,12 +113,26 @@ a { color: var(--accent); }
   .tl.mid .now { text-align: center; padding-top: 18px; } .tl.mid .now::before { left: calc(50% - 6px); top: 0; }
   .tl.mid .ys { position: relative; }
   .tl.mid .year { margin: 22px auto 14px; } .tl.mid .year span { display: block; }
-  .tl.mid .e { position: absolute; width: calc(50% - 30px); margin: 0; }
+  /* the date pill on the line is the card's anchor (owner 2026-12-02); it replaces the dot and the date in the card */
+  .tl.mid .e { position: absolute; width: calc(50% - 50px); margin: 0; }
   .tl.mid .e.L { left: 0; } .tl.mid .e.R { right: 0; }
-  .tl.mid .e.L::before { left: auto; right: -36px; } .tl.mid .e.R::before { left: -36px; }
-  .tl.mid .e.L::after, .tl.mid .e.R::after { content: ""; position: absolute; top: 24px; width: 18px; height: 2px; background: color-mix(in srgb, var(--c) 55%, transparent); }
-  .tl.mid .e.L::after { right: -19px; } .tl.mid .e.R::after { left: -19px; }
+  .tl.mid .e::before { display: none; }
+  .tl.mid .e > .meta time.d { display: none; }
+  .tl.mid .anc { display: block; position: absolute; top: 12px; z-index: 2; white-space: nowrap; font: 600 12px/1 var(--mono); color: var(--fg); background: var(--panel-solid); border: 1.5px solid var(--c); border-radius: 999px; padding: 6px 9px; box-shadow: 0 0 0 4px var(--bg); }
+  .tl.mid .e.L .anc { left: calc(100% + 50px); transform: translateX(-50%); } .tl.mid .e.R .anc { right: calc(100% + 50px); transform: translateX(50%); }
+  .tl.mid .e.L::after, .tl.mid .e.R::after { content: ""; position: absolute; top: 24px; width: 50px; height: 2px; background: color-mix(in srgb, var(--c) 55%, transparent); }
+  .tl.mid .e.L::after { right: -51px; } .tl.mid .e.R::after { left: -51px; }
 }
+.anc { display: none; }
+/* the other entries of the same day, behind "Show n more" */
+.rest { display: grid; gap: 0; }
+.it { display: grid; gap: 6px; padding-block: 12px 2px; border-top: 1px solid var(--line); margin-top: 6px; }
+.it .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .it .meta time.d { display: none; }
+.it h3 { margin: 0; font-size: 15.5px; line-height: 1.35; text-wrap: balance; }
+.it .src { font-size: 12px; color: var(--faint); } .it .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.gmore { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: none; color: var(--accent); font: 600 12.5px/1 Inter, system-ui, sans-serif; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+.gmore:hover { border-color: var(--accent); } .gmore:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.it h3, .it p, .it .src { overflow-wrap: anywhere; } .it > * { min-width: 0; }
 .e > * { min-width: 0; } .e h2, .e p, .e .src, .ev li span { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; flex-basis: 100%; }
@@ -171,21 +185,32 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
     return `<ol class="ev" data-key>${keys.map(row).join('')}</ol><ol class="ev" data-all hidden>${ev.map(row).join('')}</ol>` +
       `<div class="acts"><button type="button" class="more" aria-expanded="false">Show all ${ev.length} events, in flight order</button>${e.map ? `<a class="maplink" href="../#${esc(e.map)}">${MAPI}View on map</a>` : ''}</div>`;
   };
-  const card = e => {
-    const c = CAT[e.cat][1], span = e.end && e.end !== e.date;
-    const when = span ? `${day(e.date)} – ${day(e.end)}` : day(e.date, e.precision);
-    return `<article class="e${e.kind === 'night' ? ' night' : ''}${span ? ' span' : ''}" style="--c:${c}" data-c="${esc(e.cat)}">
-      <div class="meta"><span class="tag">${esc(TAG[e.cat])}</span><time datetime="${esc(e.date)}">${esc(when)}</time>${span ? `<span class="dur">${Math.round((Date.parse(e.end) - Date.parse(e.date)) / 864e5) + 1} days</span>` : ''}</div>
-      <h2>${esc(e.title)}</h2><p>${esc(e.text)}</p>
+  // the date on the centre line (wide screens): "2 Dec", or the year for entries dated to the year only
+  const anchor = e => e.precision === 'year' ? e.date.slice(0, 4) : new Date(e.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const isSpan = e => e.end && e.end !== e.date;
+  const body = (e, h) => {
+    const span = isSpan(e), when = span ? `${day(e.date)} – ${day(e.end)}` : day(e.date, e.precision);
+    return `<div class="meta"><span class="tag">${esc(TAG[e.cat])}</span><time class="${span ? 'rng' : 'd'}" datetime="${esc(e.date)}">${esc(when)}</time>${span ? `<span class="dur">${Math.round((Date.parse(e.end) - Date.parse(e.date)) / 864e5) + 1} days</span>` : ''}</div>
+      <${h}>${esc(e.title)}</${h}><p>${esc(e.text)}</p>
       ${e.kind === 'night' ? night(e) : (e.map ? `<div class="acts"><a class="maplink" href="../#${esc(e.map)}">${MAPI}View on map</a></div>` : '')}
-      <div class="src">Source: ${esc(e.source)}</div></article>`;
+      <div class="src">Source: ${esc(e.source)}</div>`;
   };
+  // one card per day: the first entry in full, the rest behind "Show n more" (spans and the night block keep their own card)
+  const card = g => {
+    const e = g[0], rest = g.slice(1);
+    return `<article class="e${e.kind === 'night' ? ' night' : ''}${isSpan(e) ? ' span' : ''}" style="--c:${CAT[e.cat][1]}" data-c="${esc(e.cat)}">
+      <span class="anc" aria-hidden="true">${esc(anchor(e))}</span>${body(e, 'h2')}
+      ${rest.length ? `<div class="rest" hidden>${rest.map(x => `<section class="it" style="--c:${CAT[x.cat][1]}">${body(x, 'h3')}</section>`).join('')}</div>
+      <div class="acts"><button type="button" class="gmore" aria-expanded="false" data-n="${rest.length}" data-day="${esc(day(e.date, e.precision))}">Show ${rest.length} more from ${esc(day(e.date, e.precision))}</button></div>` : ''}</article>`;
+  };
+  const group = list => { const out = []; for (const e of list) { const p = out[out.length - 1], k = e.date + '|' + (e.precision || 'day');
+    if (p && !isSpan(e) && e.kind !== 'night' && !isSpan(p[0]) && p[0].kind !== 'night' && p[0].date + '|' + (p[0].precision || 'day') === k) p.push(e); else out.push([e]); } return out; };
   const draw = () => {
     const w = q.trim().toLowerCase();
     const list = E.filter(e => (!cat || e.cat === cat) && (!w || (e.title + ' ' + e.text + ' ' + e.source + ' ' + (e.events || []).map(x => x.title).join(' ')).toLowerCase().includes(w)));
     let y = '', html = `<p class="now">Today, ${esc(day(T.generated))}</p>`;
     const years = [];
-    for (const e of list) { const yy = e.date.slice(0, 4); if (yy !== y) { if (y) html += '</section>'; y = yy; years.push(y); html += `<section class="ys" id="y${y}"><h2 class="year"><span>${y}</span></h2>`; } html += card(e); }
+    for (const g of group(list)) { const yy = g[0].date.slice(0, 4); if (yy !== y) { if (y) html += '</section>'; y = yy; years.push(y); html += `<section class="ys" id="y${y}"><h2 class="year"><span>${y}</span></h2>`; } html += card(g); }
     if (y) html += '</section>';
     $('#tl').innerHTML = list.length ? html : html + '<p class="empty">Nothing matches.</p>';
     $('#rail').innerHTML = years.map(y => `<a href="#y${y}">${y}</a>`).join('');
@@ -209,7 +234,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
     for (const s of document.querySelectorAll('.ys')) {
       const cards = [...s.querySelectorAll('.e')];
       if (!wide) { s.style.height = ''; cards.forEach(c => { c.style.top = ''; c.classList.remove('L', 'R'); }); continue; }
-      const head = s.querySelector('.year'), start = head.offsetTop + head.offsetHeight + 14, col = [start, start]; let last = -1e9;
+      // measure the year header unstuck: a stuck sticky header reports where it is on screen, not its place in the
+      // section, which pushed every card down when the layout ran while scrolled (e.g. after "Show all" in 2014)
+      const head = s.querySelector('.year'); head.style.position = 'static';
+      const start = head.offsetTop + head.offsetHeight + 14, col = [start, start]; let last = -1e9; head.style.position = '';
       for (const c of cards) { const k = col[0] <= col[1] ? 0 : 1, y = Math.max(col[k], last + 34);
         c.classList.toggle('L', k === 0); c.classList.toggle('R', k === 1); c.style.top = y + 'px'; col[k] = y + c.offsetHeight + 14; last = y; }
       s.style.height = Math.max(col[0], col[1]) + 6 + 'px';
@@ -224,6 +252,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
   $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c;
     document.querySelectorAll('#chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); });
   $('#q').addEventListener('input', e => { q = e.target.value; draw(); });
+  $('#tl').addEventListener('click', e => { const g = e.target.closest('.gmore'); if (!g) return; const open = g.getAttribute('aria-expanded') === 'true';
+    g.closest('.e').querySelector('.rest').hidden = open; g.setAttribute('aria-expanded', String(!open));
+    g.textContent = open ? `Show ${g.dataset.n} more from ${g.dataset.day}` : 'Show less'; layout(); markYear();
+    // closing a long day from its bottom: bring the card back under the bar instead of leaving the reader far below it
+    const c = g.closest('.e'); if (open && c.getBoundingClientRect().top < barH()) scrollTo({ top: scrollY + c.getBoundingClientRect().top - barH() - 12, behavior: 'auto' }); });
   $('#tl').addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; const card = b.closest('.e'), open = b.getAttribute('aria-expanded') === 'true';
     card.querySelector('[data-all]').hidden = open; card.querySelector('[data-key]').hidden = !open; b.setAttribute('aria-expanded', String(!open));
     b.textContent = open ? `Show all ${card.querySelectorAll('[data-all] li').length} events, in flight order` : 'Show key moments only'; layout(); markYear(); });
