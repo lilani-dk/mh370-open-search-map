@@ -225,7 +225,7 @@ our result sits with DSTG's rather than the IG's. This is a known split: neither
   pushes the pre-turn speed to our 380 kt limit, which is a hint that the real path between 18:22 and 18:28 was not simply
   straight along N571 at cruise speed (DSTG p.21 also concludes the aircraft "may have slowed down at some point between 18:02 and 18:22").
 - **Instant turn.** A real turn takes a minute or two and some NM; not modelled.
-- **Constant Mach and 35,000 ft.** No step climbs, no fuel-optimal speed schedule, no fuel check. FL300/FL390 change the
+- **Constant Mach and 35,000 ft.** No step climbs, no fuel-optimal speed schedule. Fuel is checked separately in sources/fuel-check.md (2026-12-02). FL300/FL390 change the
   answer by up to 0.7°.
 - **Wind and temperature** from ERA5 (0.25°, hourly). With the coarser NCEP R1 (2.5°, 6-hourly) the crossings move
   0.6-0.9° south through a refit along a flat χ² valley (see "Wind check"), so treat the wind source as part of the error

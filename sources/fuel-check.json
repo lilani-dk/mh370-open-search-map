@@ -1,0 +1,212 @@
+{
+ "inputs": {
+  "fuel_at_arc1_kg": 33524,
+  "arc1_utc": "18:28:06",
+  "target_utc": "00:17:30",
+  "sigma_min": 10
+ },
+ "best": {
+  "LNAV": {
+   "mode": "LNAV great circle",
+   "end_lat": -38.1906,
+   "mach_35000ft": 0.834,
+   "tas_kt": 489,
+   "FL350": {
+    "mach": 0.834,
+    "isa_dev_C": 7.3,
+    "endurance_isa_h": 5.39,
+    "endurance_h": 5.26,
+    "runs_dry_utc": "23:43",
+    "minutes_vs_00_17_30": -34,
+    "verdict": "runs dry too early",
+    "outside_table": false
+   },
+   "FL400": {
+    "mach": 0.851,
+    "isa_dev_C": 0.5,
+    "endurance_isa_h": 5.27,
+    "endurance_h": 5.26,
+    "runs_dry_utc": "23:43",
+    "minutes_vs_00_17_30": -34,
+    "verdict": "runs dry too early",
+    "outside_table": false
+   }
+  },
+  "CTT": {
+   "mode": "constant true track",
+   "end_lat": -37.7501,
+   "mach_35000ft": 0.823,
+   "tas_kt": 482,
+   "FL350": {
+    "mach": 0.823,
+    "isa_dev_C": 7.4,
+    "endurance_isa_h": 5.62,
+    "endurance_h": 5.49,
+    "runs_dry_utc": "23:57",
+    "minutes_vs_00_17_30": -20,
+    "verdict": "runs dry too early",
+    "outside_table": false
+   },
+   "FL400": {
+    "mach": 0.84,
+    "isa_dev_C": 0.5,
+    "endurance_isa_h": 5.58,
+    "endurance_h": 5.57,
+    "runs_dry_utc": "00:02",
+    "minutes_vs_00_17_30": -15,
+    "verdict": "fits (within 2 sigma)",
+    "outside_table": false
+   }
+  }
+ },
+ "mach_profile": {
+  "LNAV": [
+   {
+    "mach": 0.78,
+    "chi2": 92.8,
+    "end_lat": -35.25,
+    "tas_kt": 457,
+    "FL350": "00:26 (+9 min)",
+    "FL400": "00:28 (+11 min)"
+   },
+   {
+    "mach": 0.79,
+    "chi2": 52.7,
+    "end_lat": -35.75,
+    "tas_kt": 463,
+    "FL350": "00:21 (+4 min)",
+    "FL400": "00:28 (+11 min)"
+   },
+   {
+    "mach": 0.8,
+    "chi2": 29.5,
+    "end_lat": -36.25,
+    "tas_kt": 469,
+    "FL350": "00:17 (0 min)",
+    "FL400": "00:27 (+10 min)"
+   },
+   {
+    "mach": 0.81,
+    "chi2": 18.4,
+    "end_lat": -36.79,
+    "tas_kt": 475,
+    "FL350": "00:11 (-6 min)",
+    "FL400": "00:22 (+5 min)"
+   },
+   {
+    "mach": 0.82,
+    "chi2": 10.8,
+    "end_lat": -37.33,
+    "tas_kt": 481,
+    "FL350": "00:00 (-17 min)",
+    "FL400": "00:07 (-10 min)"
+   },
+   {
+    "mach": 0.83,
+    "chi2": 7.3,
+    "end_lat": -37.85,
+    "tas_kt": 486,
+    "FL350": "23:48 (-29 min)",
+    "FL400": "23:50 (-27 min)"
+   },
+   {
+    "mach": 0.84,
+    "chi2": 7.4,
+    "end_lat": -38.94,
+    "tas_kt": 492,
+    "FL350": "23:36 (-41 min)",
+    "FL400": "23:33 (-44 min)"
+   },
+   {
+    "mach": 0.85,
+    "chi2": 10,
+    "end_lat": -39.89,
+    "tas_kt": 498,
+    "FL350": "23:23 (-54 min)",
+    "FL400": "23:17 (-60 min)"
+   },
+   {
+    "mach": 0.86,
+    "chi2": 16.1,
+    "end_lat": -40.64,
+    "tas_kt": 504,
+    "FL350": "23:11 (-66 min)",
+    "FL400": "23:00 (-77 min)"
+   }
+  ],
+  "CTT": [
+   {
+    "mach": 0.78,
+    "chi2": 80.3,
+    "end_lat": -35.25,
+    "tas_kt": 457,
+    "FL350": "00:26 (+9 min)",
+    "FL400": "00:28 (+11 min)"
+   },
+   {
+    "mach": 0.79,
+    "chi2": 41.9,
+    "end_lat": -35.76,
+    "tas_kt": 463,
+    "FL350": "00:21 (+4 min)",
+    "FL400": "00:28 (+11 min)"
+   },
+   {
+    "mach": 0.8,
+    "chi2": 22.7,
+    "end_lat": -36.28,
+    "tas_kt": 469,
+    "FL350": "00:17 (0 min)",
+    "FL400": "00:27 (+10 min)"
+   },
+   {
+    "mach": 0.81,
+    "chi2": 12.4,
+    "end_lat": -36.84,
+    "tas_kt": 475,
+    "FL350": "00:11 (-6 min)",
+    "FL400": "00:22 (+5 min)"
+   },
+   {
+    "mach": 0.82,
+    "chi2": 7.7,
+    "end_lat": -37.59,
+    "tas_kt": 481,
+    "FL350": "00:00 (-17 min)",
+    "FL400": "00:06 (-11 min)"
+   },
+   {
+    "mach": 0.83,
+    "chi2": 9.3,
+    "end_lat": -37.99,
+    "tas_kt": 486,
+    "FL350": "23:48 (-29 min)",
+    "FL400": "23:50 (-27 min)"
+   },
+   {
+    "mach": 0.84,
+    "chi2": 18.1,
+    "end_lat": -39,
+    "tas_kt": 492,
+    "FL350": "23:36 (-41 min)",
+    "FL400": "23:33 (-44 min)"
+   },
+   {
+    "mach": 0.85,
+    "chi2": 35.7,
+    "end_lat": -40.09,
+    "tas_kt": 498,
+    "FL350": "23:23 (-54 min)",
+    "FL400": "23:16 (-61 min)"
+   },
+   {
+    "mach": 0.86,
+    "chi2": 70.6,
+    "end_lat": -40.95,
+    "tas_kt": 504,
+    "FL350": "23:11 (-66 min)",
+    "FL400": "23:00 (-77 min)"
+   }
+  ]
+ }
+}
