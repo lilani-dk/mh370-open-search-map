@@ -213,7 +213,8 @@ function simulate(p, opt, keepTrack = false) {
   return { at, track };
 }
 // chi-square of one path. opt.dstgSet: DSTG Table 10.1 message choice (adds the 18:28 R1200 BTO+BFO, drops the 18:25:27 BFO).
-// opt.fitBias: BFO bias fitted per path with the DSTG prior N(150, 25 Hz) instead of fixed at 150 Hz.
+// opt.fitBias: BFO bias fitted per path with the DSTG prior N(150, 25 Hz) instead of fixed at 150 Hz (opt.biasPriorSd overrides
+// the 25 Hz; a very wide prior lets the flight data choose the bias alone). opt.btoShift (us) is added to every predicted BTO.
 function score(p, opt) {
   const sim = simulate(p, opt), hKm = opt.ft * FT / 1000, res = []; let chiBto = 0;
   for (const m of MEAS) {
@@ -221,13 +222,13 @@ function score(p, opt) {
     const is1828 = /^18:28/.test(m.time_utc);
     const useBto = m.use_bto || (opt.dstgSet && is1828), useBfo = opt.dstgSet ? (m.use_bfo && m.time_utc !== '18:25:27') || is1828 : m.use_bfo;
     const r = { time_utc: hhmm(m.t), lat: s.lat, lon: s.lon, trk: s.trk, gs_kt: s.gs / KT, bfo_meas: m.bfo_hz, bto_meas: m.bto_us };
-    if (m.bto_us) { r.bto_pred = bto(m.t, s.lat, s.lon, hKm); r.bto_res = r.bto_pred - m.bto_us; if (useBto) chiBto += (r.bto_res / m.bto_sd_us) ** 2; r.bto_used = useBto; }
+    if (m.bto_us) { r.bto_pred = bto(m.t, s.lat, s.lon, hKm) + (opt.btoShift || 0); r.bto_res = r.bto_pred - m.bto_us; if (useBto) chiBto += (r.bto_res / m.bto_sd_us) ** 2; r.bto_used = useBto; }
     if (m.bfo_hz) { r.bfo_nobias = bfoParts(m.t, s.lat, s.lon, hKm, s.trk, s.gs).sum; r.bfo_used = useBfo; }
     res.push(r);
   }
-  const used = res.filter(r => r.bfo_used), w = 1 / opt.bfoSd ** 2, w0 = 1 / 25 ** 2;
+  const used = res.filter(r => r.bfo_used), w = 1 / opt.bfoSd ** 2, w0 = 1 / (opt.biasPriorSd || 25) ** 2;
   const bias = opt.fitBias ? (w * used.reduce((s, r) => s + (r.bfo_meas - r.bfo_nobias), 0) + w0 * 150) / (w * used.length + w0) : opt.bias;
-  let chiBfo = opt.fitBias ? ((bias - 150) / 25) ** 2 : 0;
+  let chiBfo = opt.fitBias ? ((bias - 150) / (opt.biasPriorSd || 25)) ** 2 : 0;
   for (const r of res) if (r.bfo_nobias != null) { r.bfo_pred = r.bfo_nobias + bias; r.bfo_res = r.bfo_pred - r.bfo_meas; delete r.bfo_nobias; if (r.bfo_used) chiBfo += (r.bfo_res / opt.bfoSd) ** 2; }
   if (!sim.at.get(TEND)) throw new Error('no end point for ' + JSON.stringify(p));
   return { chi: chiBto + chiBfo, chiBto, chiBfo, bias, res, end: sim.at.get(TEND), n: res.filter(r => r.bto_used).length + used.length };
@@ -462,6 +463,22 @@ if (require.main === module) (async () => {
   for (const l of checks()) console.log(l);
   if (process.argv.includes('--check')) return;
   if (process.argv.includes('--meridian')) { const o = { wind: true, ft: 35000, bias: 150, bfoSd: 7 }, fp = path.join(ROOT, 'sources', ERA5 ? 'flight-paths.json' : 'flight-paths-ncep.json'), r = JSON.parse(fs.readFileSync(fp, 'utf8')); r.meridian_93_7875_test = meridianTest(o); console.log(JSON.stringify(r.meridian_93_7875_test)); fs.writeFileSync(fp, JSON.stringify(r, null, 1) + '\n'); return; }
+  // --recheck: the Inmarsat re-check (github.com/lilani-dk/mh370-inmarsat-recheck). (a) the BTO bias from my own calibration
+  // (-495,675 us instead of -495,679, so +4 us on every prediction); (b) the BFO bias left free after the 18:25 log-on (prior s.d.
+  // 1,000 Hz), to see which bias the flight data prefer on their own; (c) both. Best fit per mode; merged into flight-paths.json.
+  if (process.argv.includes('--recheck')) { const MAIN = { wind: true, ft: 35000, bias: 150, bfoSd: 7 }, fp = path.join(ROOT, 'sources', 'flight-paths.json'), r = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    const RC = { own_bto_bias: { ...MAIN, btoShift: 4 }, bfo_bias_free: { ...MAIN, fitBias: true, biasPriorSd: 1000 }, own_bto_bias_and_bfo_bias_free: { ...MAIN, btoShift: 4, fitBias: true, biasPriorSd: 1000 } };
+    r.recheck = { note: 'Inmarsat re-check: own BTO calibration (-495,675 us) and a free BFO bias after the 18:25 log-on; best fit per mode, same settings as main otherwise' };
+    for (const [k, opt] of Object.entries(RC)) { r.recheck[k] = {}; for (const m of MODES) { const b = fitMode(m, opt, null), d = describe(m, b.x, opt); delete d.track; r.recheck[k][m] = d;
+      console.log(k, m, 'chi2', d.chi2, 'bias', d.params.bfo_bias_hz, 'end', d.end_00_19_29.lat, d.end_00_19_29.lon, '| main', r.main[m].end_00_19_29.lat, r.main[m].end_00_19_29.lon); } }
+    // bias profile: refit each mode with the BFO bias held at fixed values; how fast the fit gets worse shows how well the
+    // flight data pin the bias down (a route change could otherwise absorb a different bias)
+    r.recheck.bias_profile = {};
+    for (const m of MODES) { r.recheck.bias_profile[m] = [];
+      for (let B = 110; B <= 190; B += 10) { const opt = { ...MAIN, bias: B }, b = fitMode(m, opt, null), d = describe(m, b.x, opt);
+        r.recheck.bias_profile[m].push({ bias_hz: B, chi2: d.chi2, lat: d.end_00_19_29.lat, lon: d.end_00_19_29.lon }); }
+      console.log('profile', m, r.recheck.bias_profile[m].map(q => `${q.bias_hz}:${q.chi2.toFixed(1)}@${q.lat.toFixed(1)}`).join(' ')); }
+    fs.writeFileSync(fp, JSON.stringify(r, null, 1) + '\n'); return; }
   if (process.argv.includes('--free')) { const o = { wind: true, ft: 35000, bias: 150, bfoSd: 7 }; for (const m of MODES) { const d = fitFree(m, o); delete d.track; console.log(m, d.chi2, d.n_measurements, d.arc2_lat, d.mach, JSON.stringify(d.end_00_19_29)); } return; }
   if (process.argv.includes('--probe')) { const o = { wind: true, ft: 35000, bias: 150, bfoSd: 7 }; let t = Date.now(); for (let i = 0; i < 200; i++) score({ mode: 'CMH', v1: 480, tTurn: secs('18:35:00'), theta: 185, speed: 0.8 }, o); console.log('ms/path', (Date.now() - t) / 200); const ms = process.argv.slice(3); if (ms[0] === 'profile') { for (let M = 0.72; M <= 0.8601; M += 0.01) { const b = fitMode(ms[1], o, null, +M.toFixed(2)); console.log(M.toFixed(2), b.f.toFixed(1)); } return; } for (const m of (ms.length ? ms : ['CTT'])) { t = Date.now(); const b = fitMode(m, o, console.log); console.log(JSON.stringify(describe(m, b.x, o).at_messages)); console.log('s', (Date.now() - t) / 1000); } return; }
   run();

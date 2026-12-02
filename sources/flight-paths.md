@@ -126,6 +126,18 @@ With NCEP winds the same family sat at 33.0-33.4°S (χ² ≈ 9) for both CTT an
 36.7°S instead. A constant-true-heading free start also fits (χ² 9.6) but needs a start at 5.6°S on arc 2, far from the
 radar track.
 
+### Inmarsat re-check (`node src/flight-paths.js --recheck`, section `recheck` in `flight-paths.json`)
+
+From the [Inmarsat re-check](https://github.com/lilani-dk/mh370-inmarsat-recheck), added 2 December 2026:
+
+- **My own BTO calibration** (−495,675 µs, from the bursts at the gate, instead of the published −495,679 µs) moves the best
+  end point of each mode by at most 4 km.
+- **BFO bias left free after the 18:25 log-on** (prior s.d. 1,000 Hz instead of 25 Hz): the flight data prefer
+  148.9-150.1 Hz in all five modes, and the end points move by at most 3 km. Holding the bias 10 Hz away from its best value
+  raises χ² by about 13 (CTT, LNAV), so the data pin it to about ±3 Hz. My calibration before take-off gave 151 Hz. The
+  BFO level changes I found at log-ons on the ground (up to 156 Hz) did not happen at the 18:25 log-on in flight, within
+  about 5 Hz, as far as the single-turn autopilot-mode model can tell.
+
 ## Wind check: ERA5 (main) against NCEP R1
 
 **Question.** The first version of this fit used NCEP/NCAR Reanalysis 1 (2.5°, 6-hourly). How much does the wind field
