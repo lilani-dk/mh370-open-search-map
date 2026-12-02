@@ -884,6 +884,10 @@ function style(colour, p) {
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
   if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 3 : 1.8, dashArray: p.altitude_ft === 0 ? '7 5' : p.layer === 'arc7-ugib-2020' ? '2 5' : null, lineCap: 'round' };
   if (p.kind === 'band') return { color: colour, weight: 1, fillColor: colour, fillOpacity: 0.12 };
+  // airspace borders (src/airspace.js): the Thai ADIZ pink dashed, FIR boundaries grey dotted, N571 waypoints small rings
+  if (p.kind === 'adiz') return { color: colour, weight: 2.2, opacity: .9, dashArray: '9 6', lineCap: 'round' };
+  if (p.kind === 'fir') return { color: '#94a3b8', weight: 1.6, opacity: .85, dashArray: '2 6', lineCap: 'round' };
+  if (p.kind === 'waypoint') return { radius: 4, color: '#94a3b8', weight: 2, fillColor: '#fff', fillOpacity: 1 };
   // flight path reconstruction (src/flight-paths.js): each mode in its own colour
   if (p.kind === 'fp-family') return { color: p.colour, weight: 1, opacity: .22 };
   if (p.kind === 'fp-best') return { color: p.colour, weight: 3, opacity: .95 };
