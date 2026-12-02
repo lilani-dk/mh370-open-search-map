@@ -3,6 +3,33 @@
   "entries": [
     {
       "date": "2026-12-02",
+      "type": "feature",
+      "title": "How the arcs are made",
+      "text": "A new page, Arcs: the seven satellite pings turned into seven rings, step by step with the real numbers from the log, from the logged timing to the 7th arc. Linked from the Map / Timeline switch.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-02",
+      "type": "analysis",
+      "title": "Do the debris finds agree with each other?",
+      "text": "A blind check of my drift model: each find predicted from the others, and 1,000 random half-splits. The finds do point the same way (every half lands at 25.5-32.5°S, none south of 33°S), but each find adds only a little, and the windage assumption moves the answer more than the finds do. Write-up: sources/drift.md.",
+      "layers": [
+        "df",
+        "a7"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "analysis",
+      "title": "Inmarsat follow-up: jumps at log-ons",
+      "text": "On the ground, the frequency value (BFO) jumped by up to 156 Hz at log-ons. In flight, my route fit with the bias left free shows the 18:25 log-on did not move it by more than about 5 Hz, and my own calibration moves the route end points by at most 4 km.",
+      "layers": [
+        "hs",
+        "a7"
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "type": "analysis",
       "title": "The Inmarsat log, re-checked from the raw data",
       "text": "I re-derived the calibration from the raw satellite log myself: the arcs come out the same (bias within 4 µs of the published value). No sign of falsification: Malaysia's log and the full log leaked in 2017 agree on every value, and US Space Force orbit data confirms the satellite's position to 2-4 km. Also: a second channel confirms the 18:28 range, the terminal's cold start measured at the gate, and what it suggests about the final two bursts. Code and write-up: github.com/lilani-dk/mh370-inmarsat-recheck",
