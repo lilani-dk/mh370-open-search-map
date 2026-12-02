@@ -861,7 +861,8 @@ const nearestDot = ev => {
   const r = map.getContainer().getBoundingClientRect(), pt = L.point(ev.clientX - r.left, ev.clientY - r.top);
   let best = null, bd = NEAR;
   // plain dots (circle markers) and icon markers with a popup: the flight's event dots (incl. those on the arcs), the ship
-  map.eachLayer(l => { if (!(l instanceof L.CircleMarker || l instanceof L.Marker) || !l.getPopup || !l.getPopup()) return;
+  // (a hidden icon, such as the second copy of the satellite when both arc layers are on, is skipped)
+  map.eachLayer(l => { if (!(l instanceof L.CircleMarker || l instanceof L.Marker) || !l.getPopup || !l.getPopup() || (l instanceof L.Marker && l.getElement()?.style.display === 'none')) return;
     const d = map.latLngToContainerPoint(l.getLatLng()).distanceTo(pt); if (d <= bd) { bd = d; best = l; } });
   return best;
 };

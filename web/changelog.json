@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-03",
+      "type": "fix",
+      "title": "The satellite lights up on hover",
+      "text": "Like the ship, the satellite icon now gets a white outline when the pointer is near it, so it is clear that a click will open it. With both arc layers on, the hover used to pick the hidden second copy.",
+      "layers": [
+        "hs"
+      ]
+    },
+    {
+      "date": "2026-12-03",
       "type": "feature",
       "title": "The satellite, on the map",
       "text": "With the arc layers on, the map now shows Inmarsat-3 F1, the satellite that heard MH370, at the point below it over the Indian Ocean, with its name and height. Click it for what it did that night, where it was at the last transmission, how it moved overnight (its orbit was tilted about 1.6°, which the frequency analysis has to correct for), and its launch, builder and design life.",
