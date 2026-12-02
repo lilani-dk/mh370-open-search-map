@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "Captain's home flight simulator layer: the six recovered points (2 Feb 2014 session) with published values, official statements and researchers' views; dotted join marked not a flown route (sources/simulator.md)"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Other aircraft in the record: MH386 asked to call MH370 (SIR), calls via other aircraft at 17:57 (SIR), the Japan-bound crew's 'mumbling' (press report, unverified); positions not published"
   },
   {
@@ -49,14 +57,6 @@
   {
    "date": "2026-12-01",
    "text": "Globe view with a 3D seabed (CesiumJS); ERA5 wind check of the route fit; date bar fixed"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "What's new: refresh"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Combined model of what is left (areas only); tour card can be hidden"
   },
   {
    "date": "2026-12-01",
