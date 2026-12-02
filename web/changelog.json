@@ -4,6 +4,13 @@
     {
       "date": "2026-12-02",
       "type": "feature",
+      "title": "Draw and mark on the map",
+      "text": "A drawing tool under Measure: a pen, straight lines with their length, areas with their size in km² and NM², and pins with a note, in five colours. Drawings stay in your browser and can be exported or imported as GeoJSON. Also: a Map / Timeline switch at the top of the panel, a one-line \"On the map\", and the toolbar regrouped.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-02",
+      "type": "feature",
       "title": "Tooltips, full screen, and Timeline in the tabs",
       "text": "The buttons on the right show the map's own tooltips; a new button at the bottom switches to full screen; Map style is now Map, and the Timeline link sits in the tab row. On the timeline the year list now follows the scroll.",
       "layers": []

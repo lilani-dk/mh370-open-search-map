@@ -241,6 +241,10 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 :root[data-theme="dark"] { --accent-soft: rgba(77, 163, 255, .16); --obs: #4ade80; --obs-bg: rgba(74, 222, 128, .13); --trc: #fbbf24; --trc-bg: rgba(251, 191, 36, .13);
   --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; }
 .tabs button { position: relative; white-space: nowrap; padding: 6px 4px; font-size: 12.5px; }
+.pnav { display: flex; gap: 18px; margin: 0 18px 10px; border-bottom: 1px solid var(--line); }
+.pnav a { position: relative; padding: 2px 0 9px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.pnav a:hover { color: var(--fg); } .pnav a[aria-current="page"] { color: var(--fg); } .pnav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+.pnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .tabs .tablink { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .tabs .tablink svg { width: 11px; height: 11px; } .tabs .tablink:hover { color: var(--fg); background: var(--hover); } .tabs .tablink:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tabs .new { position: absolute; top: 4px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -270,6 +274,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .ochip button:hover { background: var(--hover); color: var(--fg); }
 .omore { border: 1px solid var(--line); background: none; color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer; padding: 3px 9px; border-radius: 999px; }
 .omore:hover { background: var(--hover); }
+.omore { display: inline-flex; align-items: center; gap: 4px; } .omore svg { width: 12px; height: 12px; transition: transform .15s; } .omore[aria-expanded="true"] svg { transform: rotate(180deg); }
+.opills { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
 .oclear { border: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
 .grp { border-top: 1px solid var(--line); margin: 0 8px; }
 .gh { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 0; border: 0; background: none; cursor: pointer; text-align: left; }
@@ -362,6 +368,33 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .mtotal { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
 .mtotal b { font: 600 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
 .mbtns { display: flex; gap: 6px; margin-top: 10px; }
+/* drawing tool (owner 2026-12-02) */
+#dcard { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 292px; padding: 10px 12px 12px 14px; }
+.dtools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border-radius: 11px; background: var(--hover); margin: 4px 0 10px; }
+.dtools button { display: grid; justify-items: center; gap: 2px; border: 0; background: none; color: var(--muted); padding: 6px 2px 5px; border-radius: 8px; font: 600 12px/1.1 Inter, system-ui, sans-serif; cursor: pointer; }
+.dtools button svg { width: 18px; height: 18px; } .dtools button[aria-checked="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.dstyle { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.dcols { display: flex; gap: 6px; } .dcols button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); background: var(--c); cursor: pointer; padding: 0; }
+.dcols button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--panel-solid), 0 0 0 4px var(--accent); }
+.dwid { display: flex; gap: 4px; } .dwid button { width: 34px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
+.dwid button i { display: block; width: 18px; border-radius: 3px; background: var(--fg); } .dwid button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft, var(--hover)); }
+.dnote { display: grid; gap: 4px; margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.dnote input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--hover); color: var(--fg); font: 13px Inter, system-ui, sans-serif; }
+.dcount { font-size: 12px; color: var(--muted); }
+.dconfirm { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 9px; background: var(--hover); font-size: 12.5px; }
+.dconfirm span { flex: 1; } .dconfirm button { border: 1px solid var(--line); background: var(--panel-solid); border-radius: 8px; padding: 5px 9px; font: 600 12px Inter, system-ui, sans-serif; cursor: pointer; color: var(--fg); }
+.dconfirm #dYes { background: #e03131; border-color: #e03131; color: #fff; }
+.dio { margin-top: 6px; } .dimport { flex: 1; display: grid; place-items: center; border: 1px solid var(--line); background: var(--hover); border-radius: 9px; padding: 6px 4px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.dimport input { position: absolute; width: 1px; height: 1px; opacity: 0; } .dimport:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dsave { margin: 8px 0 0; font-size: 11.5px; color: var(--faint); }
+.dtools button:focus-visible, .dcols button:focus-visible, .dwid button:focus-visible, .dconfirm button:focus-visible, .dnote input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#map.drawing, #map.drawing .leaflet-interactive { cursor: crosshair; }
+.dpin { display: inline-flex; align-items: center; gap: 5px; transform: translate(-7px, -50%); white-space: nowrap; font: 600 12px/1 Inter, system-ui, sans-serif; }
+.dpin i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); flex: none; }
+.dpin span { padding: 4px 7px; border-radius: 6px; background: rgba(10,16,26,.82); color: #fff; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.dpin span:empty { display: none; }
+.dlab span { display: inline-block; transform: translate(-50%, -50%); padding: 2px 6px; border-radius: 6px; background: rgba(10,16,26,.82); color: #fff; font: 600 11.5px/1.3 var(--mono); white-space: nowrap; }
+@media (max-width: 720px) { #dcard { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); left: 16px; right: 16px; width: auto; } }
 .mbtns button { flex: 1; border: 1px solid var(--line); background: var(--hover); border-radius: 9px; padding: 6px 4px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .mbtns button:hover:not(:disabled) { border-color: var(--muted); } .mbtns button:disabled { opacity: .45; cursor: default; }
 #map.measuring, #map.measuring .leaflet-interactive, #map.measuring .leaflet-marker-icon, #map.measuring .cl-dot, #map.measuring .cl-box { cursor: crosshair !important; }
@@ -503,7 +536,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
 #globe { position: fixed; inset: 0; background: #02030a; display: none; }
 body.globe #globe { display: block; }
 body.globe #map { visibility: hidden; }
-body.globe #tbar, body.globe .mtool, body.globe #mcard, body.globe #br .leaflet-control-scale { display: none !important; }
+body.globe #tbar, body.globe .mtool, body.globe #mcard, body.globe #dcard, body.globe #br .leaflet-control-scale { display: none !important; }
 body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 #globe .cesium-widget-credits { left: auto; right: 0; bottom: 0; padding: 2px 8px; border-radius: 8px 0 0 0; background: var(--panel); color: var(--muted); text-shadow: none;
   font-size: 10.5px; line-height: 1.5; backdrop-filter: blur(8px); max-width: calc(100vw - 16px); }
@@ -533,12 +566,12 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <h1>MH370 Open Search Map</h1>
     <button class="iconbtn" id="closePanel" data-tip="Hide panel" data-tip-side="bottom" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
+  <nav class="pnav" aria-label="Pages"><a href="./" aria-current="page">Map</a><a href="timeline/">Timeline</a></nav>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="layers">Layers</button>
     <button role="tab" aria-selected="false" data-tab="evidence">Evidence<span class="new" aria-label="new"></span></button>
-    <button role="tab" aria-selected="false" data-tab="style">Map</button>
+    <button role="tab" aria-selected="false" data-tab="style">Map style</button>
     <button role="tab" aria-selected="false" data-tab="about">About</button>
-    <a class="tablink" href="timeline/">Timeline<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </div>
   <div class="scroll">
     <div data-pane="layers">
@@ -669,28 +702,27 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 <button id="openPanel" class="card" aria-label="Show layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Layers</button>
 
 <div class="ctl">
+  <div class="card" id="fsCard">
+    <button class="iconbtn" id="fsBtn" data-tip="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+  </div>
   <div class="card">
     <button class="iconbtn" id="zin" data-tip="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="iconbtn" id="zout" data-tip="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
   </div>
   <div class="card">
     <button class="iconbtn" id="home" data-tip="Back to the search area" aria-label="Back to the search area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-    <button class="iconbtn" id="share" data-tip="Copy a link to this view" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
-    <button class="iconbtn" id="embed" data-tip="Embed this map" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></button>
-  </div>
-  <div class="card">
     <button class="iconbtn" id="globeBtn" aria-label="Show the 3D globe" aria-pressed="false" data-tip="Flat map / 3D globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
     <button class="iconbtn" id="tilt" aria-label="Tilt the view to see the seabed in 3D" aria-pressed="false" data-tip="Tilt the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l5-9 4 5 3-3 6 7z"/><path d="M12 3v4M10 5l2 2 2-2"/></svg></button>
   </div>
   <div class="card">
+    <button class="iconbtn" id="share" data-tip="Copy a link to this view" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+    <button class="iconbtn" id="embed" data-tip="Embed this map" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></button>
     <button class="iconbtn" id="updBtn" aria-label="Updates: what changed on the map" data-tip="Updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="dot" hidden></span></button>
     <a class="iconbtn" id="tlBtn" href="timeline/" aria-label="Timeline: everything from the first data to today" data-tip="Timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="7" r="2" fill="currentColor"/><circle cx="6" cy="17" r="2" fill="currentColor"/><path d="M10 7h10M10 17h7M10 12h5"/></svg></a>
   </div>
   <div class="card mtool">
     <button class="iconbtn" id="measure" data-tip="Measure distance" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l2.5 2.5M13 6.5l1.8 1.8"/></svg></button>
-  </div>
-  <div class="card" id="fsCard">
-    <button class="iconbtn" id="fsBtn" data-tip="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    <button class="iconbtn" id="drawBtn" data-tip="Draw and mark" aria-label="Draw and mark on the map" aria-pressed="false" aria-controls="dcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></button>
   </div>
 </div>
 <!-- measuring tool (owner-approved 2026-12-01): great-circle distances in km and NM -->
@@ -700,6 +732,26 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   <ol class="msegs" id="mSegs" aria-label="Segments"></ol>
   <div class="mtotal"><span>Total</span><b id="mTotal">0 km · 0 NM</b></div>
   <div class="mbtns"><button type="button" id="mUndo">Undo point</button><button type="button" id="mClear">Clear</button><button type="button" id="mDone">Done</button></div>
+</section>
+<section id="dcard" class="card" aria-label="Draw and mark" hidden>
+  <div class="mhead"><b>Draw and mark</b><button type="button" class="iconbtn" id="dX" aria-label="Close the drawing tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dtools" role="radiogroup" aria-label="What to draw">
+    <button type="button" role="radio" aria-checked="true" data-k="pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-6 6 2 9-4s5-2 9-8"/></svg>Pen</button>
+    <button type="button" role="radio" aria-checked="false" data-k="line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6-9 5 5 5-8"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="6" r="1.5"/></svg>Line</button>
+    <button type="button" role="radio" aria-checked="false" data-k="area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l8-3 7 7-4 9-11-3z"/></svg>Area</button>
+    <button type="button" role="radio" aria-checked="false" data-k="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>Pin</button>
+  </div>
+  <div class="dstyle">
+    <div class="dcols" role="radiogroup" aria-label="Colour"></div>
+    <div class="dwid" role="radiogroup" aria-label="Width"><button type="button" role="radio" aria-checked="true" data-w="3" aria-label="Thin"><i style="height:2px"></i></button><button type="button" role="radio" aria-checked="false" data-w="6" aria-label="Thick"><i style="height:5px"></i></button></div>
+  </div>
+  <p class="mhint" id="dHint" aria-live="polite"></p>
+  <label class="dnote" id="dNoteWrap" hidden><span>Note for this pin</span><input type="text" id="dNote" maxlength="120" placeholder="e.g. Possible debris field"></label>
+  <div class="dcount" id="dCount"></div>
+  <div class="mbtns"><button type="button" id="dUndo">Undo</button><button type="button" id="dDone">Finish shape</button><button type="button" id="dClear">Clear all</button></div>
+  <div class="dconfirm" id="dConfirm" hidden><span>Delete all drawings?</span><button type="button" id="dYes">Delete</button><button type="button" id="dNo">Keep</button></div>
+  <div class="mbtns dio"><button type="button" id="dExport">Export GeoJSON</button><label class="dimport"><input type="file" id="dImport" accept=".geojson,.json,application/geo+json,application/json">Import</label></div>
+  <p class="dsave">Saved in this browser only. Nothing is uploaded.</p>
 </section>
 <!-- embed: an <iframe> snippet of this view and its layers (owner-approved 2026-12-01) -->
 <section id="ecard" class="card" aria-labelledby="eT" hidden>
@@ -1198,10 +1250,10 @@ function refresh() {
   for (const l of ALL) for (const i of rowsOf[l.file] || []) { i.checked = active.has(l.file); i.closest('.lrow').classList.toggle('on', i.checked); }
   for (const g of $$('.grp')) { const ins = g.querySelectorAll('.lrow input'); g.querySelector('.gc').textContent = `${[...ins].filter(i => i.checked).length}/${ins.length}`; }
   const on = ALL.filter(l => active.has(l.file));
-  // the first 3 pills; the rest behind "+N more" (owner 2026-12-01), opened until it is closed again
-  const FEW = 3, shown = onmapAll || on.length <= FEW + 1 ? on : on.slice(0, FEW);
-  $('#onmap').innerHTML = on.length ? '<span class="lbl">On the map:</span>' + shown.map(l => `<span class="ochip">${esc(l.title)}<button type="button" data-off="${esc(l.file)}" aria-label="Turn off ${esc(l.title)}">×</button></span>`).join('')
-    + (on.length > FEW + 1 ? `<button type="button" class="omore" data-more aria-expanded="${onmapAll}">${onmapAll ? 'Show less' : `+${on.length - FEW} more`}</button>` : '') + '<button type="button" class="oclear" data-clear>Clear</button>'
+  // one line (owner 2026-12-02): the number of layers on and Clear; the number opens every layer as a pill (until closed again)
+  const shown = onmapAll ? on : [];
+  $('#onmap').innerHTML = on.length ? '<span class="lbl">On the map:</span>' + `<button type="button" class="omore" data-more aria-expanded="${onmapAll}">${on.length} layer${on.length > 1 ? 's' : ''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="oclear" data-clear>Clear</button>` + (shown.length ? '<div class="opills">' : '') + shown.map(l => `<span class="ochip">${esc(l.title)}<button type="button" data-off="${esc(l.file)}" aria-label="Turn off ${esc(l.title)}">×</button></span>`).join('')
+    + (shown.length ? '</div>' : '')
     : '<span class="lbl">Nothing on the map. Pick a quick view or a layer.</span>';
   const cur = Object.entries(VIEWS).find(([, f]) => f.length === on.length && f.every(x => active.has(x)));
   $$('.vchip').forEach(b => b.setAttribute('aria-pressed', String(!!cur && b.dataset.v === cur[0])));
@@ -1517,6 +1569,125 @@ $('#mUndo').onclick = () => { if (measuring() && meas.pts.length) { meas.pts.pop
   document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !meas || $('#lb') || document.querySelector('dialog[open]')) return;
     if (measuring()) measureFinish(); else measureEnd(); });
 }
+
+// ---- Drawing tool (owner 2026-12-02): pen (freehand), straight lines, areas and pins with a note, in 5 colours and 2 widths.
+// Kept in this browser (store 'drawings', GeoJSON) and exportable/importable as GeoJSON; nothing is uploaded. While the tool is on
+// it takes every click on the map like the measuring tool; when it is off, a click on a drawing opens its popup (with Delete).
+const DCOL = [['#ffffff', 'White'], ['#ffd43b', 'Yellow'], ['#ff4d6d', 'Red'], ['#3bc9db', 'Cyan'], ['#69db7c', 'Green']];
+const dr = { on: false, kind: 'pen', col: DCOL[1][0], w: 3, items: [], cur: null, live: null, group: null, pen: null };
+map.createPane('draw').style.zIndex = 635;
+const areaKm2 = pts => { if (pts.length < 3) return 0; let s = 0;   // spherical polygon area
+  for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; s += rad(b.lng - a.lng) * (2 + Math.sin(rad(a.lat)) + Math.sin(rad(b.lat))); }
+  return Math.abs(s * EARTH_KM * EARTH_KM / 2); };
+const lenKm = pts => pts.slice(1).reduce((t, p, i) => t + gcKm(pts[i], p), 0);
+const fmtA = k => `${k.toLocaleString('en', { maximumFractionDigits: k < 100 ? 1 : 0 })} km² · ${(k / NM_KM / NM_KM).toLocaleString('en', { maximumFractionDigits: k < 100 ? 1 : 0 })} NM²`;
+function drawSave() { store.set('drawings', JSON.stringify(drawGeo())); }
+function drawGeo() { return { type: 'FeatureCollection', features: dr.items.map(it => ({ type: 'Feature',
+  geometry: it.kind === 'pin' ? { type: 'Point', coordinates: [+it.pts[0].lng.toFixed(5), +it.pts[0].lat.toFixed(5)] }
+    : it.kind === 'area' ? { type: 'Polygon', coordinates: [[...it.pts, it.pts[0]].map(p => [+p.lng.toFixed(5), +p.lat.toFixed(5)])] }
+    : { type: 'LineString', coordinates: it.pts.map(p => [+p.lng.toFixed(5), +p.lat.toFixed(5)]) },
+  properties: { kind: it.kind, colour: it.col, width: it.w, note: it.note || undefined } })) }; }
+function drawLayer(it) {
+  const g = L.featureGroup(), o = { pane: 'draw', color: it.col, weight: it.w, opacity: .95, lineCap: 'round', lineJoin: 'round' };
+  if (it.kind === 'pin') L.marker(it.pts[0], { pane: 'draw', icon: L.divIcon({ className: '', html: `<div class="dpin" style="--c:${esc(it.col)}"><i></i><span>${esc(it.note || '')}</span></div>`, iconSize: null }) }).addTo(g);
+  else if (it.kind === 'area') { L.polygon(it.pts, { ...o, fillColor: it.col, fillOpacity: .15 }).addTo(g);
+    L.marker(L.polygon(it.pts).getBounds().getCenter(), { pane: 'draw', interactive: false, keyboard: false, icon: L.divIcon({ className: 'dlab', html: `<span>${fmtA(areaKm2(it.pts)).split(' · ')[0]}</span>`, iconSize: null }) }).addTo(g); }
+  else L.polyline(it.kind === 'line' ? it.pts.slice(1).flatMap((p, i) => gcLine(it.pts[i], p)) : it.pts, o).addTo(g);
+  g.on('click', e => { if (dr.on) return; L.DomEvent.stop(e);
+    const what = it.kind === 'pin' ? `Pin${it.note ? ': ' + esc(it.note) : ''}` : it.kind === 'area' ? `Area: ${fmtA(areaKm2(it.pts))}` : `${it.kind === 'pen' ? 'Drawing' : 'Line'}: ${fmtKm(lenKm(it.pts))}`;
+    const pop = L.popup({ className: 'dpop' }).setLatLng(e.latlng).setContent(`<div class="pp"><h4>My drawing</h4><p style="margin:4px 0 10px">${what}</p><button type="button" class="newsmore" data-ddel>Delete it</button></div>`).openOn(map);
+    setTimeout(() => { const b = pop.getElement() && pop.getElement().querySelector('[data-ddel]'); if (b) b.onclick = () => { map.closePopup(); dr.items = dr.items.filter(x => x !== it); drawRender(); drawSave(); }; }, 0); });
+  return g;
+}
+function drawRender() {
+  if (!dr.group) dr.group = L.layerGroup().addTo(map);
+  dr.group.clearLayers(); for (const it of dr.items) drawLayer(it).addTo(dr.group);
+  if (dr.cur && dr.cur.pts.length) { const c = dr.cur, o = { pane: 'draw', interactive: false, color: c.col, weight: c.w, dashArray: '6 6' };
+    if (c.kind === 'area' && c.pts.length > 2) L.polygon(c.pts, { ...o, fillColor: c.col, fillOpacity: .1 }).addTo(dr.group);
+    else if (c.pts.length > 1) L.polyline(c.kind === 'line' ? c.pts.slice(1).flatMap((p, i) => gcLine(c.pts[i], p)) : c.pts, o).addTo(dr.group);
+    c.pts.forEach(p => L.circleMarker(p, { pane: 'draw', interactive: false, radius: 4, color: '#fff', weight: 2, fillColor: c.col, fillOpacity: 1 }).addTo(dr.group)); }
+  drawUi();
+}
+function drawUi() {
+  const n = dr.items.length, c = dr.cur;
+  $('#dCount').textContent = n ? `${n} drawing${n > 1 ? 's' : ''} on the map` : 'No drawings yet.';
+  $('#dUndo').disabled = !(c && c.pts.length) && !n; $('#dClear').disabled = !n; $('#dDone').disabled = !(c && c.pts.length >= (c.kind === 'area' ? 3 : 2));
+  $('#dDone').hidden = !(dr.kind === 'line' || dr.kind === 'area');
+  $('#dExport').disabled = !n;
+  const k = dr.kind, len = c && c.pts.length > 1 ? (c.kind === 'area' ? fmtA(areaKm2(c.pts)) : fmtKm(lenKm(c.pts))) : '';
+  $('#dHint').textContent = k === 'pen' ? 'Press and drag on the map to draw. The map does not move while the pen is on.'
+    : k === 'pin' ? 'Click the map to place a pin, then type its note below.'
+    : (c && c.pts.length ? `${len ? len + '. ' : ''}Click to add points; double-click, Enter or Finish shape ends it.` : `Click the map to start the ${k === 'area' ? 'area' : 'line'}.`);
+}
+function drawFinish() { const c = dr.cur; if (!c) return; dr.cur = null;
+  if (c.pts.length >= (c.kind === 'area' ? 3 : 2)) { dr.items.push(c); drawSave(); } drawRender(); }
+function drawKind(k) { drawFinish(); dr.kind = k; $$('.dtools button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === k)));
+  $('#dNoteWrap').hidden = true; if (k === 'pen') map.dragging.disable(); else map.dragging.enable(); drawUi(); }
+function drawStart() {
+  if (measuring() || meas) measureEnd(true); map.closePopup(); unhot();
+  dr.on = true; $('#map').classList.add('drawing'); document.body.classList.add('measuring'); map.doubleClickZoom.disable();
+  $('#dcard').hidden = false; $('#drawBtn').setAttribute('aria-pressed', 'true');
+  if (matchMedia('(max-width: 720px)').matches) openP(false);
+  drawKind(dr.kind); drawRender();
+}
+function drawEnd(quiet) {
+  if (!dr.on) return; drawFinish(); dr.on = false; dr.pen = null; map.dragging.enable(); map.doubleClickZoom.enable();
+  $('#map').classList.remove('drawing'); document.body.classList.remove('measuring'); $('#dcard').hidden = true; $('#dConfirm').hidden = true;
+  $('#drawBtn').setAttribute('aria-pressed', 'false'); if (!quiet) $('#drawBtn').focus();
+}
+$('.dcols').innerHTML = DCOL.map(([c, n], i) => `<button type="button" role="radio" aria-checked="${i === 1}" aria-label="${n}" data-tip="${n}" data-tip-side="bottom" style="--c:${c}" data-c="${c}"></button>`).join('');
+$('.dcols').onclick = e => { const b = e.target.closest('button'); if (!b) return; dr.col = b.dataset.c; $$('.dcols button').forEach(x => x.setAttribute('aria-checked', String(x === b))); if (dr.cur) { dr.cur.col = dr.col; drawRender(); } };
+$('.dwid').onclick = e => { const b = e.target.closest('button'); if (!b) return; dr.w = +b.dataset.w; $$('.dwid button').forEach(x => x.setAttribute('aria-checked', String(x === b))); if (dr.cur) { dr.cur.w = dr.w; drawRender(); } };
+$('.dtools').onclick = e => { const b = e.target.closest('button'); if (b) drawKind(b.dataset.k); };
+$('#drawBtn').onclick = () => dr.on ? drawEnd() : drawStart();
+$('#dX').onclick = () => drawEnd();
+$('#dDone').onclick = () => drawFinish();
+$('#dUndo').onclick = () => { if (dr.cur && dr.cur.pts.length) { dr.cur.pts.pop(); if (!dr.cur.pts.length) dr.cur = null; } else { dr.items.pop(); drawSave(); } $('#dNoteWrap').hidden = true; drawRender(); };
+$('#dClear').onclick = () => { $('#dConfirm').hidden = false; $('#dNo').focus(); };
+$('#dNo').onclick = () => { $('#dConfirm').hidden = true; $('#dClear').focus(); };
+$('#dYes').onclick = () => { dr.items = []; dr.cur = null; drawSave(); $('#dConfirm').hidden = true; $('#dNoteWrap').hidden = true; drawRender(); };
+$('#dNote').addEventListener('input', e => { const it = dr.items[dr.items.length - 1]; if (it && it.kind === 'pin') { it.note = e.target.value.trim(); drawRender(); drawSave(); } });
+$('#dNote').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#dNoteWrap').hidden = true; map.getContainer().focus(); } });
+$('#dExport').onclick = () => { const blob = new Blob([JSON.stringify(drawGeo(), null, 1)], { type: 'application/geo+json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'mh370-map-drawings.geojson'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+function drawLoad(gj) {   // GeoJSON -> items; unknown geometry is skipped
+  const out = []; for (const f of (gj && gj.features) || []) { const g = f && f.geometry, p = (f && f.properties) || {}; if (!g) continue;
+    const col = DCOL.some(([c]) => c === p.colour) ? p.colour : DCOL[1][0], w = p.width === 6 ? 6 : 3, ll = c => L.latLng(+c[1], +c[0]);
+    if (g.type === 'Point') out.push({ kind: 'pin', pts: [ll(g.coordinates)], col, w, note: String(p.note || '').slice(0, 120) });
+    else if (g.type === 'LineString' && g.coordinates.length > 1) out.push({ kind: p.kind === 'line' ? 'line' : 'pen', pts: g.coordinates.map(ll), col, w });
+    else if (g.type === 'Polygon' && g.coordinates[0] && g.coordinates[0].length > 3) out.push({ kind: 'area', pts: g.coordinates[0].slice(0, -1).map(ll), col, w }); }
+  return out.filter(it => it.pts.every(p => isFinite(p.lat) && isFinite(p.lng) && Math.abs(p.lat) <= 90)); }
+$('#dImport').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const add = drawLoad(JSON.parse(await f.text())); dr.items.push(...add); drawSave(); drawRender(); $('#dHint').textContent = `Imported ${add.length} drawing${add.length === 1 ? '' : 's'}.`; }
+  catch { $('#dHint').textContent = 'That file is not GeoJSON this tool can read.'; } };
+try { const s = store.get('drawings'); if (s) { dr.items = drawLoad(JSON.parse(s)); drawRender(); } } catch {}
+{
+  const box = map.getContainer(); let down = null;
+  const at = ev => map.mouseEventToLatLng(ev);
+  box.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; if (!dr.on || dr.kind !== 'pen' || ev.button > 0 || ev.target.closest('.leaflet-control')) return;
+    ev.stopPropagation(); dr.cur = { kind: 'pen', pts: [at(ev)], col: dr.col, w: dr.w }; dr.pen = [ev.clientX, ev.clientY]; box.setPointerCapture && box.setPointerCapture(ev.pointerId); }, true);
+  box.addEventListener('pointermove', ev => { if (!dr.on) return;
+    if (dr.kind === 'pen' && dr.pen) { if (Math.hypot(ev.clientX - dr.pen[0], ev.clientY - dr.pen[1]) < 3) return; dr.pen = [ev.clientX, ev.clientY]; dr.cur.pts.push(at(ev));
+      if (!dr.live) dr.live = L.polyline(dr.cur.pts, { pane: 'draw', interactive: false, color: dr.cur.col, weight: dr.cur.w, lineCap: 'round', lineJoin: 'round' }).addTo(map); else dr.live.setLatLngs(dr.cur.pts); return; }
+    if ((dr.kind === 'line' || dr.kind === 'area') && dr.cur && dr.cur.pts.length && !ev.buttons) { const a = dr.cur.pts[dr.cur.pts.length - 1], b = at(ev), ln = dr.kind === 'line' ? gcLine(a, b) : [a, b];
+      if (!dr.live) dr.live = L.polyline(ln, { pane: 'draw', interactive: false, color: dr.cur.col, weight: 2, dashArray: '4 6' }).addTo(map); else dr.live.setLatLngs(ln); } }, { passive: true });
+  box.addEventListener('pointerup', ev => { if (!dr.on || !dr.pen) return; dr.pen = null; if (dr.live) { dr.live.remove(); dr.live = null; } drawFinish(); }, true);
+  box.addEventListener('click', ev => {
+    if (!dr.on || ev.target.closest('.leaflet-control')) return;
+    ev.stopPropagation(); ev.preventDefault();
+    if (dr.kind === 'pen' || (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 6)) return;
+    if (dr.live) { dr.live.remove(); dr.live = null; }
+    if (dr.kind === 'pin') { dr.items.push({ kind: 'pin', pts: [at(ev)], col: dr.col, w: dr.w, note: '' }); drawSave(); drawRender(); $('#dNoteWrap').hidden = false; $('#dNote').value = ''; $('#dNote').focus(); return; }
+    if (!dr.cur) dr.cur = { kind: dr.kind, pts: [], col: dr.col, w: dr.w };
+    dr.cur.pts.push(at(ev)); drawRender();
+  }, true);
+  box.addEventListener('dblclick', ev => { if (!dr.on) return; ev.stopPropagation(); ev.preventDefault();
+    if (dr.cur) { dr.cur.pts.pop(); if (dr.live) { dr.live.remove(); dr.live = null; } drawFinish(); } }, true);
+  box.addEventListener('keydown', e => { if (dr.on && e.key === 'Enter' && e.target === box && dr.cur) { e.preventDefault(); if (dr.live) { dr.live.remove(); dr.live = null; } drawFinish(); } });
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !dr.on || $('#lb') || document.querySelector('dialog[open]')) return;
+    if (dr.live) { dr.live.remove(); dr.live = null; } if (dr.cur) drawFinish(); else drawEnd(); });
+}
+$('#measure').addEventListener('click', () => { if (dr.on) drawEnd(true); }, true);
 
 // ---- Full screen (owner 2026-12-02): the whole page, toggled; hidden where the browser has no Fullscreen API (e.g. iPhone) or in an embed
 (() => {

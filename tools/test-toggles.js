@@ -49,7 +49,7 @@ const { open, sleep } = require(process.env.CHROME_HELPER || 'C:/Users/Rapand/De
   }
   // chips: × turns a layer off
   const before = Object.keys(await state()).length;
-  await p.eval(`document.querySelector('.ochip button').click(); 0`); await sleep(400);
+  await p.eval(`if (!document.querySelector('.ochip')) document.querySelector('#onmap [data-more]').click(); document.querySelector('.ochip button').click(); 0`); await sleep(400);
   const after = Object.keys(await state()).length;
   after === before - 1 ? ok('chip × turns a layer off') : bad('chip × did not turn a layer off', `${before} -> ${after}`);
   await p.eval(`document.querySelector('[data-clear]').click(); 0`); await sleep(400);

@@ -53,6 +53,10 @@ a { color: var(--accent); }
 .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .top p { margin: 0; max-width: 62ch; color: var(--muted); }
+.pnav { display: flex; gap: 20px; margin-bottom: 14px; border-bottom: 1px solid var(--line); width: max-content; }
+.pnav a { position: relative; padding: 2px 0 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.pnav a:hover { color: var(--fg); } .pnav a[aria-current="page"] { color: var(--fg); } .pnav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+.pnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 14px; text-decoration: none; box-shadow: var(--shadow); }
 .back:hover { filter: brightness(1.08); } .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .back svg { width: 16px; height: 16px; }
@@ -102,6 +106,19 @@ a { color: var(--accent); }
 .ev li span small { display: block; color: var(--faint); font-size: 12px; }
 .ev li.k span { font-weight: 600; }
 .empty { color: var(--muted); padding: 20px 0; }
+/* wide screens (owner 2026-12-02): the line in the middle, cards on both sides, each placed on the side with room (script: layout) */
+@media (min-width: 900px) {
+  .tl.mid { padding-left: 0; }
+  .tl.mid::before { left: calc(50% - 1px); }
+  .tl.mid .now { text-align: center; padding-top: 18px; } .tl.mid .now::before { left: calc(50% - 6px); top: 0; }
+  .tl.mid .ys { position: relative; }
+  .tl.mid .year { margin: 22px auto 14px; } .tl.mid .year span { display: block; }
+  .tl.mid .e { position: absolute; width: calc(50% - 30px); margin: 0; }
+  .tl.mid .e.L { left: 0; } .tl.mid .e.R { right: 0; }
+  .tl.mid .e.L::before { left: auto; right: -36px; } .tl.mid .e.R::before { left: -36px; }
+  .tl.mid .e.L::after, .tl.mid .e.R::after { content: ""; position: absolute; top: 24px; width: 18px; height: 2px; background: color-mix(in srgb, var(--c) 55%, transparent); }
+  .tl.mid .e.L::after { right: -19px; } .tl.mid .e.R::after { left: -19px; }
+}
 .e > * { min-width: 0; } .e h2, .e p, .e .src, .ev li span { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; flex-basis: 100%; }
@@ -117,7 +134,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
 <body>
 <header class="wrap top">
   <div>
-    <div class="eyebrow">MH370 Open Search Map</div>
+    <nav class="pnav" aria-label="Pages"><a href="../">Map</a><a href="./" aria-current="page">Timeline</a></nav>
     <h1>Timeline</h1>
     <p>Everything from the first recorded data to today, newest first: the flight, the searches, the debris, the reports and estimates, and changes to the map. Each entry carries its source.</p>
   </div>
@@ -172,7 +189,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
     if (y) html += '</section>';
     $('#tl').innerHTML = list.length ? html : html + '<p class="empty">Nothing matches.</p>';
     $('#rail').innerHTML = years.map(y => `<a href="#y${y}">${y}</a>`).join('');
-    watchYears();
+    layout(); watchYears();
   };
   // the year rail follows the scroll: the current year is the last section whose top has passed under the sticky bar.
   // Computed from the sections (not the sticky headers, which always look on screen once stuck), on every scroll frame.
@@ -185,6 +202,21 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
     document.querySelectorAll('#rail a').forEach(a => { const on = a.getAttribute('href') === '#' + cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   function watchYears() { markYear(); }
+  // centred layout: in each year, cards go one by one to the side whose column ends higher, never above the previous card
+  // (so the order stays newest first), with the dot level with the card's top
+  function layout() {
+    const tl = $('#tl'), wide = innerWidth >= 900; tl.classList.toggle('mid', wide);
+    for (const s of document.querySelectorAll('.ys')) {
+      const cards = [...s.querySelectorAll('.e')];
+      if (!wide) { s.style.height = ''; cards.forEach(c => { c.style.top = ''; c.classList.remove('L', 'R'); }); continue; }
+      const head = s.querySelector('.year'), start = head.offsetTop + head.offsetHeight + 14, col = [start, start]; let last = -1e9;
+      for (const c of cards) { const k = col[0] <= col[1] ? 0 : 1, y = Math.max(col[k], last + 34);
+        c.classList.toggle('L', k === 0); c.classList.toggle('R', k === 1); c.style.top = y + 'px'; col[k] = y + c.offsetHeight + 14; last = y; }
+      s.style.height = Math.max(col[0], col[1]) + 6 + 'px';
+    }
+  }
+  let lt = 0; addEventListener('resize', () => { clearTimeout(lt); lt = setTimeout(() => { layout(); markYear(); }, 120); });
+  if (document.fonts) document.fonts.ready.then(() => { layout(); markYear(); });
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(markYear); }, { passive: true });
   addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(markYear); });
   // the sticky bar's real height (it wraps to two rows on narrower screens) sets where the year headers and the rail stick
@@ -194,7 +226,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
   $('#q').addEventListener('input', e => { q = e.target.value; draw(); });
   $('#tl').addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; const card = b.closest('.e'), open = b.getAttribute('aria-expanded') === 'true';
     card.querySelector('[data-all]').hidden = open; card.querySelector('[data-key]').hidden = !open; b.setAttribute('aria-expanded', String(!open));
-    b.textContent = open ? `Show all ${card.querySelectorAll('[data-all] li').length} events, in flight order` : 'Show key moments only'; });
+    b.textContent = open ? `Show all ${card.querySelectorAll('[data-all] li').length} events, in flight order` : 'Show key moments only'; layout(); markYear(); });
   draw();
 })();
 </script>
