@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "Underwater listening stations layer (CTBTO, IMOS, OHASISBIO; sources/hydrophones.md); estimates: Nesterov 2018 and Hardy 2015 added, Lyne 2024 cloud-trail note"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Wording: the map's own work is 'my' (my open fit, my suggestion, Where I would look next, Drawn by me ...); quotes unchanged"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-02",
    "text": "Other aircraft in the record: MH386 asked to call MH370 (SIR), calls via other aircraft at 17:57 (SIR), the Japan-bound crew's 'mumbling' (press report, unverified); positions not published"
-  },
-  {
-   "date": "2026-12-02",
-   "text": "What's new: refresh"
-  },
-  {
-   "date": "2026-12-02",
-   "text": "Airspace borders layer: Thai ADIZ (AIP GEN 3.3, pre-2025 text), Kuala Lumpur and Bangkok FIR boundaries, N571 waypoints; distances from the radar track (sources/airspace.md)"
   }
  ]
 }
