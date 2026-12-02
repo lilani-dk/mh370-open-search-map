@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "April 2014 pings layer (Haixun 01, Ocean Shield TPL detections, Bluefin-21 tasking; sources/pings-2014.md); badge 'Ours' renamed 'Mine'"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Fuel check of the route fits with Boeing's published endurance (SIR App. 1.6E) and ERA5 temperatures: best routes run dry 15-35 min early; fuel-consistent speeds end at 35.8-36.8 S, mostly inside the 2014-17 search"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-02",
    "text": "Pilot-ATC radio: 12 clips of the official 1 May 2014 recordings in the timeline popovers, 7 new radio events from the official transcript (sources/atc-audio.md)"
-  },
-  {
-   "date": "2026-12-02",
-   "text": "Search ship: ARMADA 86 05 position of 2 Dec 2026 00:00 UTC (21.917 S 99.766 E) from MH370-CAPTION; destination SURVEY SITE, ETA 5 Dec"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Ship track: daily update from Global Fishing Watch"
   }
  ]
 }
