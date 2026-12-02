@@ -27,7 +27,7 @@ const TIER = { // which layer each estimate goes to, and how it is drawn
   'atsb-2014-oct-arc-range': 'official', 'atsb-dstg-2015-indicative': 'official', 'atsb-fpr-2016-new-area': 'official', 'csiro-2016-near-35s': 'official',
   'csiro-2017-part3-best': 'official', 'csiro-2017-part3-west-a': 'official', 'csiro-2017-part3-west-b': 'official', 'inmarsat-2015-example-path': 'official',
   'ulich-2020-lep': 'independent', 'blelly-marchand-2023': 'independent',
-  'godfrey-2021-wspr': 'disputed', 'godfrey-2023-wspr': 'disputed', 'lyne-2024-penang-longitude': 'disputed', 'kristensen-2018-christmas-island': 'disputed', 'nesterov-2018-drift': 'independent', 'hardy-2015-refined': 'independent' };
+  'godfrey-2021-wspr': 'disputed', 'godfrey-2023-wspr': 'disputed', 'lyne-2024-penang-longitude': 'disputed', 'kristensen-2018-christmas-island': 'disputed', 'nesterov-2018-drift': 'independent', 'hardy-2015-refined': 'independent', 'lyne-2024-cloud-trail': 'disputed' };
 const WSPR_TEST = 'My pre-registered blind test of WSPR aircraft detection (github.com/lilani-dk/wspr-aircraft-blind-test, 2026) found no signal: AUC 0.5011, not supported. Weighted zero in the residual model.';
 const out = { official: [], independent: [], disputed: [] };
 for (const e of SRC.estimates) {
@@ -47,6 +47,8 @@ for (const e of SRC.estimates) {
       out[tier].push({ type: 'Feature', geometry: { type: 'LineString', coordinates: arcPart(e.lat_range) }, properties: { ...props, kind: 'arc-range', method: 'derived',
         what: e.name + ` (${-e.lat_range[1]}-${-e.lat_range[0]} S along the 7th arc)` } });
     }
+  } else if (e.type === 'lines') {         // claimed lines (e.g. digitised from an author's figures), each its own feature
+    for (const l of e.lines) out[tier].push({ type: 'Feature', geometry: { type: 'LineString', coordinates: l.coords }, properties: { ...props, kind: 'claim-line', line: l.line, method: e.method === 'traced' ? 'traced' : 'approximate', what: l.what } });
   } else throw new Error('type ' + e.type);
 }
 // photos (src/debris-images.js): hosted only when freely licensed (image, image_full, image_credit), else a link to the

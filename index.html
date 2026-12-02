@@ -948,6 +948,7 @@ function style(colour, p) {
   if (p.kind === 'debris') { const r = { confirmed: 8, almost: 7, highly: 6, likely: 5 }[p.class] || 5;
     return { radius: r, color: '#fff', weight: 2, fillColor: colour, fillOpacity: p.class === 'likely' ? .4 : .95, dashArray: p.class === 'likely' ? '3 3' : null }; }
   if (p.kind === 'estimate-zone') return { color: colour, weight: 2, dashArray: '6 5', fillColor: colour, fillOpacity: .08 };
+  if (p.kind === 'claim-line') return { color: colour, weight: p.line === 'track' ? 2.5 : 4, opacity: .9, dashArray: p.line === 'track' ? '6 5' : '2 6', lineCap: 'round' };   // claimed track / trails (disputed estimates)
   if (p.kind === 'arc-range') return { color: colour, weight: 9, opacity: .45, lineCap: 'butt' };
   if (p.kind === 'sighting') return { radius: 6, color: '#fff', weight: 1.5, fillColor: colour, fillOpacity: p.reachable ? 1 : .45, dashArray: p.reachable ? null : '2 3' };
   if (p.kind === 'sighting-minor') return { radius: 2.5, color: colour, weight: 1, fillColor: colour, fillOpacity: .5 };
