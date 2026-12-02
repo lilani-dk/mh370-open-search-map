@@ -23,3 +23,10 @@ hosted, only linked (`picture_link`). One picture is not freely licensed at all:
   (https://www.marinetraffic.com/en/ais/details/ships/shipid:9754405). Shown with credit; no freely licensed photo of the ship
   exists. It is **not** covered by CC BY 4.0 or the MIT licence: do not reuse it without the photographer's permission. It
   will be removed if the photographer asks.
+
+## Radio recordings not under CC BY
+
+`audio/atc/*.m4a` are short clips of the pilot-air traffic control radio recordings of MH370 that the Government of
+Malaysia released on 1 May 2014. They are quoted, one clip per exchange, to document the flight next to the official
+transcript; see `sources/atc-audio.md` for where each clip comes from. They are **not** covered by CC BY 4.0 or the MIT
+licence and keep their own rights. They will be removed if the rights holder asks.

@@ -21,6 +21,70 @@
  },
  "events": [
   {
+   "id": "R01",
+   "time_utc": "2014-03-07T16:26:39Z",
+   "time_myt": "2014-03-08T00:26:39+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "high",
+   "tracked_by": "ATC radio (KLIA Delivery)",
+   "title": "Route clearance to Beijing",
+   "detail": "Cleared to Beijing via PIBOS A departure, 6,000 ft, squawk 2157; the crew had asked for FL350 at 00:26:21 MYT. \"MAS 370 Welcome over to ground.\" \"Good Day.\"",
+   "source": "Ministry of Transport Malaysia, MAS 370 Pilot-ATC Radiotelephony Transcript (released 1 April 2014): https://www.mot.gov.my/en/Kenyataan%20Media%20MH%20370/Audio%20Transcript%20MH370%20Pilot-ATC%20BIT.pdf",
+   "page": "p.1, 00:26:39 MYT",
+   "audio": "audio/atc/r1-delivery-clearance.m4a",
+   "audio_s": 17
+  },
+  {
+   "id": "R02",
+   "time_utc": "2014-03-07T16:27:27Z",
+   "time_myt": "2014-03-08T00:27:27+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "high",
+   "tracked_by": "ATC radio (Lumpur Ground)",
+   "title": "Push-back and start approved",
+   "detail": "From bay C1: \"Push back and start approved Runway 32 Right Exit via Sierra 4.\" The crew read back \"POB 239\", the 239 people on board.",
+   "source": "Ministry of Transport Malaysia, MAS 370 Pilot-ATC Radiotelephony Transcript (released 1 April 2014): https://www.mot.gov.my/en/Kenyataan%20Media%20MH%20370/Audio%20Transcript%20MH370%20Pilot-ATC%20BIT.pdf",
+   "page": "p.1, 00:27:27 MYT",
+   "audio": "audio/atc/r2-pushback.m4a",
+   "audio_s": 21
+  },
+  {
+   "id": "R03",
+   "time_utc": "2014-03-07T16:32:13Z",
+   "time_myt": "2014-03-08T00:32:13+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "high",
+   "tracked_by": "ATC radio (Lumpur Ground)",
+   "title": "Taxi to holding point A11",
+   "detail": "The first taxi instruction was garbled (\"You are unreadable. Say again\"); repeated at 00:32:38 MYT: \"taxi to holding point Alfa 11 Runway 32 Right via standard route. Hold short of Bravo.\" The crew's first call says \"MAS377\" in the transcript.",
+   "source": "Ministry of Transport Malaysia, MAS 370 Pilot-ATC Radiotelephony Transcript (released 1 April 2014): https://www.mot.gov.my/en/Kenyataan%20Media%20MH%20370/Audio%20Transcript%20MH370%20Pilot-ATC%20BIT.pdf",
+   "page": "p.1, 00:32:13-00:32:42 MYT",
+   "audio": "audio/atc/r3-taxi.m4a",
+   "audio_s": 27
+  },
+  {
+   "id": "R04",
+   "time_utc": "2014-03-07T16:38:43Z",
+   "time_myt": "2014-03-08T00:38:43+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "high",
+   "tracked_by": "ATC radio (Lumpur Tower)",
+   "title": "Line up runway 32R",
+   "detail": "\"370 line up 32 Right Alfa 10.\" (Tower first called the flight at 00:35:53 MYT; that part of the recording is mixed with other traffic and is not cut as a clip.)",
+   "source": "Ministry of Transport Malaysia, MAS 370 Pilot-ATC Radiotelephony Transcript (released 1 April 2014): https://www.mot.gov.my/en/Kenyataan%20Media%20MH%20370/Audio%20Transcript%20MH370%20Pilot-ATC%20BIT.pdf",
+   "page": "p.2, 00:38:43 MYT",
+   "audio": "audio/atc/r4-line-up.m4a",
+   "audio_s": 6
+  },
+  {
    "id": "E01",
    "time_utc": "2014-03-07T16:40:37Z",
    "time_myt": "2014-03-08T00:40:37+08:00",
@@ -32,7 +96,9 @@
    "title": "Take-off clearance",
    "detail": "Lumpur Tower cleared MH370 for take-off (runway 32R) at 1640:37.",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
-   "page": "p.2 (PDF p.48)"
+   "page": "p.2 (PDF p.48)",
+   "audio": "audio/atc/e01-takeoff-clearance.m4a",
+   "audio_s": 7
   },
   {
    "id": "E02",
@@ -63,6 +129,22 @@
    "page": "SIR p.1 (PDF p.47); OPS p.9-10, Table 3"
   },
   {
+   "id": "R05",
+   "time_utc": "2014-03-07T16:42:05Z",
+   "time_myt": "2014-03-08T00:42:05+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "high",
+   "tracked_by": "ATC radio (Lumpur Approach)",
+   "title": "Identified on radar; climb FL180, direct to IGARI",
+   "detail": "\"Malaysian Three Seven Zero selamat pagi identified. Climb flight level one eight zero cancel SID turn right direct to IGARI\", then handed to Lumpur Radar on 132.6 at 00:42:52 MYT.",
+   "source": "Ministry of Transport Malaysia, MAS 370 Pilot-ATC Radiotelephony Transcript (released 1 April 2014): https://www.mot.gov.my/en/Kenyataan%20Media%20MH%20370/Audio%20Transcript%20MH370%20Pilot-ATC%20BIT.pdf",
+   "page": "p.2, 00:42:05-00:42:52 MYT",
+   "audio": "audio/atc/r5-approach-igari.m4a",
+   "audio_s": 24
+  },
+  {
    "id": "E04",
    "time_utc": "2014-03-07T16:42:27Z",
    "time_myt": "2014-03-08T00:42:27+08:00",
@@ -77,6 +159,38 @@
    "page": "p.19 (Ch.4)"
   },
   {
+   "id": "R06",
+   "time_utc": "2014-03-07T16:46:51Z",
+   "time_myt": "2014-03-08T00:46:51+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "high",
+   "tracked_by": "ATC radio (Lumpur Radar)",
+   "title": "Climb FL250",
+   "detail": "\"Malaysian Three Seven Zero Lumpur radar Good Morning climb flight level two five zero.\"",
+   "source": "Ministry of Transport Malaysia, MAS 370 Pilot-ATC Radiotelephony Transcript (released 1 April 2014): https://www.mot.gov.my/en/Kenyataan%20Media%20MH%20370/Audio%20Transcript%20MH370%20Pilot-ATC%20BIT.pdf",
+   "page": "p.2, 00:46:51 MYT",
+   "audio": "audio/atc/r6-climb-fl250.m4a",
+   "audio_s": 12
+  },
+  {
+   "id": "R07",
+   "time_utc": "2014-03-07T16:50:06Z",
+   "time_myt": "2014-03-08T00:50:06+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "high",
+   "tracked_by": "ATC radio (Lumpur Radar)",
+   "title": "Climb FL350",
+   "detail": "\"Malaysian Three Seven Zero climb flight level three five zero.\" Read back at 00:50:09 MYT.",
+   "source": "Ministry of Transport Malaysia, MAS 370 Pilot-ATC Radiotelephony Transcript (released 1 April 2014): https://www.mot.gov.my/en/Kenyataan%20Media%20MH%20370/Audio%20Transcript%20MH370%20Pilot-ATC%20BIT.pdf",
+   "page": "p.2, 00:50:06 MYT",
+   "audio": "audio/atc/r7-climb-fl350.m4a",
+   "audio_s": 7
+  },
+  {
    "id": "E05",
    "time_utc": "2014-03-07T17:01:17Z",
    "time_myt": "2014-03-08T01:01:17+08:00",
@@ -88,7 +202,9 @@
    "title": "Crew reports maintaining FL350",
    "detail": "PIC reported maintaining FL350 (ATSB Table 3 event 2).",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\")",
-   "page": "SIR p.2 (PDF p.48); OPS p.10, Table 3"
+   "page": "SIR p.2 (PDF p.48); OPS p.10, Table 3",
+   "audio": "audio/atc/e05-maintaining-fl350.m4a",
+   "audio_s": 6
   },
   {
    "id": "E06",
@@ -144,7 +260,9 @@
    "title": "Crew again reports maintaining FL350",
    "detail": "MH370 reported maintaining FL350 again.",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
-   "page": "p.2 (PDF p.48)"
+   "page": "p.2 (PDF p.48)",
+   "audio": "audio/atc/e09-maintaining-fl350-again.m4a",
+   "audio_s": 7
   },
   {
    "id": "E10",
@@ -172,7 +290,9 @@
    "title": "Instructed to contact Ho Chi Minh on 120.9 MHz",
    "detail": "KL ACC instructed MH370 to contact HCM ACC, 8.6 nm before IGARI (Figure 1.1A).",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
-   "page": "p.2 (PDF p.48); Fig.1.1A p.5 (PDF p.51)"
+   "page": "p.2 (PDF p.48); Fig.1.1A p.5 (PDF p.51)",
+   "audio": "audio/atc/e11-contact-ho-chi-minh.m4a",
+   "audio_s": 5
   },
   {
    "id": "E12",
@@ -186,7 +306,9 @@
    "title": "\"Good night Malaysian Three Seven Zero\"",
    "detail": "Last recorded radio transmission from MH370 (PIC). ATSB Table 3 event 4.",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\")",
-   "page": "SIR p.2 (PDF p.48); OPS p.10, Table 3"
+   "page": "SIR p.2 (PDF p.48); OPS p.10, Table 3",
+   "audio": "audio/atc/e12-good-night.m4a",
+   "audio_s": 3
   },
   {
    "id": "E13",

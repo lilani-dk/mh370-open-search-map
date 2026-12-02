@@ -222,6 +222,12 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp .tl li::before { content: ""; position: absolute; left: -18px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .pp .tl .tm { font: 500 12px var(--mono); color: var(--muted); } .pp .tl b { font-size: 13px; } .pp .tl .by { font-size: 12px; }
 .pp .tl .dt { font-size: 12px; color: var(--muted); } .pp .tl .pg { font-size: 11px; color: var(--faint); }
+.pp .au { justify-self: start; display: inline-flex; align-items: center; gap: 7px; margin: 4px 0 2px; padding: 4px 10px 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--accent); font: 600 12px inherit; font-family: inherit; cursor: pointer; }
+.pp .au:hover { border-color: var(--accent); } .pp .au:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pp .au .au-i { width: 12px; height: 12px; fill: currentColor; } .pp .au .au-stop { display: none; } .pp .au.on .au-play { display: none; } .pp .au.on .au-stop { display: inline; }
+.pp .au.on { background: var(--accent); border-color: var(--accent); color: var(--bg, #0b1020); }
+.pp .au .au-t { font: 500 11px var(--mono); opacity: .8; }
+.pp .au-cap { margin-top: -2px; }
 
 /* ---- panel redesign (approved 2026-12-01): quick views, search, on-the-map chips, groups by question, badges, info drawer ---- */
 :root { --accent-soft: rgba(10, 132, 255, .12); --obs: #15803d; --obs-bg: rgba(21, 128, 61, .12); --trc: #a16207; --trc-bg: rgba(161, 98, 7, .13);
@@ -1012,11 +1018,31 @@ function callout(p, ll) {
     `<span class="cl-by"><i style="background:${c}"></i>${esc(p.tracked_by)}</span></div>`;
   return L.marker(ll, { icon: L.divIcon({ className: `cl p${p.prio}`, html, iconSize: [0, 0] }), riseOnHover: true, keyboard: true, alt: `${p.time} UTC: ${p.title}` });
 }
+// The pilot-ATC radio recordings (owner 2026-12-02): Malaysia's official release of 1 May 2014, cut into one short clip per
+// exchange (audio/atc, see sources/atc-audio.md). Quoted for documentation; not under this map's CC BY licence.
+const AUDIO_CREDIT = 'Recordings: Government of Malaysia, released 1 May 2014, quoted as short clips. The release was shortened (gaps removed), other aircraft can be heard, and audio experts said it was probably edited. Not covered by this map\'s CC BY licence.';
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const audioBtn = e => `<button type="button" class="au" data-src="${esc(e.audio)}" data-s="${esc(e.audio_s || '')}" aria-label="Listen to the recording: ${esc(e.title)}">` +
+  `<svg class="au-i" viewBox="0 0 16 16" aria-hidden="true"><path class="au-play" d="M4 2.5v11l9-5.5z"/><path class="au-stop" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>` +
+  `<span>Listen</span><span class="au-t">${e.audio_s ? mmss(e.audio_s) : ''}</span></button>`;
+const radio = { a: null, btn: null };
+function radioStop() { if (radio.a) { radio.a.pause(); radio.a = null; } if (radio.btn) { radio.btn.classList.remove('on'); radio.btn.querySelector('.au-t').textContent = radio.btn.dataset.s ? mmss(+radio.btn.dataset.s) : ''; radio.btn.querySelector('span').textContent = 'Listen'; radio.btn = null; } }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.pp .au'); if (!b) return;
+  e.preventDefault(); const same = radio.btn === b; radioStop(); if (same) return;
+  const a = new Audio(b.dataset.src); radio.a = a; radio.btn = b; b.classList.add('on'); b.querySelector('span').textContent = 'Stop';
+  a.addEventListener('timeupdate', () => { if (radio.a === a && a.duration) b.querySelector('.au-t').textContent = mmss(Math.max(0, a.duration - a.currentTime)); });
+  a.addEventListener('ended', () => { if (radio.a === a) radioStop(); });
+  a.addEventListener('error', () => { if (radio.a === a) { radioStop(); b.querySelector('.au-t').textContent = 'could not load'; } });
+  a.play().catch(() => { if (radio.a === a) radioStop(); });
+});
+map.on('popupclose', radioStop);
 function eventPopup(p, file) {
   const [c, kind] = TRACK[p.type] || ['#888', ''];
   return `<div class="pp"><h4>${esc(p.time)} UTC · ${esc(p.title)}</h4><div class="tags"><span style="color:${c}">${esc(kind)}</span><span class="m-${esc(p.method)}">position ${esc(p.method)}</span></div>` +
     `<ol class="tl">${p.events.map(e => `<li><span class="tm">${esc(e.time_utc)}${e.time_myt ? ` <small>(${esc(e.time_myt)} MYT)</small>` : ''}</span><b>${esc(e.title)}</b>` +
-      `<span class="by">${esc(e.tracked_by)}</span>${e.detail ? `<span class="dt">${esc(e.detail)}</span>` : ''}<span class="pg">${esc(e.page)}</span></li>`).join('')}</ol>` +
+      `<span class="by">${esc(e.tracked_by)}</span>${e.audio ? audioBtn(e) : ''}${e.detail ? `<span class="dt">${esc(e.detail)}</span>` : ''}<span class="pg">${esc(e.page)}</span></li>`).join('')}</ol>` +
+    (p.events.some(e => e.audio) ? `<div class="cap au-cap">${esc(AUDIO_CREDIT)}</div>` : '') +
     `<dl><dt>Position</dt><dd>${esc(p.position)}</dd><dt>Sources</dt><dd>${p.sources.map(esc).join('<br>')}</dd></dl>` +
     `<a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download GeoJSON ↗</a></div>`;
 }

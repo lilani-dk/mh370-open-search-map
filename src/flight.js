@@ -131,7 +131,7 @@ const logonAt = (() => { const ring = arcRuns(1); let best = null;
     if (!best || d < best.d) best = { d, p }; }
   return best.p; })();
 const CALL = [
-  { id: 'takeoff', at: RWY32R.end, time: '16:42', title: 'Take-off from Kuala Lumpur', by: 'Air traffic control radar, ACARS', type: 'atc', ids: ['E01', 'E02', 'E03', 'E04'], dx: -150, dy: 30, prio: 2 },
+  { id: 'takeoff', at: RWY32R.end, time: '16:42', title: 'Take-off from Kuala Lumpur', by: 'Air traffic control radar, ACARS', type: 'atc', ids: ['R01', 'R02', 'R03', 'R04', 'E01', 'E02', 'E03', 'R05', 'E04', 'R06', 'R07'], dx: -150, dy: 30, prio: 2 },
   { id: 'acars', at: [ev('E06').lon, ev('E06').lat], time: '17:07', title: 'Last ACARS report', by: 'ACARS via satellite', type: 'acars', ids: ['E05', 'E06', 'E07', 'E08', 'E09'], dx: 150, dy: 40, prio: 2 },
   { id: 'goodnight', at: [ev('E12').lon, ev('E12').lat], time: '17:19', title: '"Good night, Malaysian three seven zero"', by: 'Radio, Kuala Lumpur control', type: 'atc', ids: ['E10', 'E11', 'E12'], dx: 150, dy: -40, prio: 2 },
   { id: 'igari', at: [ev('E13').lon, ev('E13').lat], time: '17:21', title: 'Transponder lost near IGARI', by: 'Secondary radar stops; only primary radar sees it now', type: 'off', ids: ['E13', 'E14', 'E15', 'E16'], dx: 130, dy: -120, prio: 1 },
@@ -155,7 +155,7 @@ const AIM = { takeoff: [130, 70], acars: [150, 30], goodnight: [140, -20], igari
   penang: [-30, 168], perak: [-40, 76], lastradar: [70, -150], logon: [-140, 120], turn: [-150, -120] };
 for (const c of CALL) if (AIM[c.id]) [c.dx, c.dy] = AIM[c.id];
 const callouts = CALL.map(c => {
-  const events = c.ids.map(ev).map(e => ({ time_utc: e.time_utc.slice(11, 19), time_myt: e.time_myt ? e.time_myt.slice(11, 16) : null, title: e.title, tracked_by: e.tracked_by, detail: e.detail, confidence: e.confidence, position_basis: e.position_basis, page: e.page }));
+  const events = c.ids.map(ev).map(e => ({ time_utc: e.time_utc.slice(11, 19), time_myt: e.time_myt ? e.time_myt.slice(11, 16) : null, title: e.title, tracked_by: e.tracked_by, detail: e.detail, confidence: e.confidence, position_basis: e.position_basis, page: e.page, ...(e.audio ? { audio: e.audio, audio_s: e.audio_s } : {}) }));
   const anchorEvent = c.ids.map(ev).find(e => e.lat != null);
   return { type: 'Feature', geometry: { type: 'Point', coordinates: c.at.map(v => +v.toFixed(4)) }, properties: {
     layer: 'flight-events', kind: 'event', id: c.id, time: c.time, title: c.title, tracked_by: c.by, type: c.type, dx: c.dx, dy: c.dy, prio: c.prio,
