@@ -3,6 +3,16 @@
   "entries": [
     {
       "date": "2026-12-02",
+      "type": "analysis",
+      "title": "The WSPR claim, tested blind",
+      "text": "Can WSPR amateur-radio reports detect aircraft? I tested it blind with the method fixed in advance: over 2.06 million Boeing 777 crossings the answer is no (AUC 0.5011, chance is 0.5, 0.59-0.60 claimed). A follow-up on the stations that were on the air on the MH370 nights gives the same (0.4915). So the WSPR crash points stay at zero weight. Plain-language summary: github.com/lilani-dk/wspr-aircraft-blind-test/blob/main/EXPLAINER.md",
+      "layers": [
+        "ed",
+        "a7"
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "type": "feature",
       "title": "How the arcs are made",
       "text": "A new page, Arcs: the seven satellite pings turned into seven rings, step by step with the real numbers from the log, from the logged timing to the 7th arc. Linked from the Map / Timeline switch.",

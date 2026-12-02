@@ -75,7 +75,7 @@
    "why": "Nesterov, O. (2018), Consideration of various aspects in a drift study of MH370 debris, Ocean Science 14, 387-402 (abstract): \"the likelihood of the crash site to be located between 25.5 and 30.5° S\", \"the segment from 28 to 30° S being the most promising\"; uses the aerial search, flaperon water temperatures and beached debris. Width across the arc: ASSUMPTION, same as the satellite analysis (sigma 9.7 NM), because a drift study does not constrain distance from the arc. An open drift model in this repository (src/drift.js, sources/drift.md) also favours 25.5-32 S."
   }
  ],
- "excluded": "WSPR points (Godfrey 2021, 2023): weight zero, our blind test found no signal (AUC 0.5011). Lyne 2024, Kristensen 2018: weight zero, contradicted by the drift and satellite analyses. Ocean Infinity 2025-26: 7,571 km2 searched but no map published, so it cannot be applied.",
+ "excluded": "WSPR points (Godfrey 2021, 2023): weight zero, my blind test found no signal (AUC 0.5011; 0.4915 on the 2014 stations). Lyne 2024, Kristensen 2018: weight zero, contradicted by the drift and satellite analyses. Ocean Infinity 2025-26: 7,571 km2 searched but no map published, so it cannot be applied.",
  "searches": [
   {
    "file": "atsb-2014-2017-all-coverage.geojson",
