@@ -156,6 +156,9 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .leaflet-marker-icon.ship { background: none; border: 0; display: flex; align-items: center; gap: 4px; width: auto !important; white-space: nowrap; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
 .leaflet-marker-icon.ship.old svg path { fill: #adb5bd; }
 .leaflet-marker-icon.ship.old span { color: #ced4da; }
+.leaflet-marker-icon.sat { background: none; border: 0; display: flex; align-items: center; gap: 5px; width: auto !important; white-space: nowrap; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+.leaflet-marker-icon.sat span { font: 500 11.5px/1.35 system-ui, sans-serif; color: #fff; background: rgba(15,20,30,.8); padding: 3px 6px; border-radius: 6px; }
+.leaflet-marker-icon.sat span small { color: #c4b5fd; font-size: 10.5px; }
 .leaflet-marker-icon.ship span { font: 500 11.5px/1.35 system-ui, sans-serif; color: #fff; background: rgba(15,20,30,.8); padding: 3px 6px; border-radius: 6px; }
 .pp .ph { display: block; position: relative; width: 100%; margin: 0 0 6px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--line); cursor: zoom-in; }
 .pp .ph img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: cover; }
@@ -977,9 +980,9 @@ $$('.tabs button').forEach(t => t.onclick = () => {
 { const t = $('.tabs button[data-tab="' + store.get('tab') + '"]'); if (t) t.click(); }
 
 // popups
-const SHOW = ['class', 'description', 'size', 'system', 'date', 'range_m', 'fish_height_m', 'follow_up', 'by', 'after_official_end', 'age_days', 'find', 'left_arc_at', 'days_adrift', 'windage', 'arc_range_of_all_paths', 'ship', 'last_event', 'port', 'speed_kn', 'heading_deg', 'departed', 'destination', 'eta_utc', 'flag', 'vessel_type', 'mmsi', 'days_after_crash', 'debris_match', 'reachable', 'outcome', 'from_utc', 'to_utc', 'hours', 'ships', 'dates', 'forecast_check', 'rule', 'result', 'radar_type', 'operator', 'depth', 'time', 'duration', 'detail', 'waves', 'wind', 'light', 'note', 'official', 'researchers', 'share', 'finds_reached', 'share_to_wa_coast', 'rank', 'max_slope_deg', 'covered_by', 'share_of_what_is_left', 'if_inside_2014_17_search', 'reasoning', 'caveats', 'nights_seen', 'lights_per_night', 'seen_utc', 'detection', 'in_lone_cluster', 'inside_our_suggestion', 'overlaps', 'distance_to_arc_km', 'share_in_models', 'arc_latitude', 'year', 'item', 'found', 'place', 'classification', 'level', 'uncertainty', 'basis', 'search', 'inputs', 'bto_us', 'position_published', 'altitude_ft', 'fuel_kg', 'rmp_number', 'width_nm', 'area_km2', 'atsb_area_km2', 'status', 'confidence', 'self_check', 'checks', 'points', 'source', 'traced_from', 'derived_from', 'position_basis', 'uncertainty_km', 'position_sources', 'notes', 'page', 'fetched', 'licence'];
-const LABEL = { class: 'Class', description: 'What the analyst saw', size: 'Size', system: 'Found by', range_m: 'Range from the sonar', fish_height_m: 'Sonar height above seabed', follow_up: 'Followed up with',  after_official_end: 'After the official end (29 May 2018)', age_days: 'Position age', find: 'Debris find', left_arc_at: 'This path starts at', days_adrift: 'Days adrift', arc_range_of_all_paths: 'All paths to this find start at', from_utc: 'From (UTC)', forecast_check: 'Against my forecast', to_utc: 'To (UTC)', share: 'Share of the drift fit', finds_reached: 'Debris finds it can reach', share_to_wa_coast: 'Particles passing the WA coast', max_slope_deg: 'Steepest slope', covered_by: 'Covered by', share_of_what_is_left: 'Share of what is left', if_inside_2014_17_search: 'Share if inside 2014-17', nights_seen: 'Nights seen', lights_per_night: 'Lights per night', seen_utc: 'Seen (UTC)', speed_kn: 'Speed', heading_deg: 'Course', departed: 'Departed', destination: 'Destination', eta_utc: 'Expected (UTC)', vessel_type: 'Vessel type', days_after_crash: 'Days after the crash', debris_match: 'Modelled debris near the ship', reachable: 'Reachable from the arc', outcome: 'What happened', in_lone_cluster: 'Part of the lone-ship cluster', inside_our_suggestion: 'Inside my suggestion', uncertainty_km: 'Could be off by up to', position_sources: 'Position from', distance_to_arc_km: 'From the 7th arc', share_in_models: 'Share of what is left', arc_latitude: 'Arc latitude', bto_us: 'BTO', altitude_ft: 'Altitude', width_nm: 'Width', area_km2: 'Area', atsb_area_km2: 'ATSB daily area', self_check: 'Self-check', traced_from: 'Traced from', position_published: 'Position as published', official: 'Official reports', result: 'What it saw', radar_type: 'Radar', researchers: 'Researchers', fuel_kg: 'Fuel left', rmp_number: 'Police coordinate no.', derived_from: 'Derived from' };
-const UNIT = { range_m: ' m', fish_height_m: ' m', atsb_area_km2: ' km²', days_after_crash: ' days', speed_kn: ' knots', heading_deg: '°', age_days: ' days', max_slope_deg: '°', uncertainty_km: ' km', distance_to_arc_km: ' km', bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
+const SHOW = ['class', 'description', 'size', 'system', 'date', 'range_m', 'fish_height_m', 'follow_up', 'by', 'after_official_end', 'age_days', 'find', 'left_arc_at', 'days_adrift', 'windage', 'arc_range_of_all_paths', 'ship', 'last_event', 'port', 'speed_kn', 'heading_deg', 'departed', 'destination', 'eta_utc', 'flag', 'vessel_type', 'mmsi', 'days_after_crash', 'debris_match', 'reachable', 'outcome', 'from_utc', 'to_utc', 'hours', 'ships', 'dates', 'forecast_check', 'rule', 'result', 'radar_type', 'operator', 'depth', 'time', 'duration', 'detail', 'waves', 'wind', 'light', 'note', 'official', 'researchers', 'share', 'finds_reached', 'share_to_wa_coast', 'rank', 'max_slope_deg', 'covered_by', 'share_of_what_is_left', 'if_inside_2014_17_search', 'reasoning', 'caveats', 'nights_seen', 'lights_per_night', 'seen_utc', 'detection', 'in_lone_cluster', 'inside_our_suggestion', 'overlaps', 'distance_to_arc_km', 'role', 'orbit', 'position_at_0019', 'height_km', 'drift_overnight', 'to_perth_km', 'launched', 'built_by', 'launch_mass_kg', 'design_life', 'share_in_models', 'arc_latitude', 'year', 'item', 'found', 'place', 'classification', 'level', 'uncertainty', 'basis', 'search', 'inputs', 'bto_us', 'position_published', 'altitude_ft', 'fuel_kg', 'rmp_number', 'width_nm', 'area_km2', 'atsb_area_km2', 'status', 'confidence', 'self_check', 'checks', 'points', 'source', 'traced_from', 'derived_from', 'position_basis', 'uncertainty_km', 'position_sources', 'notes', 'page', 'fetched', 'licence'];
+const LABEL = { class: 'Class', description: 'What the analyst saw', size: 'Size', system: 'Found by', range_m: 'Range from the sonar', fish_height_m: 'Sonar height above seabed', follow_up: 'Followed up with',  after_official_end: 'After the official end (29 May 2018)', age_days: 'Position age', find: 'Debris find', left_arc_at: 'This path starts at', days_adrift: 'Days adrift', arc_range_of_all_paths: 'All paths to this find start at', from_utc: 'From (UTC)', forecast_check: 'Against my forecast', to_utc: 'To (UTC)', share: 'Share of the drift fit', finds_reached: 'Debris finds it can reach', share_to_wa_coast: 'Particles passing the WA coast', max_slope_deg: 'Steepest slope', covered_by: 'Covered by', share_of_what_is_left: 'Share of what is left', if_inside_2014_17_search: 'Share if inside 2014-17', nights_seen: 'Nights seen', lights_per_night: 'Lights per night', seen_utc: 'Seen (UTC)', speed_kn: 'Speed', heading_deg: 'Course', departed: 'Departed', destination: 'Destination', eta_utc: 'Expected (UTC)', vessel_type: 'Vessel type', days_after_crash: 'Days after the crash', debris_match: 'Modelled debris near the ship', reachable: 'Reachable from the arc', outcome: 'What happened', in_lone_cluster: 'Part of the lone-ship cluster', inside_our_suggestion: 'Inside my suggestion', uncertainty_km: 'Could be off by up to', position_sources: 'Position from', distance_to_arc_km: 'From the 7th arc', role: 'Its part in MH370', orbit: 'Orbit', position_at_0019: 'Where it was', height_km: 'Height above the Earth', drift_overnight: 'Its movement that night', to_perth_km: 'To the Perth ground station', launched: 'Launched', built_by: 'Built by', launch_mass_kg: 'Mass at launch', design_life: 'Design life', share_in_models: 'Share of what is left', arc_latitude: 'Arc latitude', bto_us: 'BTO', altitude_ft: 'Altitude', width_nm: 'Width', area_km2: 'Area', atsb_area_km2: 'ATSB daily area', self_check: 'Self-check', traced_from: 'Traced from', position_published: 'Position as published', official: 'Official reports', result: 'What it saw', radar_type: 'Radar', researchers: 'Researchers', fuel_kg: 'Fuel left', rmp_number: 'Police coordinate no.', derived_from: 'Derived from' };
+const UNIT = { height_km: ' km', to_perth_km: ' km', launch_mass_kg: ' kg', range_m: ' m', fish_height_m: ' m', atsb_area_km2: ' km²', days_after_crash: ' days', speed_kn: ' knots', heading_deg: '°', age_days: ' days', max_slope_deg: '°', uncertainty_km: ' km', distance_to_arc_km: ' km', bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 function popup(p, file) {
   const val = k => typeof p[k] === 'boolean' ? (p[k] ? 'Yes' : 'No') : Array.isArray(p[k]) ? p[k].join('; ') : typeof p[k] === 'number' && k !== 'year' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
@@ -998,7 +1001,18 @@ function shipIcon(p, ll) {
   const old = p.age_days > 7 || p.method === 'read by hand', label = p.method === 'read by hand' ? 'last reported position' : 'last known position', day = p.seen_utc ? new Date(p.seen_utc.replace(' ', 'T') + 'Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   return L.marker(ll, { icon: L.divIcon({ className: 'ship' + (old ? ' old' : ''), html: `${svg}<span><b>${esc(p.ship)}</b>${old ? `<br>${label}<br>${esc(day)}` : ''}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: true, title: '' });
 }
+// the satellite of the arcs (src/satellite.js): an SVG satellite with its name. Both arc layers bring it along, so when
+// both are on only the first copy is shown
+const SATS = new Set();
+function satSync() { let first = true; for (const m of SATS) { const el = m.getElement(); if (el) el.style.display = first ? '' : 'none'; first = false; } }
+function satIcon(p, ll) {
+  const svg = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g stroke="#111" stroke-width="1.2" stroke-linejoin="round"><rect x="1.5" y="12" width="9" height="8" rx="1" fill="#7c3aed"/><rect x="21.5" y="12" width="9" height="8" rx="1" fill="#7c3aed"/><path d="M10.5 16h2M19.5 16h2" fill="none"/><rect x="12.5" y="11.5" width="7" height="9" rx="1.2" fill="#e9d5ff"/><path d="M16 11.5V8" fill="none"/><ellipse cx="16" cy="7" rx="3.2" ry="1.6" fill="#fff"/></g><path d="M6 12v8M26 12v8" stroke="#c4b5fd" stroke-width=".8"/></svg>';
+  const m = L.marker(ll, { icon: L.divIcon({ className: 'sat', html: `${svg}<span><b>${esc(p.name)}</b><br><small>${esc(p.height_km.toLocaleString('en'))} km up</small></span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), keyboard: true, title: '' });
+  m.on('add', () => { SATS.add(m); satSync(); }).on('remove', () => { SATS.delete(m); satSync(); });
+  return m;
+}
 function style(colour, p) {
+  if (p.kind === 'sat-track') return { color: '#c4b5fd', weight: 2, dashArray: '2 4', lineCap: 'round' };
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
   if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 3 : 1.8, dashArray: p.altitude_ft === 0 ? '7 5' : p.layer === 'arc7-ugib-2020' ? '2 5' : null, lineCap: 'round' };
   if (p.kind === 'band') return { color: colour, weight: 1, fillColor: colour, fillOpacity: 0.12 };
@@ -1099,8 +1113,9 @@ function fetchGJ(file, lv) {
     } catch (e) { delete raw[key]; throw e; } finally { if (!--pending) busy.hidden = true; }
   })();
 }
-async function loadFile(file, colour, lv) {
-  const key = lv + '/' + file;
+// owner: the layer that brings this file along (index.json "with"), so two layers sharing a file get their own copies
+async function loadFile(file, colour, lv, owner = '') {
+  const key = lv + '/' + file + (owner ? '@' + owner : '');
   if (!cache[key]) {
     pending++; busy.hidden = false;
     try {
@@ -1108,7 +1123,7 @@ async function loadFile(file, colour, lv) {
       if (cache[key]) return cache[key];
       const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
       cache[key] = L.geoJSON(gj, { style: f => style(colour, props(f)), smoothFactor: 1.5,
-        pointToLayer: (f, ll) => f.properties.kind === 'event' ? callout(f.properties, ll) : props(f).kind === 'ship-now' ? shipIcon(props(f), ll) : L.circleMarker(ll, { radius: 6 }),
+        pointToLayer: (f, ll) => f.properties.kind === 'event' ? callout(f.properties, ll) : props(f).kind === 'ship-now' ? shipIcon(props(f), ll) : props(f).kind === 'satellite' ? satIcon(props(f), ll) : L.circleMarker(ll, { radius: 6 }),
         onEachFeature: (f, lay) => { lay._p = props(f); lay.bindPopup(() => props(f).kind === 'event' ? eventPopup(props(f), file) : popup(props(f), file), { maxWidth: 360, maxHeight: 420 }); } });
     } finally { if (!--pending) busy.hidden = true; }
   }
@@ -1146,7 +1161,7 @@ async function load(l, lv) {
   }
   const files = [l.file, ...(l.with || [])], key = lv + '/' + files.join('+');
   if (files.length === 1) return loadFile(l.file, l.colour, lv);
-  if (!cache[key]) cache[key] = L.layerGroup(await Promise.all(files.map(f => loadFile(f, l.colour, lv))));
+  if (!cache[key]) cache[key] = L.layerGroup(await Promise.all(files.map(f => loadFile(f, l.colour, lv, f === l.file ? '' : l.file))));
   return cache[key];
 }
 
@@ -1771,7 +1786,7 @@ const GLOSS = [
   ['bfo', 'BFO (burst frequency offset)', /\bBFO\b/, 'The small shift in the radio frequency of each signal, also logged by Inmarsat. It depends mostly on how the aircraft moved relative to the satellite: it showed the aircraft heading north-west at 18:25 UTC and south by 18:40.'],
   ['arc7', '7th arc', /\b7th arc\b/i, 'The ring of possible positions at the distance of the aircraft\'s last satellite signal, at 00:19 UTC on 8 March 2014. The aircraft probably ran out of fuel and came down close to it, so every search follows it.'],
   ['handshake', 'Handshake', /\bhandshakes?\b/i, 'A short automatic exchange between the aircraft\'s satellite unit and the Inmarsat ground station: a log-on, or an hourly check when nothing else had been sent. The seven from 18:25 UTC on give the seven arcs.'],
-  ['inmarsat', 'Inmarsat', /\bInmarsat\b/, 'The satellite operator whose satellite over the Indian Ocean relayed the aircraft\'s satellite link. Its logs of those signals are the only data on the flight after the last radar contact.'],
+  ['inmarsat', 'Inmarsat', /\bInmarsat\b(?!-)/, 'The satellite operator whose satellite over the Indian Ocean relayed the aircraft\'s satellite link. Its logs of those signals are the only data on the flight after the last radar contact.'],
   ['acars', 'ACARS', /\bACARS\b/, 'Aircraft Communications Addressing and Reporting System: a data link that sends short messages and position reports from the aircraft. MH370\'s last ACARS report was at 17:07 UTC.'],
   ['primary', 'Primary radar', /\bprimary(?: \(military\))? radar\b/i, 'Radar that sees an aircraft by the echo of its own signal, without any help from the aircraft. Military primary radar followed MH370 after its transponder fell silent; the last position is from 18:22 UTC.'],
   ['secondary', 'Secondary radar', /\bsecondary radar\b/i, 'Radar that relies on the aircraft\'s transponder to reply with its identity and height. It lost MH370 near IGARI at about 17:21 UTC, when the transponder stopped replying.'],

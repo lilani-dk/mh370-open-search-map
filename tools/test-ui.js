@@ -30,8 +30,9 @@ async function click(p, x, y) {
 const screenXY = (p, ll) => p.eval(`(() => { const r = map.getContainer().getBoundingClientRect(), c = map.latLngToContainerPoint(${JSON.stringify(ll)}); return [r.left + c.x, r.top + c.y]; })()`);
 const on = (p, file, v = true) => p.eval(`setLayer(byFile[${JSON.stringify(file)}], ${v}); 0`);
 // shapes of a layer now on the map (hidden ones are taken out of their group)
+// the satellite (layers/inmarsat-3f1.geojson, brought along by the arc layers) is always shown, so it is not counted
 const shown = (p, file) => p.eval(`(() => { const a = active.get(${JSON.stringify(file)}); if (!a || !a.shown || !map.hasLayer(a.shown)) return 0; let n = 0;
-  const walk = l => { if (l instanceof L.LayerGroup) l.eachLayer(walk); else if (map.hasLayer(l)) n++; }; walk(a.shown); return n; })()`);
+  const walk = l => { if (l instanceof L.LayerGroup) l.eachLayer(walk); else if (map.hasLayer(l) && !(l._p && /^sat/.test(l._p.kind))) n++; }; walk(a.shown); return n; })()`);
 const setT = async (p, i) => { await p.eval(`(r => { r.value = ${i}; r.dispatchEvent(new Event('input', { bubbles: true })); })(document.getElementById('tbRange')); 0`); await sleep(700); };
 const stopOf = (p, iso) => p.eval(`STOPS.findIndex(s => s.t >= Date.parse(${JSON.stringify(iso)}))`);
 async function shot(p, name) {
@@ -444,7 +445,7 @@ async function shot(p, name) {
   let gs = await gstats(g);
   console.log('  entities per layer:', JSON.stringify(gs.layers));
   check(JSON.stringify(Object.keys(gs.layers).sort()) === JSON.stringify(flat0.a) && Object.values(gs.layers).every(n => n > 0), `the default layers are drawn (${flat0.a.length} layers, ${Object.values(gs.layers).reduce((a, b) => a + b, 0)} entities)`);
-  check(gs.layers['arc7.geojson'] === 3 && gs.layers['flight-path.geojson'] >= 10 && gs.layers['oi-ship-live.geojson'] >= 1, 'entity counts: 3 arcs, the flight path with its event dots, the ship');
+  check(gs.layers['arc7.geojson'] === 5 && gs.layers['flight-path.geojson'] >= 10 && gs.layers['oi-ship-live.geojson'] >= 1, 'entity counts: 3 arcs (+ the satellite and its track), the flight path with its event dots, the ship');
   const gv0 = JSON.parse(await g.eval(`JSON.stringify(G.view())`));
   check(near(gv0.center.lat, flat0.c.lat, .02) && near(gv0.center.lng, flat0.c.lng, .02) && near(gv0.zoom, flat0.z, .05), `switching keeps the view (centre ${gv0.center.lat.toFixed(2)}, ${gv0.center.lng.toFixed(2)}, zoom ${gv0.zoom.toFixed(2)})`);
   check(await g.eval(`/\\/b=relief\\/g=1$/.test(location.hash) && document.getElementById('globeBtn').getAttribute('aria-pressed') === 'true' && document.querySelector('#viewMode [data-v=globe]').getAttribute('aria-pressed') === 'true'`), 'the link records the mode (/g=1); the buttons show Globe', await g.eval('location.hash'));
