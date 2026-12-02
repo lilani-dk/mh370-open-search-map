@@ -28,7 +28,7 @@ const TIER = { // which layer each estimate goes to, and how it is drawn
   'csiro-2017-part3-best': 'official', 'csiro-2017-part3-west-a': 'official', 'csiro-2017-part3-west-b': 'official', 'inmarsat-2015-example-path': 'official',
   'ulich-2020-lep': 'independent', 'blelly-marchand-2023': 'independent',
   'godfrey-2021-wspr': 'disputed', 'godfrey-2023-wspr': 'disputed', 'lyne-2024-penang-longitude': 'disputed', 'kristensen-2018-christmas-island': 'disputed', 'nesterov-2018-drift': 'independent', 'hardy-2015-refined': 'independent', 'lyne-2024-cloud-trail': 'disputed' };
-const WSPR_TEST = 'My pre-registered blind test of WSPR aircraft detection (github.com/lilani-dk/wspr-aircraft-blind-test, 2026) found no signal: AUC 0.5011 over 2.06 million Boeing 777 crossings, and 0.4915 in a follow-up on the stations that were on the air on the MH370 nights, against 0.59-0.60 claimed. Not supported. Weighted zero in the residual model.';
+const WSPR_TEST = 'My pre-registered blind test of WSPR aircraft detection (github.com/lilani-dk/wspr-aircraft-blind-test, 2026) found no signal: AUC 0.5011 over 2.06 million Boeing 777 crossings, 0.4915 in a follow-up on the stations that were on the air on the MH370 nights, and 0.4925 on QTR901, the flight the authors published as proof (real ADS-B track, their own measure), against 0.57-0.60 claimed. Not supported. Weighted zero in the residual model.';
 const out = { official: [], independent: [], disputed: [] };
 for (const e of SRC.estimates) {
   const tier = TIER[e.id]; if (!tier) throw new Error('no tier for ' + e.id);
