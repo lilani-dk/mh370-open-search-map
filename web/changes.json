@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "Wording: the map's own work is 'my' (my open fit, my suggestion, Where I would look next, Drawn by me ...); quotes unchanged"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "April 2014 pings layer (Haixun 01, Ocean Shield TPL detections, Bluefin-21 tasking; sources/pings-2014.md); badge 'Ours' renamed 'Mine'"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-02",
    "text": "Airspace borders layer: Thai ADIZ (AIP GEN 3.3, pre-2025 text), Kuala Lumpur and Bangkok FIR boundaries, N571 waypoints; distances from the radar track (sources/airspace.md)"
-  },
-  {
-   "date": "2026-12-02",
-   "text": "What's new: refresh"
-  },
-  {
-   "date": "2026-12-02",
-   "text": "Pilot-ATC radio: 12 clips of the official 1 May 2014 recordings in the timeline popovers, 7 new radio events from the official transcript (sources/atc-audio.md)"
   }
  ]
 }
