@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "Other aircraft in the record: MH386 asked to call MH370 (SIR), calls via other aircraft at 17:57 (SIR), the Japan-bound crew's 'mumbling' (press report, unverified); positions not published"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Airspace borders layer: Thai ADIZ (AIP GEN 3.3, pre-2025 text), Kuala Lumpur and Bangkok FIR boundaries, N571 waypoints; distances from the radar track (sources/airspace.md)"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "What's new: refresh"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Guided tour, glossary, share links with layers, data ZIP, embed, contact; zoomed-out default view"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "CITATION.cff for v1.0.0"
   }
  ]
 }
