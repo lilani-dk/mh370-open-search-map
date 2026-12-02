@@ -1,0 +1,15 @@
+{
+ "what": "The dated forecast's posterior (src/combined.js default, 2 December 2026), cut to the search region; each cell is its share of the whole posterior",
+ "box": [
+  88,
+  -40,
+  100,
+  -30
+ ],
+ "cell_deg": 0.02,
+ "W": 600,
+ "H": 500,
+ "row0": "north",
+ "share_in_region": 0.61405,
+ "from": "data/forecast/combined-post.f32 (node src/combined.js --dump=data/forecast)"
+}

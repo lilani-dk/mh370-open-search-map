@@ -1,0 +1,150 @@
+{
+ "built": "2026-12-02",
+ "script": "src/reconcile.js",
+ "steps": [
+  {
+   "id": "s0",
+   "label": "As \"What's left\": published estimates (2-D), no evidence, no far-range band",
+   "suggestion_share": 0.3307,
+   "zone_share": 0.4831,
+   "missed_by_all_searches": 0.3125,
+   "bands": {
+    "30-33 S": 0.016,
+    "33-36 S": 0.685,
+    "36-39 S": 0.027,
+    "39-41.5 S": 0.013
+   },
+   "best_window": {
+    "lat": -35.8,
+    "lon": 93,
+    "share": 0.0551
+   }
+  },
+  {
+   "id": "s1",
+   "label": "+ far-range sonar band (lower detection at the swath edge)",
+   "suggestion_share": 0.3306,
+   "zone_share": 0.4833,
+   "missed_by_all_searches": 0.3126,
+   "bands": {
+    "30-33 S": 0.016,
+    "33-36 S": 0.685,
+    "36-39 S": 0.027,
+    "39-41.5 S": 0.014
+   },
+   "best_window": {
+    "lat": -35.8,
+    "lon": 93,
+    "share": 0.055
+   }
+  },
+  {
+   "id": "s2",
+   "label": "+ my end-of-flight kernels (published estimates along the arc only)",
+   "suggestion_share": 0.0529,
+   "zone_share": 0.2708,
+   "missed_by_all_searches": 0.4959,
+   "bands": {
+    "30-33 S": 0.038,
+    "33-36 S": 0.53,
+    "36-39 S": 0.127,
+    "39-41.5 S": 0.036
+   },
+   "best_window": {
+    "lat": -35.54,
+    "lon": 93.28,
+    "share": 0.0057
+   }
+  },
+  {
+   "id": "s3",
+   "label": "+ my route fit instead of the published estimates",
+   "suggestion_share": 0.0034,
+   "zone_share": 0.0198,
+   "missed_by_all_searches": 0.4048,
+   "bands": {
+    "30-33 S": 0.011,
+    "33-36 S": 0.038,
+    "36-39 S": 0.655,
+    "39-41.5 S": 0.295
+   },
+   "best_window": {
+    "lat": -37.46,
+    "lon": 87.92,
+    "share": 0.0049
+   }
+  },
+  {
+   "id": "s4",
+   "label": "+ drift",
+   "suggestion_share": 0.008,
+   "zone_share": 0.0432,
+   "missed_by_all_searches": 0.4137,
+   "bands": {
+    "30-33 S": 0.069,
+    "33-36 S": 0.082,
+    "36-39 S": 0.585,
+    "39-41.5 S": 0.263
+   },
+   "best_window": {
+    "lat": -37.46,
+    "lon": 87.92,
+    "share": 0.0044
+   }
+  },
+  {
+   "id": "s5",
+   "label": "+ 2014 aerial search",
+   "suggestion_share": 0.0117,
+   "zone_share": 0.0569,
+   "missed_by_all_searches": 0.3982,
+   "bands": {
+    "30-33 S": 0.016,
+    "33-36 S": 0.109,
+    "36-39 S": 0.641,
+    "39-41.5 S": 0.234
+   },
+   "best_window": {
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0046
+   }
+  },
+  {
+   "id": "s6",
+   "label": "+ French Pleiades objects",
+   "suggestion_share": 0.0205,
+   "zone_share": 0.0848,
+   "missed_by_all_searches": 0.3986,
+   "bands": {
+    "30-33 S": 0.015,
+    "33-36 S": 0.161,
+    "36-39 S": 0.603,
+    "39-41.5 S": 0.219
+   },
+   "best_window": {
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0043
+   }
+  },
+  {
+   "id": "s7",
+   "label": "+ barnacle and sound (= the combined default)",
+   "suggestion_share": 0.0203,
+   "zone_share": 0.0884,
+   "missed_by_all_searches": 0.4005,
+   "bands": {
+    "30-33 S": 0.025,
+    "33-36 S": 0.168,
+    "36-39 S": 0.591,
+    "39-41.5 S": 0.215
+   },
+   "best_window": {
+    "lat": -36.98,
+    "lon": 88.76,
+    "share": 0.0042
+   }
+  }
+ ]
+}

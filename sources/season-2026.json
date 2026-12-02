@@ -1,0 +1,11 @@
+{
+ "updated": "2026-12-02",
+ "forecast": "sources/forecast-2026-12.md",
+ "searched_so_far_km2": 0,
+ "dates": null,
+ "forecast_share_searched": 0,
+ "chance_of_a_find_so_far": 0,
+ "sonar_pod": 0.8,
+ "forecast_upper_bound_for_the_season": 0.0404,
+ "plain": "No search work seen in the AIS yet this season."
+}

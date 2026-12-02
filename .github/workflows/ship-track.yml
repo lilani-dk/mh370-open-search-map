@@ -20,6 +20,7 @@ jobs:
       - run: node src/gfw-track.js
         env:
           GFW_TOKEN: ${{ secrets.GFW_TOKEN }}
+      - run: node src/season-check.js
       - run: node src/gfw-live.js
         env:
           GFW_TOKEN: ${{ secrets.GFW_TOKEN }}
@@ -28,5 +29,5 @@ jobs:
         run: |
           git config user.name "lilani-dk"
           git config user.email "299311108+lilani-dk@users.noreply.github.com"
-          git add layers/oi-ship-live.geojson web/lo/oi-ship-live.json web/mid/oi-ship-live.json web/hi/oi-ship-live.json layers/oi-ship-enroute.geojson web/lo/oi-ship-enroute.json web/mid/oi-ship-enroute.json web/hi/oi-ship-enroute.json layers/oi-2025-ship.geojson web/lo/oi-2025-ship.json web/mid/oi-2025-ship.json web/hi/oi-2025-ship.json
+          git add layers/oi-ship-live.geojson web/lo/oi-ship-live.json web/mid/oi-ship-live.json web/hi/oi-ship-live.json layers/oi-ship-enroute.geojson web/lo/oi-ship-enroute.json web/mid/oi-ship-enroute.json web/hi/oi-ship-enroute.json layers/oi-2025-ship.geojson web/lo/oi-2025-ship.json web/mid/oi-2025-ship.json web/hi/oi-2025-ship.json layers/oi-2026-ship.geojson web/lo/oi-2026-ship.json web/mid/oi-2026-ship.json web/hi/oi-2026-ship.json sources/season-2026.json
           if git diff --cached --quiet; then echo "no change"; else git commit -m "Ship track: daily update from Global Fishing Watch" && git push; fi

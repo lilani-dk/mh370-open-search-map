@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-02",
+      "type": "layer",
+      "title": "The new search season, tracked",
+      "text": "A new layer, Search ships 2026-27, will show where the search ships work this season, from their AIS, updated daily. Its popup checks the progress against my dated forecast: how much of the forecast probability has been searched, and the chance of a find so far. It stays empty until the ships start work.",
+      "layers": [
+        "sh26"
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "type": "analysis",
       "title": "A forecast, written before the search",
       "text": "Before the search ship reaches the area, I have written down what my combined model expects, so it can be checked afterwards: the zone Ocean Infinity described holds about 9% of the remaining probability, and this season has at most a 4% chance of finding the aircraft if the model is right. Most of what is left lies at 36-39°S, outside the zone. How a find, or no find, will be scored is fixed in the same file. Write-up: sources/forecast-2026-12.md.",

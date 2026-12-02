@@ -5,13 +5,16 @@
 // the 2025-26 events matches the 7,571 km2 Malaysia reported as searched (AAIB / Ministry of Transport, 8 March 2026).
 // It is an approximation of where they searched, not the sonar lines. Data: Global Fishing Watch API (non-commercial,
 // attribution required), delay ~3-4 days. Needs GFW_TOKEN (env) or gfw-token.txt one folder up.
-//   node src/gfw-track.js   -> layers/oi-2025-ship.geojson
+// Seasons are kept apart: the widening is calibrated on the 2025-26 events only (before SEASON2_FROM), and the 2026-27
+// events get their own footprint with that same widening, so new events never change the 2025-26 calibration.
+//   node src/gfw-track.js   -> layers/oi-2025-ship.geojson, layers/oi-2026-ship.geojson
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SHIPS = { 'ARMADA 78 06': '0b99187cb-b7cc-256e-c1f4-2ad482594e6b', 'ARMADA 86 05': '7d9f03ed8-8ec3-1535-0e1f-1f1fdcfc6bef' };
 const ZONE = { west: 88, east: 100, south: -40, north: -30 };   // the 7th-arc search region
 const REPORTED_KM2 = 7571;
+const SEASON2_FROM = '2026-07-01';   // the contract's second deployment window starts in November 2026 (Malay Mail, 29 June 2026)
 const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gfw-token.txt'), 'utf8').trim();
 (async () => {
   const { rasterise } = require('./raster'), { contours } = await import('d3-contour'), { area } = await import('@turf/area'), { dp } = require('./simplify');
@@ -26,11 +29,12 @@ const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gf
       if (j.nextOffset == null) break; off = j.nextOffset;
     }
   }
-  const z = events.filter(e => e.position.lat > ZONE.south && e.position.lat < ZONE.north && e.position.lon > ZONE.west && e.position.lon < ZONE.east)
+  const all = events.filter(e => e.position.lat > ZONE.south && e.position.lat < ZONE.north && e.position.lon > ZONE.west && e.position.lon < ZONE.east)
     .sort((a, b) => a.start < b.start ? -1 : 1);
+  const z26 = all.filter(e => e.start >= SEASON2_FROM), z = all.filter(e => e.start < SEASON2_FROM);
   // footprint for a given widening (km): union of widened boxes on a 0.005-degree grid
   const box = [ZONE.west, ZONE.south, ZONE.east, ZONE.north], step = 0.005;
-  const foot = km => { const polys = z.map(e => { const [x0, y0, x1, y1] = e.boundingBox, c = Math.cos((y0 + y1) / 2 * Math.PI / 180), dx = km / (111.32 * c), dy = km / 110.57;
+  const foot = (km, list = z) => { const polys = list.map(e => { const [x0, y0, x1, y1] = e.boundingBox, c = Math.cos((y0 + y1) / 2 * Math.PI / 180), dx = km / (111.32 * c), dy = km / 110.57;
     return { type: 'Polygon', coordinates: [[[x0 - dx, y0 - dy], [x1 + dx, y0 - dy], [x1 + dx, y1 + dy], [x0 - dx, y1 + dy], [x0 - dx, y0 - dy]]] }; });
     return rasterise(polys, box, step); };
   const km2 = R => { let a = 0; for (let r = 0; r < R.H; r++) { const lat = ZONE.north - (r + 0.5) * step, c = (step * 111.32 * Math.cos(lat * Math.PI / 180)) * (step * 110.57); for (let k = 0; k < R.W; k++) if (R.grid[r * R.W + k]) a += c; } return a; };
@@ -53,5 +57,19 @@ const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gf
     from_utc: e.start.slice(0, 16).replace('T', ' '), to_utc: e.end.slice(0, 16).replace('T', ' '), hours: +((Date.parse(e.end) - Date.parse(e.start)) / 36e5).toFixed(1),
     method: 'observed', source: 'Global Fishing Watch API v3, loitering event ' + e.id, licence } });
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-2025-ship.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
+  // 2026-27: same widening, own layer
+  const f26 = [];
+  if (z26.length) { const R2 = foot(best.k, z26), mp2 = contours().size([R2.W, R2.H]).thresholds([0.5])(Float64Array.from(R2.grid))[0];
+    const g2 = { type: 'MultiPolygon', coordinates: mp2.coordinates.map(p => p.map(rg => dp(rg, 0.6).map(toLL)).filter(rg => rg.length >= 4)).filter(p => p.length) };
+    f26.push({ type: 'Feature', geometry: g2, properties: { layer: 'oi-2026-ship', kind: 'ship-footprint', what: "Probably searched in 2026-27 so far (from the ships' AIS)",
+      area_km2: Math.round(area({ type: 'Feature', geometry: g2, properties: {} }) / 1e6), dates: `${days(z26[0].start)} to ${days(z26[z26.length - 1].end)}`, ships: Object.keys(SHIPS).join(', '),
+      rule: `Where the ships loitered, widened by ${best.k} km, the widening calibrated on the 2025-26 season`, method: 'approximate',
+      confidence: "An approximation from the ships' positions, not the sonar coverage, about 4 days behind", source: 'Global Fishing Watch API v3, public-global-loitering-events (AIS)', fetched: new Date().toISOString().slice(0, 10), licence } });
+    for (const e of z26) f26.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+e.position.lon.toFixed(3), +e.position.lat.toFixed(3)] }, properties: {
+      layer: 'oi-2026-ship', kind: 'ship-event', what: `${e.ship}: slow movement ${e.start.slice(0, 16).replace('T', ' ')} UTC`, ship: e.ship,
+      from_utc: e.start.slice(0, 16).replace('T', ' '), to_utc: e.end.slice(0, 16).replace('T', ' '), hours: +((Date.parse(e.end) - Date.parse(e.start)) / 36e5).toFixed(1),
+      method: 'observed', source: 'Global Fishing Watch API v3, loitering event ' + e.id, licence } }); }
+  fs.writeFileSync(path.join(ROOT, 'layers', 'oi-2026-ship.geojson'), JSON.stringify({ type: 'FeatureCollection', features: f26 }) + '\n');
+  console.log(`2026-27: ${z26.length} events in the zone${z26.length ? ', ' + f26[0].properties.area_km2 + ' km2' : ''}`);
   console.log(`${z.length} events in the zone (${z[0].start.slice(0, 10)} to ${z[z.length - 1].end.slice(0, 10)}); AUV widening ${best.k} km -> ${Math.round(best.a)} km2 (reported ${REPORTED_KM2})`);
 })().catch(e => { console.error(e.message); process.exit(1); });

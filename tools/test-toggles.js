@@ -13,19 +13,21 @@ const { open, sleep } = require(process.env.CHROME_HELPER || 'C:/Users/Rapand/De
   // count map layers that came from a file: active entries whose 'shown' layer is on the map and has content
   const state = () => p.eval(`JSON.stringify((() => { const out = {}; for (const [f, a] of active) { const lay = a.shown; let n = 0; if (lay) { const walk = l => { if (l.getLayers) l.getLayers().forEach(walk); else n++; }; walk(lay); }
     out[f] = { shown: !!lay && map.hasLayer(lay), n }; } return out; })())`).then(JSON.parse);
-  const files = JSON.parse(await p.eval(`JSON.stringify(ALL.map(l => [l.file, l.title, !!l.details]))`));
+  const EMPTY_OK = new Set(JSON.parse(await p.eval(`JSON.stringify(ALL.filter(l => l.empty_ok).map(l => l.file))`)));
+  const files = JSON.parse(await p.eval(`JSON.stringify(ALL.map(l => [l.file, l.title, !!l.details, !!l.empty_ok]))`));
   console.log(`${files.length} layers`);
   // open every group and every "Details"
   if (process.env.ZOOM) { await p.eval(`map.setView([-34.8, 94.4], ${process.env.ZOOM}); 0`); await sleep(1500); }
   await p.eval(`document.querySelectorAll('.grp.shut .gh').forEach(b => b.click()); document.querySelectorAll('.ldet').forEach(d => d.open = true); 0`);
   await p.eval(`document.querySelector('[data-clear]')?.click(); 0`); await sleep(500);
-  for (const [file, title] of files) {
+  for (const [file, title, , emptyOk] of files) {
     const sel = `[...document.querySelectorAll('.lrow input')].find(i => i.getAttribute('aria-label') === ${JSON.stringify(title)})`;
     // 1. click the switch itself
     await p.eval(`(() => { const i = ${sel}; i.scrollIntoView({ block: 'center' }); i.click(); })(); 0`); await sleep(2200);
     let st = await state(), s = st[file];
     if (!s) bad(`${title}: switch did not turn it on (not active)`);
     else if (!s.shown) bad(`${title}: active but not on the map`);
+    else if (s.n === 0 && emptyOk) ok(`${title}: on, empty (allowed: fills in during the season)`);
     else if (s.n === 0) bad(`${title}: on the map but empty`);
     else ok(`${title}: on (${s.n} shapes)`);
     const checked = await p.eval(`${sel}.checked`);
@@ -43,7 +45,7 @@ const { open, sleep } = require(process.env.CHROME_HELPER || 'C:/Users/Rapand/De
     await p.eval(`document.querySelector('.vchip[data-v=${JSON.stringify(name)}]').click(); 0`); await sleep(3000);
     const st = await state(), on = Object.keys(st).sort(), exp = [...want].sort();
     if (JSON.stringify(on) !== JSON.stringify(exp)) bad(`view "${name}": layers on`, JSON.stringify(on));
-    else if (Object.values(st).some(s => !s.shown || !s.n)) bad(`view "${name}": a layer is active but not drawn`, JSON.stringify(st));
+    else if (Object.entries(st).some(([f, s]) => !s.shown || (!s.n && !EMPTY_OK.has(f)))) bad(`view "${name}": a layer is active but not drawn`, JSON.stringify(st));
     else ok(`view "${name}": ${on.length} layers drawn`);
     if (!(await p.eval(`document.querySelector('.vchip[data-v=${JSON.stringify(name)}]').getAttribute('aria-pressed') === 'true'`))) bad(`view "${name}": chip not highlighted`);
   }
