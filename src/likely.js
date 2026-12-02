@@ -28,7 +28,7 @@ const TIER = { // which layer each estimate goes to, and how it is drawn
   'csiro-2017-part3-best': 'official', 'csiro-2017-part3-west-a': 'official', 'csiro-2017-part3-west-b': 'official', 'inmarsat-2015-example-path': 'official',
   'ulich-2020-lep': 'independent', 'blelly-marchand-2023': 'independent',
   'godfrey-2021-wspr': 'disputed', 'godfrey-2023-wspr': 'disputed', 'lyne-2024-penang-longitude': 'disputed', 'kristensen-2018-christmas-island': 'disputed' };
-const WSPR_TEST = 'Our pre-registered blind test of WSPR aircraft detection (github.com/lilani-dk/wspr-aircraft-blind-test, 2026) found no signal: AUC 0.5011, not supported. Weighted zero in the residual model.';
+const WSPR_TEST = 'My pre-registered blind test of WSPR aircraft detection (github.com/lilani-dk/wspr-aircraft-blind-test, 2026) found no signal: AUC 0.5011, not supported. Weighted zero in the residual model.';
 const out = { official: [], independent: [], disputed: [] };
 for (const e of SRC.estimates) {
   const tier = TIER[e.id]; if (!tier) throw new Error('no tier for ' + e.id);

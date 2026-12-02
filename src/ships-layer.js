@@ -9,8 +9,8 @@ const NEAR_KM = 600, CRASH = Date.parse('2014-03-08T00:19:29Z');
 const licence = 'AIS events: Global Fishing Watch (globalfishingwatch.org), non-commercial use with attribution; drift: this project (OSCAR currents, MERRA-2 wind); layer CC BY 4.0';
 // what we found out about a ship (registries and news), with sources
 const ABOUT = {
-  'ORYONG NO801': 'Korean tuna longliner, 47.5 m, call sign DTBU7, built 1989; owner Sajo Industries Co., Ltd., Seoul (WCPFC vessel record 2165; CCSBT vessel record 4493). Longliners haul lines for hours a day with crew on deck. We know of no report from this ship about MH370 and no sign it was ever asked.',
-  'XUE LONG': 'Chinese research icebreaker (Snow Dragon). In the Antarctic early in 2014, in Fremantle by about 21 March, when it was sent to join the MH370 search (China Daily, 21 March 2014). On 12 March it was on its way from the Antarctic and moved slowly for about 25 hours right next to the 7th arc, before anyone was searching the southern Indian Ocean. Why it went slowly there is not known to us.',
+  'ORYONG NO801': 'Korean tuna longliner, 47.5 m, call sign DTBU7, built 1989; owner Sajo Industries Co., Ltd., Seoul (WCPFC vessel record 2165; CCSBT vessel record 4493). Longliners haul lines for hours a day with crew on deck. I know of no report from this ship about MH370 and no sign it was ever asked.',
+  'XUE LONG': 'Chinese research icebreaker (Snow Dragon). In the Antarctic early in 2014, in Fremantle by about 21 March, when it was sent to join the MH370 search (China Daily, 21 March 2014). On 12 March it was on its way from the Antarctic and moved slowly for about 25 hours right next to the 7th arc, before anyone was searching the southern Indian Ocean. Why it went slowly there is not known to me.',
 };
 const key = r => `${r.vessel_id}|${r.start_utc}|${r.type}`;
 const drift = {}; for (const [R, j] of Object.entries(runs)) for (const e of j.events) (drift[key(e)] ??= {})[R] = e;
@@ -48,7 +48,7 @@ features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [xl.lon
   position: 'GFW loitering event position', events: [ev(xl, 'XUE LONG moves slowly for about 25 hours (12 Mar 04:14 to 13 Mar 05:11 UTC)', `${ABOUT['XUE LONG']} ${mx.text}`)],
   sources: [ships.source, 'China Daily, 21 March 2014', 'drift test: src/ships-drift.js'], licence } });
 features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [oy.lon, oy.lat] }, properties: { layer: 'ships-2014', kind: 'event', id: 'oryong', time: '13-19 Mar 2014',
-  title: 'ORYONG NO801 fishes in our suggested area', tracked_by: 'Day 5-11. In the modelled debris if MH370 ended at ~35.75°S', type: 'ship', dx: 170, dy: 230, prio: 1, method: 'observed',
+  title: 'ORYONG NO801 fishes in my suggested area', tracked_by: 'Day 5-11. In the modelled debris if MH370 ended at ~35.75°S', type: 'ship', dx: 170, dy: 230, prio: 1, method: 'observed',
   position: 'GFW fishing event position (14 March)', events: [ev(oy, 'ORYONG NO801 fishing, 6 km from the 7th arc (14 Mar 09:01 UTC)', `${ABOUT['ORYONG NO801']} ${mo.text}`)],
   sources: [ships.source, 'WCPFC vessel record 2165; CCSBT vessel record 4493', 'drift test: src/ships-drift.js'], licence } });
 fs.writeFileSync(path.join(ROOT, 'layers', 'ships-2014.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');

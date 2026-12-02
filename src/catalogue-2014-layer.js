@@ -11,12 +11,12 @@ const out = [];
 for (const f of g.features) {
   const p = f.properties;
   if (p.layer === 'catalogue-2014-area') { out.push({ type: 'Feature', geometry: f.geometry, properties: { layer: 'catalogue-2014', kind: 'cat-area', method: 'derived',
-    what: 'Area searched in the catalogues: ' + p.name, note: 'Every public catalogue we could reach without paying was searched here for 8 March to 29 April 2014. Nothing public was taken from 8 to 20 March.', licence: 'CC BY 4.0' } }); continue; }
+    what: 'Area searched in the catalogues: ' + p.name, note: 'Every public catalogue I could reach without paying was searched here for 8 March to 29 April 2014. Nothing public was taken from 8 to 20 March.', licence: 'CC BY 4.0' } }); continue; }
   const radar = /RADARSAT/.test(p.mission);
   const bits = [`${p.mission}, ${p.resolution_m} m pixels${radar ? ' (radar: sees through cloud, too coarse for single pieces of debris)' : ''}`];
   if (p.cloud_cover_pct != null) bits.push(`cloud ${Math.round(p.cloud_cover_pct)} % (operator's estimate)`);
-  if (p.in_box) bits.push('inside the area our drift back-tracks of the French and Italian objects point to');
-  if (p.drift_band_pct) bits.push(`about ${p.drift_band_pct} % of our modelled debris (from 34.5-36.5°S) lay inside it at that time`);
+  if (p.in_box) bits.push('inside the area my drift back-tracks of the French and Italian objects point to');
+  if (p.drift_band_pct) bits.push(`about ${p.drift_band_pct} % of my modelled debris (from 34.5-36.5°S) lay inside it at that time`);
   bits.push('Catalogue entry only: the image itself is commercial');
   out.push({ type: 'Feature', geometry: f.geometry, properties: { layer: 'catalogue-2014', kind: radar ? 'cat-radar' : 'cat-optical', colour: COL[p.mission] || '#e5e7eb', method: 'observed',
     what: `Satellite picture, ${day(p.acquisition_utc)}`, note: bits.join('. ') + '.', source: `${p.catalogue}; product ${p.product_id}${p.quicklook ? '; preview ' + p.quicklook : ''}`, licence: 'Footprint metadata from the public catalogue' } });

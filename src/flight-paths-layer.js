@@ -42,7 +42,7 @@ for (const f of g.features) {
     const P = JSON.parse(line.properties.params), dTurn = P.angle_after_deg - P.angle_deg, evT = P.event_utc.slice(0, 5);
     if (cross.properties.path !== 'best-north-path' || Math.abs(la) > 35) throw new Error('northern crossing not as expected');
     const base = { layer: 'flight-paths', mode: 'magnetic track with a late second turn', colour: '#a3e635', method: 'derived', caveats,
-      reasoning: 'Tested because the drift evidence and the French satellite objects point north of the searched stretch. With one extra event, only a second turn late in the flight (about 20:41) reaches 30-33°S; any event before 19:41 cannot. Combined with our drift fit, most of the probability lands at 30-33°S, but satellite data and drift only meet in the tails of both.',
+      reasoning: 'Tested because the drift evidence and the French satellite objects point north of the searched stretch. With one extra event, only a second turn late in the flight (about 20:41) reaches 30-33°S; any event before 19:41 cannot. Combined with my drift fit, most of the probability lands at 30-33°S, but satellite data and drift only meet in the tails of both.',
       source: 'src/flight-manoeuvre.js; sources/flight-manoeuvre.md (same data and model as the other routes, one extra event, BIC penalty)', licence: 'CC BY 4.0' };
     out.push({ type: 'Feature', geometry: line.geometry, properties: { ...base, kind: 'fp-north', what: 'Northern alternative: a late second turn',
       note: `Fits the satellite data worse than the steady routes (chi-square ${chi} for 15 measurements against ${chi0}; ${dbic} worse once the extra turn is counted). Ends at ${fmt(la, lo)}.` } });

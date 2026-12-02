@@ -14,7 +14,7 @@ const features = rows.map(r => {
   return { type: 'Feature', geometry: { type: 'LineString', coordinates: seg.map(([x, y]) => [+x.toFixed(3), +y.toFixed(3)]) }, properties: {
     layer: 'drift-arc', kind: 'drift-segment', what: `Debris drift fit: arc at ${(-r.lat).toFixed(1)}°S`, share: +r.post.toFixed(4), relative: +(r.post / max).toFixed(3),
     finds_reached: `${r.reached} of ${runs[0].finds.length}`, share_to_wa_coast: `${(100 * r.wa).toFixed(1)}%`,
-    method: 'derived', confidence: 'Our open model (OSCAR currents, MERRA-2 wind, windage 0.5-2.5%). It agrees with Nesterov (2018: 25.5-30.5 S) and disagrees with CSIRO (35.6 S), whose model also used flaperon drift tests and the Pleiades images. Debris finds only; the 2014 aerial search is not in it (see sources/drift.md)',
+    method: 'derived', confidence: 'My open model (OSCAR currents, MERRA-2 wind, windage 0.5-2.5%). It agrees with Nesterov (2018: 25.5-30.5 S) and disagrees with CSIRO (35.6 S), whose model also used flaperon drift tests and the Pleiades images. Debris finds only; the 2014 aerial search is not in it (see sources/drift.md)',
     source: 'src/drift.js, sources/drift-seed11/22/33.json; currents NASA PO.DAAC OSCAR v2; wind NASA GES DISC MERRA-2', licence: 'CC BY 4.0' } };
 }).filter(Boolean);
 fs.writeFileSync(path.join(ROOT, 'layers', 'drift-arc.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');

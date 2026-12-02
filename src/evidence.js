@@ -22,8 +22,8 @@ const F = [];
     doc: 'sources/residual-config.json', assumption: 'Same components and weights as the "What\'s left" model; DSTG counts once (87.5 % south of 36.1°S, 12.5 % to 32.5°S).', v: norm(v) }); }
 // 2. our debris drift fit (includes "no debris found in Western Australia")
 { const R = J('sources/drift-results.json').rows.map(r => [r.lat, r.posterior]).sort((a, b) => b[0] - a[0]);
-  F.push({ id: 'drift', title: 'Debris drift fit (our open model)', sub: 'Where and when the 17 finds washed up; includes no finds in Western Australia', on: true,
-    doc: 'sources/drift.md', assumption: 'Our open drift model, tested against 335 drifters (modest skill). Favours 25.5-32°S.', v: norm(LAT.map(l => Math.max(0, interp(R, l)))) }); }
+  F.push({ id: 'drift', title: 'Debris drift fit (my open model)', sub: 'Where and when the 17 finds washed up; includes no finds in Western Australia', on: true,
+    doc: 'sources/drift.md', assumption: 'My open drift model, tested against 335 drifters (modest skill). Favours 25.5-32°S.', v: norm(LAT.map(l => Math.max(0, interp(R, l)))) }); }
 // 3. what the searches covered: mean chance a wreck within 25 NM of the arc was missed by every search
 { const S = J('data/survive-grid.json'), [W0, , , N0] = S.box, arc = J('layers/arc7.geojson').features.find(f => f.properties.layer === 'arc7-atsb-reference').geometry.coordinates;
   const onArc = lat => { for (let i = 1; i < arc.length; i++) { const [x0, y0] = arc[i - 1], [x1, y1] = arc[i]; if ((y0 - lat) * (y1 - lat) <= 0 && y0 !== y1) return x0 + (lat - y0) / (y1 - y0) * (x1 - x0); } return null; };

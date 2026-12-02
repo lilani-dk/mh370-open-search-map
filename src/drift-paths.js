@@ -33,7 +33,7 @@ for (const f of D) {
       find: `${meta.place || ''}${meta.country ? ', ' + meta.country : ''} (found ${meta.found || ''})`, left_arc_at: `${(-p.lat).toFixed(1)}°S, ${p.off} km from the arc`,
       days_adrift: p.days, windage: `${(100 * p.wnd).toFixed(1)}% of the wind`,
       arc_range_of_all_paths: `${(-q(0.9)).toFixed(1)}-${(-q(0.1)).toFixed(1)}°S (middle 80% of ${f.paths.length} paths that reached it)`,
-      method: 'derived', confidence: 'A path of a model particle that reached this find in our open drift model (src/drift.js). Not an observed track; many different paths reach each find',
+      method: 'derived', confidence: 'A path of a model particle that reached this find in my open drift model (src/drift.js). Not an observed track; many different paths reach each find',
       source: 'src/drift.js (OSCAR v2 currents, MERRA-2 wind), src/drift-paths.js', licence: 'CC BY 4.0' } }); }
   console.log(f.id, f.paths.length, 'paths; typical start', (-f.paths[med].lat).toFixed(1) + 'S', '| middle 80%', (-q(0.9)).toFixed(1) + '-' + (-q(0.1)).toFixed(1) + 'S');
 }

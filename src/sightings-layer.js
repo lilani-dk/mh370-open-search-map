@@ -9,7 +9,7 @@ const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'satellite-sight
 const licence = 'Sighting positions: as published (sources in each popup); drift test: this project; layer CC BY 4.0';
 const res = id => R.tests.find(t => t.id === id);
 const verdict = t => t.reachable ? `Debris from the 7th arc can be here at this time only if MH370 ended at about ${Math.abs(t.lat_range[0])}-${Math.abs(t.lat_range[1])}°S (best ${Math.abs(t.best_lat)}°S, ${(t.best_share * 100).toFixed(0)} % of particles from there within ${t.radius_km || 'the area'}${t.radius_km ? ' km' : ''}; weighted mean ${Math.abs(t.weighted_mean_lat)}°S).`
-  : 'No particle from anywhere on the 7th arc (20-40°S) reaches this place by this date in our drift model: this was almost certainly not MH370 debris.';
+  : 'No particle from anywhere on the 7th arc (20-40°S) reaches this place by this date in my drift model: this was almost certainly not MH370 debris.';
 const features = [];
 const point = (s, t, extra = {}) => features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: {
   layer: 'sightings-2014', kind: 'sighting', what: t.what, reachable: t.reachable, reasoning: verdict(t), position_basis: s.position_quality,
@@ -46,7 +46,7 @@ const arc = JSON.parse(fs.readFileSync(path.join(ROOT, 'layers', 'arc7.geojson')
 const [n, s] = phr.lat_range, seg = arc.filter(([, y]) => y <= n && y >= s);
 features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: seg }, properties: {
   layer: 'sightings-2014', kind: 'arc-range', what: `Where the French detections point: 7th arc ${Math.abs(n)}-${Math.abs(s)}°S`,
-  reasoning: `If the Pléiades objects of 23 March (and the French radar detections of ~21 March) were MH370 debris, our forward drift says the aircraft ended between ${Math.abs(n)} and ${Math.abs(s)}°S on the arc, most likely near ${Math.abs(phr.weighted_mean_lat)}°S. Stable for search radii of 25-100 km and windage of 0.5-2.5 %. CSIRO's 2017 analysis of the same images gave 35.6°S 92.8°E. None of the objects was ever identified.`,
+  reasoning: `If the Pléiades objects of 23 March (and the French radar detections of ~21 March) were MH370 debris, my forward drift says the aircraft ended between ${Math.abs(n)} and ${Math.abs(s)}°S on the arc, most likely near ${Math.abs(phr.weighted_mean_lat)}°S. Stable for search radii of 25-100 km and windage of 0.5-2.5 %. CSIRO's 2017 analysis of the same images gave 35.6°S 92.8°E. None of the objects was ever identified.`,
   method: 'derived', source: 'src/sightings.js; data: Geoscience Australia 2017; drift: src/surface-drift.js', licence } });
 fs.writeFileSync(path.join(ROOT, 'layers', 'sightings-2014.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
 console.log(features.length, 'features');

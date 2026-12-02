@@ -34,8 +34,8 @@ const CONFIG = {
   along_arc: {
     prior: 'manoeuvre_bic', lat_range: [-41, -20], step_deg: 0.05,
     options: {
-      manoeuvre_bic: 'Our route fit (src/flight-manoeuvre.js), all four families (none, second turn, speed change, step climb/descent) and five modes, each P(L) = exp(-(profile chi2(L) + k ln 15)/2): the BIC weighting of sources/flight-manoeuvre.md',
-      route_only: 'Our route fit without a manoeuvre (family "none" only): manoeuvre switched off',
+      manoeuvre_bic: 'My route fit (src/flight-manoeuvre.js), all four families (none, second turn, speed change, step climb/descent) and five modes, each P(L) = exp(-(profile chi2(L) + k ln 15)/2): the BIC weighting of sources/flight-manoeuvre.md',
+      route_only: 'My route fit without a manoeuvre (family "none" only): manoeuvre switched off',
       published_marginal: 'The published estimates of sources/residual-config.json projected onto arc latitude, then spread across the arc with our end-of-flight kernels',
       published_2d: 'The published estimates exactly as src/residual.js builds them (its own across-arc widths); no kernels',
     },
