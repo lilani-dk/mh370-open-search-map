@@ -3,6 +3,13 @@
   "entries": [
     {
       "date": "2026-12-02",
+      "type": "fix",
+      "title": "Tidier timeline filters and arcs diagram",
+      "text": "The timeline filters and search now sit on one row, with search as a pill of its own. On the Arcs page the side view's tilted labels now sit evenly along their lines.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-02",
       "type": "feature",
       "title": "Timeline: dates on the line, one card per day",
       "text": "On wide screens each date now sits on the centre line as the anchor for its card, and entries from the same day share one card with a \"Show more\" button. Fixed: an empty stretch of line could appear after opening the night of the flight and scrolling back up.",
