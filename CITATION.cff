@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this map, its data or its analyses, please cite it as below."
-title: "MH370 open search map"
+title: "MH370 Open Search Map"
 abstract: >-
   An open, reproducible map of every underwater search for Malaysia Airlines flight MH370 (2014-2026) and the evidence
   behind them, as sourced GeoJSON layers, with open analyses: flight route reconstruction, debris drift, an automated

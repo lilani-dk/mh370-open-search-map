@@ -1,6 +1,6 @@
-# MH370 open search map
+# MH370 Open Search Map
 
-[![The MH370 open search map: the flight path, the satellite arcs and fitted routes down to the 7th arc in the southern Indian Ocean](images/social-preview.jpg)](https://lilani-dk.github.io/mh370-open-search-map/)
+[![The MH370 Open Search Map: the flight path, the satellite arcs and fitted routes down to the 7th arc in the southern Indian Ocean](images/social-preview.jpg)](https://lilani-dk.github.io/mh370-open-search-map/)
 
 An open, reproducible map of every underwater search for Malaysia Airlines flight MH370 (2014–2026), set against the 7th arc
 and the competing estimates of where the aircraft is. Many maps of the search exist, but as pictures; the coordinates behind

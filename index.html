@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MH370 open search map</title>
+<title>MH370 Open Search Map</title>
 <meta name="description" content="Every underwater search for MH370 as open, sourced map layers: the 2014-2017 sonar coverage, the 7th arc and more.">
 <link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MH370 open search map">
-<meta property="og:title" content="MH370 open search map">
+<meta property="og:site_name" content="MH370 Open Search Map">
+<meta property="og:title" content="MH370 Open Search Map">
 <meta property="og:description" content="Every search, the satellite arcs, debris drift and new tests, as open, sourced layers you can check and rebuild.">
 <meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/">
 <meta property="og:image" content="https://lilani-dk.github.io/mh370-open-search-map/images/social-preview.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="The MH370 open search map: the flight path, the satellite arcs and fitted routes down to the 7th arc in the southern Indian Ocean">
+<meta property="og:image:alt" content="The MH370 Open Search Map: the flight path, the satellite arcs and fitted routes down to the 7th arc in the southern Indian Ocean">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -520,7 +520,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 <aside id="panel" class="card" aria-label="Map layers">
   <div class="head">
     <div class="eyebrow">Open data · CC BY 4.0 <a class="tllink" href="timeline/">Timeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-    <h1>MH370 open search map</h1>
+    <h1>MH370 Open Search Map</h1>
     <button class="iconbtn" id="closePanel" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="tabs" role="tablist">
@@ -1630,7 +1630,7 @@ map.on('moveend', updFull); document.addEventListener('layersready', updFull); m
 if (EMBED) openP(false);
 {
   const card = $('#ecard'), btn = $('#embed');
-  const code = () => `<iframe src="${fullUrl()}?embed${hashNow()}" width="100%" height="480" style="border:0;border-radius:12px" title="MH370 open search map" loading="lazy" allowfullscreen></iframe>`;
+  const code = () => `<iframe src="${fullUrl()}?embed${hashNow()}" width="100%" height="480" style="border:0;border-radius:12px" title="MH370 Open Search Map" loading="lazy" allowfullscreen></iframe>`;
   const show = on => { card.hidden = !on; btn.setAttribute('aria-expanded', String(on)); btn.setAttribute('aria-pressed', String(on)); if (on) { $('#eCode').value = code(); $('#eCode').focus(); $('#eCode').select(); } };
   btn.onclick = () => show(card.hidden);
   $('#eX').onclick = () => { show(false); btn.focus(); };
