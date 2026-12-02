@@ -362,6 +362,30 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 #map.measuring:focus-visible::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid var(--accent); border-radius: 50%; z-index: 900; pointer-events: none; }
 .mlab { width: 0 !important; height: 0 !important; }
 .mlab span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 2px 7px; border-radius: 7px; font: 600 12px/1.3 var(--mono); color: var(--fg); background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+/* Updates dialog (owner 2026-12-02): the full changelog (web/changelog.json), map dimmed and blurred behind it */
+.upddlg { width: min(640px, calc(100% - 32px)); max-height: min(82vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); overflow: hidden; }
+.upddlg[open] { display: flex; flex-direction: column; }
+.upddlg::backdrop { background: rgba(5,8,14,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.updhead { display: grid; gap: 10px; padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
+.updhead .suphead h2 { font-size: 19px; } .updhead p { margin: 0; font-size: 13px; color: var(--muted); }
+.updchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.updchips button { border: 1px solid var(--line); background: none; color: var(--fg); font: 600 12px/1 inherit; font-family: inherit; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.updchips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.updchips button:hover { border-color: var(--accent); } .updchips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.updbody { overflow-y: auto; padding: 6px 18px 18px; overscroll-behavior: contain; }
+.updday { margin: 14px 0 6px; font: 600 12px var(--mono); color: var(--muted); letter-spacing: .02em; position: sticky; top: -6px; padding: 6px 0; background: var(--panel-solid); }
+.upditem { display: grid; gap: 5px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; }
+.upditem.new { border-color: var(--accent); }
+.upditem h3 { margin: 0; font-size: 14.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.upditem p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.updtag { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+.updtag.layer { color: var(--obs); background: var(--obs-bg); } .updtag.analysis { color: var(--ours); background: var(--ours-bg); }
+.updtag.update { color: var(--mod); background: var(--mod-bg); } .updtag.feature { color: var(--accent); background: var(--accent-soft); } .updtag.fix { color: var(--trc); background: var(--trc-bg); }
+.updnew { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-fg); background: var(--accent); padding: 2px 6px; border-radius: 4px; }
+.updshow { justify-self: start; margin-top: 2px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: none; color: var(--accent); font: 600 12px/1 inherit; font-family: inherit; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.updshow:hover { border-color: var(--accent); } .updshow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.updfoot { margin-top: 10px; font-size: 12px; color: var(--muted); } .updfoot a { color: var(--accent); }
+#updBtn { position: relative; } #updBtn .dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: #f03e3e; box-shadow: 0 0 0 2px var(--panel-solid); }
 /* what's new (About tab) */
 .news { display: grid; gap: 8px; }
 .news ol { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--line); display: grid; gap: 7px; }
@@ -408,6 +432,9 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
 .gpop b { font-size: 13px; } .gpop p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 .gall { justify-self: start; border: 0; background: none; padding: 2px 0; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
 .gloss { margin: 0; display: grid; gap: 2px; }
+.glossq { width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--hover); color: var(--fg); font: 13px inherit; font-family: inherit; }
+.glossq:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#glossDlg .gloss dt { font-size: 14px; margin-top: 12px; } #glossDlg .gloss dd { font-size: 13px; color: var(--muted); } #glossDlg .gloss dt.hit { color: var(--accent); }
 .gloss dt { font-size: 13px; font-weight: 600; color: var(--fg); margin-top: 6px; } .gloss dd { margin: 0; font-size: 12.5px; line-height: 1.45; }
 /* contact, data download */
 .contact { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 13px; }
@@ -587,8 +614,9 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
       <div class="contact"><span>Questions, corrections or data:</span> <a href="mailto:frederik@lilani.dk" id="mailAddr">frederik@lilani.dk</a> <button type="button" class="supcopy" id="mailCopy" aria-label="Copy the email address">Copy</button></div>
       <p><a class="dlall" id="dlAll" href="web/mh370-open-search-map-data.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all data (ZIP)</span></a><br>
         <span class="dlnote" id="dlNote">Every layer as GeoJSON, with SOURCES.md, the data licence and the method notes.</span></p>
-      <h3 id="glossH">Glossary</h3>
-      <dl class="gloss" id="glossList" aria-labelledby="glossH"></dl>
+      <h3>Glossary</h3>
+      <p>Plain explanations of the terms the map uses, from BTO to the 7th arc.</p>
+      <button type="button" class="newsmore" data-gloss>Open the glossary</button>
     </div>
   </div>
   <div class="support" id="support">
@@ -607,6 +635,22 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <p class="supwarn">Send ETH on the Ethereum network (mainnet) only. Coins sent on another network or to a wrong address cannot be recovered.</p>
   </div>
 </dialog>
+<dialog id="glossDlg" class="upddlg" aria-labelledby="glossH">
+  <div class="updhead">
+    <div class="suphead"><h2 id="glossH">Glossary</h2><button type="button" class="iconbtn" id="glossX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p>The map's terms in plain words. The same explanations open from the small ? in popups and layer notes.</p>
+    <input type="search" class="glossq" id="glossQ" placeholder="Find a term: BTO, arc, sonar..." aria-label="Find a term" autocomplete="off">
+  </div>
+  <div class="updbody"><dl class="gloss" id="glossList" aria-labelledby="glossH"></dl><p class="updfoot" id="glossNone" hidden>No term matches.</p></div>
+</dialog>
+<dialog id="updDlg" class="upddlg" aria-labelledby="updT">
+  <div class="updhead">
+    <div class="suphead"><h2 id="updT">Updates</h2><button type="button" class="iconbtn" id="updX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p>What changed on the map, newest first. "Show on map" switches on the layers it is about.</p>
+    <div class="updchips" role="group" aria-label="Show only"><button type="button" data-uf="" aria-pressed="true">All</button><button type="button" data-uf="layer" aria-pressed="false">New layers</button><button type="button" data-uf="analysis" aria-pressed="false">Analyses</button><button type="button" data-uf="update" aria-pressed="false">Data updates</button><button type="button" data-uf="feature" aria-pressed="false">Features</button><button type="button" data-uf="fix" aria-pressed="false">Fixes</button></div>
+  </div>
+  <div class="updbody" id="updBody"><p>Loading…</p></div>
+</dialog>
 <button id="openPanel" class="card" aria-label="Show layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Layers</button>
 
 <div class="ctl">
@@ -622,6 +666,9 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   <div class="card">
     <button class="iconbtn" id="globeBtn" aria-label="Show the 3D globe" aria-pressed="false" title="Flat map / 3D globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
     <button class="iconbtn" id="tilt" aria-label="Tilt the view to see the seabed in 3D" aria-pressed="false" title="Tilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l5-9 4 5 3-3 6 7z"/><path d="M12 3v4M10 5l2 2 2-2"/></svg></button>
+  </div>
+  <div class="card">
+    <button class="iconbtn" id="updBtn" aria-label="Updates: what changed on the map" title="Updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="dot" hidden></span></button>
   </div>
   <div class="card mtool">
     <button class="iconbtn" id="measure" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l2.5 2.5M13 6.5l1.8 1.8"/></svg></button>
@@ -657,7 +704,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <div class="mbtns"><button type="button" id="tourBack">Back</button><button type="button" id="tourNext" class="primary">Next</button></div></div>
 </section>
 <!-- glossary popover (owner-approved 2026-12-01) -->
-<div id="gpop" class="gpop" role="dialog" aria-labelledby="gpopT" hidden><b id="gpopT"></b><p id="gpopX"></p><button type="button" class="gall" id="gpopAll">All terms in About ›</button></div>
+<div id="gpop" class="gpop" role="dialog" aria-labelledby="gpopT" hidden><b id="gpopT"></b><p id="gpopX"></p><button type="button" class="gall" id="gpopAll">All terms ›</button></div>
 <!-- time slider (owner-approved 2026-12-01): the map as it was on a day in March-April 2014; "All" shows everything -->
 <section id="tbar" class="card" aria-label="Time">
   <button type="button" class="tbpill" id="tbToggle" aria-expanded="false" aria-controls="tbBody"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tbLabel">Time: all dates</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -1452,18 +1499,38 @@ $('#mUndo').onclick = () => { if (measuring() && meas.pts.length) { meas.pts.pop
     if (measuring()) measureFinish(); else measureEnd(); });
 }
 
-// ---- What's new (About tab): the latest commits of the repository (src/changes.js -> web/changes.json), newest first
+// ---- Updates (owner 2026-12-02): the hand-written changelog (web/changelog.json) in its own dialog, opened from the toolbar,
+// from About (which keeps the latest three) and by #updates. A dot on the toolbar button until the newest entry has been seen.
 (async () => {
-  const box = $('#news'), FEW = 6, ALLH = '<p><a href="https://github.com/lilani-dk/mh370-open-search-map/commits/main" target="_blank" rel="noopener">Full history on GitHub ↗</a></p>';
-  let C; try { C = await (await fetch('web/changes.json', FRESH)).json(); } catch { box.innerHTML = ALLH; return; }
-  const list = (C.changes || []).slice(0, 15);
-  const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-  // the date once for each day's run of changes
-  const items = n => list.slice(0, n).map((c, i) => `<li>${i && c.date === list[i - 1].date ? '' : `<time datetime="${esc(c.date)}">${esc(day(c.date))}</time>`}<span>${esc(c.text)}</span></li>`).join('');
-  const draw = all => { box.innerHTML = `<ol aria-label="Recent changes, newest first">${items(all ? list.length : FEW)}</ol>` +
-    (list.length > FEW ? `<button type="button" class="newsmore" aria-expanded="${all}">${all ? 'Show fewer' : `Show ${list.length - FEW} more`}</button>` : '') + ALLH;
-    const b = box.querySelector('.newsmore'); if (b) b.onclick = () => { draw(!all); box.querySelector('.newsmore').focus(); }; };
-  draw(false);
+  const dlg = $('#updDlg'), body = $('#updBody'), btn = $('#updBtn'), dot = btn.querySelector('.dot'), box = $('#news');
+  const HIST = '<a href="https://github.com/lilani-dk/mh370-open-search-map/commits/main" target="_blank" rel="noopener">every change on GitHub ↗</a>';
+  const TAG = { layer: 'New layer', analysis: 'Analysis', update: 'Data update', feature: 'Feature', fix: 'Fix' };
+  const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  let C; try { C = await (await fetch('web/changelog.json', FRESH)).json(); } catch { box.innerHTML = `<p>See ${HIST}</p>`; body.innerHTML = `<p>Could not load the updates. See ${HIST}</p>`; return; }
+  const list = C.entries || [], newest = list[0] ? list[0].date : '', seen = store.get('updseen') || '';
+  const isNew = e => !EMBED && seen && e.date > seen;   // first visit: nothing is "new"
+  if (!EMBED && newest && newest > seen && seen) dot.hidden = false;
+  const item = (e, i) => `<article class="upditem${isNew(e) ? ' new' : ''}"><h3><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span>${esc(e.title)}${isNew(e) ? '<span class="updnew">New</span>' : ''}</h3>` +
+    `<p>${esc(e.text)}</p>${(e.layers || []).length ? `<button type="button" class="updshow" data-i="${i}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Show on map</button>` : ''}</article>`;
+  let filter = '';
+  const draw = () => { let last = '', html = '';
+    list.forEach((e, i) => { if (filter && e.type !== filter) return; if (e.date !== last) { html += `<h3 class="updday"><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></h3>`; last = e.date; } html += item(e, i); });
+    body.innerHTML = (html || '<p>Nothing of this kind yet.</p>') + `<p class="updfoot">Small fixes and daily data refreshes are not listed: see ${HIST}.</p>`; };
+  // About keeps the latest three
+  box.innerHTML = `<ol aria-label="Latest updates, newest first">${list.slice(0, 3).map(e => `<li><time datetime="${esc(e.date)}">${esc(day(e.date))}</time><span>${esc(e.title)}</span></li>`).join('')}</ol><button type="button" class="newsmore" data-upd>See all updates</button>`;
+  const open = () => { filter = ''; dlg.querySelectorAll('.updchips button').forEach(b => b.setAttribute('aria-pressed', String(!b.dataset.uf))); draw(); dlg.showModal(); body.scrollTop = 0;
+    if (newest) store.set('updseen', newest); dot.hidden = true; };
+  btn.addEventListener('click', open);
+  document.addEventListener('click', e => { if (e.target.closest('[data-upd]')) { e.preventDefault(); open(); } });
+  dlg.querySelector('.updchips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.uf;
+    dlg.querySelectorAll('.updchips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); body.scrollTop = 0; });
+  body.addEventListener('click', e => { const b = e.target.closest('.updshow'); if (!b) return; const keys = new Set(list[+b.dataset.i].layers);
+    const go = () => { for (const l of ALL) if (keys.has(layerKey(l))) setLayer(l, true); };
+    if (ALL.length) go(); else document.addEventListener('layersready', go, { once: true });
+    dlg.close(); });
+  $('#updX').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
+  if (location.hash === '#updates') open();
 })();
 
 // ---- Glossary (owner-approved 2026-12-01): plain explanations of the map's terms. In popups, layer notes and the layer
@@ -1513,6 +1580,24 @@ function glossify(root) {
 }
 const glossPopup = p => { const el = p.getElement && p.getElement(); if (el) glossify(el.querySelector('.pp')); };
 $('#glossList').innerHTML = GLOSS.map(g => `<dt id="g-${g.id}">${esc(g.term)}</dt><dd>${esc(g.text)}</dd>`).join('');
+// the glossary in its own dialog (owner 2026-12-02), opened from About, from a term's popover ("All terms") and by #glossary
+function openGloss(id) {
+  const dlg = $('#glossDlg'), q = $('#glossQ'); q.value = ''; filterGloss(''); $('#glossList').querySelectorAll('dt.hit').forEach(d => d.classList.remove('hit'));
+  if (!dlg.open) dlg.showModal();
+  const dt = id && $('#g-' + id);
+  if (dt) { dt.classList.add('hit'); dt.scrollIntoView({ block: 'center' }); dt.setAttribute('tabindex', '-1'); dt.focus(); } else { dlg.querySelector('.updbody').scrollTop = 0; q.focus(); }
+}
+function filterGloss(s) {
+  const w = s.trim().toLowerCase(); let n = 0;
+  for (const dt of $('#glossList').querySelectorAll('dt')) { const dd = dt.nextElementSibling, hit = !w || (dt.textContent + ' ' + dd.textContent).toLowerCase().includes(w);
+    dt.hidden = dd.hidden = !hit; if (hit) n++; }
+  $('#glossNone').hidden = n > 0;
+}
+$('#glossQ').addEventListener('input', e => filterGloss(e.target.value));
+document.addEventListener('click', e => { if (e.target.closest('[data-gloss]')) { e.preventDefault(); openGloss(); } });
+$('#glossX').addEventListener('click', () => $('#glossDlg').close());
+$('#glossDlg').addEventListener('click', e => { const d = $('#glossDlg'); if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
+if (location.hash === '#glossary') openGloss();
 {
   const pop = $('#gpop'); let from = null;
   const close = refocus => { if (pop.hidden) return; pop.hidden = true; if (from) { from.setAttribute('aria-expanded', 'false'); if (refocus) from.focus(); } from = null; };
@@ -1529,8 +1614,7 @@ $('#glossList').innerHTML = GLOSS.map(g => `<dt id="g-${g.id}">${esc(g.term)}</d
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); close(true); } }, true);
   document.addEventListener('scroll', () => close(), true);
   map.on('movestart popupclose', () => close()); document.addEventListener('globemovestart', () => close());
-  $('#gpopAll').onclick = () => { const id = pop.dataset.g; close(); openP(true); $('.tabs button[data-tab="about"]').click();
-    const dt = $('#g-' + id); if (dt) { dt.scrollIntoView({ block: 'center' }); dt.setAttribute('tabindex', '-1'); dt.focus(); } };
+  $('#gpopAll').onclick = () => { const id = pop.dataset.g; close(); openGloss(id); };
 }
 
 // ---- Embed (owner-approved 2026-12-01): index.html?embed#view/l=…/b=… shows the map without the panel, with a link to the

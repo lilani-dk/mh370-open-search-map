@@ -1,0 +1,315 @@
+{
+  "about": "The map's changelog, written by hand, newest first. type: layer (new layer), analysis (a new test or model result), update (new or corrected data in an existing layer), feature (how the map works), fix. layers: the layers' short keys (layers/index.json), switched on by 'Show on map'. Full commit history: https://github.com/lilani-dk/mh370-open-search-map/commits/main",
+  "entries": [
+    {
+      "date": "2026-12-02",
+      "type": "feature",
+      "title": "Updates and Glossary in their own windows",
+      "text": "This changelog now opens in its own window (the speech-bubble button on the right, or About), with filters and a Show on map button. The glossary has its own window with a search box.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-02",
+      "type": "update",
+      "title": "Lyne's 2024 \"cloud trail\" drawn",
+      "text": "Vincent Lyne's claimed trails of cloud anomalies (Terra 03:07 UTC, Aqua 07:24 UTC) and his assumed final track, read off the report's NASA Worldview figures to about ±5 km. Shown as a disputed claim: no independent check has been published.",
+      "layers": [
+        "a7",
+        "ed"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "layer",
+      "title": "Underwater listening stations",
+      "text": "The CTBTO, IMOS and French OHASISBIO hydrophones in the Indian Ocean on 8 March 2014, which were working and what each heard. Two published fixes of the 01:3x UTC sound put it on the Carlsberg Ridge, far from the 7th arc.",
+      "layers": [
+        "a7",
+        "hp",
+        "hy"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "update",
+      "title": "Two more independent estimates",
+      "text": "Nesterov's peer-reviewed drift study (25.5-30.5°S along the 7th arc) and Capt. Simon Hardy's refined end point (39.38°S 87.11°E).",
+      "layers": [
+        "a7",
+        "ei"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "layer",
+      "title": "The April 2014 \"pings\"",
+      "text": "The Haixun 01 and Ocean Shield acoustic detections once thought to be MH370's recorder beacons, and the Bluefin-21 seabed search that discounted them on 29 May 2014.",
+      "layers": [
+        "pg"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "analysis",
+      "title": "Fuel check of the routes",
+      "text": "Using Boeing's published endurance table: my best satellite routes run out of fuel 15-35 minutes before 00:17. Speeds that last until then end at 35.8-36.8°S, still mostly inside the 2014-17 search. Write-up: sources/fuel-check.md.",
+      "layers": [
+        "a7",
+        "rt",
+        "sv"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "layer",
+      "title": "Radars around the route",
+      "text": "Twelve radar sites in Malaysia, Indonesia, India, Thailand, Viet Nam and the Maldives, with what each country said it saw. Range rings only where a range is officially published.",
+      "layers": [
+        "fl",
+        "rd"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "layer",
+      "title": "Sea state at the end of flight",
+      "text": "ERA5 waves, swell and wind along the 7th arc at 00:19 UTC: 2.4-4.0 m waves, mostly swell. The sun had just risen along the whole arc.",
+      "layers": [
+        "a7",
+        "rt",
+        "ss"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "layer",
+      "title": "Captain's home flight simulator",
+      "text": "The six positions recovered from deleted simulator files (session of 2 February 2014), with what the official reports and researchers say. The dotted join is not a flown route.",
+      "layers": [
+        "fl",
+        "fs"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "update",
+      "title": "Other aircraft in the record",
+      "text": "MH386 asked to call MH370 (18:53 UTC), calls through other aircraft (17:57 UTC), and the Japan-bound crew's \"mumbling\" report (unverified press). No positions were ever published for these aircraft.",
+      "layers": [
+        "fl"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "layer",
+      "title": "Airspace borders",
+      "text": "The Thailand Air Defence Identification Zone and the Kuala Lumpur / Bangkok air traffic regions from the official AIPs, with the distances from the radar track.",
+      "layers": [
+        "fl",
+        "as"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "feature",
+      "title": "Pilot-ATC radio recordings",
+      "text": "Twelve short clips of the official recordings released on 1 May 2014, from the start-up clearance to \"Good night Malaysian three seven zero\", in the take-off and 17:19 boxes. Press Listen.",
+      "layers": [
+        "fl"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "update",
+      "title": "Search ship position, 2 December",
+      "text": "ARMADA 86 05 at 21.9°S 99.8°E, heading for the search area (ETA about 5 December).",
+      "layers": [
+        "sl",
+        "se"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "feature",
+      "title": "\"Mine\" instead of \"Ours\"",
+      "text": "The map's own analyses are now labelled Mine / my assessment.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-01",
+      "type": "update",
+      "title": "Routes on finer winds (ERA5)",
+      "text": "The route fit, the combined model and the glide band now use ERA5 (0.25°, hourly) instead of NCEP. The routes end a little further north: 38.19°S and 37.75°S.",
+      "layers": [
+        "a7",
+        "rt",
+        "cm"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "feature",
+      "title": "3D globe with the seabed",
+      "text": "A Flat / Globe switch: the same layers on a 3D globe with the seabed in relief and an animated space background.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-01",
+      "type": "analysis",
+      "title": "Combined model of what is left",
+      "text": "My route fit, the debris drift, the aerial search and every seabed search combined. No compact unsearched hotspot: what is left lies mostly in strips beside the searched band.",
+      "layers": [
+        "a7",
+        "sv",
+        "cm"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "feature",
+      "title": "Tour, glossary, share and embed",
+      "text": "A short guided tour, explanations of the terms, share links that keep your layers, a data ZIP and an embed code.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-01",
+      "type": "layer",
+      "title": "Ocean Infinity 2018: seabed covered",
+      "text": "Traced from Malaysia's weekly maps of the 2018 search.",
+      "layers": [
+        "a7",
+        "c18"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "update",
+      "title": "Radar track after IGARI",
+      "text": "The flight line across the peninsula and up the Strait of Malacca, traced from the DSTG's figure of the military radar track.",
+      "layers": [
+        "fl"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "feature",
+      "title": "Time slider and measuring tool",
+      "text": "Step through the dates from March 2014 to the last debris find, and measure distances in km and NM.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-01",
+      "type": "analysis",
+      "title": "Sonar re-scan of the 2014-17 images",
+      "text": "An automated check of the public 5 m sonar images for anything that looks like wreckage; one unexplained flag (#33) at the edge of a line, and the search's own official contacts.",
+      "layers": [
+        "rs",
+        "ct"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "analysis",
+      "title": "Open route reconstruction",
+      "text": "Steady autopilot routes from the last radar point that fit the satellite timing and frequency data.",
+      "layers": [
+        "a7",
+        "hs",
+        "rt"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "analysis",
+      "title": "Glide band and 2014 satellite pictures",
+      "text": "Where a glided aircraft could be outside the searched seabed, and the public satellite pictures of March-April 2014.",
+      "layers": [
+        "a7",
+        "gl",
+        "ca"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "layer",
+      "title": "Satellite views and cloud, 8-14 March 2014",
+      "text": "NASA MODIS pictures with a day and satellite picker, and how cloudy the 7th arc was minutes after the end of flight.",
+      "layers": [
+        "a7",
+        "mo"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "analysis",
+      "title": "Tests against drift: sightings, barnacles, ships, sound",
+      "text": "The 2014 satellite sightings, the flaperon barnacles, the ships near the arc and the Perth Canyon sound loggers, each tested against the debris drift.",
+      "layers": [
+        "si",
+        "sh14",
+        "hy"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "type": "analysis",
+      "title": "Drift model checked against real buoys",
+      "text": "My open debris-drift model tested against 335 drifting buoys (NOAA GDP, 2014-2016).",
+      "layers": [
+        "df",
+        "dp"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "type": "layer",
+      "title": "Search ships 2025-26 and now",
+      "text": "Where Ocean Infinity's ships worked in 2025-26 from AIS, and the search ship's latest position, updated daily.",
+      "layers": [
+        "sh25",
+        "sl"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "type": "layer",
+      "title": "Where I would look next",
+      "text": "My suggestion for the next search area, with the reasoning and caveats.",
+      "layers": [
+        "a7",
+        "sug"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "type": "layer",
+      "title": "Published estimates and debris finds",
+      "text": "Official, independent and disputed estimates of where MH370 ended, the debris finds, and the \"what's left\" model.",
+      "layers": [
+        "eo",
+        "ei",
+        "db",
+        "rp"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "type": "fix",
+      "title": "Fact-check corrections",
+      "text": "Seventeen corrections from an independent review of the sources and numbers.",
+      "layers": []
+    },
+    {
+      "date": "2026-11-30",
+      "type": "layer",
+      "title": "The flight and the searches",
+      "text": "The flight path with its tracking events, the handshake arcs, the 2014-17 sonar coverage and its gaps, and the Ocean Infinity 2018 sites: the start of the map.",
+      "layers": [
+        "fl",
+        "hs",
+        "sv",
+        "gp"
+      ]
+    }
+  ]
+}

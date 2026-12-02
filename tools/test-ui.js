@@ -207,19 +207,33 @@ async function shot(p, name) {
     check(await p.eval(`meas === null && document.getElementById('mcard').hidden && document.getElementById('measure').getAttribute('aria-pressed') === 'false'`), '× removes the line and closes the card');
   }
 
-  console.log("what's new");
-  const C = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'web', 'changes.json'), 'utf8'));
+  console.log('updates and glossary dialogs');
+  const C = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'web', 'changelog.json'), 'utf8')), E = C.entries;
   await p.eval(`document.querySelector('[data-tab=about]').click(); 0`); await sleep(300);
-  const n0 = await p.eval(`document.querySelectorAll('#news ol li').length`);
-  check(n0 === Math.min(6, C.changes.length), `list shows ${n0} changes first`);
-  check(await p.eval(`document.querySelector('#news li span').textContent`) === C.changes[0].text, 'newest change first, its subject line');
-  await p.eval(`document.querySelector('#news .newsmore')?.click(); 0`); await sleep(200);
-  const n1 = await p.eval(`document.querySelectorAll('#news ol li').length`);
-  check(n1 === Math.min(15, C.changes.length), `"Show more" lists ${n1}`);
-  check(await p.eval(`!!document.querySelector('#news a[href="https://github.com/lilani-dk/mh370-open-search-map/commits/main"]')`), 'link to the full history on GitHub');
-  check(/\d{1,2} [A-Z][a-z]{2} \d{4}/.test(await p.eval(`document.querySelector('#news time').textContent`)), 'dates in plain words');
+  check(await p.eval('document.querySelectorAll("#news ol li").length') === Math.min(3, E.length), 'About shows the latest 3 updates');
+  check(await p.eval('document.querySelector("#news li span").textContent') === E[0].title, 'newest update first, its title');
+  check(/\d{1,2} [A-Z][a-z]+ \d{4}/.test(await p.eval('document.querySelector("#news time").textContent')), 'dates in plain words');
+  await p.eval('document.querySelector("#news [data-upd]").click(); 0'); await sleep(300);
+  check(await p.eval('document.getElementById("updDlg").open'), '"See all updates" opens the Updates dialog');
+  check(await p.eval('document.querySelectorAll("#updBody .upditem").length') === E.length, 'the dialog lists every entry');
+  check(await p.eval('getComputedStyle(document.getElementById("updDlg"), "::backdrop").backdropFilter') !== 'none', 'the map is blurred behind it');
+  await p.eval('document.querySelector(".updchips [data-uf=analysis]").click(); 0'); await sleep(200);
+  check(await p.eval('document.querySelectorAll("#updBody .upditem").length') === E.filter(x => x.type === 'analysis').length, 'the Analyses chip filters the list');
+  check(await p.eval('!!document.querySelector("#updBody a[href=\'https://github.com/lilani-dk/mh370-open-search-map/commits/main\']")'), 'link to the full history on GitHub');
+  await p.eval('document.querySelector(".updchips [data-uf=\'\']").click(); 0'); await sleep(200);
+  const si = E.findIndex(x => x.layers.includes('ss'));
+  await p.eval('document.querySelector(".updshow[data-i=\'' + si + '\']").click(); 0'); await sleep(1500);
+  check(await p.eval('!document.getElementById("updDlg").open && active.has("sea-state-2014.geojson")'), '"Show on map" closes the dialog and switches its layers on');
+  await p.eval('setLayer(byFile["sea-state-2014.geojson"], false); document.getElementById("updBtn").click(); 0'); await sleep(300);
+  check(await p.eval('document.getElementById("updDlg").open && document.querySelector("#updBtn .dot").hidden'), 'the toolbar button opens it; no unread dot after');
+  await p.eval('document.getElementById("updX").click(); document.querySelector("[data-gloss]").click(); 0'); await sleep(300);
+  check(await p.eval('document.getElementById("glossDlg").open && document.querySelectorAll("#glossList dt").length >= 15'), '"Open the glossary" opens its own dialog with every term');
+  await p.eval('const q = document.getElementById("glossQ"); q.value = "sonar"; q.dispatchEvent(new Event("input")); 0'); await sleep(200);
+  const glossShown = await p.eval('[...document.querySelectorAll("#glossList dt")].filter(d => !d.hidden).length'), allTerms = await p.eval('document.querySelectorAll("#glossList dt").length');
+  check(glossShown > 0 && glossShown < allTerms, 'the glossary search narrows the list (' + glossShown + ' of ' + allTerms + ')');
+  await p.eval('document.getElementById("glossX").click(); 0'); await sleep(200);
   // small text check: nothing under 12 px in the new controls
-  const tiny = await p.eval(`[...document.querySelectorAll('#tbar *, #mcard *, #news *')].filter(e => e.offsetParent && e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).map(e => e.className || e.tagName)`);
+  const tiny = await p.eval(`[...document.querySelectorAll('#tbar *, #mcard *, #news *, #updDlg *, #glossDlg *')].filter(e => e.offsetParent && e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).map(e => e.className || e.tagName)`);
   check(!tiny.length, 'no text under 12 px in the new controls', JSON.stringify(tiny));
   if (SHOTS) { await shot(p, 'desktop-about-light'); await p.eval(`setTheme('dark'); 0`); await sleep(300); await shot(p, 'desktop-about-dark'); }
   const errs = await p.eval('__errs'); check(!errs.length, 'no script errors', JSON.stringify(errs));
@@ -336,7 +350,7 @@ async function shot(p, name) {
   await click(d, 1000, 850); await d.eval(`map.closePopup(); 0`);
   check(await d.eval(`document.getElementById('gpop').hidden`), 'a click outside closes it');
   await d.eval(`document.querySelector('.tabs [data-tab=about]').click(); 0`); await sleep(200);
-  check(await d.eval(`document.querySelectorAll('#glossList dt').length`) >= 15, 'About lists the glossary');
+  check(await d.eval(`document.querySelectorAll('#glossList dt').length`) >= 15, 'the glossary dialog lists every term');
 
   console.log('contact and data download');
   check(await d.eval(`document.getElementById('mailAddr').getAttribute('href') === 'mailto:frederik@lilani.dk' && !!document.getElementById('mailCopy')`), 'About: contact email with mailto and Copy');
@@ -401,7 +415,7 @@ async function shot(p, name) {
   check(await inView(ph, ARC39, 0, 90), 'phone: step 3 shows the 7th arc end');
   if (SHOTS) { await shot(ph, 'tour-phone-light'); await ph.eval(`setTheme('dark'); 0`); await sleep(400); await shot(ph, 'tour-phone-dark'); }
   await ph.eval(`document.getElementById('tourX').click(); document.getElementById('openPanel').click(); document.querySelector('.tabs [data-tab=about]').click(); 0`); await sleep(600);
-  await ph.eval(`document.querySelector('.about .gq, #glossList').scrollIntoView({ block: 'start' }); 0`); await sleep(300);
+  await ph.eval(`document.querySelector('.about [data-gloss]').scrollIntoView({ block: 'start' }); 0`); await sleep(300);
   if (SHOTS) { await shot(ph, 'about-glossary-phone-dark'); await ph.eval(`setTheme('light'); 0`); await sleep(300); await shot(ph, 'about-glossary-phone-light'); }
   await ph.eval(`document.querySelector('.contact').scrollIntoView({ block: 'center' }); 0`); await sleep(300);
   if (SHOTS) await shot(ph, 'about-contact-phone-light');
