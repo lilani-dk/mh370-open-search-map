@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "Sea state on the 7th arc at 00:19 UTC 8 March 2014 (ERA5 waves, swell, wind) and the sun's elevation; layer + sources/sea-state.md"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Captain's home flight simulator layer: the six recovered points (2 Feb 2014 session) with published values, official statements and researchers' views; dotted join marked not a flown route (sources/simulator.md)"
   },
   {
@@ -49,14 +57,6 @@
   {
    "date": "2026-12-01",
    "text": "Globe: animated space background (stars, Milky Way, galaxies, a planet, shooting stars)"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "What's new: refresh"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Globe view with a 3D seabed (CesiumJS); ERA5 wind check of the route fit; date bar fixed"
   },
   {
    "date": "2026-12-01",
