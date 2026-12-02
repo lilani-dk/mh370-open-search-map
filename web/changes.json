@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "Radars around the route: 12 sites (approximate) with what each saw and its source, published range rings only (sources/radars.md)"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Sea state on the 7th arc at 00:19 UTC 8 March 2014 (ERA5 waves, swell, wind) and the sun's elevation; layer + sources/sea-state.md"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Routes on ERA5 winds; combined model and glide band rebuilt; calmer space background"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Globe: animated space background (stars, Milky Way, galaxies, a planet, shooting stars)"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "What's new: refresh"
   }
  ]
 }
