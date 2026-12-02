@@ -76,7 +76,7 @@ async function events(id, from, to) {
       // licence, see LICENSE-DATA.md. No freely licensed photo of the ship exists.
       ...(PHOTO[name] || {}),
       ...(last.manual ? { what: `${name}: last reported position`, last_event: 'position read by hand from a public AIS page', source: last.manual.source, method: 'read by hand',
-        note: `Global Fishing Watch has nothing newer than ${lastGfw ? lastGfw.slice(0, 10) : 'this'} (its hourly position service is down), so this position was read by hand from MarineTraffic's public page. It could be off by up to ${last.manual.uncertainty_km} km. GFW takes over again as soon as it has a newer position.`, heading_deg: last.manual.course_deg, speed_kn: last.manual.speed_kn, status: last.manual.status,
+        note: `Global Fishing Watch has nothing newer than ${lastGfw ? lastGfw.slice(0, 10) : 'this'} (its hourly position service is down), so this position was read by hand from ${last.manual.read_from || "MarineTraffic's public page"}. It could be off by up to ${last.manual.uncertainty_km} km. GFW takes over again as soon as it has a newer position.`, heading_deg: last.manual.course_deg, speed_kn: last.manual.speed_kn, status: last.manual.status,
         departed: last.manual.departed, destination: last.manual.destination, eta_utc: last.manual.eta_utc, uncertainty_km: last.manual.uncertainty_km, position_basis: last.manual.position_basis } : {}) } });
     console.log(`${name}: ${pts.length} points from ${source.split(' (')[0]}; last ${last.t.slice(0, 16)} at ${last.y.toFixed(2)}, ${last.x.toFixed(2)}`);
     // En route (owner 2026-12-01): where the ship says it is going (sources/ship-voyage.json). The destination is not a

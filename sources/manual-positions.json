@@ -14,7 +14,24 @@
       "status": "Underway using engine",
       "departed": "Singapore, 2026-11-22 07:46",
       "destination": "SURVEY SITE (as reported by the ship)",
-      "eta_utc": "2026-12-05 11:00"
+      "eta_utc": "2026-12-05 11:00",
+      "read_from": "MarineTraffic's public page"
+    },
+    {
+      "ship": "ARMADA 86 05",
+      "utc": "2026-12-02 00:00",
+      "lat": -21.917,
+      "lon": 99.766,
+      "uncertainty_km": 1,
+      "position_basis": "Coordinates as printed in the ship popup of MH370-CAPTION's Armada tracking map (\"2026-12-02 00:00Z, -21.917, 99.766, 8.1kts, 201°\"). CAPTION says its map position is updated every hour, about 90 minutes behind real time, and points to VesselFinder and MarineTraffic for live AIS; it does not name its AIS feed.",
+      "read_from": "MH370-CAPTION's Armada tracking map",
+      "source": "MH370-CAPTION, Armada tracking, ship popup, read by hand on 2026-12-02. https://www.mh370-caption.net/index.php/armada-tracking/",
+      "speed_kn": 8.1,
+      "course_deg": 201,
+      "status": "Underway",
+      "departed": "Singapore, 2026-11-22",
+      "destination": "SURVEY SITE (as reported by the ship)",
+      "eta_utc": "2026-12-05 (CAPTION: around midday)"
     }
   ]
 }
