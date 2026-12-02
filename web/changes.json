@@ -1,7 +1,23 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "history": "https://github.com/lilani-dk/mh370-open-search-map/commits/main",
  "changes": [
+  {
+   "date": "2026-12-02",
+   "text": "Pilot-ATC radio: 12 clips of the official 1 May 2014 recordings in the timeline popovers, 7 new radio events from the official transcript (sources/atc-audio.md)"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "Search ship: ARMADA 86 05 position of 2 Dec 2026 00:00 UTC (21.917 S 99.766 E) from MH370-CAPTION; destination SURVEY SITE, ETA 5 Dec"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Ship track: daily update from Global Fishing Watch"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "What's new: refresh"
+  },
   {
    "date": "2026-12-01",
    "text": "Routes on ERA5 winds; combined model and glide band rebuilt; calmer space background"
@@ -45,22 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Default layers; time slider runs to the last debris find with the drift paths on; info popover"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "What's new: refresh"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Ocean Infinity 2018: seabed covered, traced from Malaysia's weekly maps; model rerun"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Flight line after IGARI: radar track traced from DSTG Fig. 4.1"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Time slider, measure tool, What's new; licence-clean debris photos; ship hover outline"
   }
  ]
 }
