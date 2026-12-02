@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "Disputed estimates: Lyne 2024 claimed cloud-anomaly trails and his assumed track, digitised from the report's Worldview figures (checked against the 7th arc)"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Underwater listening stations layer (CTBTO, IMOS, OHASISBIO; sources/hydrophones.md); estimates: Nesterov 2018 and Hardy 2015 added, Lyne 2024 cloud-trail note"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-02",
    "text": "Captain's home flight simulator layer: the six recovered points (2 Feb 2014 session) with published values, official statements and researchers' views; dotted join marked not a flown route (sources/simulator.md)"
-  },
-  {
-   "date": "2026-12-02",
-   "text": "What's new: refresh"
-  },
-  {
-   "date": "2026-12-02",
-   "text": "Other aircraft in the record: MH386 asked to call MH370 (SIR), calls via other aircraft at 17:57 (SIR), the Japan-bound crew's 'mumbling' (press report, unverified); positions not published"
   }
  ]
 }
