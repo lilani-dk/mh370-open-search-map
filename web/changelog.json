@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-02",
+      "type": "analysis",
+      "title": "The Inmarsat log, re-checked from the raw data",
+      "text": "I re-derived the calibration from the raw satellite log myself: the arcs come out the same (bias within 4 µs of the published value). No sign of falsification: Malaysia's log and the full log leaked in 2017 agree on every value, and US Space Force orbit data confirms the satellite's position to 2-4 km. Also: a second channel confirms the 18:28 range, the terminal's cold start measured at the gate, and what it suggests about the final two bursts. Code and write-up: github.com/lilani-dk/mh370-inmarsat-recheck",
+      "layers": [
+        "a7"
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "type": "feature",
       "title": "Draw and mark on the map",
       "text": "A drawing tool under Measure: a pen, straight lines with their length, areas with their size in km² and NM², and pins with a note, in five colours. Drawings stay in your browser and can be exported or imported as GeoJSON. Also: a Map / Timeline switch at the top of the panel, a one-line \"On the map\", and the toolbar regrouped.",
