@@ -1,0 +1,471 @@
+{
+ "run": "2026-12-02",
+ "note": "gain = log predictive probability (posterior from the other finds) minus log predictive probability (flat prior over the arc), natural log; > 0 = the other finds help predict this one",
+ "runs": {
+  "sources/drift-seed11.json": {
+   "best_lat_all": -27,
+   "loo": {
+    "mean_gain": 0.231,
+    "finds_with_gain_above_0": 17,
+    "n": 18,
+    "per_find": [
+     {
+      "find": "item-01",
+      "gain": 0.411
+     },
+     {
+      "find": "item-02",
+      "gain": 0.079
+     },
+     {
+      "find": "item-03",
+      "gain": 0.116
+     },
+     {
+      "find": "item-04",
+      "gain": 0.025
+     },
+     {
+      "find": "item-05",
+      "gain": 0.442
+     },
+     {
+      "find": "item-06",
+      "gain": 0.162
+     },
+     {
+      "find": "item-08",
+      "gain": 0.445
+     },
+     {
+      "find": "item-09",
+      "gain": 0.171
+     },
+     {
+      "find": "item-10",
+      "gain": 0.418
+     },
+     {
+      "find": "item-11",
+      "gain": 0.285
+     },
+     {
+      "find": "item-15",
+      "gain": 0.285
+     },
+     {
+      "find": "item-19",
+      "gain": -0.213
+     },
+     {
+      "find": "item-20",
+      "gain": 0.364
+     },
+     {
+      "find": "item-22",
+      "gain": 0.217
+     },
+     {
+      "find": "item-26",
+      "gain": 0.009
+     },
+     {
+      "find": "item-27",
+      "gain": 0.382
+     },
+     {
+      "find": "item-07",
+      "gain": 0.284
+     },
+     {
+      "find": "item-12",
+      "gain": 0.285
+     }
+    ]
+   },
+   "half_splits": {
+    "n": 1000,
+    "gain_median": 0.92,
+    "gain_p5": 0.81,
+    "gain_p95": 1,
+    "share_gain_above_0": 1,
+    "share_best_lat_within_3deg": 0.361,
+    "best_lat_half_median": -27,
+    "share_halves_best_south_of_33s": 0,
+    "share_halves_best_25_5_to_32_5s": 1
+   }
+  },
+  "sources/drift-seed22.json": {
+   "best_lat_all": -26.5,
+   "loo": {
+    "mean_gain": 0.249,
+    "finds_with_gain_above_0": 17,
+    "n": 18,
+    "per_find": [
+     {
+      "find": "item-01",
+      "gain": 0.501
+     },
+     {
+      "find": "item-02",
+      "gain": 0.045
+     },
+     {
+      "find": "item-03",
+      "gain": 0.097
+     },
+     {
+      "find": "item-04",
+      "gain": 0.058
+     },
+     {
+      "find": "item-05",
+      "gain": 0.433
+     },
+     {
+      "find": "item-06",
+      "gain": 0.079
+     },
+     {
+      "find": "item-08",
+      "gain": 0.429
+     },
+     {
+      "find": "item-09",
+      "gain": 0.188
+     },
+     {
+      "find": "item-10",
+      "gain": 0.416
+     },
+     {
+      "find": "item-11",
+      "gain": 0.307
+     },
+     {
+      "find": "item-15",
+      "gain": 0.307
+     },
+     {
+      "find": "item-19",
+      "gain": -0.182
+     },
+     {
+      "find": "item-20",
+      "gain": 0.36
+     },
+     {
+      "find": "item-22",
+      "gain": 0.329
+     },
+     {
+      "find": "item-26",
+      "gain": 0.035
+     },
+     {
+      "find": "item-27",
+      "gain": 0.471
+     },
+     {
+      "find": "item-07",
+      "gain": 0.298
+     },
+     {
+      "find": "item-12",
+      "gain": 0.307
+     }
+    ]
+   },
+   "half_splits": {
+    "n": 1000,
+    "gain_median": 1.01,
+    "gain_p5": 0.88,
+    "gain_p95": 1.07,
+    "share_gain_above_0": 1,
+    "share_best_lat_within_3deg": 0.424,
+    "best_lat_half_median": -27,
+    "share_halves_best_south_of_33s": 0,
+    "share_halves_best_25_5_to_32_5s": 1
+   }
+  },
+  "sources/drift-seed33.json": {
+   "best_lat_all": -30.5,
+   "loo": {
+    "mean_gain": 0.244,
+    "finds_with_gain_above_0": 17,
+    "n": 18,
+    "per_find": [
+     {
+      "find": "item-01",
+      "gain": 0.422
+     },
+     {
+      "find": "item-02",
+      "gain": 0.057
+     },
+     {
+      "find": "item-03",
+      "gain": 0.067
+     },
+     {
+      "find": "item-04",
+      "gain": 0.04
+     },
+     {
+      "find": "item-05",
+      "gain": 0.416
+     },
+     {
+      "find": "item-06",
+      "gain": 0.043
+     },
+     {
+      "find": "item-08",
+      "gain": 0.46
+     },
+     {
+      "find": "item-09",
+      "gain": 0.169
+     },
+     {
+      "find": "item-10",
+      "gain": 0.424
+     },
+     {
+      "find": "item-11",
+      "gain": 0.329
+     },
+     {
+      "find": "item-15",
+      "gain": 0.329
+     },
+     {
+      "find": "item-19",
+      "gain": -0.24
+     },
+     {
+      "find": "item-20",
+      "gain": 0.397
+     },
+     {
+      "find": "item-22",
+      "gain": 0.393
+     },
+     {
+      "find": "item-26",
+      "gain": 0.014
+     },
+     {
+      "find": "item-27",
+      "gain": 0.409
+     },
+     {
+      "find": "item-07",
+      "gain": 0.328
+     },
+     {
+      "find": "item-12",
+      "gain": 0.329
+     }
+    ]
+   },
+   "half_splits": {
+    "n": 1000,
+    "gain_median": 0.99,
+    "gain_p5": 0.85,
+    "gain_p95": 1.06,
+    "share_gain_above_0": 1,
+    "share_best_lat_within_3deg": 0.921,
+    "best_lat_half_median": -30.5,
+    "share_halves_best_south_of_33s": 0,
+    "share_halves_best_25_5_to_32_5s": 1
+   }
+  },
+  "sources/drift-noWA.json": {
+   "best_lat_all": -30.5,
+   "loo": {
+    "mean_gain": 0.224,
+    "finds_with_gain_above_0": 15,
+    "n": 18,
+    "per_find": [
+     {
+      "find": "item-01",
+      "gain": 0.414
+     },
+     {
+      "find": "item-02",
+      "gain": -0.009
+     },
+     {
+      "find": "item-03",
+      "gain": 0.139
+     },
+     {
+      "find": "item-04",
+      "gain": -0.004
+     },
+     {
+      "find": "item-05",
+      "gain": 0.423
+     },
+     {
+      "find": "item-06",
+      "gain": 0.096
+     },
+     {
+      "find": "item-08",
+      "gain": 0.448
+     },
+     {
+      "find": "item-09",
+      "gain": 0.232
+     },
+     {
+      "find": "item-10",
+      "gain": 0.401
+     },
+     {
+      "find": "item-11",
+      "gain": 0.287
+     },
+     {
+      "find": "item-15",
+      "gain": 0.287
+     },
+     {
+      "find": "item-19",
+      "gain": -0.224
+     },
+     {
+      "find": "item-20",
+      "gain": 0.376
+     },
+     {
+      "find": "item-22",
+      "gain": 0.224
+     },
+     {
+      "find": "item-26",
+      "gain": 0.102
+     },
+     {
+      "find": "item-27",
+      "gain": 0.323
+     },
+     {
+      "find": "item-07",
+      "gain": 0.233
+     },
+     {
+      "find": "item-12",
+      "gain": 0.287
+     }
+    ]
+   },
+   "half_splits": {
+    "n": 1000,
+    "gain_median": 0.81,
+    "gain_p5": 0.68,
+    "gain_p95": 0.85,
+    "share_gain_above_0": 1,
+    "share_best_lat_within_3deg": 0.912,
+    "best_lat_half_median": -30.5,
+    "share_halves_best_south_of_33s": 0,
+    "share_halves_best_25_5_to_32_5s": 1
+   }
+  },
+  "sources/drift-w1.json": {
+   "best_lat_all": -22.5,
+   "loo": {
+    "mean_gain": 0.404,
+    "finds_with_gain_above_0": 15,
+    "n": 18,
+    "per_find": [
+     {
+      "find": "item-01",
+      "gain": 0.921
+     },
+     {
+      "find": "item-02",
+      "gain": 0.035
+     },
+     {
+      "find": "item-03",
+      "gain": 0.523
+     },
+     {
+      "find": "item-04",
+      "gain": 0
+     },
+     {
+      "find": "item-05",
+      "gain": 0.647
+     },
+     {
+      "find": "item-06",
+      "gain": -0.032
+     },
+     {
+      "find": "item-08",
+      "gain": 0.626
+     },
+     {
+      "find": "item-09",
+      "gain": 0.09
+     },
+     {
+      "find": "item-10",
+      "gain": 0.547
+     },
+     {
+      "find": "item-11",
+      "gain": 0.618
+     },
+     {
+      "find": "item-15",
+      "gain": 0.618
+     },
+     {
+      "find": "item-19",
+      "gain": 0.887
+     },
+     {
+      "find": "item-20",
+      "gain": 0.424
+     },
+     {
+      "find": "item-22",
+      "gain": 0.433
+     },
+     {
+      "find": "item-26",
+      "gain": -0.015
+     },
+     {
+      "find": "item-27",
+      "gain": 0.151
+     },
+     {
+      "find": "item-07",
+      "gain": 0.178
+     },
+     {
+      "find": "item-12",
+      "gain": 0.618
+     }
+    ]
+   },
+   "half_splits": {
+    "n": 1000,
+    "gain_median": 1.59,
+    "gain_p5": 1.38,
+    "gain_p95": 1.68,
+    "share_gain_above_0": 1,
+    "share_best_lat_within_3deg": 1,
+    "best_lat_half_median": -22.5,
+    "share_halves_best_south_of_33s": 0,
+    "share_halves_best_25_5_to_32_5s": 0
+   }
+  }
+ }
+}

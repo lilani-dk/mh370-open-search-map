@@ -36,6 +36,24 @@ the 18 placed debris items were found?
 - **Why the south scores badly here:** particles starting at 35–40°S are carried east by the westerly winds. Only a few reach
   Mozambique and South Africa by the end of 2016, and 8–16% of them pass close to the Western Australian coast.
 
+### Blind check: do the finds predict each other? (`src/drift-cv.js`, `sources/drift-cv.json`, 2 December 2026)
+
+If the pull towards 25.5–32°S came from noise in a few finds, the finds would not predict each other. Two checks on the
+stored arrival chances (nothing re-simulated):
+
+- **Leave one out:** each find is predicted from the start-latitude result of the other 17 and compared with a flat prior
+  over the arc. In the three seed runs, 17 of 18 finds are predicted better (mean gain 0.23–0.25 natural-log units, about
+  1.25 times more likely per find). The exception is the right outboard flap (item 19, Tanzania).
+- **Hidden half:** 1,000 random 9 + 9 splits. In every split the visible half predicts the hidden half better than the flat
+  prior (gain 0.8–1.1). Every half, in every run, has its best latitude at 25.5–32.5°S; none south of 33°S.
+- **But the exact peak is not stable:** the result has two peaks (26–27°S and 30.5–31°S), and in two of the three seed runs
+  the two halves pick peaks within 3° of each other only 36–42% of the time.
+- **The model matters more than the finds:** with 1% windage (the value the buoy test favours) every half points to about
+  22°S instead, again unanimously.
+
+So the drift evidence is consistent and not driven by a few finds, but it is weak per find. The broad band is the
+information; the single best latitude is not, and the choice of windage moves the band more than any change in the finds.
+
 ## How this compares
 
 | Study | Most likely along the arc | Notes |
