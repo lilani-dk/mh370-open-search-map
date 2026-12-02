@@ -405,6 +405,12 @@ const overlap = (a, b, LD) => sepKm(a, b) <= LD.keep_km;
     process.stdout.write(`${id} `);
   }
   console.log('');
+  // --dump=<dir>: the posterior grid (Float32, row 0 = north) and every sensitivity run's along-arc marginal, for src/forecast.js
+  if (flag('--dump')) { const dir = flag('--dump').split('=')[1] || path.join(ROOT, 'data'); fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'combined-post.f32'), Buffer.from(Float32Array.from(D.post).buffer));
+    fs.writeFileSync(path.join(dir, 'combined-post.json'), JSON.stringify({ W, H, N0, W0, STEP, built: new Date().toISOString(), lat_bin_north_edge: bins,
+      runs: SENS.map(s => ({ id: s.id, label: s.label, along: s.along.map(x => +x.toFixed(6)) })), arc_lat_cell: Array.from(Lc, v => isNaN(v) ? null : +v.toFixed(3)) }));
+    console.log('dumped posterior to', dir); }
   const stability = LEADS.map((l, k) => ({ rank: l.rank, kept_in: SENS.filter(s => s.default_leads_kept[k]).length, of: SENS.length }));
   for (const [k, l] of LEADS.entries()) l.stays_in_top10 = `${stability[k].kept_in} of ${stability[k].of} runs`;
 

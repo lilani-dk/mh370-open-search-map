@@ -1,0 +1,115 @@
+{
+ "forecast": "MH370: dated forecast for the 2026-27 Ocean Infinity season",
+ "written": "2026-12-02",
+ "model": "src/combined.js default (sources/combined.json, built 2026-12-02), posterior after every search including the 2025-26 AIS proxy",
+ "ocean_infinity_zone": {
+  "as_described": "layers/oi-2025-zone.geojson (+-45 NM about the 7th arc, 33-36 S)",
+  "zone_km2": 79949,
+  "share": 0.0884,
+  "best_contract_area_km2": 7428.54,
+  "share_in_best_contract_area": 0.0505,
+  "sonar_pod_assumed": 0.8,
+  "p_found_this_season_upper_bound": 0.0404,
+  "p_found_if_whole_zone_searched": 0.0707
+ },
+ "my_suggestion_area": {
+  "km2": 4151,
+  "share": 0.0203
+ },
+ "by_arc_latitude": [
+  {
+   "band": "20-30 S",
+   "default": 0.0007,
+   "min": 0,
+   "max": 0.3591
+  },
+  {
+   "band": "30-33 S",
+   "default": 0.0254,
+   "min": 0,
+   "max": 0.6642
+  },
+  {
+   "band": "33-36 S",
+   "default": 0.1681,
+   "min": 0.0003,
+   "max": 0.5889
+  },
+  {
+   "band": "36-39 S",
+   "default": 0.5909,
+   "min": 0.0207,
+   "max": 0.6706
+  },
+  {
+   "band": "39-41.5 S",
+   "default": 0.2149,
+   "min": 0.0102,
+   "max": 0.4111
+  }
+ ],
+ "sensitivity_runs": 34,
+ "top10_leads": [
+  {
+   "rank": 1,
+   "lat": -36.98,
+   "lon": 88.76,
+   "share": 0.0042
+  },
+  {
+   "rank": 2,
+   "lat": -37.46,
+   "lon": 87.92,
+   "share": 0.0039
+  },
+  {
+   "rank": 3,
+   "lat": -38.7,
+   "lon": 88.94,
+   "share": 0.0038
+  },
+  {
+   "rank": 4,
+   "lat": -36.7,
+   "lon": 89.22,
+   "share": 0.0038
+  },
+  {
+   "rank": 5,
+   "lat": -38.18,
+   "lon": 89.82,
+   "share": 0.0037
+  },
+  {
+   "rank": 6,
+   "lat": -38.96,
+   "lon": 88.46,
+   "share": 0.0036
+  },
+  {
+   "rank": 7,
+   "lat": -37.74,
+   "lon": 87.42,
+   "share": 0.0035
+  },
+  {
+   "rank": 8,
+   "lat": -37.9,
+   "lon": 90.28,
+   "share": 0.0034
+  },
+  {
+   "rank": 9,
+   "lat": -39.22,
+   "lon": 87.98,
+   "share": 0.0033
+  },
+  {
+   "rank": 10,
+   "lat": -38,
+   "lon": 86.94,
+   "share": 0.0031
+  }
+ ],
+ "scoring": "node src/forecast.js --score <lat>,<lon> on the announced position, unchanged"
+}

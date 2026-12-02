@@ -3,6 +3,13 @@
   "entries": [
     {
       "date": "2026-12-02",
+      "type": "analysis",
+      "title": "A forecast, written before the search",
+      "text": "Before the search ship reaches the area, I have written down what my combined model expects, so it can be checked afterwards: the zone Ocean Infinity described holds about 9% of the remaining probability, and this season has at most a 4% chance of finding the aircraft if the model is right. Most of what is left lies at 36-39°S, outside the zone. How a find, or no find, will be scored is fixed in the same file. Write-up: sources/forecast-2026-12.md.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-02",
       "type": "fix",
       "title": "Tidier timeline filters and arcs diagram",
       "text": "The timeline filters and search now sit on one row, with search as a pill of its own. On the Arcs page the side view's tilted labels now sit evenly along their lines.",
