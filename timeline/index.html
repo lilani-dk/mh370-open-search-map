@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MH370 timeline · MH370 open search map</title>
+<meta name="description" content="Everything about MH370 and the searches, from the first data to today, newest first: the flight, the searches, the debris, the reports and estimates, each with its source.">
+<link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/timeline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MH370 open search map">
+<meta property="og:title" content="MH370 timeline">
+<meta property="og:description" content="The flight, the searches, the debris, the reports and estimates, from the first data to today, each with its source.">
+<meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/timeline/">
+<meta property="og:image" content="https://lilani-dk.github.io/mh370-open-search-map/images/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* the map's tokens (index.html), so both pages look and switch alike */
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
+  --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+  --c-flight: #e8890c; --c-search: #1c7ed6; --c-debris: #d6336c; --c-report: #7c3aed; --c-map: #0ca678;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --c-flight: #fab005; --c-search: #4dabf7; --c-debris: #f06595; --c-report: #b197fc; --c-map: #38d9a9; } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --c-flight: #fab005; --c-search: #4dabf7; --c-debris: #f06595; --c-report: #b197fc; --c-map: #38d9a9; }
+* { box-sizing: border-box; }
+/* the map's slim scrollbar (index.html) for the page */
+html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+html::-webkit-scrollbar { width: 10px; } html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--bg); } html::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+html::-webkit-scrollbar-button { display: none; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 130px; } .bar { scroll-margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+/* header */
+.top { padding-block: 28px 18px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.top p { margin: 0; max-width: 62ch; color: var(--muted); }
+.back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 14px; text-decoration: none; box-shadow: var(--shadow); }
+.back:hover { filter: brightness(1.08); } .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.back svg { width: 16px; height: 16px; }
+/* sticky filter bar */
+.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar .wrap { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; }
+.chips button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--panel-solid); color: var(--fg); font: 600 13px/1 Inter, system-ui, sans-serif; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.chips button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.chips button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chips button:focus-visible, .q:focus-visible, .more:focus-visible, .maplink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips .n { font: 500 11.5px var(--mono); opacity: .7; }
+.q { flex: 0 1 240px; min-width: 160px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-solid); color: var(--fg); font: 14px Inter, system-ui, sans-serif; }
+/* layout: the line, and the year rail on wide screens */
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 28px; padding-block: 18px 60px; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } }
+.rail { position: sticky; top: 76px; align-self: start; display: grid; gap: 2px; }
+.rail a { font: 500 13px var(--mono); color: var(--muted); text-decoration: none; padding: 5px 10px; border-radius: 8px; border-left: 2px solid var(--line); }
+.rail a:hover { color: var(--fg); background: var(--hover); } .rail a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); }
+.tl { position: relative; padding-left: 34px; min-width: 0; }
+.tl::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 0; width: 2px; background: linear-gradient(var(--line), var(--line)); }
+.now { position: relative; margin: 0 0 6px; font: 600 12.5px var(--mono); color: var(--accent); }
+.now::before { content: ""; position: absolute; left: -29px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.year { position: sticky; top: 64px; z-index: 5; margin: 26px 0 10px -34px; padding: 4px 0 4px 0; width: max-content; }
+.year span { display: inline-block; font: 700 15px var(--mono); letter-spacing: .02em; background: var(--fg); color: var(--bg); padding: 4px 10px; border-radius: 8px; }
+/* entries */
+.e { position: relative; margin: 0 0 12px; padding: 14px 16px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.03); display: grid; gap: 6px; }
+.e::before { content: ""; position: absolute; left: -29px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--bg); }
+.e .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.e time { font: 500 12.5px var(--mono); color: var(--muted); }
+.tag { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--c); }
+.e h2 { margin: 0; font-size: 16.5px; line-height: 1.35; letter-spacing: -.005em; text-wrap: balance; }
+.e p { margin: 0; color: var(--muted); font-size: 14px; max-width: 72ch; }
+.e .src { font-size: 12px; color: var(--faint); }
+.e .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.maplink, .more { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: none; color: var(--accent); font: 600 12.5px/1 Inter, system-ui, sans-serif; padding: 7px 12px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+.maplink:hover, .more:hover { border-color: var(--accent); }
+.maplink svg { width: 13px; height: 13px; }
+.e.span .dur { font: 500 11.5px var(--mono); color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); padding: 2px 7px; border-radius: 999px; }
+/* the night block */
+.e.night { border-color: color-mix(in srgb, var(--c-flight) 45%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--c-flight) 7%, var(--panel-solid)), var(--panel-solid) 140px); }
+.e.night h2 { font-size: 19px; }
+.ev { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 0; border-left: 2px dashed color-mix(in srgb, var(--c-flight) 50%, transparent); }
+.ev li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 2px 12px; padding: 6px 0 6px 12px; font-size: 13.5px; }
+.ev li b { font: 500 12.5px var(--mono); color: var(--c-flight); padding-top: 1px; }
+.ev li span small { display: block; color: var(--faint); font-size: 12px; }
+.ev li.k span { font-weight: 600; }
+.empty { color: var(--muted); padding: 20px 0; }
+.e > * { min-width: 0; } .e h2, .e p, .e .src, .ev li span { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; flex-basis: 100%; }
+  .chips::-webkit-scrollbar { display: none; } .chips button { flex: none; }
+  .q { flex: 1 1 100%; } .year { top: 104px; } html { scroll-padding-top: 160px; }
+  .top { padding-block: 20px 14px; } .back { padding: 9px 14px; }
+  .ev li { grid-template-columns: 62px minmax(0, 1fr); }
+}
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div>
+    <div class="eyebrow">MH370 open search map</div>
+    <h1>Timeline</h1>
+    <p>Everything from the first recorded data to today, newest first: the flight, the searches, the debris, the reports and estimates, and changes to the map. Each entry carries its source.</p>
+  </div>
+  <a class="back" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the map</a>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="chips" role="group" aria-label="Show only" id="chips"></div>
+  <input class="q" id="q" type="search" placeholder="Search the timeline" aria-label="Search the timeline" autocomplete="off">
+</div></div>
+<main class="wrap main">
+  <div class="tl" id="tl"><p class="empty">Loading…</p></div>
+  <nav class="rail" id="rail" aria-label="Jump to a year"></nav>
+</main>
+<footer><div class="wrap">
+  <span>Built from the map's sourced files (<code>src/timeline.js</code>). Data CC BY 4.0, code MIT.</span>
+  <span><a href="../">Back to the map</a> · <a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">GitHub ↗</a></span>
+</div></footer>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CAT = { flight: ['The flight', 'var(--c-flight)'], search: ['Searches', 'var(--c-search)'], debris: ['Debris', 'var(--c-debris)'], report: ['Reports and estimates', 'var(--c-report)'], map: ['This map', 'var(--c-map)'] };
+  const TAG = { flight: 'The flight', search: 'Search', debris: 'Debris', report: 'Report', map: 'This map' };
+  const day = (d, p) => { const o = p === 'year' ? { year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' }; return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }); };
+  const MAPI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>';
+  let T; try { T = await (await fetch('../web/timeline.json', { cache: 'no-cache' })).json(); } catch { $('#tl').innerHTML = '<p class="empty">Could not load the timeline.</p>'; return; }
+  const E = T.entries;
+  let cat = '', q = '';
+  const counts = E.reduce((a, e) => (a[e.cat] = (a[e.cat] || 0) + 1, a), {});
+  $('#chips').innerHTML = `<button type="button" data-c="" aria-pressed="true">All <span class="n">${E.length}</span></button>` +
+    Object.entries(CAT).map(([k, [n, c]]) => `<button type="button" data-c="${k}" aria-pressed="false" style="--c:${c}"><i></i>${n} <span class="n">${counts[k] || 0}</span></button>`).join('');
+  const night = e => {
+    const ev = e.events, keys = ev.filter(x => x.key);
+    const row = x => `<li${x.key ? ' class="k"' : ''}><b>${esc(x.t.slice(11))}</b><span>${esc(x.title)}<small>${esc(x.by)}</small></span></li>`;
+    return `<ol class="ev" data-key>${keys.map(row).join('')}</ol><ol class="ev" data-all hidden>${ev.map(row).join('')}</ol>` +
+      `<div class="acts"><button type="button" class="more" aria-expanded="false">Show all ${ev.length} events, in flight order</button>${e.map ? `<a class="maplink" href="../#${esc(e.map)}">${MAPI}View on map</a>` : ''}</div>`;
+  };
+  const card = e => {
+    const c = CAT[e.cat][1], span = e.end && e.end !== e.date;
+    const when = span ? `${day(e.date)} – ${day(e.end)}` : day(e.date, e.precision);
+    return `<article class="e${e.kind === 'night' ? ' night' : ''}${span ? ' span' : ''}" style="--c:${c}" data-c="${esc(e.cat)}">
+      <div class="meta"><span class="tag">${esc(TAG[e.cat])}</span><time datetime="${esc(e.date)}">${esc(when)}</time>${span ? `<span class="dur">${Math.round((Date.parse(e.end) - Date.parse(e.date)) / 864e5) + 1} days</span>` : ''}</div>
+      <h2>${esc(e.title)}</h2><p>${esc(e.text)}</p>
+      ${e.kind === 'night' ? night(e) : (e.map ? `<div class="acts"><a class="maplink" href="../#${esc(e.map)}">${MAPI}View on map</a></div>` : '')}
+      <div class="src">Source: ${esc(e.source)}</div></article>`;
+  };
+  const draw = () => {
+    const w = q.trim().toLowerCase();
+    const list = E.filter(e => (!cat || e.cat === cat) && (!w || (e.title + ' ' + e.text + ' ' + e.source + ' ' + (e.events || []).map(x => x.title).join(' ')).toLowerCase().includes(w)));
+    let y = '', html = `<p class="now">Today, ${esc(day(T.generated))}</p>`;
+    const years = [];
+    for (const e of list) { const yy = e.date.slice(0, 4); if (yy !== y) { y = yy; years.push(y); html += `<h2 class="year" id="y${y}"><span>${y}</span></h2>`; } html += card(e); }
+    $('#tl').innerHTML = list.length ? html : html + '<p class="empty">Nothing matches.</p>';
+    $('#rail').innerHTML = years.map(y => `<a href="#y${y}">${y}</a>`).join('');
+    watchYears();
+  };
+  let io;
+  function watchYears() {
+    if (io) io.disconnect();
+    io = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) { const y = x.target.id; document.querySelectorAll('#rail a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + y)); } }, { rootMargin: '-70px 0px -75% 0px' });
+    document.querySelectorAll('.year').forEach(h => io.observe(h));
+  }
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c;
+    document.querySelectorAll('#chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); });
+  $('#q').addEventListener('input', e => { q = e.target.value; draw(); });
+  $('#tl').addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; const card = b.closest('.e'), open = b.getAttribute('aria-expanded') === 'true';
+    card.querySelector('[data-all]').hidden = open; card.querySelector('[data-key]').hidden = !open; b.setAttribute('aria-expanded', String(!open));
+    b.textContent = open ? `Show all ${card.querySelectorAll('[data-all] li').length} events, in flight order` : 'Show key moments only'; });
+  draw();
+})();
+</script>
+</body>
+</html>

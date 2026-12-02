@@ -4,6 +4,13 @@
     {
       "date": "2026-12-02",
       "type": "feature",
+      "title": "A timeline page",
+      "text": "Everything from the first recorded data to today on one page, newest first: the flight, the searches, the debris, the reports and estimates, and the map's own changes, each with its source and a View on map link. Open it from the Timeline button on the right or the link at the top of the panel.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-02",
+      "type": "feature",
       "title": "Updates and Glossary in their own windows",
       "text": "This changelog now opens in its own window (the speech-bubble button on the right, or About), with filters and a Show on map button. The glossary has its own window with a search box.",
       "layers": []

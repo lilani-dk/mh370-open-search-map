@@ -1,0 +1,155 @@
+{
+  "about": "Hand-written milestones for the timeline page (src/timeline.js merges them with the flight events, debris finds, published estimates and the map's changelog). Each has a source. cat: flight, search, debris, report, map. date: YYYY-MM-DD (UTC), with end for a span. map: a view on the map (zoom/lat/lon and layer keys).",
+  "milestones": [
+    {
+      "date": "2014-02-02",
+      "cat": "flight",
+      "title": "A session on the captain's home flight simulator",
+      "text": "A simulated Boeing 777 flight from Kuala Lumpur to the far southern Indian Ocean; the positions were later recovered from deleted files. Malaysia's police found \"no unusual activities other than game-related flight simulations\"; the ATSB found the route inconsistent with MH370's satellite data but considered it.",
+      "source": "ATSB, The Operational Search for MH370 (2017) pp.98-100; Safety Investigation Report (2018) section 1.5.3",
+      "map": "3/-15/97/l=fl.fs"
+    },
+    {
+      "date": "2014-03-08",
+      "cat": "search",
+      "title": "The search begins in the South China Sea",
+      "text": "With no contact after IGARI, the first search covers the South China Sea and the Gulf of Thailand, later extended to the Strait of Malacca and the Andaman Sea.",
+      "source": "Safety Investigation Report (2018), section 1.18",
+      "map": "5/6/101/l=fl.as"
+    },
+    {
+      "date": "2014-03-15",
+      "cat": "search",
+      "title": "Satellite data: the aircraft flew on for hours",
+      "text": "Malaysia's prime minister announces that the satellite handshakes show the aircraft flew on for about seven hours after it turned back, along a northern or a southern corridor.",
+      "source": "Malaysian Government press statement, 15 March 2014",
+      "map": "3/-5/95/l=fl.hs"
+    },
+    {
+      "date": "2014-03-18",
+      "end": "2014-04-28",
+      "cat": "search",
+      "title": "Aerial and surface search of the southern Indian Ocean",
+      "text": "Aircraft and ships from several countries search areas south-west of Australia picked from drift and satellite analyses. Many objects are seen; none is linked to MH370.",
+      "source": "AMSA / JACC daily search charts (traced in this map: sources/aerial-2014.md)",
+      "map": "4/-35/95/l=ae.si"
+    },
+    {
+      "date": "2014-03-24",
+      "cat": "search",
+      "title": "\"Ended in the southern Indian Ocean\"",
+      "text": "After Inmarsat's analysis of the frequency data, Malaysia announces that the flight ended in the southern Indian Ocean.",
+      "source": "Malaysian Government press statement, 24 March 2014",
+      "map": "4/-32/95/l=hs.a7"
+    },
+    {
+      "date": "2014-04-04",
+      "end": "2014-05-28",
+      "cat": "search",
+      "title": "The \"pings\" and the Bluefin-21 seabed search",
+      "text": "Acoustic signals heard by Haixun 01 and Ocean Shield are thought to be the recorder beacons. The seabed search around them finds nothing, and on 29 May 2014 the area is discounted.",
+      "source": "JACC media releases; ATSB, The Operational Search for MH370 (2017) pp.36-42",
+      "map": "9/-21.07/104.0/l=pg"
+    },
+    {
+      "date": "2014-05-01",
+      "cat": "report",
+      "title": "Preliminary report and the radio recordings released",
+      "text": "Malaysia publishes its preliminary report and the pilot-ATC radio recordings of the flight.",
+      "source": "Malaysia, preliminary report MH370/01/14 (1 May 2014); NBC News, 1 May 2014",
+      "map": "6/4/102/l=fl"
+    },
+    {
+      "date": "2014-05-27",
+      "cat": "report",
+      "title": "The Inmarsat satellite data released",
+      "text": "The satellite communication log of the flight (the handshake timing and frequency values) is made public, the basis of every independent route analysis since.",
+      "source": "Malaysia DCA / Inmarsat data communication logs, 27 May 2014",
+      "map": "3/-15/95/l=hs.rt"
+    },
+    {
+      "date": "2014-06-26",
+      "cat": "report",
+      "title": "ATSB defines the underwater search area",
+      "text": "The ATSB's first report on where to search the seabed along the 7th arc.",
+      "source": "ATSB, MH370 - Definition of Underwater Search Areas, 26 June 2014",
+      "map": "4/-33/95/l=a7.eo"
+    },
+    {
+      "date": "2014-10-06",
+      "end": "2017-01-17",
+      "cat": "search",
+      "title": "The 2014-17 underwater search",
+      "text": "Sonar search of about 120,000 km² of seabed along the 7th arc, led by Australia with Malaysia and China. Nothing of MH370 is found; the search is suspended on 17 January 2017.",
+      "source": "ATSB, The Operational Search for MH370 (3 Oct 2017)",
+      "map": "5/-36/92/l=a7.sv"
+    },
+    {
+      "date": "2015-03-08",
+      "cat": "report",
+      "title": "Factual Information: one year on",
+      "text": "Malaysia's interim Factual Information report on the flight, the aircraft and the crew.",
+      "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Factual Information (8 March 2015)",
+      "map": ""
+    },
+    {
+      "date": "2017-10-03",
+      "cat": "report",
+      "title": "ATSB final report",
+      "text": "The ATSB's report on the operational search: \"The reasons for the loss of MH370 cannot be established with certainty until the aircraft is found.\"",
+      "source": "ATSB, The Operational Search for MH370 (3 Oct 2017)",
+      "map": ""
+    },
+    {
+      "date": "2018-01-22",
+      "end": "2018-05-29",
+      "cat": "search",
+      "title": "Ocean Infinity's 2018 search",
+      "text": "Seabed Constructor and its fleet of autonomous underwater vehicles search about 112,000 km² north of the 2014-17 area, on a no find, no fee contract. Nothing is found.",
+      "source": "Malaysia, weekly search updates (2018); this map: sources/oi-2018-traced.md",
+      "map": "5/-33/94/l=a7.c18.sh18"
+    },
+    {
+      "date": "2018-07-30",
+      "cat": "report",
+      "title": "Malaysia's Safety Investigation Report",
+      "text": "The final investigation report (dated 2 July 2018): the investigators could not determine the cause of the disappearance.",
+      "source": "Safety Investigation Report MH370/01/2018",
+      "map": ""
+    },
+    {
+      "date": "2025-03-25",
+      "end": "2025-03-28",
+      "cat": "search",
+      "title": "Ocean Infinity returns: phase 1",
+      "text": "A first short search under a new no find, no fee contract with Malaysia, interrupted by the season.",
+      "source": "Malaysia Ministry of Transport; this map: Search ships 2025-26 (AIS)",
+      "map": "5/-35/93/l=a7.z25.sh25"
+    },
+    {
+      "date": "2025-12-31",
+      "end": "2026-01-23",
+      "cat": "search",
+      "title": "Ocean Infinity: phase 2",
+      "text": "The search resumes; about 7,571 km² are covered in the two phases, with no wreckage found (announced 8 March 2026).",
+      "source": "Malay Mail, 21 Jan and 8 Mar 2026; NPR, 9 Mar 2026",
+      "map": "5/-35/93/l=a7.z25.sh25.vb"
+    },
+    {
+      "date": "2026-11-22",
+      "cat": "search",
+      "title": "ARMADA 86 05 sails for the search area",
+      "text": "Ocean Infinity's ARMADA 86 05 leaves Singapore; it runs underwater tests near 13°S 103°E on 28 November and heads for a \"SURVEY SITE\".",
+      "source": "VesselFinder; MH370-CAPTION armada tracking",
+      "map": "4/-15/100/l=sl.se"
+    },
+    {
+      "date": "2026-12-02",
+      "cat": "search",
+      "title": "The search ship at 21.9°S 99.8°E",
+      "text": "ARMADA 86 05's latest reported position, heading for the search area (ETA about 5 December).",
+      "source": "MH370-CAPTION armada tracking",
+      "map": "4/-25/98/l=sl.se.z25"
+    }
+  ]
+}

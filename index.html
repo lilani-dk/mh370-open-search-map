@@ -51,6 +51,10 @@ button { font: inherit; color: inherit; }
 #panel.closed { transform: translateX(calc(-100% - 24px)); opacity: 0; pointer-events: none; }
 .head { padding: 18px 18px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.eyebrow .tllink { display: inline-flex; align-items: center; gap: 2px; margin-left: 8px; padding: 2px 6px 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); text-decoration: none; letter-spacing: .06em; vertical-align: 1px; }
+.eyebrow .tllink svg { width: 11px; height: 11px; } .eyebrow .tllink:hover { border-color: var(--accent); color: var(--accent); }
+.eyebrow .tllink:focus-visible, #tlBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a.iconbtn { text-decoration: none; }
 h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
 .about .lead { color: var(--muted); font-size: 13px; }
 .iconbtn { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; cursor: pointer; color: var(--muted); }
@@ -68,12 +72,12 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .tabs button[aria-selected="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 .scroll { flex: 1; overflow-y: auto; padding: 8px 10px 14px; min-height: 0; }
 /* one slim scrollbar style for the panel and the popups */
-.scroll, .leaflet-popup-content { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.scroll::-webkit-scrollbar, .leaflet-popup-content::-webkit-scrollbar { width: 8px; }
-.scroll::-webkit-scrollbar-track, .leaflet-popup-content::-webkit-scrollbar-track { background: transparent; }
-.scroll::-webkit-scrollbar-thumb, .leaflet-popup-content::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
-.scroll::-webkit-scrollbar-thumb:hover, .leaflet-popup-content::-webkit-scrollbar-thumb:hover { background: var(--faint); }
-.scroll::-webkit-scrollbar-button, .leaflet-popup-content::-webkit-scrollbar-button { display: none; }
+.scroll, .leaflet-popup-content, .updbody { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.scroll::-webkit-scrollbar, .leaflet-popup-content::-webkit-scrollbar, .updbody::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-track, .leaflet-popup-content::-webkit-scrollbar-track, .updbody::-webkit-scrollbar-track { background: transparent; }
+.scroll::-webkit-scrollbar-thumb, .leaflet-popup-content::-webkit-scrollbar-thumb, .updbody::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+.scroll::-webkit-scrollbar-thumb:hover, .leaflet-popup-content::-webkit-scrollbar-thumb:hover, .updbody::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+.scroll::-webkit-scrollbar-button, .leaflet-popup-content::-webkit-scrollbar-button, .updbody::-webkit-scrollbar-button { display: none; }
 .leaflet-popup-scrolled { border: 0; padding-right: 6px; }
 
 .row { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; cursor: pointer; }
@@ -515,7 +519,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 
 <aside id="panel" class="card" aria-label="Map layers">
   <div class="head">
-    <div class="eyebrow">Open data · CC BY 4.0</div>
+    <div class="eyebrow">Open data · CC BY 4.0 <a class="tllink" href="timeline/">Timeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <h1>MH370 open search map</h1>
     <button class="iconbtn" id="closePanel" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
@@ -669,6 +673,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   </div>
   <div class="card">
     <button class="iconbtn" id="updBtn" aria-label="Updates: what changed on the map" title="Updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="dot" hidden></span></button>
+    <a class="iconbtn" id="tlBtn" href="timeline/" aria-label="Timeline: everything from the first data to today" title="Timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="7" r="2" fill="currentColor"/><circle cx="6" cy="17" r="2" fill="currentColor"/><path d="M10 7h10M10 17h7M10 12h5"/></svg></a>
   </div>
   <div class="card mtool">
     <button class="iconbtn" id="measure" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l2.5 2.5M13 6.5l1.8 1.8"/></svg></button>
