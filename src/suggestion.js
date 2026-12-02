@@ -44,11 +44,12 @@ const MIN_CASES = Math.ceil(0.8 * CASES.length);   // in the top half in at leas
   const common = { layer: 'our-suggestion', by: 'Frederik Lilani and Claude', method: 'derived', licence: 'CC BY 4.0',
     confidence: 'My assessment, not an official estimate. It follows from the published estimates and the stated model assumptions; see sources/suggestion.md for the reasoning and caveats',
     derived_from: ['residual model (src/residual.js, sources/residual-config.json)', `${CASES.length} sensitivity cases (src/cases.js)`] };
-  zone.properties = { ...common, kind: 'suggestion-area', what: 'My suggestion: where to look next',
+  zone.properties = { ...common, kind: 'suggestion-area', what: 'Suggestion A: where the published estimates point (CSIRO 2017, Blelly & Marchand 2023)',
     rule: `Cells inside the area holding 50% of the remaining probability in at least ${MIN_CASES} of ${CASES.length} model cases`, area_km2: areaKm2,
     overlaps: `${Math.round(100 * inOI25)}% inside the Ocean Infinity 2025-27 target zone as described (no map of what was searched there); ${Math.round(100 * inOI18)}% inside the 2018 site boxes; ${Math.round(100 * inCov)}% inside the 2014-17 sonar coverage` };
   const point = { type: 'Feature', geometry: { type: 'Point', coordinates: pt }, properties: { ...common, kind: 'suggestion-point',
-    what: `My suggested starting point: ${(-pt[1]).toFixed(2)}°S ${pt[0].toFixed(2)}°E`, rule: 'The cell inside the suggested area where the default model leaves the most probability', distance_to_arc_km: +dArc.toFixed(1) } };
+    what: `Suggestion A, starting point: ${(-pt[1]).toFixed(2)}°S ${pt[0].toFixed(2)}°E`, rule: 'The cell inside the suggested area where the default model leaves the most probability', distance_to_arc_km: +dArc.toFixed(1) } };
+  // then run src/suggestion-combined.js: it adds the two-model shares to these features and writes suggestion B
   fs.writeFileSync(L('our-suggestion.geojson'), JSON.stringify({ type: 'FeatureCollection', features: [zone, point] }) + '\n');
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of polys) for (const [x, y] of p[0]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   console.log(`area: ${areaKm2.toLocaleString('en')} km2 in ${polys.length} piece(s), ${(-y1).toFixed(2)}-${(-y0).toFixed(2)} S, ${x0.toFixed(2)}-${x1.toFixed(2)} E`);

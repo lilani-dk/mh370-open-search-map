@@ -3,6 +3,32 @@
 *Frederik Lilani and Claude. First published 30 November 2026; re-evaluated the same day against everything in this repository,
 the published work and the search ships' AIS. Our assessment, not an official estimate.*
 
+## Two suggestions, because my two models disagree
+
+*Added 2 December 2026.* The map has two models of what is left, and they point to different places. I show both,
+labelled, instead of picking one.
+
+| | **A: where the published estimates point** | **B: where my combined model points** |
+|---|---|---|
+| Layer | `our-suggestion` | `our-suggestion-b` (`src/suggestion-combined.js`) |
+| Where | 35.3–36.2°S, 92.5–93.6°E, 3,930 km²; start at 35.73°S 92.99°E | arc latitude 37.1–38.6°S, 9 patches at 36.6–39.3°S, 87.1–90.4°E, 7,079 km²; start at 36.95°S 88.85°E |
+| Rule | the top half of "What's left" in at least 10 of 12 cases (below) | the best 7,428.54 km² of the combined model (the area left under the Ocean Infinity contract), on 0.1° blocks |
+| Share of what is left, "What's left" model | **33.1 %** | under 0.1 % |
+| Share of what is left, combined model | 2.0 % | **8.7 %** |
+| Rests on | CSIRO's drift work (2017) and Blelly & Marchand's glide (2023): the point is 22 km and 5 km from them | the satellite data with ERA5 winds (my route fit), plus drift, the 2014 aerial search and the French objects |
+| Searched before | 3 % (2014–17), 3 % (2018 sites), 8 % (2025–26 ships) | 0 % of each: B lies just outside the 2014–17 search width |
+
+Each suggestion holds almost nothing in the other model. The ladder in `sources/reconcile.md` shows why. The difference is
+which analyses you trust for the latitude. The published estimates, which are drift-informed, put most of it at 33–36°S.
+A satellite-only route fit puts it at 36–41°S, as does the DST Group's own satellite analysis (peak near 38°S). It is not
+a conflict in the data. The two shares are measured the same way for both: each polygon on the model grid, in reconcile
+steps 0 ("What's left") and 7 (the combined default, which the dated forecast `sources/forecast-2026-12.md` uses).
+
+The dated forecast scores a find against suggestion A only, as it was written before B existed. B is new and is not part
+of that forecast.
+
+The rest of this page is about suggestion A.
+
 ## The suggestion
 
 1. **First: 35.25–36.18°S, 92.51–93.59°E**, about 3,900 km² east of the 7th arc (layer `our-suggestion`). **Starting point

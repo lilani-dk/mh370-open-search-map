@@ -42,7 +42,8 @@
           "arc7.geojson",
           "atsb-2014-2017-all-coverage.geojson",
           "residual-hpd.geojson",
-          "our-suggestion.geojson"
+          "our-suggestion.geojson",
+          "our-suggestion-b.geojson"
       ]
   },
   "groups": [
@@ -112,10 +113,11 @@
       ]
     },
     {
-      "id": "look", "icon": "star", "title": "Where to look", "sub": "What's left, and my suggestion",
+      "id": "look", "icon": "star", "title": "Where to look", "sub": "What's left, and my two suggestions",
       "layers": [
         { "file": "residual-hpd.geojson", "key": "rp", "image": "web/residual.png", "meta": "web/residual.json", "title": "Remaining probability", "colour": "#fde725", "on": false, "note": "Estimates minus what was searched; contours hold 50, 80, 95%", "badge": "mod", "swatch": "raster", "doc": "sources/residual-config.json" },
-        { "file": "our-suggestion.geojson", "key": "sug", "title": "Where I would look next", "colour": "#ff2d6f", "on": false, "note": "By Frederik Lilani, with Claude: my assessment, not official. Click it for the reasoning", "badge": "ours", "swatch": "box", "doc": "sources/suggestion.md" },
+        { "file": "our-suggestion.geojson", "key": "sug", "title": "Where I would look next: A, the published estimates", "colour": "#ff2d6f", "on": false, "note": "Where CSIRO (2017) and Blelly & Marchand (2023) point, 35.3-36.2°S. My assessment, not official. Click it for the reasoning", "badge": "ours", "swatch": "box", "doc": "sources/suggestion.md" },
+        { "file": "our-suggestion-b.geojson", "key": "sugb", "title": "Where I would look next: B, my combined model", "colour": "#ffa3c4", "on": false, "note": "Where my satellite-first model points, 37.1-38.6°S, just outside the 2014-17 search width. My assessment, not official. Why A and B differ: click it", "badge": "ours", "swatch": "box", "doc": "sources/suggestion.md" },
         { "file": "glide-band.geojson", "key": "gl", "title": "If it was glided: where it could be, unsearched", "colour": "#f59e0b", "on": false, "note": "If someone glided the aircraft after the fuel ran out (up to ~100 NM), where that probability lies outside every searched area. Disputed by the ATSB's descent data", "badge": "ours", "swatch": "area", "doc": "sources/glide-band.md" },
         { "file": "combined-hpd.geojson", "key": "cm", "title": "Combined model: what is left (assumption-dependent)", "colour": "#22d3ee", "on": false, "note": "All my own models and every search combined. No single unsearched hotspot: what is left lies mostly in strips beside the searched band at 36.5-39 S, and less past its south-west end. Moves with the assumptions", "badge": "ours", "swatch": "area", "doc": "sources/combined.md" }
       ]

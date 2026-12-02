@@ -4,6 +4,16 @@
     {
       "date": "2026-12-02",
       "type": "layer",
+      "title": "Two suggestions, because my two models disagree",
+      "text": "My two models of what is left point to different places, so I now show both, labelled. A (35.3-36.2°S) is where the published estimates point, mainly CSIRO's drift work and Blelly & Marchand. B (37.1-38.6°S, near 88.7°E) is where my satellite-first combined model points, just outside the 2014-17 search width. Each holds about a third or a tenth of what is left in its own model and almost nothing in the other. The difference is which analyses you trust for the latitude, not the data. Write-up: sources/suggestion.md and sources/reconcile.md.",
+      "layers": [
+        "sug",
+        "sugb"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "layer",
       "title": "The new search season, tracked",
       "text": "A new layer, Search ships 2026-27, will show where the search ships work this season, from their AIS, updated daily. Its popup checks the progress against my dated forecast: how much of the forecast probability has been searched, and the chance of a find so far. It stays empty until the ships start work.",
       "layers": [
