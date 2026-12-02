@@ -395,6 +395,20 @@
    "page": "SIR p.3 (PDF p.49)-p.4 (PDF p.50); OPS p.10"
   },
   {
+   "id": "X01",
+   "time_utc": "2014-03-07T17:30:00Z",
+   "time_myt": "2014-03-08T01:30:00+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "low (unverified press report)",
+   "tracked_by": "Radio, another aircraft (press report only)",
+   "title": "A Japan-bound 777 crew says they heard \"mumbling\" (about 17:30, unverified)",
+   "detail": "An unnamed captain of a Boeing 777 bound for Tokyo Narita (often given as MH88) told the New Straits Times on 8 March 2014 that, \"well into Vietnamese airspace\", he was asked to try to reach MH370 and \"managed to establish contact with MH370 just after 1:30 a.m.\" (MYT): \"a lot of interference ... static ... but I heard mumbling.\" The official report does not mention this flight or contact. Position not published.",
+   "source": "New Straits Times interview, 8 March 2014, as reprinted by TheBlaze: https://www.theblaze.com/news/2014/03/08/pilot-on-way-to-japan-says-he-made-contact-with-missing-malaysian-flight",
+   "page": "press report; not in the SIR"
+  },
+  {
    "id": "E19",
    "time_utc": "2014-03-07T17:30:37Z",
    "time_myt": "2014-03-08T01:30:37+08:00",
@@ -491,6 +505,20 @@
    "detail": "Blip 10 nm south of Penang Island, heading 261 deg, 525 kt, 44,700 ft (altitude unreliable). Slow right turn south of Penang (ATSB); DSTG: turned NW at ~17:53.",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\"); ATSB, The Operational Search for MH370, AE-2014-054, 3 October 2017 (\"OPS\"); Davey et al. (DSTG), Bayesian Methods in the Search for MH370, Springer 2016, doi:10.1007/978-981-10-0379-0",
    "page": "SIR p.4 (PDF p.50); OPS p.10; DSTG p.19"
+  },
+  {
+   "id": "X02",
+   "time_utc": "2014-03-07T17:57:49Z",
+   "time_myt": "2014-03-08T01:57:49+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "medium (stated by HCM ACC; not documented)",
+   "tracked_by": "ATC coordination (HCM ACC - KL ACC), other aircraft",
+   "title": "Ho Chi Minh: calls through other aircraft got no answer",
+   "detail": "HCM ACC told KL ACC there was \"officially no contact with MH370 until this time. Attempts on many frequencies and through other aircraft in the vicinity received no response from MH370.\" The SIR notes the duty controller's calls to other aircraft were \"neither supported nor collaborated by any documents\". The aircraft are not named; no positions published.",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
+   "page": "SIR p.243 (PDF p.289), Table 1.18E item 6; p.15 (PDF p.61)"
   },
   {
    "id": "E26",
@@ -673,6 +701,20 @@
    "detail": "Message to the cockpit printer re-sent every 2 minutes from 1803:23 until 1843:33, all failed.",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
    "page": "p.114 (PDF p.160)"
+  },
+  {
+   "id": "X03",
+   "time_utc": "2014-03-07T18:53:48Z",
+   "time_myt": "2014-03-08T02:53:48+08:00",
+   "lat": null,
+   "lon": null,
+   "position_basis": "none published",
+   "confidence": "high",
+   "tracked_by": "Radio, another aircraft (MH386, KLIA to Shanghai)",
+   "title": "MH386 asked to call MH370",
+   "detail": "\"MH386 which was enroute from KLIA to Shanghai and within HCM FIR was requested by HCM ACC to try to establish contact with MH370 on Lumpur Radar radio frequency. KL ACC then requested MH386 to try on emergency frequencies as well.\" No result is recorded. Table 2.2C gives 18:54:28 UTC for KL ACC's request. MH386's position is not published (only \"within HCM FIR\").",
+   "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
+   "page": "SIR p.245 (PDF p.291), Table 1.18E item 15; p.300 (PDF p.346), Table 2.2C item 17"
   },
   {
    "id": "E38",
