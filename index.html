@@ -241,6 +241,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 :root[data-theme="dark"] { --accent-soft: rgba(77, 163, 255, .16); --obs: #4ade80; --obs-bg: rgba(74, 222, 128, .13); --trc: #fbbf24; --trc-bg: rgba(251, 191, 36, .13);
   --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; }
 .tabs button { position: relative; white-space: nowrap; padding: 6px 4px; font-size: 12.5px; }
+.tabs .tablink { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.tabs .tablink svg { width: 11px; height: 11px; } .tabs .tablink:hover { color: var(--fg); background: var(--hover); } .tabs .tablink:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tabs .new { position: absolute; top: 4px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .views { display: flex; gap: 6px; overflow-x: auto; padding: 4px 8px 8px; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
 .views::-webkit-scrollbar { height: 6px; } .views::-webkit-scrollbar-track { background: transparent; }
@@ -366,6 +368,14 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 #map.measuring:focus-visible::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid var(--accent); border-radius: 50%; z-index: 900; pointer-events: none; }
 .mlab { width: 0 !important; height: 0 !important; }
 .mlab span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 2px 7px; border-radius: 7px; font: 600 12px/1.3 var(--mono); color: var(--fg); background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+#fsBtn .fs-off { display: none; } #fsBtn[aria-pressed="true"] .fs-on { display: none; } #fsBtn[aria-pressed="true"] .fs-off { display: block; }
+/* tooltips (owner 2026-12-02): the map's own, never the browser's; they point away from the button's edge of the screen */
+.tip { position: fixed; z-index: 3000; max-width: 240px; padding: 6px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font: 600 12.5px/1.3 Inter, system-ui, sans-serif; pointer-events: none; box-shadow: var(--shadow); opacity: 0; transition: opacity .12s; white-space: nowrap; }
+.tip.on { opacity: 1; }
+.tip::after { content: ""; position: absolute; width: 8px; height: 8px; background: inherit; transform: rotate(45deg); }
+.tip[data-side="left"]::after { right: -4px; top: calc(50% - 4px); } .tip[data-side="right"]::after { left: -4px; top: calc(50% - 4px); }
+.tip[data-side="top"]::after { bottom: -4px; left: calc(var(--ax, 50%) - 4px); } .tip[data-side="bottom"]::after { top: -4px; left: calc(var(--ax, 50%) - 4px); }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
 /* Updates dialog (owner 2026-12-02): the full changelog (web/changelog.json), map dimmed and blurred behind it */
 .upddlg { width: min(640px, calc(100% - 32px)); max-height: min(82vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); overflow: hidden; }
 .upddlg[open] { display: flex; flex-direction: column; }
@@ -519,19 +529,20 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 
 <aside id="panel" class="card" aria-label="Map layers">
   <div class="head">
-    <div class="eyebrow">Open data · CC BY 4.0 <a class="tllink" href="timeline/">Timeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    <div class="eyebrow">Open data · CC BY 4.0</div>
     <h1>MH370 Open Search Map</h1>
-    <button class="iconbtn" id="closePanel" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="iconbtn" id="closePanel" data-tip="Hide panel" data-tip-side="bottom" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="layers">Layers</button>
     <button role="tab" aria-selected="false" data-tab="evidence">Evidence<span class="new" aria-label="new"></span></button>
-    <button role="tab" aria-selected="false" data-tab="style">Map style</button>
+    <button role="tab" aria-selected="false" data-tab="style">Map</button>
     <button role="tab" aria-selected="false" data-tab="about">About</button>
+    <a class="tablink" href="timeline/">Timeline<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </div>
   <div class="scroll">
     <div data-pane="layers">
-      <div class="tourcard" id="tourCard"><button type="button" class="tourbtn" data-tour><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><b>Start here</b><span>A short guided tour of the map</span></span></button><button type="button" class="tourx" id="tourHide" aria-label="Hide the tour card (it stays in About)" title="Hide (the tour stays in About)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="tourcard" id="tourCard"><button type="button" class="tourbtn" data-tour><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><b>Start here</b><span>A short guided tour of the map</span></span></button><button type="button" class="tourx" id="tourHide" aria-label="Hide the tour card (it stays in About)" data-tip="Hide (the tour stays in About)" data-tip-side="bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="views" id="views" role="group" aria-label="Quick views"></div>
       <label class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="lfind" placeholder="Find a layer: sonar, debris, ship…" aria-label="Find a layer"></label>
       <div class="onmap" id="onmap" aria-live="polite"></div>
@@ -659,24 +670,27 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 
 <div class="ctl">
   <div class="card">
-    <button class="iconbtn" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button class="iconbtn" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <button class="iconbtn" id="zin" data-tip="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="iconbtn" id="zout" data-tip="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
   </div>
   <div class="card">
-    <button class="iconbtn" id="home" aria-label="Back to the search area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-    <button class="iconbtn" id="share" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
-    <button class="iconbtn" id="embed" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></button>
+    <button class="iconbtn" id="home" data-tip="Back to the search area" aria-label="Back to the search area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <button class="iconbtn" id="share" data-tip="Copy a link to this view" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+    <button class="iconbtn" id="embed" data-tip="Embed this map" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></button>
   </div>
   <div class="card">
-    <button class="iconbtn" id="globeBtn" aria-label="Show the 3D globe" aria-pressed="false" title="Flat map / 3D globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
-    <button class="iconbtn" id="tilt" aria-label="Tilt the view to see the seabed in 3D" aria-pressed="false" title="Tilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l5-9 4 5 3-3 6 7z"/><path d="M12 3v4M10 5l2 2 2-2"/></svg></button>
+    <button class="iconbtn" id="globeBtn" aria-label="Show the 3D globe" aria-pressed="false" data-tip="Flat map / 3D globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
+    <button class="iconbtn" id="tilt" aria-label="Tilt the view to see the seabed in 3D" aria-pressed="false" data-tip="Tilt the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l5-9 4 5 3-3 6 7z"/><path d="M12 3v4M10 5l2 2 2-2"/></svg></button>
   </div>
   <div class="card">
-    <button class="iconbtn" id="updBtn" aria-label="Updates: what changed on the map" title="Updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="dot" hidden></span></button>
-    <a class="iconbtn" id="tlBtn" href="timeline/" aria-label="Timeline: everything from the first data to today" title="Timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="7" r="2" fill="currentColor"/><circle cx="6" cy="17" r="2" fill="currentColor"/><path d="M10 7h10M10 17h7M10 12h5"/></svg></a>
+    <button class="iconbtn" id="updBtn" aria-label="Updates: what changed on the map" data-tip="Updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="dot" hidden></span></button>
+    <a class="iconbtn" id="tlBtn" href="timeline/" aria-label="Timeline: everything from the first data to today" data-tip="Timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="7" r="2" fill="currentColor"/><circle cx="6" cy="17" r="2" fill="currentColor"/><path d="M10 7h10M10 17h7M10 12h5"/></svg></a>
   </div>
   <div class="card mtool">
-    <button class="iconbtn" id="measure" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l2.5 2.5M13 6.5l1.8 1.8"/></svg></button>
+    <button class="iconbtn" id="measure" data-tip="Measure distance" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l2.5 2.5M13 6.5l1.8 1.8"/></svg></button>
+  </div>
+  <div class="card" id="fsCard">
+    <button class="iconbtn" id="fsBtn" data-tip="Full screen" aria-label="Full screen" aria-pressed="false"><svg class="fs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
   </div>
 </div>
 <!-- measuring tool (owner-approved 2026-12-01): great-circle distances in km and NM -->
@@ -1503,6 +1517,44 @@ $('#mUndo').onclick = () => { if (measuring() && meas.pts.length) { meas.pts.pop
   document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !meas || $('#lb') || document.querySelector('dialog[open]')) return;
     if (measuring()) measureFinish(); else measureEnd(); });
 }
+
+// ---- Full screen (owner 2026-12-02): the whole page, toggled; hidden where the browser has no Fullscreen API (e.g. iPhone) or in an embed
+(() => {
+  const b = $('#fsBtn'), el = document.documentElement, fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (!(el.requestFullscreen || el.webkitRequestFullscreen) || EMBED) { $('#fsCard').hidden = true; return; }
+  const sync = () => { const on = !!fsEl(); b.setAttribute('aria-pressed', String(on)); b.dataset.tip = on ? 'Exit full screen' : 'Full screen'; b.setAttribute('aria-label', b.dataset.tip); };
+  b.addEventListener('click', () => { const p = fsEl() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p.catch) p.catch(() => {}); });
+  document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync); sync();
+})();
+
+// ---- Tooltips (owner 2026-12-02): [data-tip] elements get the map's own tooltip on hover and keyboard focus. Buttons on the right
+// toolbar show it to their left; others below (data-tip-side). It flips when there is no room and stays inside the screen.
+(() => {
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('role', 'tooltip'); tip.id = 'tip'; document.body.appendChild(tip);
+  let cur = null, timer = 0;
+  const place = el => {
+    const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, g = 10;
+    let side = el.dataset.tipSide || (el.closest('.ctl') ? 'left' : 'bottom');
+    tip.textContent = el.dataset.tip; tip.dataset.side = side; tip.style.left = '0px'; tip.style.top = '0px';
+    const t = tip.getBoundingClientRect();
+    if (side === 'left' && r.left - t.width - g < 8) side = 'right'; else if (side === 'right' && r.right + t.width + g > W - 8) side = 'left';
+    if (side === 'bottom' && r.bottom + t.height + g > H - 8) side = 'top'; else if (side === 'top' && r.top - t.height - g < 8) side = 'bottom';
+    tip.dataset.side = side;
+    let x, y;
+    if (side === 'left' || side === 'right') { x = side === 'left' ? r.left - t.width - g : r.right + g; y = r.top + r.height / 2 - t.height / 2; }
+    else { x = r.left + r.width / 2 - t.width / 2; y = side === 'bottom' ? r.bottom + g : r.top - t.height - g; }
+    const cx = Math.max(8, Math.min(W - t.width - 8, x)), cy = Math.max(8, Math.min(H - t.height - 8, y));
+    tip.style.setProperty('--ax', (r.left + r.width / 2 - cx) + 'px');
+    tip.style.left = cx + 'px'; tip.style.top = cy + 'px';
+  };
+  const show = el => { if (!el.dataset.tip || document.querySelector('dialog[open]')) return; cur = el; clearTimeout(timer); el.setAttribute('aria-describedby', 'tip'); place(el); tip.classList.add('on'); };
+  const hide = () => { clearTimeout(timer); if (cur) cur.removeAttribute('aria-describedby'); cur = null; tip.classList.remove('on'); };
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('[data-tip]'); if (el === cur) return; if (!el) return hide(); clearTimeout(timer); timer = setTimeout(() => show(el), cur ? 0 : 350); });
+  document.addEventListener('pointerout', e => { const el = e.target.closest('[data-tip]'); if (el && !el.contains(e.relatedTarget)) hide(); });
+  document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el && el.matches(':focus-visible')) show(el); else hide(); });
+  document.addEventListener('focusout', hide); document.addEventListener('pointerdown', hide); document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  addEventListener('scroll', hide, true); addEventListener('resize', hide);
+})();
 
 // ---- Updates (owner 2026-12-02): the hand-written changelog (web/changelog.json) in its own dialog, opened from the toolbar,
 // from About (which keeps the latest three) and by #updates. A dot on the toolbar button until the newest entry has been seen.

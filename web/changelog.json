@@ -4,6 +4,13 @@
     {
       "date": "2026-12-02",
       "type": "feature",
+      "title": "Tooltips, full screen, and Timeline in the tabs",
+      "text": "The buttons on the right show the map's own tooltips; a new button at the bottom switches to full screen; Map style is now Map, and the Timeline link sits in the tab row. On the timeline the year list now follows the scroll.",
+      "layers": []
+    },
+    {
+      "date": "2026-12-02",
+      "type": "feature",
       "title": "A timeline page",
       "text": "Everything from the first recorded data to today on one page, newest first: the flight, the searches, the debris, the reports and estimates, and the map's own changes, each with its source and a View on map link. Open it from the Timeline button on the right or the link at the top of the panel.",
       "layers": []
