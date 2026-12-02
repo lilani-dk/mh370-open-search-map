@@ -4,6 +4,14 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "Fuel check of the route fits with Boeing's published endurance (SIR App. 1.6E) and ERA5 temperatures: best routes run dry 15-35 min early; fuel-consistent speeds end at 35.8-36.8 S, mostly inside the 2014-17 search"
+  },
+  {
+   "date": "2026-12-02",
+   "text": "What's new: refresh"
+  },
+  {
+   "date": "2026-12-02",
    "text": "Radars around the route: 12 sites (approximate) with what each saw and its source, published range rings only (sources/radars.md)"
   },
   {
@@ -53,14 +61,6 @@
   {
    "date": "2026-12-01",
    "text": "Ship track: daily update from Global Fishing Watch"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "What's new: refresh"
-  },
-  {
-   "date": "2026-12-01",
-   "text": "Routes on ERA5 winds; combined model and glide band rebuilt; calmer space background"
   }
  ]
 }
