@@ -27,7 +27,7 @@ const TIER = { // which layer each estimate goes to, and how it is drawn
   'atsb-2014-oct-arc-range': 'official', 'atsb-dstg-2015-indicative': 'official', 'atsb-fpr-2016-new-area': 'official', 'csiro-2016-near-35s': 'official',
   'csiro-2017-part3-best': 'official', 'csiro-2017-part3-west-a': 'official', 'csiro-2017-part3-west-b': 'official', 'inmarsat-2015-example-path': 'official',
   'ulich-2020-lep': 'independent', 'blelly-marchand-2023': 'independent',
-  'godfrey-2021-wspr': 'disputed', 'godfrey-2023-wspr': 'disputed', 'lyne-2024-penang-longitude': 'disputed', 'kristensen-2018-christmas-island': 'disputed' };
+  'godfrey-2021-wspr': 'disputed', 'godfrey-2023-wspr': 'disputed', 'lyne-2024-penang-longitude': 'disputed', 'kristensen-2018-christmas-island': 'disputed', 'nesterov-2018-drift': 'independent', 'hardy-2015-refined': 'independent' };
 const WSPR_TEST = 'My pre-registered blind test of WSPR aircraft detection (github.com/lilani-dk/wspr-aircraft-blind-test, 2026) found no signal: AUC 0.5011, not supported. Weighted zero in the residual model.';
 const out = { official: [], independent: [], disputed: [] };
 for (const e of SRC.estimates) {

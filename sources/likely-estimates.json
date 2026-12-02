@@ -248,7 +248,7 @@
       "source": "Lyne, V. (2024), Final two MH370 communications suggest controlled eastward descent, Journal of Navigation 77(2), 201-218, doi:10.1017/S0373463324000262",
       "page": "p.205, Figure 1 caption",
       "confidence": "very low (minority hypothesis; coordinates not printed)",
-      "notes": "Peer-reviewed but contrary to the official interpretation. Only as a labelled minority view, if at all."
+      "notes": "Peer-reviewed but contrary to the official interpretation. Only as a labelled minority view, if at all. In 2024 the same author reported \"a 300 km trail of cloud anomalies\" on 8 March 2014 MODIS images that he reads as the aircraft's low eastward track towards this point (V. Lyne, MH370 Flying In The Clouds, self-published, ResearchGate 2024; cited in J. Navigation 77(2), 2024, doi:10.1017/S0373463324000262). Not drawn: its coordinates could not be checked, and no independent check of the claim was found."
     },
     {
       "id": "kristensen-2018-christmas-island",
@@ -267,6 +267,45 @@
       "page": "Section 7 Conclusion (PDF p.16)",
       "confidence": "very low (contradicted by drift/debris evidence; CSIRO/FPR rule out north of ~25S)",
       "notes": "Completeness only; a clearly labelled outlier if shown at all."
+    },
+    {
+      "id": "nesterov-2018-drift",
+      "name": "Nesterov drift study: most likely stretch of the 7th arc",
+      "by": "Oleksandr Nesterov (independent; peer-reviewed)",
+      "year": 2018,
+      "type": "lat_range",
+      "lat": null,
+      "lon": null,
+      "polygon": null,
+      "lat_range": [
+        -30.5,
+        -25.5
+      ],
+      "uncertainty": "\"the most likely area of the crash site appears to be between 25.5 and 30.5 S, with the segment from 28 to 30 S being the most promising\". Latitudes along the 7th arc only; no point or longitude published.",
+      "method": "published",
+      "basis": "Forward drift of 50,000 particles from each of 40 origins on the 7th arc (HYCOM currents, NOAA GDAS winds, four leeway models), scored against the 2014 aerial search, the barnacle temperature history and where debris was found.",
+      "source": "O. Nesterov, Consideration of various aspects in a drift study of MH370 debris, Ocean Science 14, 387-402 (4 June 2018), doi:10.5194/os-14-387-2018: https://os.copernicus.org/articles/14/387/2018/",
+      "page": "Conclusions",
+      "confidence": "low-medium (peer-reviewed drift study; disagrees with CSIRO, who put the most likely area near 35.6 S)",
+      "notes": "South of 36 S is ruled out in the paper (beaching in Australia and Sri Lanka, water too cold for the barnacles); 30.5-34.5 S \"unlikely\" because of the 2014 aerial search coverage. Done at the author's own expense; no official response found."
+    },
+    {
+      "id": "hardy-2015-refined",
+      "name": "Hardy: refined end point beyond the 7th arc",
+      "by": "Capt. Simon Hardy, Boeing 777 captain (independent)",
+      "year": 2015,
+      "type": "point",
+      "lat": -39.379444444444445,
+      "lon": 87.10555555555555,
+      "polygon": null,
+      "lat_range": null,
+      "uncertainty": "Published as a single point: \"S39 22′ 46″ E087 06′ 20″\". His first estimate (Dec 2014) was S38.082 E87.400; in Jan 2015 he gave about S40 E87, ~100 NM beyond the arc to allow for a glide.",
+      "method": "published",
+      "basis": "Inmarsat arcs plus 777 performance: a constant-heading track between arcs 4 and 6 that, extended north, passes within 2 NM of waypoint ANOKO; the 7th arc taken as the satellite unit rebooting, not the impact, with a final descent/glide beyond it.",
+      "source": "David Learmount, Latest phase of MH370 search gets interesting, 5 Nov 2015 (updated 7 Dec 2015): https://davidlearmount.com/2015/11/05/latest-phase-of-mh370-search-gets-interesting/; ATSB statement via AirlineRatings, 18 Jan 2016: https://www.airlineratings.com/news/mh370-searchers-correct-the-record",
+      "page": "",
+      "confidence": "low (independent; no formal paper)",
+      "notes": "The ATSB (18 Jan 2016): \"Captain Hardy's proposed location for the aircraft has been part of our search area since August 2014.\" Learmount (25 Sep 2016) argued the search would stop just short of it; the two accounts conflict."
     }
   ],
   "debris": [
