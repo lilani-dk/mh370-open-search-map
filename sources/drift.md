@@ -28,6 +28,13 @@ the 18 placed debris items were found?
 
 ## Result
 
+*Update 3 December 2026: one more find.* Item 31, a cabin floor panel from Sandravinany, Madagascar, rated "likely" in
+the investigation's debris summary of 30 Dec 2018, was not in the list. With it (19 placed finds; its date is "late 2016
+to late 2017", so 31 Dec 2017 is used) the answer barely moves: best fit 26.5°S (was 27.75°S), 68% range 25.75-30.5°S,
+95% range 25-31.5°S, and 33-36°S from 1.2% to under 0.1% (`sources/drift-results-item31.json`, same seed and settings).
+The layer and the combined model keep the 18-find run (`sources/drift-results.json`), because the dated forecast
+(`sources/forecast-2026-12.md`) was built on it and must stay reproducible.
+
 - **The finds point to 25.5–32°S.** All three seed runs agree: best fit at 30.5–31°S and 26–27°S, with 98% of the weight at
   25.5–32.5°S and practically none at 33–40°S (`sources/drift-seed11/22/33.json`, layer `drift-arc`).
 - **Robust within the model.** The result does not depend on the Western Australia assumption: without it, 94% is still at

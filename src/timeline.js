@@ -26,8 +26,8 @@ out.push({ date: '2014-03-07', precision: 'day', cat: 'flight', kind: 'night', t
   events: EV.map(e => ({ id: e.id, t: e.time_utc.slice(0, 16).replace('T', ' '), title: e.title, by: e.tracked_by, key: KEY.includes(e.id), audio: e.audio || undefined })) });
 
 // debris finds
-for (const d of LE.debris) if (d.found) out.push({ date: d.found, precision: 'day', cat: 'debris', title: `Debris found: ${d.item}`,
-  text: `${d.place}, ${d.country}. ${d.classification ? 'Classified by the investigation as ' + String(d.classification).toLowerCase() + '.' : ''}`.trim(), source: d.source + (d.page ? ', ' + d.page : ''),
+for (const d of LE.debris) if (d.found) out.push({ date: d.found_precision === 'year' ? d.found.slice(0, 4) + '-07-01' : d.found, precision: d.found_precision || 'day', cat: 'debris', title: `Debris found: ${d.item}`,
+  text: `${d.place}, ${d.country}.${d.found_text ? ' Found: ' + d.found_text.split(' (')[0].toLowerCase() + '.' : ''} ${d.classification ? 'Classified by the investigation as ' + String(d.classification).toLowerCase() + '.' : ''}`.trim(), source: d.source + (d.page ? ', ' + d.page : ''),
   map: d.lat != null ? `6/${d.lat}/${d.lon}/l=db.dp` : '3/-20/60/l=db' });
 
 // published estimates, one entry per publication

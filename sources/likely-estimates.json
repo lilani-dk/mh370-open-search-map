@@ -638,6 +638,23 @@
       "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Figure 1.12B, Table 1.12A, Section 1.12.3",
       "page": "p.145",
       "notes": "Below the \"highly likely\" level; shown for completeness."
+    },
+    {
+      "id": "item-31",
+      "item": "Cabin floor panel",
+      "found": "2017-12-31",
+      "found_precision": "year",
+      "found_text": "Between late 2016 and late 2017 (no exact date published); 31 Dec 2017, the latest possible date, is used for the drift test",
+      "place": "Sandravinany, south-east coast",
+      "country": "Madagascar",
+      "lat": -24.044,
+      "lon": 47.44,
+      "uncertainty_km": 10,
+      "position_basis": "approximate: Sandravinany village centroid (OpenStreetMap Nominatim, 2026-12-03); the Summary names only the place",
+      "classification": "Likely",
+      "notes": "Malaysian ICAO Annex 13 Safety Investigation Team: \"Examination showed that part is likely from MH370\". One of five Madagascar pieces handed to Malaysia's Transport Minister by next of kin and Blaine Gibson on 30 Nov 2018 (Malay Mail, 30 Nov 2018); the only one of the five assessed as likely from MH370. Not in the 2018 Safety Investigation Report, which ends at item 27.",
+      "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018), Item 31",
+      "page": "p.16"
     }
   ]
 }

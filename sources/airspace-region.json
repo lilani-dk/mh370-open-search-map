@@ -1,0 +1,1421 @@
+{
+ "what": "Flight Information Region boundaries, air defence zones and airways around the MH370 route and the 7th arc, as printed in the official AIPs (text kept verbatim). Built by src/airspace-region.js. Research 3 December 2026.",
+ "caveats": [
+  "No March 2014 edition is online for most; the nearest archived editions are used, and later editions print the same boundaries (except Singapore and Jakarta, realigned in 2024: the pre-2024 Singapore boundary is used and the Jakarta FIR's Riau/Natuna part is left out).",
+  "Stretches the AIPs describe in words (along a coast, a border or an arc) are not drawn.",
+  "India's air defence zones are the 2023 edition; no 2014 edition was found. No Indonesian ADIZ coordinates were found.",
+  "Airways are from current AIPs (Malaysia 2026, Sri Lanka 2022-24, Vietnam 2015)."
+ ],
+ "firs": [
+  {
+   "id": "VVTS",
+   "name": "Ho Chi Minh FIR",
+   "source_title": "AIP Viet Nam (eAIP), ENR 2.1 Detailed description of FIR/TMA, AMDT 2015-03 (official vnaic.vn page, read via Wayback Machine capture of 2016-01-18)",
+   "source_url": "http://web.archive.org/web/20160118052005/http://vnaic.vn:80/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/Related%20Links/2015-03-AMDT/html/eAIP/ENR-2.1-en-GB.html",
+   "section": "ENR 2.1, HO CHI MINH FIR, Lateral limits",
+   "edition_or_date": "2015-03 AMDT (closest archived edition to March 2014). Identical text in the AIRAC 2025-07-10 edition.",
+   "notes": "Closing segment in words: 'Then along Vietnamese - Laotian and Vietnamese - Cambodian borders to 102200N 1034400E' (not converted). The 2025-07-10 edition (https://web.archive.org/web/20250623200711/https://www.vnaic.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2025-07-10-AIRAC/html/eAIP/VV-ENR-2.1-en-GB.html) prints the same 12 points and wording, so the boundary has not changed. Location indicator changed VVTS -> VVHM on 8 Oct 2020. The southern edge 070000N 1030000E - 070000N 1080000E - 103000N 1140000E is the boundary with the Singapore FIR; IGARI (065612N 1033506E) lies just south of it. vnaic.vn showed a maintenance page on 2026-12-03, so only archived copies of the official pages could be read.",
+   "boundary_text": "102200N 1034400E– 090000N 1024000E070000N 1030000E– 070000N 1080000E103000N 1140000E– 164000N 1140000E170000N 1141500E– 170000N 1113000E174000N 1094000E– 171300N 1080000E170000N 1071800E– 170000N 1062400E.Then along Vietnamese – Laotian and Vietnamese – Cambodian borders to 102200N 1034400E.",
+   "points": [
+    [
+     103.733333,
+     10.366667
+    ],
+    [
+     102.666667,
+     9
+    ],
+    [
+     103,
+     7
+    ],
+    [
+     108,
+     7
+    ],
+    [
+     114,
+     10.5
+    ],
+    [
+     114,
+     16.666667
+    ],
+    [
+     114.25,
+     17
+    ],
+    [
+     111.5,
+     17
+    ],
+    [
+     109.666667,
+     17.666667
+    ],
+    [
+     108,
+     17.216667
+    ],
+    [
+     107.3,
+     17
+    ],
+    [
+     106.4,
+     17
+    ],
+    [
+     103.733333,
+     10.366667
+    ]
+   ]
+  },
+  {
+   "id": "WSJC",
+   "name": "Singapore FIR (edition before the 2024 Indonesia-Singapore realignment; use this for 2014)",
+   "source_title": "AIP Singapore (eAIP), ENR 2.1 FIR, UIR, TMA, AIRAC 12 NOV 2015 (CAAS official AIP archive)",
+   "source_url": "https://aim-sg.caas.gov.sg/aim-content/uploads/aip/2025-07-24/final/2015-11-12-AIRAC/html/eAIP/ENR-2.1-en-GB.html",
+   "section": "ENR 2.1, SINGAPORE FIR, lateral limits",
+   "edition_or_date": "AIRAC 2015-11-12, the earliest edition in the CAAS archive (2014 editions are not online). Expected to equal March 2014: the boundary changed only with the Indonesia-Singapore FIR realignment that took effect in 2024.",
+   "notes": "'Equator' read as 0. Not converted: (1) 'thence south along the coastline of Borneo to 001500N 1090000E' (coast between 010000N 1085400E and 001500N 1090000E); (2) 'thence around the arc of a circle radius 100NM centred on Singapore Island to 013900N 1021000E' (arc from Equator 1044600E to 013900N 1021000E; the centre is not printed as coordinates; this arc is the old Singapore/Jakarta line across Riau and the southern Strait of Malacca); (3) 'thence east along the international boundary of Singapore/Peninsular Malaysia, thence along 012000N to 012000N 1042000E'. In this edition the Singapore FIR touched the Strait of Malacca at 013900N 1021000E - 011300N 1033000E. The South China Sea edge 070000N 1030000E - 070000N 1080000E - 103000N 1140000E is the boundary with Ho Chi Minh FIR. The same page also lists the South China Sea corridor delegated to Kuala Lumpur ACC (not reproduced).",
+   "boundary_text": "070000N 1030000E 070000N 1080000E 103000N 1140000E 082500N 1163000E 021500N 1083000E 010000N 1083000E 010000N 1085400E, thence south along the coastline of Borneo to 001500N 1090000E to Equator 1090000E Equator 1080000E 005000S 1060000E Equator 1051000E Equator 1044600E, thence around the arc of a circle radius 100NM centred on Singapore Island to 013900N 1021000E 011300N 1033000E 011700N 1033600E, thence east along the international boundary of Singapore/Peninsular Malaysia, thence along 012000N to 012000N 1042000E 023600N 1044500E 034000N 1034000E 045000N 1034400E 064500N 1024000E 070000N 1030000E.",
+   "points": [
+    [
+     103,
+     7
+    ],
+    [
+     108,
+     7
+    ],
+    [
+     114,
+     10.5
+    ],
+    [
+     116.5,
+     8.416667
+    ],
+    [
+     108.5,
+     2.25
+    ],
+    [
+     108.5,
+     1
+    ],
+    [
+     108.9,
+     1
+    ],
+    [
+     109,
+     0.25
+    ],
+    [
+     109,
+     0
+    ],
+    [
+     108,
+     0
+    ],
+    [
+     106,
+     -0.833333
+    ],
+    [
+     105.166667,
+     0
+    ],
+    [
+     104.766667,
+     0
+    ],
+    [
+     102.166667,
+     1.65
+    ],
+    [
+     103.5,
+     1.216667
+    ],
+    [
+     103.6,
+     1.283333
+    ],
+    [
+     104.333333,
+     1.333333
+    ],
+    [
+     104.75,
+     2.6
+    ],
+    [
+     103.666667,
+     3.666667
+    ],
+    [
+     103.733333,
+     4.833333
+    ],
+    [
+     102.666667,
+     6.75
+    ],
+    [
+     103,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "WIIF",
+   "name": "Jakarta FIR (current ICAO-approved description)",
+   "source_title": "ICAO Asia/Pacific Air Navigation Plan (APAC ANP) Volume I, Part IV Table ATM I-1, Amendment No. APAC-I 23/17 (December 2023), in the volume 'Updated Dec-2025' (icao.int blocks scripted downloads; copy read via the Wayback Machine capture of 2026-03-07)",
+   "source_url": "https://www.icao.int/sites/default/files/APAC/APAC-ANP/APAC-ANP-Volume-I_Updated_Dec-2025.pdf",
+   "section": "Vol I Part IV, Table ATM I-1, pages IV-7 to IV-8, 'Jakarta (WIIF)', column 2",
+   "edition_or_date": "Part IV amendment APAC-I 23/17, December 2023. Reflects the 2024 Indonesia-Singapore realignment, so the Riau/Natuna part is NOT the 2014 boundary.",
+   "notes": "The Indonesian eAIP (aimindonesia.dephub.go.id) could not be reached (DNS failure) on 2026-12-03, so the ICAO ANP is the best official alternative. Not converted: 'thence along Kalimantan west coast to the national boundary of Indonesia/Malaysia to 011300N 1133500E'. The Indian Ocean part (020000S 0920000E - 060000N 0920000E - 060000N 0942500E - 060000N 0973000E - 013900N 1021000E) agrees with the Colombo, Chennai, Melbourne and Kuala Lumpur descriptions and is expected to be the same as in 2014. 120000S 1070000E - 120000S 1143000E is the Melbourne FIR boundary. The PDF pages carry a 'DRAFT' watermark although the table is the approved amendment. The remarks column (area delegated to Singapore, SFC-FL370, with an arc of radius 90 NM centred on 011324N 1035124E) is not reproduced as a boundary.",
+   "boundary_text": "011300N 1133500E 030000S 1102300E 082000S 1102300E 120000S 1143000E 120000S 1070000E 020000S 0920000E 060000N 0920000E 060000N 0942500E 060000N 0973000E 013900N 1021000E 011300N 1033000E 011408N 1033142E 011200N 1033900E 011046N 1034015E 010800N 1034500E 011500N 1040000E 011800N 1043000E 012921N 1043441E 011947N 1044606E 021838N 1052205E 023641N 1051311E 024348N 1050854E 025010N 1051210E 031453N 1052619E 031727N 1052959E 033045N 1055130E 041312N 1071743E 043820N 1073315E 045203N 1074625E 045904N 1075525E 050012N 1080132E 045700N 1081619E 025050N 1091629E 021500N 1083000E 010000N 1083000E 010000N 1085400E thence along Kalimantan west coast to the national boundary of Indonesia/Malaysia to 011300N 1133500E.",
+   "points": [
+    [
+     113.583333,
+     1.216667
+    ],
+    [
+     110.383333,
+     -3
+    ],
+    [
+     110.383333,
+     -8.333333
+    ],
+    [
+     114.5,
+     -12
+    ],
+    [
+     107,
+     -12
+    ],
+    [
+     92,
+     -2
+    ],
+    [
+     92,
+     6
+    ],
+    [
+     94.416667,
+     6
+    ],
+    [
+     97.5,
+     6
+    ],
+    [
+     102.166667,
+     1.65
+    ],
+    [
+     103.5,
+     1.216667
+    ],
+    [
+     103.528333,
+     1.235556
+    ],
+    [
+     103.65,
+     1.2
+    ],
+    [
+     103.670833,
+     1.179444
+    ],
+    [
+     103.75,
+     1.133333
+    ],
+    [
+     104,
+     1.25
+    ],
+    [
+     104.5,
+     1.3
+    ],
+    [
+     104.578056,
+     1.489167
+    ],
+    [
+     104.768333,
+     1.329722
+    ],
+    [
+     105.368056,
+     2.310556
+    ],
+    [
+     105.219722,
+     2.611389
+    ],
+    [
+     105.148333,
+     2.73
+    ],
+    [
+     105.202778,
+     2.836111
+    ],
+    [
+     105.438611,
+     3.248056
+    ],
+    [
+     105.499722,
+     3.290833
+    ],
+    [
+     105.858333,
+     3.5125
+    ],
+    [
+     107.295278,
+     4.22
+    ],
+    [
+     107.554167,
+     4.638889
+    ],
+    [
+     107.773611,
+     4.8675
+    ],
+    [
+     107.923611,
+     4.984444
+    ],
+    [
+     108.025556,
+     5.003333
+    ],
+    [
+     108.271944,
+     4.95
+    ],
+    [
+     109.274722,
+     2.847222
+    ],
+    [
+     108.5,
+     2.25
+    ],
+    [
+     108.5,
+     1
+    ],
+    [
+     108.9,
+     1
+    ],
+    [
+     113.583333,
+     1.216667
+    ]
+   ]
+  },
+  {
+   "id": "VYYF",
+   "name": "Yangon FIR",
+   "source_title": "AIP Myanmar (eAIP), ENR 2.1 FIR, UIR, TMA, edition 2016-06-17 (Non-AIRAC), official ais.gov.mm archive",
+   "source_url": "https://www.ais.gov.mm/eAIP/2016-06-17-Non-AIRAC/html/eAIP/ENR-2.1-en-GB.html",
+   "section": "ENR 2.1, YANGON FIR, lateral limits",
+   "edition_or_date": "2016-06-17, the earliest edition on the ais.gov.mm history page. The 2019-05-23 AIRAC edition prints identical text.",
+   "notes": "Not converted (words): 'thence eastwards along the India/China border to 282400N 0974500E thence along the Northeastern and Eastern border of Myanmar to 100000N 0983000E' (land borders, mostly north of 25N). The relevant sea part is 100000N 0983000E - 100000N 0942500E - 133000N 0942500E - 140000N 0920000E - 210000N 0920000E, shared with the Kuala Lumpur, Chennai and Kolkata FIRs. The ICAO APAC ANP (Dec 2023) lists Yangon as 'To be incorporated' and uses indicator VYYY.",
+   "boundary_text": "Straight lines joining 210000N 0920000E, 204100N 0922200E thence eastwards along the India/China border to 282400N 0974500E thence along the Northeastern and Eastern border of Myanmar to 100000N 0983000E, 100000N 0942500E, 133000N 0942500E, 140000N 0920000E, 210000N 0920000E.",
+   "points": [
+    [
+     92,
+     21
+    ],
+    [
+     92.366667,
+     20.683333
+    ],
+    [
+     97.75,
+     28.4
+    ],
+    [
+     98.5,
+     10
+    ],
+    [
+     94.416667,
+     10
+    ],
+    [
+     94.416667,
+     13.5
+    ],
+    [
+     92,
+     14
+    ],
+    [
+     92,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "VOMF",
+   "name": "Chennai FIR",
+   "source_title": "eAIP India, ENR 2.1 Flight Information Region (FIR), Terminal Control Area (TMA), archive edition 25-05-2017 (AAI eAIP_Archive)",
+   "source_url": "https://aim-india.aai.aero/eAIP_Archive/25-05-2017/eAIP/EC-ENR-2.1-en-GB.html",
+   "section": "ENR 2.1.1, Chennai Flight Information Region",
+   "edition_or_date": "25 MAY 2017, the earliest India eAIP archive edition found; no 2014 edition online",
+   "notes": "Printed to whole minutes (DDMMN DDDMME); several longitudes lack the trailing 'E' (e.g. '1919N07600;') and are read as East. The same 24 vertices are in the 01-07-2019 archive edition (https://aim-india.aai.aero/eAIP_Archive/01-07-2019/eAIP/IN-ENR%202.1-en-GB.html) and in ICAO APAC ANP Vol I Table ATM I-1 (Amdt APAC-I 23/17, Dec 2023, printed as DDMMSS with 00 seconds, starting at 133000N 0942500E). Inside the area of interest: 1542N 08554E - 1400N 09200E - 1330N 09425E - 0600N 09425E - 0600N 09200E - 1000N 08200E - 1000N 08000E - 0600N 07800E - 0600N 07400E - 0730N 07400E - 0730N 07200E - 1500N 07200E. The lobe 1400N 09200E - 1330N 09425E - 0600N 09425E - 0600N 09200E is the Andaman Sea part next to Kuala Lumpur FIR along 094 25E (where IGOGU, IGREX, ANOKO, NOPEK and EMRAN lie) and Jakarta FIR along 06N. aim-india.aai.aero now redirects to aim-india.aai.aero.in, where the current eAIP returns HTTP 403; the eAIP_Archive path could still be read.",
+   "boundary_text": "Area bounded by - 1800N07600E;1919N07600; 1943N07710E;1843N08200; 1841N08249E;1542N08554; 1400N09200E;1330N09425; 0600N09425E;0600N09200; 1000N08200E;1000N08000; 0600N07800E;0600N07400; 0730N07400E;0730N07200; 1500N07200E;1500N07335; 1617N07300E;1622N07334; 1626N07411E;1636N07528; 1640N07600E and 1800N07600E",
+   "points": [
+    [
+     76,
+     18
+    ],
+    [
+     76,
+     19.316667
+    ],
+    [
+     77.166667,
+     19.716667
+    ],
+    [
+     82,
+     18.716667
+    ],
+    [
+     82.816667,
+     18.683333
+    ],
+    [
+     85.9,
+     15.7
+    ],
+    [
+     92,
+     14
+    ],
+    [
+     94.416667,
+     13.5
+    ],
+    [
+     94.416667,
+     6
+    ],
+    [
+     92,
+     6
+    ],
+    [
+     82,
+     10
+    ],
+    [
+     80,
+     10
+    ],
+    [
+     78,
+     6
+    ],
+    [
+     74,
+     6
+    ],
+    [
+     74,
+     7.5
+    ],
+    [
+     72,
+     7.5
+    ],
+    [
+     72,
+     15
+    ],
+    [
+     73.583333,
+     15
+    ],
+    [
+     73,
+     16.283333
+    ],
+    [
+     73.566667,
+     16.366667
+    ],
+    [
+     74.183333,
+     16.433333
+    ],
+    [
+     75.466667,
+     16.6
+    ],
+    [
+     76,
+     16.666667
+    ],
+    [
+     76,
+     18
+    ]
+   ]
+  },
+  {
+   "id": "VECF",
+   "name": "Kolkata FIR (2023 edition)",
+   "source_title": "eAIP India, ENR 2.1, archive edition 23-03-2023 (AAI eAIP_Archive)",
+   "source_url": "https://aim-india.aai.aero/eAIP_Archive/23-03-2023/eAIP/IN-ENR%202.1-en-GB.html",
+   "section": "ENR 2.1.1, Kolkata FIR",
+   "edition_or_date": "23 MAR 2023 (the same text is in the 01-07-2019 edition)",
+   "notes": "Not converted: Nepal/China/Myanmar/Bangladesh border segments in words. The sea part is the same as in 2017 (140000N 0920000E - 154200N 0855400E - 184100N 0824900E - 184300N 0820000E; 213800N 0891000E - 210000N 0920000E - 140000N 0920000E). Only the inland western boundary changed after 2017 (Kolkata/Mumbai/Delhi re-division). The ICAO APAC ANP (Dec 2023) lists Kolkata as 'To be incorporated'.",
+   "boundary_text": "Area bounded by - 140000N 0920000E; 154200N 0855400E; 184100N 0824900E; 184300N 0820000E; 213009N 0803537E; 222850N 0802116E; 231049N 0800334E; 250001N 0790455E; 250801N 0785955E; 253601N 0793554E; 251701N 0794954E; 262401N 0801154E; 264531N 0805340E; 270922N 0813300E; 273424N 0824443E; then east along the border of Nepal and India to a point on common border of Nepal, China and India, then along the border of India and China to a point on common border of India, China and Myanmar, then along the border of India and Myanmar then along the common border of India and Bangladesh (clock wise) to 213800N 0891000E; 210000N 0920000E to 140000N 0920000E",
+   "points": [
+    [
+     92,
+     14
+    ],
+    [
+     85.9,
+     15.7
+    ],
+    [
+     82.816667,
+     18.683333
+    ],
+    [
+     82,
+     18.716667
+    ],
+    [
+     80.593611,
+     21.5025
+    ],
+    [
+     80.354444,
+     22.480556
+    ],
+    [
+     80.059444,
+     23.180278
+    ],
+    [
+     79.081944,
+     25.000278
+    ],
+    [
+     78.998611,
+     25.133611
+    ],
+    [
+     79.598333,
+     25.600278
+    ],
+    [
+     79.831667,
+     25.283611
+    ],
+    [
+     80.198333,
+     26.400278
+    ],
+    [
+     80.894444,
+     26.758611
+    ],
+    [
+     81.55,
+     27.156111
+    ],
+    [
+     82.745278,
+     27.573333
+    ],
+    [
+     89.166667,
+     21.633333
+    ],
+    [
+     92,
+     21
+    ],
+    [
+     92,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "VCCF",
+   "name": "Colombo FIR",
+   "source_title": "AIP Sri Lanka, ENR 2.1 FIR, UIR, TMA (Airport and Aviation Services (Sri Lanka) web AIP, set 'AIP FROM 21 MAR 2024', page last updated 30 JUN 2022)",
+   "source_url": "https://www.airport.lk/aasl/AIS/AMDT%20WEB/AIP%20FROM%2021%20MAR%202024/htm/54.htm",
+   "section": "ENR 2.1, COLOMBO FIR",
+   "edition_or_date": "Page last updated 30 JUN 2022. No 2014 edition found, but the same 7 points are in ICAO APAC ANP Vol I (Dec 2023), and the corners are shared with the 2014-2017 Chennai, Melbourne and Jakarta descriptions.",
+   "notes": "All straight lines; nothing in words. 1000N 08000E - 0600N 07800E meets the Chennai FIR; 060000N 0920000E - 020000S 0920000E is the Jakarta boundary; 020000S 0780000E - 020000S 0920000E is the Melbourne boundary; 060000N 0780000E - 020000S 0780000E is the Male FIR boundary. The 2015 ICAO draft table wrongly mixed Indian points into the Colombo row; ignore that.",
+   "boundary_text": "100000N 0800000E - 100000N 0820000E - 060000N 0920000E - 020000S 0920000E - 020000S 0780000E - 060000N 0780000E - 100000N 0800000E",
+   "points": [
+    [
+     80,
+     10
+    ],
+    [
+     82,
+     10
+    ],
+    [
+     92,
+     6
+    ],
+    [
+     92,
+     -2
+    ],
+    [
+     78,
+     -2
+    ],
+    [
+     78,
+     6
+    ],
+    [
+     80,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "YMMM",
+   "name": "Melbourne FIR",
+   "source_title": "CASA OAR 061/14, Determination of airspace and controlled aerodromes etc (Designated Airspace Handbook instrument), Schedule 1 Flight Information Regions; Federal Register of Legislative Instruments F2014L00620",
+   "source_url": "https://www.legislation.gov.au/F2014L00620/asmade/2014-05-29/text/original/pdf",
+   "section": "Schedule 1 - Flight Information Regions, YBBB-YMMM/MELBOURNE FIR (page 5 of 50)",
+   "edition_or_date": "Commenced 29 May 2014 (published in the AIP DAH the same day). It repealed CASA OAR 128/13, the instrument in force in March 2014, which was not retrieved.",
+   "notes": "Not converted: two east-coast arcs ('major arc of a circle of 45.00NM radius centred on 33 56 34S 151 10 51E (SY/DME)' and 'minor arc of a circle of 120.00NM radius centred on 34 57 00S 150 32 00E (NWA/TAC)'); the centres are not in points. The text closes '45 00 00S 163 00 00E, 90 00 00S 135 00 00E, 06 00 00S 075 00 00E': 90S is the South Pole, so the western edge of the FIR is the 075E meridian from 6S to the pole; the point [135,-90] is the pole. In the area of interest: 06S 075E - 02S 078E - 02S 092E - 12S 107E - 12S 114 30E - 14 08 13S 115 08 32E, so all of the southern Indian Ocean east of 075E and south of 2S/12S is Melbourne FIR. The same Indian Ocean points are in CASA OAR 020/19 (2019, https://legislation.gov.au/F2019L00688/asmade/2019-05-22/text/original/pdf, which writes the pole as 900000S 1630000E) and in ICAO APAC ANP Dec 2023. The Airservices AIP/DAH web pages sit behind a terms click-through, which was not accepted on the user's behalf; the legislation register copy is the official instrument text.",
+   "boundary_text": "LATERAL LIMITS: 06 00 00S 075 00 00E, 02 00 00S 078 00 00E 02 00 00S 092 00 00E, 12 00 00S 107 00 00E 12 00 00S 114 30 00E, 14 08 13S 115 08 32E 19 00 00S 120 15 00E, 20 03 18S 121 40 22E 21 31 19S 124 33 04E, 23 23 49S 126 03 32E 23 13 13S 128 27 49E, 21 12 09S 131 50 24E 21 29 59S 136 19 44E, 21 51 32S 136 22 25E 22 17 51S 136 38 07E, 26 13 31S 138 23 24E 29 00 00S 143 30 00E, 29 00 00S 146 32 00E 32 05 40S 148 49 51E, 33 25 34S 150 31 41E then along the major arc of a circle of 45.00NM radius centred on 33 56 34S 151 10 51E (SY/DME) to 34 28 18S 151 49 23E 35 18 59S 152 55 50E, then along the minor arc of a circle of 120.00NM radius centred on 34 57 00S 150 32 00E (NWA/TAC) to 36 56 43S 150 45 03E 38 11 19S 150 19 14E, 43 00 00S 151 00 00E 43 51 03S 150 39 53E, 44 33 57S 150 00 00E 45 00 00S 150 00 00E, 45 00 00S 163 00 00E 90 00 00S 135 00 00E, 06 00 00S 075 00 00E",
+   "points": [
+    [
+     75,
+     -6
+    ],
+    [
+     78,
+     -2
+    ],
+    [
+     92,
+     -2
+    ],
+    [
+     107,
+     -12
+    ],
+    [
+     114.5,
+     -12
+    ],
+    [
+     115.142222,
+     -14.136944
+    ],
+    [
+     120.25,
+     -19
+    ],
+    [
+     121.672778,
+     -20.055
+    ],
+    [
+     124.551111,
+     -21.521944
+    ],
+    [
+     126.058889,
+     -23.396944
+    ],
+    [
+     128.463611,
+     -23.220278
+    ],
+    [
+     131.84,
+     -21.2025
+    ],
+    [
+     136.328889,
+     -21.499722
+    ],
+    [
+     136.373611,
+     -21.858889
+    ],
+    [
+     136.635278,
+     -22.2975
+    ],
+    [
+     138.39,
+     -26.225278
+    ],
+    [
+     143.5,
+     -29
+    ],
+    [
+     146.533333,
+     -29
+    ],
+    [
+     148.830833,
+     -32.094444
+    ],
+    [
+     150.528056,
+     -33.426111
+    ],
+    [
+     151.823056,
+     -34.471667
+    ],
+    [
+     152.930556,
+     -35.316389
+    ],
+    [
+     150.750833,
+     -36.945278
+    ],
+    [
+     150.320556,
+     -38.188611
+    ],
+    [
+     151,
+     -43
+    ],
+    [
+     150.664722,
+     -43.850833
+    ],
+    [
+     150,
+     -44.565833
+    ],
+    [
+     150,
+     -45
+    ],
+    [
+     163,
+     -45
+    ],
+    [
+     135,
+     -90
+    ],
+    [
+     75,
+     -6
+    ]
+   ]
+  }
+ ],
+ "adiz": [
+  {
+   "id": "India ADIZ East",
+   "name": "India - ADIZ East",
+   "source_title": "eAIP India ENR 5.2 Military exercise and training areas and Air Defence Identification Zone (ADIZ), para 5.2.2.1, archive edition 23-03-2023",
+   "source_url": "https://aim-india.aai.aero/eAIP_Archive/23-03-2023/eAIP/IN-ENR%205.2-en-GB.html",
+   "section": "ENR 5.2, 5.2.2.1 Establishment of Air Defence Identification Zone and Procedures",
+   "edition_or_date": "23 MAR 2023. No 2014 edition found; the 25-05-2017 archive ENR 5.2 page reads only 'NIL' and has no ADIZ table.",
+   "boundary_text": "The entire airspace over the area East of line joining the coordinates 264001.2N 0855951.2E, 240002.1N 0855951.4E, 240002.0N 0845951.9E, 192003.4N 0845952.1E, 192003.5N 0855951.7E, 204003.3N 0891450.1E, 214003.0N 0890950.1E and along the borders of India in the East excluding the airspace covered by territories of Bangladesh, Bhutan and part of Nepal up to 264001.2N 0855951.2E.",
+   "points": [
+    [
+     85.997556,
+     26.667
+    ],
+    [
+     85.997611,
+     24.000583
+    ],
+    [
+     84.99775,
+     24.000556
+    ],
+    [
+     84.997806,
+     19.334278
+    ],
+    [
+     85.997694,
+     19.334306
+    ],
+    [
+     89.24725,
+     20.667583
+    ],
+    [
+     89.163917,
+     21.6675
+    ],
+    [
+     85.997556,
+     26.667
+    ]
+   ],
+   "notes": "Printed as 'the entire airspace over the area East of line joining' these points, then 'along the borders of India in the East'. The points form an open line, not a closed polygon. The southern end (192003.5N 0855951.7E - 204003.3N 0891450.1E - 214003.0N 0890950.1E) lies over the Bay of Bengal."
+  },
+  {
+   "id": "India ADIZ South",
+   "name": "India - ADIZ South",
+   "source_title": "eAIP India ENR 5.2 Military exercise and training areas and Air Defence Identification Zone (ADIZ), para 5.2.2.1, archive edition 23-03-2023",
+   "source_url": "https://aim-india.aai.aero/eAIP_Archive/23-03-2023/eAIP/IN-ENR%205.2-en-GB.html",
+   "section": "ENR 5.2, 5.2.2.1 Establishment of Air Defence Identification Zone and Procedures",
+   "edition_or_date": "23 MAR 2023. No 2014 edition found; the 25-05-2017 archive ENR 5.2 page reads only 'NIL' and has no ADIZ table.",
+   "boundary_text": "The entire airspace over the area bounded by coordinates 192003.1N 0755956.3E, 150004.4N 0755956.4E, 150004.4N 0715958.2E, 074006.5N 0762456.3E, 073506.5N 0784455.3E, 100005.9N 0795454.7E, 192003.5N 0855951.7E, 192003.1N 0755956.3E. A.D.I.Z South also includes airspace over and up to the territorial waters of Lakshadweep Islands.",
+   "points": [
+    [
+     75.998972,
+     19.334194
+    ],
+    [
+     75.999,
+     15.001222
+    ],
+    [
+     71.9995,
+     15.001222
+    ],
+    [
+     76.415639,
+     7.668472
+    ],
+    [
+     78.748694,
+     7.585139
+    ],
+    [
+     79.915194,
+     10.001639
+    ],
+    [
+     85.997694,
+     19.334306
+    ],
+    [
+     75.998972,
+     19.334194
+    ]
+   ],
+   "notes": "Peninsular India and the adjacent sea south to about 07 35N; closed polygon. 'also includes airspace over and up to the territorial waters of Lakshadweep Islands' (not converted)."
+  },
+  {
+   "id": "India Sub ADIZ South-East",
+   "name": "India - Sub ADIZ South-East",
+   "source_title": "eAIP India ENR 5.2 Military exercise and training areas and Air Defence Identification Zone (ADIZ), para 5.2.2.1, archive edition 23-03-2023",
+   "source_url": "https://aim-india.aai.aero/eAIP_Archive/23-03-2023/eAIP/IN-ENR%205.2-en-GB.html",
+   "section": "ENR 5.2, 5.2.2.1 Establishment of Air Defence Identification Zone and Procedures",
+   "edition_or_date": "23 MAR 2023. No 2014 edition found; the 25-05-2017 archive ENR 5.2 page reads only 'NIL' and has no ADIZ table.",
+   "boundary_text": "The entire airspace over the area bounded by coordinates 060007.1N 0915949.6E, 060007.1N 0942448.6E, 133005.4N 0942448.3E, 140005.2N 0915949.3E, 060007.1N 0915949.6E.",
+   "points": [
+    [
+     91.997111,
+     6.001972
+    ],
+    [
+     94.4135,
+     6.001972
+    ],
+    [
+     94.413417,
+     13.5015
+    ],
+    [
+     91.997028,
+     14.001444
+    ],
+    [
+     91.997111,
+     6.001972
+    ]
+   ],
+   "notes": "Andaman and Nicobar sub-zone: closed polygon 06N-14N, 091 59 49E - 094 24 49E, i.e. essentially the Chennai FIR lobe east of 092E (the FIR uses 0920000E / 0942500E; the ADIZ is printed with odd seconds). IGOGU (073101N 0942500E), IGREX (094328N 0942500E) and ANOKO (070812N 0942500E) lie on the FIR edge at 094 25 00E, about 1.1 NM east of the printed ADIZ edge (094 24 48.6E)."
+  }
+ ],
+ "airways": [
+  {
+   "id": "N571",
+   "source_title": "AIP Malaysia eAIP 2026-05-19, ENR 3.3 RNAV routes, N571 (RNP 10)",
+   "source_url": "https://aip.caam.gov.my/aip/eAIP/2026-05-19/html/eAIP/WM-ENR-3.3-en-MS.html",
+   "edition_or_date": "2026-05-19",
+   "waypoints": [
+    {
+     "name": "GUNIP",
+     "lon": 99.530556,
+     "lat": 4.498056,
+     "printed": "042953N 0993150E"
+    },
+    {
+     "name": "VAMPI",
+     "lon": 97.585556,
+     "lat": 6.182222,
+     "printed": "061056N 0973508E"
+    },
+    {
+     "name": "MEKAR",
+     "lon": 96.491111,
+     "lat": 6.503889,
+     "printed": "063014N 0962928E"
+    },
+    {
+     "name": "NILAM",
+     "lon": 95.976389,
+     "lat": 6.756389,
+     "printed": "064523N 0955835E"
+    },
+    {
+     "name": "IGOGU",
+     "lon": 94.416667,
+     "lat": 7.516944,
+     "printed": "073101N 0942500E",
+     "remark": "printed 'IGOGU FIR BDRY' (Kuala Lumpur/Chennai)"
+    }
+   ],
+   "notes": "Kuala Lumpur FIR segment only, in printed order (SE to NW). Malaysia ENR 4.4 gives more decimals: VAMPI 061056N 0973508E, MEKAR 063014.04N 0962927.96E, NILAM 064523.04N 0955835.04E, IGOGU 073100.84N 0942500.12E. India eAIP ENR 4.4 (23-03-2023) prints IGOGU 073101N 0942500E (N571). The continuation west of IGOGU in the Chennai FIR was not retrieved (the India ENR 3 route pages are not in the readable archive)."
+  },
+  {
+   "id": "P628",
+   "source_title": "AIP Malaysia eAIP 2026-05-19, ENR 3.3, P628 (RNP 10)",
+   "source_url": "https://aip.caam.gov.my/aip/eAIP/2026-05-19/html/eAIP/WM-ENR-3.3-en-MS.html",
+   "edition_or_date": "2026-05-19",
+   "waypoints": [
+    {
+     "name": "IGREX",
+     "lon": 94.416667,
+     "lat": 9.724444,
+     "printed": "094328N 0942500E",
+     "remark": "printed 'IGREX FIR BDRY'"
+    },
+    {
+     "name": "MINA",
+     "lon": 96.025278,
+     "lat": 8.771667,
+     "printed": "084618N 0960131E",
+     "remark": "name printed 'MINA' in both ENR 3.3 and ENR 4.4"
+    },
+    {
+     "name": "MAPSO",
+     "lon": 97.215556,
+     "lat": 8.058333,
+     "printed": "080330N 0971256E"
+    },
+    {
+     "name": "DUKUN",
+     "lon": 97.519167,
+     "lat": 7.648889,
+     "printed": "073856N 0973109E"
+    },
+    {
+     "name": "GIVAL",
+     "lon": 98,
+     "lat": 7,
+     "printed": "070000N 0980000E"
+    },
+    {
+     "name": "VPL",
+     "lon": 99.745556,
+     "lat": 6.354444,
+     "printed": "062116N 0994444E",
+     "remark": "LANGKAWI DVOR/DME (VPL)"
+    }
+   ],
+   "notes": "Kuala Lumpur FIR segment. Malaysia ENR 4.4: IGREX 094327.84N 0942500.12E; GIVAL 070000N 0980000E (L510, P628). India ENR 4.4 (2023): IGREX 094328N 0942500E (P628)."
+  },
+  {
+   "id": "P627",
+   "source_title": "AIP Malaysia eAIP 2026-05-19, ENR 3.3, P627 (RNP 10)",
+   "source_url": "https://aip.caam.gov.my/aip/eAIP/2026-05-19/html/eAIP/WM-ENR-3.3-en-MS.html",
+   "edition_or_date": "2026-05-19",
+   "waypoints": [
+    {
+     "name": "RUSE",
+     "lon": 97.715833,
+     "lat": 7.771111,
+     "printed": "074616N 0974257E",
+     "remark": "printed 'RUSE FIR BDRY' (name as printed)"
+    },
+    {
+     "name": "DUKUN",
+     "lon": 97.519167,
+     "lat": 7.648889,
+     "printed": "073856N 0973109E"
+    },
+    {
+     "name": "LEKIR",
+     "lon": 96.878611,
+     "lat": 7.275556,
+     "printed": "071632N 0965243E"
+    },
+    {
+     "name": "NILAM",
+     "lon": 95.976389,
+     "lat": 6.756389,
+     "printed": "064523N 0955835E"
+    },
+    {
+     "name": "SANOB",
+     "lon": 95.669167,
+     "lat": 6.586111,
+     "printed": "063510N 0954009E"
+    },
+    {
+     "name": "IGEBO",
+     "lon": 95.080833,
+     "lat": 6.235833,
+     "printed": "061409N 0950451E"
+    },
+    {
+     "name": "POVUS",
+     "lon": 94.666667,
+     "lat": 6,
+     "printed": "060000N 0944000E",
+     "remark": "route table prints only 'FIR BDRY 060000N 0944000E'; the name POVUS (060000N 0944000.12E, route P627) comes from Malaysia ENR 4.4"
+    }
+   ],
+   "notes": "Included because POVUS lies on it (Kuala Lumpur/Jakarta boundary along 06N)."
+  },
+  {
+   "id": "L510",
+   "source_title": "AIP Malaysia eAIP 2026-05-19, ENR 3.3, L510",
+   "source_url": "https://aip.caam.gov.my/aip/eAIP/2026-05-19/html/eAIP/WM-ENR-3.3-en-MS.html",
+   "edition_or_date": "2026-05-19",
+   "waypoints": [
+    {
+     "name": "EMRAN",
+     "lon": 94.416667,
+     "lat": 8.575,
+     "printed": "083430N 0942500E",
+     "remark": "printed 'EMRAN FIR BDRY'"
+    },
+    {
+     "name": "IDKU",
+     "lon": 95.504722,
+     "lat": 8.004722,
+     "printed": "080017N 0953017E",
+     "remark": "name printed 'IDKU'"
+    },
+    {
+     "name": "LEKIR",
+     "lon": 96.878611,
+     "lat": 7.275556,
+     "printed": "071632N 0965243E"
+    },
+    {
+     "name": "GIVAL",
+     "lon": 98,
+     "lat": 7,
+     "printed": "070000N 0980000E"
+    }
+   ],
+   "notes": "Included for GIVAL. India ENR 4.4 (2023): EMRAN 083430N 0942500E (L510)."
+  },
+  {
+   "id": "M765",
+   "source_title": "AIP Viet Nam ENR 3.1 (AMDT 2015-03) for PANDI-IGARI, plus AIP Malaysia eAIP 2026-05-19 ENR 3.3 for IGARI-VKB",
+   "source_url": "http://web.archive.org/web/2016/http://vnaic.vn:80/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/Related%20Links/2015-03-AMDT/html/eAIP/ENR-3.1-en-GB.html ; https://aip.caam.gov.my/aip/eAIP/2026-05-19/html/eAIP/WM-ENR-3.3-en-MS.html",
+   "edition_or_date": "Viet Nam 2015-03 AMDT; Malaysia 2026-05-19",
+   "waypoints": [
+    {
+     "name": "PANDI",
+     "lon": 114,
+     "lat": 11.635,
+     "printed": "113806N 1140000E",
+     "source": "VN 2015"
+    },
+    {
+     "name": "ALDAS",
+     "lon": 112.205,
+     "lat": 10.948333,
+     "printed": "105654N 1121218E",
+     "source": "VN 2015"
+    },
+    {
+     "name": "MAPNO",
+     "lon": 110.335,
+     "lat": 10.218333,
+     "printed": "101306N 1102006E",
+     "source": "VN 2015"
+    },
+    {
+     "name": "DAGAG",
+     "lon": 108.441667,
+     "lat": 9.463333,
+     "printed": "092748N 1082630E",
+     "source": "VN 2015"
+    },
+    {
+     "name": "CN",
+     "lon": 106.626389,
+     "lat": 8.732778,
+     "printed": "084358N 1063735E",
+     "source": "VN 2015",
+     "remark": "CON SON NDB (CN)"
+    },
+    {
+     "name": "BITOD",
+     "lon": 104.118333,
+     "lat": 7.256667,
+     "printed": "071524N 1040706E",
+     "source": "VN 2015"
+    },
+    {
+     "name": "IGARI",
+     "lon": 103.585,
+     "lat": 6.936667,
+     "printed": "065612N 1033506E",
+     "source": "VN 2015 and MY 2026"
+    },
+    {
+     "name": "VENLI",
+     "lon": 102.816667,
+     "lat": 6.48,
+     "printed": "062848N 1024900E",
+     "source": "MY 2026",
+     "remark": "printed 'VENLI FIR BDRY'"
+    },
+    {
+     "name": "VKB",
+     "lon": 102.314167,
+     "lat": 6.163333,
+     "printed": "060948N 1021851E",
+     "source": "MY 2026",
+     "remark": "KOTA BHARU DVOR/DME (VKB)"
+    }
+   ],
+   "notes": "The MH370 flight plan continued from IGARI along M765 to BITOD. BITOD is printed the same (071524N 1040706E; routes L637, M753, M755, M765) in Viet Nam ENR 4.4, AIRAC 2025-07-10. IGARI DISCREPANCY: AIP Singapore AIRAC 2015-11-12 (ENR 3.1, 3.3 and 4.4) prints IGARI 065610N 1033506E, while AIP Viet Nam 2015, AIP Malaysia 2026 and AIP Singapore 2026 print 065612N 1033506E (2 arc-seconds of latitude, about 60 m)."
+  },
+  {
+   "id": "R208",
+   "source_title": "AIP Malaysia eAIP 2026-05-19, ENR 3.1, R208",
+   "source_url": "https://aip.caam.gov.my/aip/eAIP/2026-05-19/html/eAIP/WM-ENR-3.1-en-MS.html",
+   "edition_or_date": "2026-05-19",
+   "waypoints": [
+    {
+     "name": "VKL",
+     "lon": 101.738056,
+     "lat": 2.724444,
+     "printed": "024328N 1014417E",
+     "remark": "KUALA LUMPUR DVOR/DME (VKL)"
+    },
+    {
+     "name": "PIBOS",
+     "lon": 102.054444,
+     "lat": 3.351667,
+     "printed": "032106N 1020316E"
+    },
+    {
+     "name": "MA",
+     "lon": 102.103889,
+     "lat": 3.437222,
+     "printed": "032614N 1020614E"
+    },
+    {
+     "name": "GUPAR",
+     "lon": 102.700556,
+     "lat": 4.601389,
+     "printed": "043605N 1024202E"
+    },
+    {
+     "name": "GUNBO",
+     "lon": 102.832222,
+     "lat": 4.8675,
+     "printed": "045203N 1024956E"
+    },
+    {
+     "name": "VKR",
+     "lon": 103.081667,
+     "lat": 5.360556,
+     "printed": "052138N 1030454E",
+     "remark": "KUALA TERENGGANU DVOR/DME (VKR)"
+    },
+    {
+     "name": "IKUKO",
+     "lon": 103.223333,
+     "lat": 5.753333,
+     "printed": "054512N 1031324E",
+     "remark": "printed 'IKUKO FIR BDRY'"
+    },
+    {
+     "name": "IGARI",
+     "lon": 103.585,
+     "lat": 6.936667,
+     "printed": "065612N 1033506E"
+    }
+   ],
+   "notes": "Kuala Lumpur to IGARI, the outbound part of the MH370 flight plan."
+  },
+  {
+   "id": "B466",
+   "source_title": "AIP Malaysia eAIP 2026-05-19, ENR 3.1, B466",
+   "source_url": "https://aip.caam.gov.my/aip/eAIP/2026-05-19/html/eAIP/WM-ENR-3.1-en-MS.html",
+   "edition_or_date": "2026-05-19",
+   "waypoints": [
+    {
+     "name": "VBA",
+     "lon": 101.460833,
+     "lat": 3.325,
+     "printed": "031930N 1012739E",
+     "remark": "BATU ARANG DVOR/DME (VBA)"
+    },
+    {
+     "name": "SUKA",
+     "lon": 101.02,
+     "lat": 3.590278,
+     "printed": "033525N 1010112E",
+     "remark": "name printed 'SUKA'; open triangle (on request)"
+    },
+    {
+     "name": "GUNIP",
+     "lon": 99.530556,
+     "lat": 4.498056,
+     "printed": "042953N 0993150E"
+    },
+    {
+     "name": "(FIR BDRY)",
+     "lon": 98.3,
+     "lat": 5.258333,
+     "printed": "051530N 0981800E",
+     "remark": "unnamed FIR BDRY (Kuala Lumpur/Jakarta)"
+    },
+    {
+     "name": "BOS",
+     "lon": 97.333333,
+     "lat": 5.85,
+     "printed": "055100N 0972000E"
+    },
+    {
+     "name": "(FIR BDRY)",
+     "lon": 97,
+     "lat": 6,
+     "printed": "060000N 0970000E",
+     "remark": "unnamed FIR BDRY"
+    },
+    {
+     "name": "SANOB",
+     "lon": 95.669167,
+     "lat": 6.586111,
+     "printed": "063510N 0954009E"
+    },
+    {
+     "name": "ANOKO",
+     "lon": 94.416667,
+     "lat": 7.136667,
+     "printed": "070812N 0942500E",
+     "remark": "route table prints 'FIR BDRY'; the name ANOKO (070812.12N 0942500.12E, B466) comes from Malaysia ENR 4.4"
+    }
+   ],
+   "notes": "India eAIP ENR 4.4 (23-03-2023) prints ANOKO 070812N 0942500E (B466). An ICAO paper (BOBTFRG/3, 2021, AI6-WP06) proposed withdrawing the B466 segment Chennai (MMV VOR) - ANOKO, so the Indian part may no longer exist."
+  },
+  {
+   "id": "P574",
+   "source_title": "AIP Malaysia eAIP 2026-05-19, ENR 3.3, P574",
+   "source_url": "https://aip.caam.gov.my/aip/eAIP/2026-05-19/html/eAIP/WM-ENR-3.3-en-MS.html",
+   "edition_or_date": "2026-05-19",
+   "waypoints": [
+    {
+     "name": "ANSAX",
+     "lon": 95.508333,
+     "lat": 6,
+     "printed": "060000N 0953030E",
+     "remark": "printed 'ANSAX FIR BDRY'"
+    },
+    {
+     "name": "IGEBO",
+     "lon": 95.080833,
+     "lat": 6.235833,
+     "printed": "061409N 0950451E"
+    },
+    {
+     "name": "NOPEK",
+     "lon": 94.416667,
+     "lat": 6.603889,
+     "printed": "063614N 0942500E",
+     "remark": "route table prints 'FIR BDRY'; name from ENR 4.4 (NOPEK 063614.04N 0942500.12E, P574)"
+    }
+   ],
+   "notes": "Included for NOPEK. India ENR 4.4 (2023): NOPEK 063614N 0942500E."
+  },
+  {
+   "id": "M300",
+   "source_title": "AIP Sri Lanka ENR 3.1 ATS routes (web AIP set 'AIP FROM 21 MAR 2024')",
+   "source_url": "https://www.airport.lk/aasl/AIS/AMDT%20WEB/AIP%20FROM%2021%20MAR%202024/htm/43.htm",
+   "edition_or_date": "set from 21 MAR 2024",
+   "waypoints": [
+    {
+     "name": "TOPIN",
+     "lon": 92,
+     "lat": 5.15,
+     "printed": "050900N 0920000E",
+     "remark": "Jakarta/Colombo FIR boundary"
+    },
+    {
+     "name": "RULKA",
+     "lon": 88,
+     "lat": 6.433333,
+     "printed": "062600N 0880000E"
+    },
+    {
+     "name": "IDUDO",
+     "lon": 85.308056,
+     "lat": 7.441944,
+     "printed": "072631N 0851829E"
+    },
+    {
+     "name": "ESPAP",
+     "lon": 82.871667,
+     "lat": 8.228333,
+     "printed": "081342N 0825218E"
+    },
+    {
+     "name": "ATETA",
+     "lon": 79.648611,
+     "lat": 9.318333,
+     "printed": "091906N 0793855E",
+     "remark": "Colombo/Chennai side"
+    }
+   ],
+   "notes": "Colombo FIR segment only. The Jakarta FIR segment towards Sumatra is missing (Indonesian AIP unreachable). India ENR 4.4 (2023): ATETA 091906N 0793855E (M300, T4)."
+  },
+  {
+   "id": "N640",
+   "source_title": "AIP Sri Lanka ENR 3.1 ATS routes (web AIP set 'AIP FROM 21 MAR 2024')",
+   "source_url": "https://www.airport.lk/aasl/AIS/AMDT%20WEB/AIP%20FROM%2021%20MAR%202024/htm/43.htm",
+   "edition_or_date": "set from 21 MAR 2024",
+   "waypoints": [
+    {
+     "name": "BIKOK",
+     "lon": 78.598611,
+     "lat": 8.285,
+     "printed": "081706N 0783555E",
+     "remark": "Chennai FIR side"
+    },
+    {
+     "name": "MELIN",
+     "lon": 79.242222,
+     "lat": 7.711944,
+     "printed": "074243N 0791432E"
+    },
+    {
+     "name": "KAT",
+     "lon": 79.868611,
+     "lat": 7.161389,
+     "printed": "070941N 0795207E",
+     "remark": "KATUNAYAKE DVOR/DME (KAT)"
+    },
+    {
+     "name": "LAVIT",
+     "lon": 80.643611,
+     "lat": 6.480278,
+     "printed": "062849N 0803837E"
+    },
+    {
+     "name": "HAMBA",
+     "lon": 81.068611,
+     "lat": 6.116944,
+     "printed": "060701N 0810407E"
+    },
+    {
+     "name": "ENSET",
+     "lon": 81.635,
+     "lat": 5.627222,
+     "printed": "053738N 0813806E"
+    },
+    {
+     "name": "EGODU",
+     "lon": 84.06,
+     "lat": 3.530556,
+     "printed": "033150N 0840336E"
+    },
+    {
+     "name": "EKASU",
+     "lon": 86.168056,
+     "lat": 1.625833,
+     "printed": "013733N 0861005E"
+    },
+    {
+     "name": "BASEV",
+     "lon": 88.939444,
+     "lat": -1.0225,
+     "printed": "010121S 0885622E"
+    },
+    {
+     "name": "ELATI",
+     "lon": 89.961667,
+     "lat": -2,
+     "printed": "020000S 0895742E",
+     "remark": "Colombo/Melbourne FIR boundary"
+    }
+   ],
+   "notes": "Colombo FIR segment only. The continuation in the Melbourne FIR was not retrieved."
+  },
+  {
+   "id": "L894",
+   "source_title": "AIP Sri Lanka ENR 3.1 ATS routes (web AIP set 'AIP FROM 21 MAR 2024')",
+   "source_url": "https://www.airport.lk/aasl/AIS/AMDT%20WEB/AIP%20FROM%2021%20MAR%202024/htm/43.htm",
+   "edition_or_date": "set from 21 MAR 2024",
+   "waypoints": [
+    {
+     "name": "DADAR",
+     "lon": 79.451667,
+     "lat": -2,
+     "printed": "020000S 0792706E",
+     "remark": "Melbourne/Colombo FIR boundary; printed 'INT N640'"
+    },
+    {
+     "name": "SUNAN",
+     "lon": 78,
+     "lat": -0.476667,
+     "printed": "002836S 0780000E",
+     "remark": "Colombo/Male FIR boundary"
+    }
+   ],
+   "notes": "Only the short Colombo FIR segment is printed here; the long Melbourne FIR segment was not retrieved."
+  }
+ ],
+ "not_found": [
+  "Kolkata (VECF) and Chennai (VOMF) FIRs: no 2014 edition online. Used the earliest readable eAIP India archive edition (25-05-2017) and the 2023 edition. The current India eAIP (aim-india.aai.aero.in) returns HTTP 403.",
+  "India ADIZ as of 2014: not found; the 2023 eAIP edition is used.",
+  "Jakarta FIR (WIIF) from the Indonesian AIP: aimindonesia.dephub.go.id fails DNS. ICAO APAC ANP is used instead; no approved official 2014 Jakarta description was found (a 2015 ICAO draft is included, low confidence).",
+  "Indonesia ADIZ: not found. The pre-2018 ADIZ over Java/Madura/Bali (about 180 NM N-S by 390 NM E-W, per CSIS AMTI) had its coordinates in the Indonesian AIP, which could not be reached. Government Regulation PP 4/2018 provides only the legal basis and prints no coordinates.",
+  "Singapore FIR as printed in March 2014: the earliest CAAS archived edition is AIRAC 2015-11-12 (used).",
+  "Melbourne FIR instrument in force in March 2014 (CASA OAR 128/13): not retrieved; CASA OAR 061/14 of 29 May 2014 is used. The Airservices DAH/AIP web pages need a terms click-through that was not accepted.",
+  "Yangon FIR 2014 edition: the earliest online edition is 2016-06-17 (used).",
+  "Ho Chi Minh FIR 2014 edition: the earliest archived edition is the 2015-03 AMDT (used); vnaic.vn was in maintenance on 2026-12-03.",
+  "Waypoints ISBIX and BEDAX: no official source found.",
+  "Route continuations inside the Chennai, Jakarta and Melbourne FIRs (N571 west of IGOGU, P628 west of IGREX, M300 in the Jakarta FIR, N640/L894 in the Melbourne FIR): not retrieved."
+ ]
+}

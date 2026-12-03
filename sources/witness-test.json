@@ -1,0 +1,135 @@
+{
+ "built": "2026-12-03",
+ "script": "src/witness.js",
+ "v_max_kmh": 1000,
+ "results": [
+  {
+   "id": "S01-tee",
+   "witness": "Katherine (Kate) Tee, British sailor, 41 in 2014, on night watch aboard her 40-ft sloop SY Aaza Dana (not 'Sea Beryl'), sailing Cochin (India) to Phuket (Thailand). Press in June 2014 names her husband Marc Horn aboard; the CAPTION analysis names a crew member Guy Nazarin.",
+   "place": "Andaman Sea / eastern Indian Ocean, south of the Andaman and Nicobar Islands, west of northern Sumatra, about 2 nm from airway waypoint NOPEK (per CAPTION)",
+   "time_tested": [
+    "2014-03-07T19:00:00Z",
+    "2014-03-07T19:35:00Z"
+   ],
+   "checks": [],
+   "verdict": "possible",
+   "why": "The satellite data allow the aircraft to be within 60 km of the witness at about 19:06 UTC (a necessary condition only).",
+   "closest_km": null,
+   "km_beyond_reach": 0
+  },
+  {
+   "id": "S02-kudahuvadhoo",
+   "witness": "Several residents of Kudahuvadhoo (Kuda Huvadhoo), Dhaalu Atoll, Maldives. Named: Adam Saeed (school teacher), 'Hamzath' (first name only), and in 2015 Abdu Rasheed Ibrahim (court official / hobby fisherman), Humaam Dhonmamk (student), Ahmed Shiyaam (clinic technician). Island councillor Mohamed Zaheem said others came forward.",
+   "place": "Kudahuvadhoo island, Dhaalu (South Nilandhe) Atoll, Maldives",
+   "time_tested": [
+    "2014-03-08T01:15:00Z",
+    "2014-03-08T03:00:00Z"
+   ],
+   "checks": [
+    "after 00:19:29 UTC, when the fuel had run out"
+   ],
+   "verdict": "ruled out",
+   "why": "The reported time is after 00:19:29 UTC, when the fuel had run out.",
+   "closest_km": null
+  },
+  {
+   "id": "S03-mckay",
+   "witness": "Michael Jerome (Mike) McKay, New Zealander (57 in 2015), worker on the jack-up rig Songa Mercur, drilling for Idemitsu off Vung Tau, Vietnam",
+   "place": "Songa Mercur rig, South China Sea, about 280 km SE of Vung Tau; the object was reported to the west",
+   "time_tested": [
+    "2014-03-07T16:00:00Z",
+    "2014-03-07T18:00:00Z"
+   ],
+   "checks": [],
+   "verdict": "ruled out",
+   "why": "At the reported time the radar track is 558 km away at the closest (17:23 UTC), beyond 130 km.",
+   "closest_km": 558
+  },
+  {
+   "id": "S04-kelantan-azid",
+   "witness": "Azid Ibrahim, 66, fishing-boat owner, with a friend 'Pak De' (five other anglers asleep)",
+   "place": "At sea about 14.4 km from Kuala Besar / Pantai Cahaya Bulan, Kota Bharu, Kelantan",
+   "time_tested": [
+    "2014-03-07T17:15:00Z",
+    "2014-03-07T17:45:00Z"
+   ],
+   "checks": [],
+   "verdict": "possible",
+   "why": "At 17:37 UTC the radar track passes 6 km from the witness, within 60 km.",
+   "closest_km": 6
+  },
+  {
+   "id": "S05-kelantan-alif",
+   "witness": "Alif Fathi Abdul Hadi, 29, businessman",
+   "place": "Compound of his home in Ketereh, about 30 km south of Kota Bharu, Kelantan",
+   "time_tested": [
+    "2014-03-07T17:30:00Z",
+    "2014-03-07T18:00:00Z"
+   ],
+   "checks": [],
+   "verdict": "possible",
+   "why": "At 17:37 UTC the radar track passes 29 km from the witness, within 60 km.",
+   "closest_km": 29
+  },
+  {
+   "id": "S06-kelantan-police-four",
+   "witness": "Four unnamed members of the public who lodged police reports (may include S04)",
+   "place": "Kuala Besar and Pantai Cahaya Bulan (Kota Bharu), Geting (Tumpat), Pantai Senok (Bachok), Kelantan",
+   "time_tested": null,
+   "checks": [],
+   "verdict": "cannot be tested",
+   "why": "No position was published."
+  },
+  {
+   "id": "S07-setiu-busdriver",
+   "witness": "Unnamed bus driver (voluntary statement to police)",
+   "place": "Penarik, Setiu district, Terengganu",
+   "time_tested": [
+    "2014-03-07T19:30:00Z",
+    "2014-03-07T20:00:00Z"
+   ],
+   "checks": [],
+   "verdict": "ruled out",
+   "why": "The satellite data keep the aircraft at least 337 km away, 277 km beyond seeing distance, at the reported time (closest at 20:00 UTC).",
+   "closest_km": null,
+   "km_beyond_reach": 277
+  },
+  {
+   "id": "S08-marang-noise",
+   "witness": "Eight villagers of Kampung Pantai Seberang Marang, including Alias Salleh, 36",
+   "place": "About 400 m from Marang beach, Terengganu; noise from the north-east of Pulau Kapas",
+   "time_tested": [
+    "2014-03-07T17:05:00Z",
+    "2014-03-07T17:35:00Z"
+   ],
+   "checks": [],
+   "verdict": "ruled out",
+   "why": "At the reported time the radar track is 54 km away at the closest (17:08 UTC), beyond 25 km.",
+   "closest_km": 54
+  },
+  {
+   "id": "S09-pangkalansusu-2014",
+   "witness": "'Hendra' and other fishermen from Pangkalan Susu, Langkat, North Sumatra (on a week-long fishing trip)",
+   "place": "Malacca Strait; Antara says the aircraft could be off Idi, East Aceh",
+   "time_tested": [
+    "2014-03-08T03:30:00Z",
+    "2014-03-08T04:30:00Z"
+   ],
+   "checks": [
+    "after 00:19:29 UTC, when the fuel had run out"
+   ],
+   "verdict": "ruled out",
+   "why": "The reported time is after 00:19:29 UTC, when the fuel had run out.",
+   "closest_km": null
+  },
+  {
+   "id": "S10-rusli-2019",
+   "witness": "Rusli Kusmin, Indonesian fisherman (30s), based in Pangkalan Susu, with crew 'Eri', 'Beko', 'Kadapi'; presented by Jacob George (CASSA)",
+   "place": "Strait of Malacca, about 2 km from where the plane reportedly hit the water",
+   "time_tested": null,
+   "checks": [],
+   "verdict": "cannot be tested",
+   "why": "No position was published."
+  }
+ ]
+}

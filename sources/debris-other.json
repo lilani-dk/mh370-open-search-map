@@ -1,0 +1,565 @@
+{
+ "what": "Debris examined or reported as possibly from MH370 that is NOT used in the drift fit: officially not identifiable, ruled out, or claimed but never officially assessed. The drift fit uses only sources/likely-estimates.json (confirmed, almost certain, highly likely, likely).",
+ "built": "2026-12-03",
+ "by": "Frederik Lilani and Claude, from the sources listed per item",
+ "items": [
+  {
+   "id": "item-13",
+   "official_item": 13,
+   "item": "Unidentified part (no identification numbers; could not be matched to a MAS B777 part)",
+   "found": "2016-06-12",
+   "place": "Riake beach, Nosy Boraha Island",
+   "country": "Madagascar",
+   "lat": -16.904,
+   "lon": 49.899,
+   "position_basis": "estimate: Nosy Boraha island centroid (OpenStreetMap Nominatim), same point the map uses for items 11/12/15; Riake beach itself not geocoded",
+   "uncertainty_km": null,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (SIR 2018 / Summary 30 Dec 2018)",
+   "notes": "Table 1.12A gives 12 June 2016; the text on p.161 says 06 June 2016.",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Table 1.12A and section 1.12.3",
+     "url": "https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf",
+     "page": "p.146; details p.161 (Appendix 1.12K)"
+    },
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=7",
+     "page": "p.7"
+    }
+   ]
+  },
+  {
+   "id": "item-14",
+   "official_item": 14,
+   "item": "Unidentified part (resembles a cabin interior piece by decorative finish; not positively identified as aircraft)",
+   "found": "2016-06-12",
+   "place": "Riake beach, Nosy Boraha Island",
+   "country": "Madagascar",
+   "lat": -16.904,
+   "lon": 49.899,
+   "position_basis": "estimate: Nosy Boraha island centroid (OpenStreetMap Nominatim), same point the map uses for items 11/12/15; Riake beach itself not geocoded",
+   "uncertainty_km": null,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (SIR 2018 / Summary 30 Dec 2018)",
+   "notes": "Table 1.12A gives 12 June 2016; the text on p.161 says 06 June 2016.",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Table 1.12A and section 1.12.3",
+     "url": "https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf",
+     "page": "p.146; details p.161 (Appendix 1.12L)"
+    },
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=7",
+     "page": "p.7"
+    }
+   ]
+  },
+  {
+   "id": "item-17",
+   "official_item": 17,
+   "item": "Unidentified part (sandwich panel, Nomex honeycomb core, no markings)",
+   "found": "2016-06-12",
+   "place": "Antsiraka beach",
+   "country": "Madagascar",
+   "lat": null,
+   "lon": null,
+   "position_basis": "not geocoded: OpenStreetMap has only inland places named Antsiraka; the coastal Antsiraka beach/peninsula is unresolved (same as map items 16/18)",
+   "uncertainty_km": null,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (SIR 2018 / Summary 30 Dec 2018)",
+   "notes": null,
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Table 1.12A and section 1.12.3",
+     "url": "https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf",
+     "page": "p.148; details p.162 (Appendix 1.12M)"
+    },
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=9",
+     "page": "p.9"
+    }
+   ]
+  },
+  {
+   "id": "item-21",
+   "official_item": 21,
+   "item": "Unidentified part (possibly small section of an aircraft panel; not shown to be B777)",
+   "found": "2016-07-18",
+   "place": "Northern KwaZulu-Natal",
+   "country": "South Africa",
+   "lat": -27,
+   "lon": 32.85,
+   "position_basis": "estimate: the SIR gives only 'Northern Kwa Zulu Natal'; point placed on the northern KZN coast between Sodwana Bay (-27.54, 32.68, Nominatim) and Kosi Bay; 80 km circle",
+   "uncertainty_km": 80,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (SIR 2018 / Summary 30 Dec 2018)",
+   "notes": null,
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Table 1.12A and section 1.12.3",
+     "url": "https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf",
+     "page": "p.150; details p.164 (Appendix 1.12Q)"
+    },
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=11",
+     "page": "p.11"
+    }
+   ]
+  },
+  {
+   "id": "item-23",
+   "official_item": 23,
+   "item": "Unidentified part (likely interior: vinyl and sealant colour match galley parts; no conclusive aircraft origin)",
+   "found": "2016-10",
+   "place": "Riake beach, Nosy Boraha Island",
+   "country": "Madagascar",
+   "lat": -16.904,
+   "lon": 49.899,
+   "position_basis": "estimate: Nosy Boraha island centroid (OpenStreetMap Nominatim), same point the map uses for items 11/12/15; Riake beach itself not geocoded",
+   "uncertainty_km": null,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (SIR 2018 / Summary 30 Dec 2018)",
+   "notes": "Month only (October 2016).",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Table 1.12A and section 1.12.3",
+     "url": "https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf",
+     "page": "p.151; details p.165 (Appendix 1.12S)"
+    },
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=12",
+     "page": "p.12"
+    }
+   ]
+  },
+  {
+   "id": "item-24",
+   "official_item": 24,
+   "item": "Unidentified part: two fibreglass-honeycomb composite pieces (media reported them as 'burnt'; only small localised heat marks found)",
+   "found": "2016-02",
+   "place": "Sainte Luce, south-east coast",
+   "country": "Madagascar",
+   "lat": -24.779,
+   "lon": 47.196,
+   "position_basis": "estimate: Sainte Luce village centroid (OpenStreetMap Nominatim, 2026-12-03)",
+   "uncertainty_km": null,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (SIR 2018 / Summary 30 Dec 2018)",
+   "notes": "Month only (reportedly washed ashore February 2016). Two pieces under one item number; hand-delivered to the ATSB on 12 Sep 2016 (SIR p.165).",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Table 1.12A and section 1.12.3",
+     "url": "https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf",
+     "page": "p.151; details p.165 (Appendix 1.12T)"
+    },
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=12",
+     "page": "p.12"
+    }
+   ]
+  },
+  {
+   "id": "item-25",
+   "official_item": 25,
+   "item": "Unidentified part (no identification numbers; not matched to a MAS B777 part)",
+   "found": "2016-07",
+   "place": "Riake beach, Nosy Boraha Island",
+   "country": "Madagascar",
+   "lat": -16.904,
+   "lon": 49.899,
+   "position_basis": "estimate: Nosy Boraha island centroid (OpenStreetMap Nominatim), same point the map uses for items 11/12/15; Riake beach itself not geocoded",
+   "uncertainty_km": null,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (SIR 2018 / Summary 30 Dec 2018)",
+   "notes": "Month only (July 2016).",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, 2 July 2018, Table 1.12A and section 1.12.3",
+     "url": "https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf",
+     "page": "p.152; details p.166 (Appendix 1.12U)"
+    },
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=13",
+     "page": "p.13"
+    }
+   ]
+  },
+  {
+   "id": "item-28",
+   "official_item": 28,
+   "item": "Unidentified part",
+   "found": "2016/2017",
+   "place": "Antongil Bay",
+   "country": "Madagascar",
+   "lat": -15.745,
+   "lon": 49.815,
+   "position_basis": "estimate: centre of Antongil Bay (Nominatim 'Helodranon'i Antongila'); the source gives only the bay",
+   "uncertainty_km": 60,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (Summary 30 Dec 2018 only; not in the SIR)",
+   "notes": "Date given only as 'between late 2016 and late 2017'.",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=14",
+     "page": "p.14"
+    },
+    {
+     "title": "Malay Mail, 30 Nov 2018, MH370 kin give five debris pieces to Putrajaya, want search resumed",
+     "url": "https://www.malaymail.com/news/malaysia/2018/11/30/mh370-kin-give-five-debris-pieces-to-putrajaya-want-search-resumed/1698752",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "item-29",
+   "official_item": 29,
+   "item": "Unidentified part",
+   "found": "2016/2017",
+   "place": "Antongil Bay",
+   "country": "Madagascar",
+   "lat": -15.745,
+   "lon": 49.815,
+   "position_basis": "estimate: centre of Antongil Bay (Nominatim 'Helodranon'i Antongila'); the source gives only the bay",
+   "uncertainty_km": 60,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (Summary 30 Dec 2018 only; not in the SIR)",
+   "notes": "Date given only as 'between late 2016 and late 2017'.",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=15",
+     "page": "p.15"
+    },
+    {
+     "title": "Malay Mail, 30 Nov 2018, MH370 kin give five debris pieces to Putrajaya, want search resumed",
+     "url": "https://www.malaymail.com/news/malaysia/2018/11/30/mh370-kin-give-five-debris-pieces-to-putrajaya-want-search-resumed/1698752",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "item-30",
+   "official_item": 30,
+   "item": "Unidentified part",
+   "found": "2018-08",
+   "place": "Riake Beach (Nosy Boraha)",
+   "country": "Madagascar",
+   "lat": -16.904,
+   "lon": 49.899,
+   "position_basis": "estimate: Nosy Boraha island centroid (OpenStreetMap Nominatim), same point the map uses for items 11/12/15; Riake beach itself not geocoded",
+   "uncertainty_km": null,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (Summary 30 Dec 2018 only; not in the SIR)",
+   "notes": "Month only (August 2018). Newest find date of any officially listed item.",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=15",
+     "page": "p.15"
+    },
+    {
+     "title": "Malay Mail, 30 Nov 2018, MH370 kin give five debris pieces to Putrajaya, want search resumed",
+     "url": "https://www.malaymail.com/news/malaysia/2018/11/30/mh370-kin-give-five-debris-pieces-to-putrajaya-want-search-resumed/1698752",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "item-32",
+   "official_item": 32,
+   "item": "Unidentified part",
+   "found": "2016/2017",
+   "place": "Sainte-Luce",
+   "country": "Madagascar",
+   "lat": -24.779,
+   "lon": 47.196,
+   "position_basis": "estimate: Sainte Luce village centroid (OpenStreetMap Nominatim, 2026-12-03)",
+   "uncertainty_km": null,
+   "status": "officially assessed",
+   "classification": "Not identifiable",
+   "classified_by": "Malaysian ICAO Annex 13 Safety Investigation Team (Summary 30 Dec 2018 only; not in the SIR)",
+   "notes": "Date given only as 'between late 2016 and late 2017'.",
+   "sources": [
+    {
+     "title": "Malaysian ICAO Annex 13 Safety Investigation Team, Summary of Possible MH370 Debris Recovered (updated 30 Dec 2018)",
+     "url": "https://web.archive.org/web/20250609113501id_/https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf#page=16",
+     "page": "p.16"
+    },
+    {
+     "title": "Malay Mail, 30 Nov 2018, MH370 kin give five debris pieces to Putrajaya, want search resumed",
+     "url": "https://www.malaymail.com/news/malaysia/2018/11/30/mh370-kin-give-five-debris-pieces-to-putrajaya-want-search-resumed/1698752",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "claim-tataly-trunnion-door",
+   "official_item": null,
+   "item": "Left main landing gear trunnion door (remnant), used by the finder's family as a washing/ironing board",
+   "found": "2017-03",
+   "place": "South Beach, Antsiraka Peninsula",
+   "country": "Madagascar",
+   "lat": null,
+   "lon": null,
+   "position_basis": "not geocoded: OpenStreetMap has only inland places named Antsiraka; the coastal Antsiraka beach/peninsula is unresolved (same as map items 16/18)",
+   "uncertainty_km": null,
+   "status": "claimed only",
+   "classification": "Claimed 'almost certain to be from MH370' (later 'highly likely' in the Dec 2023 LSP paper)",
+   "classified_by": "Richard Godfrey and Blaine Gibson (private report, Dec 2022; LSP paper 7 Dec 2023). No official assessment found.",
+   "notes": "Found March 2017 after a storm (press); exact day unknown. Sources say the report recommends repatriation to Malaysia; no handover found.",
+   "sources": [
+    {
+     "title": "AirlineRatings, 18 Dec 2022, Critical piece of MH370 debris used as washing board",
+     "url": "https://www.airlineratings.com/articles/critical-piece-of-mh370-debris-used-as-washing-board",
+     "page": "web"
+    },
+    {
+     "title": "AirlineRatings, 13 Dec 2023, New forensic MH370 report confirms debris (Godfrey & Gibson LSP paper)",
+     "url": "https://www.airlineratings.com/articles/new-forensic-mh370-report-confirms-debris",
+     "page": "web"
+    },
+    {
+     "title": "Godfrey & Gibson, MH370 Boeing 777-200ER LSP, 7 Dec 2023 (Dropbox PDF)",
+     "url": "https://www.dropbox.com/scl/fi/spnh6nunjmyu6ybvzaaew/MH370-Boeing-777-200ER-LSP-07DEC2023.pdf?rlkey=c78m757k5jeq28r1oew5vpc3s&dl=0",
+     "page": "not read (linked from AirlineRatings)"
+    }
+   ]
+  },
+  {
+   "id": "claim-broken-o-panel",
+   "official_item": null,
+   "item": "'Broken O' composite panel (honeycomb core, aluminium-mesh lightning strike protection, part of a circular marking)",
+   "found": "2016/2017 (washed ashore); recovered 2019",
+   "place": "Antsiraka beach",
+   "country": "Madagascar",
+   "lat": null,
+   "lon": null,
+   "position_basis": "not geocoded: OpenStreetMap has only inland places named Antsiraka; the coastal Antsiraka beach/peninsula is unresolved (same as map items 16/18)",
+   "uncertainty_km": null,
+   "status": "claimed only",
+   "classification": "Claimed 'highly likely from MH370'",
+   "classified_by": "Richard Godfrey and Blaine Gibson (LSP paper 7 Dec 2023). No official assessment found.",
+   "notes": "Press dates disagree: Jul 2023 article says found 2017; Dec 2023 article says found 2019, washed ashore 2016 or 2017.",
+   "sources": [
+    {
+     "title": "AirlineRatings, 13 Dec 2023, New forensic MH370 report confirms debris",
+     "url": "https://www.airlineratings.com/articles/new-forensic-mh370-report-confirms-debris",
+     "page": "web"
+    },
+    {
+     "title": "AirlineRatings, 29 Jul 2023, MH370 debris confirmed in new report",
+     "url": "https://www.airlineratings.com/articles/mh370-debris-confirmed-in-new-report",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "claim-second-nose-wheel-door",
+   "official_item": null,
+   "item": "Second piece of a nose wheel (nose landing gear) door, matched by Godfrey to official item 18",
+   "found": "reported 2019 (find date not given)",
+   "place": "Antsiraka beach",
+   "country": "Madagascar",
+   "lat": null,
+   "lon": null,
+   "position_basis": "not geocoded: OpenStreetMap has only inland places named Antsiraka; the coastal Antsiraka beach/peninsula is unresolved (same as map items 16/18)",
+   "uncertainty_km": null,
+   "status": "claimed only",
+   "classification": "Originally dismissed as marine debris; claimed from MH370 by Godfrey (2023)",
+   "classified_by": "Richard Godfrey (2023 analysis on mh370search.com). No official assessment found.",
+   "notes": "Who first called it marine debris is not stated in the article.",
+   "sources": [
+    {
+     "title": "AirlineRatings, 29 Jul 2023, MH370 debris confirmed in new report",
+     "url": "https://www.airlineratings.com/articles/mh370-debris-confirmed-in-new-report",
+     "page": "web"
+    },
+    {
+     "title": "mh370search.com, comment thread 'New clues' (Godfrey report)",
+     "url": "https://www.mh370search.com/2022/12/11/new-clues/comment-page-2/#comment-2230",
+     "page": "web (not read)"
+    }
+   ]
+  },
+  {
+   "id": "claim-godfrey-jan2023-exterior-panel",
+   "official_item": null,
+   "item": "Exterior composite panel (lightning-exposed location) shown to Blaine Gibson in December 2022",
+   "found": "unknown (shown to Gibson Dec 2022)",
+   "place": "Antsiraka beach",
+   "country": "Madagascar",
+   "lat": null,
+   "lon": null,
+   "position_basis": "not geocoded: OpenStreetMap has only inland places named Antsiraka; the coastal Antsiraka beach/peninsula is unresolved (same as map items 16/18)",
+   "uncertainty_km": null,
+   "status": "claimed only",
+   "classification": "Claimed 'almost certainly from MH370' (Boeing origin, 'cannot be from marine provenance')",
+   "classified_by": "Richard Godfrey (Jan 2023). No official assessment found.",
+   "notes": "Possibly the same object as claim-tataly-trunnion-door (both shown to Gibson in Nov/Dec 2022 at Antsiraka); see doubts. Do not map both without checking.",
+   "sources": [
+    {
+     "title": "AirlineRatings (Geoffrey Thomas), 26 Jan 2023, New detailed analysis confirms MH370 debris",
+     "url": "https://www.airlineratings.com/articles/new-detailed-analysis-confirms-mh370-debris",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "claim-gibson-2016-personal-items",
+   "official_item": null,
+   "item": "Handbags, cabin-size luggage and other debris/personal effects from Madagascar beaches",
+   "found": "2016 (before 19 Jul 2016)",
+   "place": "Madagascar beaches (not specified)",
+   "country": "Madagascar",
+   "lat": null,
+   "lon": null,
+   "position_basis": "not placeable: no beach given",
+   "uncertainty_km": null,
+   "status": "reported, outcome unknown",
+   "classification": "No outcome published; Gibson himself said there was no ID to tie them to the plane",
+   "classified_by": "none published (handed to Malaysia DCA, 19 Jul 2016)",
+   "notes": null,
+   "sources": [
+    {
+     "title": "The Star, 19 Jul 2016, Man hands over possible MH370 debris, personal items to DCA",
+     "url": "https://www.thestar.com.my/news/nation/2016/07/19/man-hands-over-possible-mh370-debris-personal-items-to-dca",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "other-maldives-2015",
+   "official_item": null,
+   "item": "Assorted debris (incl. styrofoam objects) reported by islanders after the flaperon find",
+   "found": "2015-08",
+   "place": "Baa Atoll and other atolls",
+   "country": "Maldives",
+   "lat": 5.1,
+   "lon": 73,
+   "position_basis": "estimate: Baa Atoll centre",
+   "uncertainty_km": 50,
+   "status": "ruled out",
+   "classification": "Not from MH370 ('most of the debris are negative', Malaysian Transport Minister Liow, 14 Aug 2015); unclear if all items examined",
+   "classified_by": "Malaysian Ministry of Transport",
+   "notes": null,
+   "sources": [
+    {
+     "title": "CBS News, Aug 2015, Malaysia: Most debris found in Maldives not from MH370",
+     "url": "https://www.cbsnews.com/amp/news/malaysia-airlines-mh370-transport-minister-says-debris-found-in-maldives-not-from-plane",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "other-thailand-2016",
+   "official_item": null,
+   "item": "Curved metal panel with rivets (likely a Japanese rocket part)",
+   "found": "2016-01-23",
+   "place": "Coast of Nakhon Si Thammarat province (Pak Phanang area)",
+   "country": "Thailand",
+   "lat": 8.348,
+   "lon": 100.2,
+   "position_basis": "estimate: Pak Phanang town (Nominatim); exact beach not checked",
+   "uncertainty_km": 40,
+   "status": "ruled out",
+   "classification": "Not from MH370 (no B777 match; part numbers not in MAS catalogue), 26 Jan 2016",
+   "classified_by": "Malaysian Ministry of Transport / DCA",
+   "notes": "Find date 23 Jan 2016 is from memory of press coverage, not checked in the cited article.",
+   "sources": [
+    {
+     "title": "SCMP, 26 Jan 2016, Malaysia concludes debris found on Thai beach did not belong to MH370",
+     "url": "https://www.scmp.com/news/asia/southeast-asia/article/1905381/malaysia-concludes-debris-found-thai-beach-did-not-belong",
+     "page": "web"
+    }
+   ]
+  },
+  {
+   "id": "other-kangaroo-island-2016",
+   "official_item": null,
+   "item": "Composite panel with 'No Step' stencil",
+   "found": "2016-06 (reported early June)",
+   "place": "Beach on Kangaroo Island, South Australia",
+   "country": "Australia",
+   "lat": -35.818,
+   "lon": 137.157,
+   "position_basis": "estimate: Kangaroo Island centroid (Nominatim); beach not given",
+   "uncertainty_km": 60,
+   "status": "ruled out",
+   "classification": "Not from MH370 (stencil font not used by MAS; paint colour differs)",
+   "classified_by": "ATSB",
+   "notes": null,
+   "sources": [
+    {
+     "title": "ATSB, The Operational Search for MH370, 3 Oct 2017",
+     "url": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf",
+     "page": "p.111 (Figure 85)"
+    }
+   ]
+  },
+  {
+   "id": "other-queenscliff-2016",
+   "official_item": null,
+   "item": "Carbon composite skin over aluminium honeycomb panel with two square panels",
+   "found": "2016-11 (reported early November)",
+   "place": "Beach at Queenscliff, Bellarine Peninsula, Victoria",
+   "country": "Australia",
+   "lat": -38.267,
+   "lon": 144.661,
+   "position_basis": "estimate: Queenscliff centroid (Nominatim)",
+   "uncertainty_km": null,
+   "status": "ruled out",
+   "classification": "Not from MH370 (photos assessed)",
+   "classified_by": "Malaysia Airlines and Boeing, via ATSB",
+   "notes": null,
+   "sources": [
+    {
+     "title": "ATSB, The Operational Search for MH370, 3 Oct 2017",
+     "url": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf",
+     "page": "p.111-112 (Figure 86)"
+    }
+   ]
+  },
+  {
+   "id": "other-wa-beaches-2014-2016",
+   "official_item": null,
+   "item": "Many items of 'possible MH370 debris' from Western Australian beach clean-ups (Tangaroa Blue, Celestial Vision), incl. a Malaysia Airlines towelette (2015)",
+   "found": "2014-2016",
+   "place": "Western Australia coast (SA border to Kalbarri / Myalup to Drummond Cove)",
+   "country": "Australia",
+   "lat": null,
+   "lon": null,
+   "position_basis": "not placeable: many unnamed sites",
+   "uncertainty_km": null,
+   "status": "ruled out",
+   "classification": "All assessed; none confirmed as MH370",
+   "classified_by": "ATSB",
+   "notes": "Group entry, not single items; probably not worth mapping.",
+   "sources": [
+    {
+     "title": "ATSB, The Operational Search for MH370, 3 Oct 2017",
+     "url": "https://web.archive.org/web/20200220230324id_/https://www.atsb.gov.au/media/5773565/operational-search-for-mh370_final_3oct2017.pdf",
+     "page": "p.110"
+    }
+   ]
+  }
+ ]
+}

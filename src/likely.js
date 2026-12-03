@@ -60,6 +60,16 @@ const debris = SRC.debris.filter(d => d.lat != null).map(d => ({ type: 'Feature'
   layer: 'debris', kind: 'debris', what: `Debris: ${d.item}`, item: d.item, found: d.found, place: `${d.place}, ${d.country}`, classification: d.classification,
   class: /^Confirmed/.test(d.classification) ? 'confirmed' : /^Almost/.test(d.classification) ? 'almost' : /^Highly/.test(d.classification) ? 'highly' : 'likely',
   method: 'approximate', ...pic(d.id), uncertainty_km: d.uncertainty_km, position_basis: d.position_basis, position_sources: d.position_sources, notes: d.notes, source: d.source, page: d.page, licence } }));
+// the other examined or reported pieces (sources/debris-other.json): officially not identifiable, ruled out, or claimed but
+// never assessed. Drawn small and hollow, and never used by the drift fit
+const OTHER = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'debris-other.json'), 'utf8')).items;
+// the earliest date a rough find date allows ("2016/2017" -> 2016-01-01, "2016-10" -> 2016-10-01), for the time slider
+const foundFrom = f => { const m = /(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(f || ''); return m ? `${m[1]}-${m[2] || '01'}-${m[3] || '01'}` : null; };
+const otherClass = d => d.status === 'ruled out' ? 'ruled out' : d.status === 'officially assessed' ? 'not identifiable' : 'claimed, not assessed';
+for (const d of OTHER) if (d.lat != null) debris.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [d.lon, d.lat] }, properties: {
+  layer: 'debris', kind: 'debris-other', class: otherClass(d), what: `${otherClass(d) === 'ruled out' ? 'Ruled out' : otherClass(d) === 'not identifiable' ? 'Not identifiable' : 'Claimed'}: ${d.item}${d.official_item ? ` (item ${d.official_item})` : ''}`,
+  found: d.found, found_from: foundFrom(d.found), place: `${d.place}, ${d.country}`, classification: d.classification + (d.classified_by ? ` (${d.classified_by})` : ''), method: 'approximate',
+  position_basis: d.position_basis, notes: d.notes, source: d.sources.map(s => s.title + (s.page && s.page !== 'web' ? ', ' + s.page : '')).join('; '), licence } });
 // a rough position (uncertainty_km) also gets a circle showing how far off it may be
 for (const d of SRC.debris) if (d.lat != null && d.uncertainty_km) {
   const ring = [];

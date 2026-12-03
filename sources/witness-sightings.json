@@ -1,0 +1,427 @@
+{
+ "what": "Eyewitness sightings claimed for MH370, 7-8 March 2014, with sources; tested by src/witness.js",
+ "built": "2026-12-03",
+ "sightings": [
+  {
+   "id": "S01-tee",
+   "witness": "Katherine (Kate) Tee, British sailor, 41 in 2014, on night watch aboard her 40-ft sloop SY Aaza Dana (not 'Sea Beryl'), sailing Cochin (India) to Phuket (Thailand). Press in June 2014 names her husband Marc Horn aboard; the CAPTION analysis names a crew member Guy Nazarin.",
+   "place": "Andaman Sea / eastern Indian Ocean, south of the Andaman and Nicobar Islands, west of northern Sumatra, about 2 nm from airway waypoint NOPEK (per CAPTION)",
+   "lon": 94.43773,
+   "lat": 6.62817,
+   "position_basis": "Boat GPS log (Aaza Dana voyage file hosted at Radiantphysics.com), as reproduced in CAPTION Annex 2: 02:15 Thailand time (19:15 UTC) fix N6 37.690 E94 26.264, start of the leg CAPTION assigns to 'sighting part 2'. Other fixes: 02:05 N6 37.454 E94 26.488 (19:05Z); 02:10 N6 37.720 E94 26.408 (19:10Z); 02:20 N6 37.638 E94 26.366 (19:20Z); 02:30 N6 37.678 E94 26.657 (19:30Z). The boat moved < 1 km during 19:00-19:45 UTC. Tee's own blog posts publish no coordinates; the linking of times to sighting phases is CAPTION's reconstruction (2021), partly from private exchanges with Tee.",
+   "local_time": "About 02:05-02:30 on 8 March (boat log time); Tee's ATSB email: lull 'at approx 1920' (no zone stated). Her 31 May 2014 blog post gives no time and says she 'can't even be positive it was that night'.",
+   "tz": "Boat GPS log in Thailand time, UTC+7 (CAPTION Annex 2; CAPTION's text also calls it 'Indonesian time', also UTC+7)",
+   "utc": "2014-03-07T19:05Z to ~19:30Z (first sight ~19:09Z; close pass ~19:14-19:19Z; aircraft moving away after ~19:19:30Z), per CAPTION reconstruction",
+   "observed": "31 May 2014 blog: 'an elongated plane glowing bright orange, with a trail of black smoke behind it'; it crossed 'behind our stern from port to starboard; which would have been approximately North to South'; 'about half the height of other flights', est. 10,000-20,000 ft; two other airliners with normal navigation lights seen at the same time (south to north, higher). 16 July 2014 blog: elevation 'about 30 deg' or lower; 'The glowing plane did not have nav lights'; no lights under the hull, no wheels down; orange glow 'like a halo'; 'I couldn't see any fire or flames'; it later 'appeared to be moving to the South, but getting further away'. Altitude later revised to about 2,000-4,000 ft after a calibration session with Blaine Gibson (CAPTION). No sound reported. Later she saw an orange glow 'like a dome' over the horizon in the direction the plane had gone (CAPTION E35).",
+   "reported_when_to_whom": "Told cruisers at the yacht club in Phuket (no date). Blog post and Cruisers Forum post 31 May 2014. Press from 3 June 2014 (Daily Mail, HuffPost UK, news.com.au) says the couple filed a report with the Joint Agency Coordination Centre (JACC); The Star (4 June 2014) says they filed it 'on Sunday' (1 June 2014). Her 16 July 2014 blog says she first emailed the ATSB on 6 June, again on 12 June, and had a 20-minute phone call with the ATSB.",
+   "official_response": "Per JACC (reported by The Thaiger/Phuket Gazette, 24 June 2014), the ATSB was reviewing the material through its MH370 Search Strategy Working Group. No published outcome found. IBTimes AU (June 2014): JACC 'had yet to address and comment'. Later press (LADbible 2025/2026) says it is unclear whether the report was ever investigated. Not mentioned in the Malaysian SIR 2018 main body.",
+   "sources": [
+    {
+     "title": "I think I saw flight MH370 (Kate Tee blog)",
+     "url": "https://saucysailoress.wordpress.com/2014/05/31/i-think-i-saw-flight-mh370/",
+     "date": "2014-05-31"
+    },
+    {
+     "title": "Comprehensive eye witness sighting of MH370 (Kate Tee blog, incl. ATSB email text)",
+     "url": "https://saucysailoress.wordpress.com/2014/07/16/comprehensive-eye-witness-sighting-of-mh370/",
+     "date": "2014-07-16"
+    },
+    {
+     "title": "HuffPost UK: British woman Katherine Tee ... (filed report with JACC)",
+     "url": "https://huffingtonpost.co.uk/amp/entry/mh370-british-woman-katherine-tee-missing-malaysia-airlines-flight-fire_n_5436175",
+     "date": "2014-06-03"
+    },
+    {
+     "title": "The Star: MH370: British sailor claims saw plane on fire",
+     "url": "https://www.thestar.com.my/news/nation/2014/06/04/mh370-british-sailor-claims-saw-plane-on-fire",
+     "date": "2014-06-04"
+    },
+    {
+     "title": "The Thaiger: New crowd-sourced data shows Phuket yacht sighting, MH370 flight path correlate (boat name Aaza Dana; JACC/ATSB review)",
+     "url": "https://thethaiger.com/news/phuket/New-crowdsourced-data-shows-Phuket-yacht-sighting-MH370-flight-path-correlate",
+     "date": "2014-06-24"
+    },
+    {
+     "title": "IBTimes AU: MH370 woman sailor finally speaks up ... files report with JACC",
+     "url": "https://ibtimes.com.au/mh370-woman-sailor-finally-speaks-seeing-plane-fire-files-report-jacc-1342778",
+     "date": "2014-06"
+    },
+    {
+     "title": "J.-L. Marchand (CAPTION), MH370 - What can be learnt from Kate Tee's sighting? v1.a (Annex 2 = boat GPS log)",
+     "url": "https://www.mh370-caption.net/wp-content/uploads/CAPTION-KT-Sighting.pdf",
+     "date": "2021-09-10 (updated 2021-10-07)"
+    }
+   ],
+   "conflicts": "Date: her first post was unsure it was the night of 7-8 March; later posts and CAPTION fix it to that night. Altitude: 10,000-20,000 ft (May 2014) vs 2,000-4,000 ft (later, after calibration). Fire: 'glowing bright orange' with smoke, 'plane on fire' (press) vs 'I couldn't see any fire or flames' (July 2014). Witnesses: press says solo night watch with husband Marc Horn aboard; CAPTION says a crew member (Guy Nazarin) saw the aircraft going away but did not confirm it 'due to a conflict of interest'. Reporting date: filed with JACC by ~1 June (The Star) vs first emailed ATSB 6 June (her blog). Times: the clock times are CAPTION's mapping of her narrative onto the GPS log; her own blog gives only 'approx 1920' without a zone.",
+   "test_window_utc": [
+    "2014-03-07T19:00:00Z",
+    "2014-03-07T19:35:00Z"
+   ],
+   "see_km": 60,
+   "low": false,
+   "window_basis": "The boat log time (UTC+7), as reconstructed by CAPTION (2021), with 5 minutes either side"
+  },
+  {
+   "id": "S02-kudahuvadhoo",
+   "witness": "Several residents of Kudahuvadhoo (Kuda Huvadhoo), Dhaalu Atoll, Maldives. Named: Adam Saeed (school teacher), 'Hamzath' (first name only), and in 2015 Abdu Rasheed Ibrahim (court official / hobby fisherman), Humaam Dhonmamk (student), Ahmed Shiyaam (clinic technician). Island councillor Mohamed Zaheem said others came forward.",
+   "place": "Kudahuvadhoo island, Dhaalu (South Nilandhe) Atoll, Maldives",
+   "lon": 72.89345,
+   "lat": 2.6711,
+   "position_basis": "Island centroid (Wikipedia: 2 deg 40'15.96\"N 72 deg 53'36.42\"E; Geodatos 2.67075, 72.89437). The island is about 1.6 km long; no witness positions published.",
+   "local_time": "About 06:15 on Saturday 8 March 2014 (Haveeru via The Star); Adam Saeed: about 06:30; overall reported window 06:15-08:00 (Minivan News / Haveeru)",
+   "tz": "MVT, UTC+5",
+   "utc": "2014-03-08T01:15Z (window 01:15Z-03:00Z; Saeed ~01:30Z)",
+   "observed": "A 'low-flying jumbo jet', 'white, with red stripes across it' (Haveeru via The Star); 'a red straight line in the middle of it' (Saeed); 2015: 'red and blue lines' below the windows, saw it 'bank slightly' (Abdu Rasheed Ibrahim). Direction: 'north to south east heading towards Addu' (The Star) / north-west to south-east (Saeed, Hamzath). Sound: 'very loud noise' (The Star); Saeed: 'I heard a loud noise and went out to see what it was'. One anonymous witness said the plane 'wasn't that big, as big as people say'. No altitude figure published.",
+   "reported_when_to_whom": "Haveeru received similar reports from 9 March (Minivan News); Haveeru published 18 March 2014; Minivan News interviewed witnesses 18 March. Witnesses told police (Humaam Dhonmamk, 2015: 'I told the police this too'); police investigation announced late 18 March.",
+   "official_response": "Maldives Police: investigating (statement late Tue 18 March). MNDF statement 19 March 2014 (posted on Maldives Foreign Ministry site): no indication of MH370 on any military radar; civilian airport radars also analysed with no indication. MACL spokesman Hassan Areef: 'We have no credible information about the plane in terms of radar or sightings'. Malaysian Acting Transport/Defence Minister Hishammuddin Hussein, 19 March: the Malaysian Chief of Defence Force contacted his Maldivian counterpart, who 'confirmed that these reports are not true'. US Embassy (The Star, 11 April 2014, already in repo radars.md): 'no indication that flight MH370 flew anywhere near the Maldives or Diego Garcia'. 2015: an unnamed source close to the Maldives police inquiry told the Weekend Australian the witnesses were not dishonest.",
+   "sources": [
+    {
+     "title": "The Star: Missing MH370: Maldives residents report 'low-flying jumbo jet' sighting on March 8",
+     "url": "https://www.thestar.com.my/news/nation/2014/03/18/missing-mh370-maldive-low-flying-jumbo",
+     "date": "2014-03-18"
+    },
+    {
+     "title": "Minivan News (Maldives Independent): Kudahuvadhoo islanders spotted low-flying mystery aircraft in hours after MH370 disappearance",
+     "url": "https://maldivesindependent.com/society/kudahuvadhoo-islanders-spotted-low-lying-mystery-aircraft-in-hours-after-mh370-disappearance-80268",
+     "date": "2014-03-18"
+    },
+    {
+     "title": "The Star: Missing MH370: Military radars have not spotted plane (MNDF statement)",
+     "url": "https://www.thestar.com.my/news/nation/2014/03/19/missing-mh370-military-radars-have-not-spotted-plane",
+     "date": "2014-03-19"
+    },
+    {
+     "title": "Maldives Foreign Ministry: MNDF issues statement in connection to the missing Malaysian airline (not fetched: HTTP 403)",
+     "url": "https://foreign.gov.mv/index.php/en/media-center/news/mndf-issues-statement-in-connection-to-the-missing-malaysian-airline",
+     "date": "2014-03-19"
+    },
+    {
+     "title": "Minivan News: MH370 sightings in Maldives are not true, reports Malaysian Defence Minister",
+     "url": "https://maldivesindependent.com/politics/mh370-sightings-in-maldives-are-not-true-reports-malaysian-defence-minister-80362",
+     "date": "2014-03-19"
+    },
+    {
+     "title": "The Daily Star: Plane not sighted over Maldives: Malaysian minister",
+     "url": "https://www.thedailystar.net/node/21432",
+     "date": "2014-03-19"
+    },
+    {
+     "title": "Malay Mail (citing Weekend Australian): In Maldives, frustration over ignored claims of MH370 sightings (read via Wayback 20230311221550)",
+     "url": "https://www.malaymail.com/news/malaysia/2015/04/05/in-maldives-frustration-over-ignored-claims-of-mh370-sightings/872957",
+     "date": "2015-04-05"
+    }
+   ],
+   "conflicts": "Time: 06:15 (Haveeru) vs ~06:30 (Saeed) vs window 06:15-08:00. Livery: red stripes (2014) vs red and blue lines (2015 accounts). Direction: N to SE vs NW to SE. Size: 'jumbo jet' vs one witness 'wasn't that big'. Officials (MNDF, MACL, Malaysian minister) deny any radar trace; Maldives police did not publish a conclusion.",
+   "test_window_utc": [
+    "2014-03-08T01:15:00Z",
+    "2014-03-08T03:00:00Z"
+   ],
+   "see_km": 60,
+   "low": true,
+   "window_basis": "The reported window 06:15-08:00 local (UTC+5)"
+  },
+  {
+   "id": "S03-mckay",
+   "witness": "Michael Jerome (Mike) McKay, New Zealander (57 in 2015), worker on the jack-up rig Songa Mercur, drilling for Idemitsu off Vung Tau, Vietnam",
+   "place": "Songa Mercur rig, South China Sea, about 280 km SE of Vung Tau; the object was reported to the west",
+   "lon": 108.706183,
+   "lat": 8.375056,
+   "position_basis": "Rig 'surface location' given in his email as published by gCaptain: Lat 08 deg 22'30.20\" N, Long 108 deg 42'22.26\" E (VIR and Andrew Drummond print the longitude malformed). This is the observer, not the object. Object: bearing 265-275 deg (another passage 260-277 deg), estimated 50-70 km, i.e. roughly 8.3-8.4 N, 108.06-108.25 E (derived here, not published).",
+   "local_time": "Email: no time of sighting, only 'The timing is right'; email reported as sent '6.24' (no date/zone). Daily Mail interview Feb 2015 (via IBTimes UK / Christian Post): 'around midnight' Vietnam time on the night of 7 March, on a cigarette/coffee break. VIR (Tuoi Tre): 'Saturday morning'.",
+   "tz": "ICT, UTC+7 (Vietnam)",
+   "utc": "~2014-03-07T17:00Z if 'around midnight' Vietnam time 7/8 March (uncertain, +- tens of minutes)",
+   "observed": "Email (gCaptain/Global News): 'I believe I saw the Malaysian Airlines plane come down. The timing is right.' Object 'burning at high altitude' at compass bearing 265-275 deg from the rig; 'appeared to be in one piece'; 'From when I first saw the burning (plane) until the flames went out (still at high altitude) was 10 to 15 seconds'; no lateral movement (coming towards, stationary/falling, or going away); position 'perpendicular' to and south-west of the normal flight paths and lower than them; est. 50-70 km away. Also gave sea current 2-2.3 kn towards 225-230 deg, wind E-ENE 15-20 kn. 2015: 'I saw a sudden glow of fire above the horizon'; good visibility after rain. No sound reported.",
+   "reported_when_to_whom": "He wrote he had 'tried to contact the Malaysian and Vietnam officials several days ago' without knowing if it was received; the email to his employers (and authorities) leaked and was published 12 March 2014.",
+   "official_response": "Doan Huu Gia, deputy director-general of Vietnam air traffic management (12 March): received an email from a New Zealander on an oil rig off Vung Tau reporting a burning object 'about 300 km southeast of Vung Tau'; Vietnam sent aircraft to check. Le Minh Thanh (Vietnamese navy) to ABC: the aircraft found nothing. Vietnam Foreign Ministry had Ba Ria-Vung Tau authorities meet him (Nguyen Ngoc Hung confirmed to Tuoi Tre, 13 March). Idemitsu (Richard Beaton) confirmed to ABC's Bob Woodruff the email was genuine. Some Vietnamese officials later said they did not treat it seriously (Andrew Drummond, 12 March). He was taken off the rig / lost his job (Malay Mail / The Star, 8 June 2014).",
+   "sources": [
+    {
+     "title": "gCaptain: Rig worker witnesses burning plane off Vietnam (email text, rig coordinates)",
+     "url": "https://gcaptain.com/rig-worker-witnesses-burning-plane-off-vietnam/",
+     "date": "2014-03-12"
+    },
+    {
+     "title": "Global News: Oil rig worker saw Malaysia Airlines flight MH370 go down: report",
+     "url": "https://globalnews.ca/news/1202910/oil-rig-worker-saw-malaysia-airlines-flight-mh370-go-down-report",
+     "date": "2014-03-12"
+    },
+    {
+     "title": "RNZ: NZer spots burning object off Vietnam (Doan Huu Gia, 300 km SE of Vung Tau)",
+     "url": "https://www.rnz.co.nz/news/world/238678/nzer-spots-burning-object-off-vietnam",
+     "date": "2014-03-12"
+    },
+    {
+     "title": "IBTimes: Email from worker saying he saw Malaysian 370 go down only adds mystery",
+     "url": "https://ibtimes.com/email-worker-saying-he-saw-malaysian-370-go-down-only-adds-mystery-1561068",
+     "date": "2014-03-12"
+    },
+    {
+     "title": "Andrew Drummond: email reproduced, 'sent 6.24 today'",
+     "url": "https://andrew-drummond.com/?p=891",
+     "date": "2014-03-12"
+    },
+    {
+     "title": "VIR (Tuoi Tre): VN to meet oil-rig worker who reportedly saw MH370 crash",
+     "url": "https://vir.com.vn/vn-to-meet-oil-rig-worker-who-reportedly-saw-mh370-crash-26391.html",
+     "date": "2014-03-14"
+    },
+    {
+     "title": "The Star: MH370: Oil rig worker who claimed to have seen 'burning plane' sacked",
+     "url": "https://www.thestar.com.my/news/nation/2014/06/08/mh370-oil-rig-worker-who-saw-burning-plane-sacked",
+     "date": "2014-06-08"
+    },
+    {
+     "title": "IBTimes UK (citing Daily Mail): MH370 oil rig worker says search for missing plane in wrong place",
+     "url": "https://www.ibtimes.co.uk/malaysia-airlines-mh370-oil-rig-worker-says-search-missing-plane-wrong-place-1488824",
+     "date": "2015-02-20"
+    }
+   ],
+   "conflicts": "Time: 'around midnight' on the night of 7 March (2015 interview) vs 'Saturday morning' (VIR 2014); Christian Post says Vietnam is 'one hour advance of' Malaysia, which is wrong (Vietnam UTC+7 is one hour behind Malaysia UTC+8). Location: Vietnam's '300 km southeast of Vung Tau' matches the rig itself (rig is ~280 km at bearing ~141 deg from Vung Tau, computed here), not an object 50-70 km west of it. Bearing: 265-275 vs 260-277 deg in different passages. Altitude: 'high altitude' vs 'lower than' normal flight paths.",
+   "test_window_utc": [
+    "2014-03-07T16:00:00Z",
+    "2014-03-07T18:00:00Z"
+   ],
+   "see_km": 130,
+   "low": false,
+   "window_basis": "\"Around midnight\" Vietnam time (UTC+7), widened to an hour either side; seeing distance 130 km because he put the object 50-70 km west of the rig"
+  },
+  {
+   "id": "S04-kelantan-azid",
+   "witness": "Azid Ibrahim, 66, fishing-boat owner, with a friend 'Pak De' (five other anglers asleep)",
+   "place": "At sea about 14.4 km from Kuala Besar / Pantai Cahaya Bulan, Kota Bharu, Kelantan",
+   "lon": 102.24,
+   "lat": 6.2,
+   "position_basis": "Approximate centroid of Kuala Besar (Kelantan river mouth); the boat was 14.4 km offshore in an unstated direction (South China Sea lies N/NE). Uncertainty ~15 km.",
+   "local_time": "About 01:30, Saturday 8 March 2014",
+   "tz": "MYT, UTC+8",
+   "utc": "2014-03-07T17:30Z",
+   "observed": "A low-flying plane heading towards international waters; lights 'as big as coconuts'. Some coverage says he was not sure the white lights were a plane.",
+   "reported_when_to_whom": "Police report (Kelantan); first Kelantan police report lodged 7.45 pm Sunday 9 March per Malay Mail (via search snippet); account also aired on RTM.",
+   "official_response": "Kelantan police chief DCP Jalaluddin Abdul Rahman: reports handed to Kelantan DCA manager Suaidi Yusof; 'Based on the reports, the plane was sighted between 1.30am and 1.45am' (The Star, 12 March). No published DCA conclusion.",
+   "sources": [
+    {
+     "title": "The Star: Missing MH370: Kelantan duo report seeing lights 'falling' at high speed",
+     "url": "https://www.thestar.com.my/news/nation/2014/03/11/kelantan-duo-report-seeing-lights-falling-at-high-speed",
+     "date": "2014-03-11"
+    },
+    {
+     "title": "The Star: Missing MH370: Cops get reports on low-flying aircraft and loud noise",
+     "url": "https://thestar.com.my/news/nation/2014/03/12/cops-get-reports-on-lowflying-aircraft-and-loud-noise",
+     "date": "2014-03-12"
+    },
+    {
+     "title": "Malay Mail: Kelantan police hand over witness reports to DCA (not fetched: HTTP 403; detail from search snippet)",
+     "url": "https://www.malaymail.com/news/malaysia/2014/03/12/kelantan-police-hand-over-witness-reports-to-dca/633373",
+     "date": "2014-03-12"
+    }
+   ],
+   "conflicts": "Direction: 'towards international waters' (Azid) vs police summary of the four Kelantan reports 'heading north towards the South China Sea'. One snippet reports a witness altitude of ~300 ft for one Kelantan report (not attributed in the fetched text).",
+   "test_window_utc": [
+    "2014-03-07T17:15:00Z",
+    "2014-03-07T17:45:00Z"
+   ],
+   "see_km": 60,
+   "low": true,
+   "window_basis": "About 01:30 local (UTC+8), 15 minutes either side"
+  },
+  {
+   "id": "S05-kelantan-alif",
+   "witness": "Alif Fathi Abdul Hadi, 29, businessman",
+   "place": "Compound of his home in Ketereh, about 30 km south of Kota Bharu, Kelantan",
+   "lon": 102.24,
+   "lat": 5.96,
+   "position_basis": "Approximate centroid of Ketereh town (+-3 km)",
+   "local_time": "About 01:45, Saturday 8 March 2014",
+   "tz": "MYT, UTC+8",
+   "utc": "2014-03-07T17:45Z",
+   "observed": "Aircraft flying low towards Bachok (i.e. roughly north-east from Ketereh), 'bright white lights', 'descending at high speed'.",
+   "reported_when_to_whom": "Learned of the missing jet the next day; lodged a report at the Malaysian Maritime Enforcement Agency (MMEA) office, Tok Bali, late Sunday evening 9 March; also told a local English news portal.",
+   "official_response": "Covered by the Kelantan police statement (reports passed to DCA). No published conclusion.",
+   "sources": [
+    {
+     "title": "The Star: Missing MH370: Kelantan duo report seeing lights 'falling' at high speed",
+     "url": "https://www.thestar.com.my/news/nation/2014/03/11/kelantan-duo-report-seeing-lights-falling-at-high-speed",
+     "date": "2014-03-11"
+    }
+   ],
+   "conflicts": "None found between sources; direction (towards Bachok, NE) differs from the westbound track on radar at that time (see doubts).",
+   "test_window_utc": [
+    "2014-03-07T17:30:00Z",
+    "2014-03-07T18:00:00Z"
+   ],
+   "see_km": 60,
+   "low": true,
+   "window_basis": "About 01:45 local (UTC+8), 15 minutes either side"
+  },
+  {
+   "id": "S06-kelantan-police-four",
+   "witness": "Four unnamed members of the public who lodged police reports (may include S04)",
+   "place": "Kuala Besar and Pantai Cahaya Bulan (Kota Bharu), Geting (Tumpat), Pantai Senok (Bachok), Kelantan",
+   "lon": null,
+   "lat": null,
+   "position_basis": "Four coastal places within ~25 km of Kota Bharu (approx. 6.1-6.25 N, 102.1-102.4 E); no individual positions published",
+   "local_time": "Between 01:30 and 01:45, Saturday 8 March 2014",
+   "tz": "MYT, UTC+8",
+   "utc": "2014-03-07T17:30Z to 17:45Z",
+   "observed": "A low-flying aircraft heading north towards the South China Sea (police summary). No altitude, lights or sound in the fetched text.",
+   "reported_when_to_whom": "Police reports lodged Sunday 9 March 2014; passed to Kelantan DCA.",
+   "official_response": "DCP Jalaluddin Abdul Rahman (Kelantan police): 'Based on the reports, the plane was sighted between 1.30am and 1.45am'; reports handed to DCA Kelantan manager Suaidi Yusof.",
+   "sources": [
+    {
+     "title": "The Star: Missing MH370: Cops get reports on low-flying aircraft and loud noise",
+     "url": "https://thestar.com.my/news/nation/2014/03/12/cops-get-reports-on-lowflying-aircraft-and-loud-noise",
+     "date": "2014-03-12"
+    }
+   ],
+   "conflicts": "Direction 'north towards the South China Sea' vs radar showing the aircraft westbound across the peninsula at this time (see doubts).",
+   "test_window_utc": null,
+   "see_km": null,
+   "low": null,
+   "window_basis": null
+  },
+  {
+   "id": "S07-setiu-busdriver",
+   "witness": "Unnamed bus driver (voluntary statement to police)",
+   "place": "Penarik, Setiu district, Terengganu",
+   "lon": 102.79,
+   "lat": 5.62,
+   "position_basis": "Approximate centroid of Penarik village (+-5 km)",
+   "local_time": "About 03:45, Saturday 8 March 2014",
+   "tz": "MYT, UTC+8",
+   "utc": "2014-03-07T19:45Z",
+   "observed": "A low-flying plane; 'The driver was sure that he saw the aircraft's blinking beacon lights' (police). No direction given.",
+   "reported_when_to_whom": "Voluntary statement to police, Sunday 9 March 2014.",
+   "official_response": "Reported by Kelantan police chief DCP Jalaluddin Abdul Rahman (The Star, 12 March). No conclusion published.",
+   "sources": [
+    {
+     "title": "The Star: Missing MH370: Cops get reports on low-flying aircraft and loud noise",
+     "url": "https://thestar.com.my/news/nation/2014/03/12/cops-get-reports-on-lowflying-aircraft-and-loud-noise",
+     "date": "2014-03-12"
+    }
+   ],
+   "conflicts": "Blinking beacon lights: MH370's were presumably on, but by 19:45Z the satellite data (arc 2 at 19:41Z) place the aircraft far to the west (see doubts).",
+   "test_window_utc": [
+    "2014-03-07T19:30:00Z",
+    "2014-03-07T20:00:00Z"
+   ],
+   "see_km": 60,
+   "low": true,
+   "window_basis": "About 03:45 local (UTC+8), 15 minutes either side"
+  },
+  {
+   "id": "S08-marang-noise",
+   "witness": "Eight villagers of Kampung Pantai Seberang Marang, including Alias Salleh, 36",
+   "place": "About 400 m from Marang beach, Terengganu; noise from the north-east of Pulau Kapas",
+   "lon": 103.21,
+   "lat": 5.2,
+   "position_basis": "Approximate centroid of Kampung Pantai Seberang Marang (+-3 km); Pulau Kapas is ~6 km to the east (~5.22 N, 103.26 E)",
+   "local_time": "About 01:20, Saturday 8 March 2014",
+   "tz": "MYT, UTC+8",
+   "utc": "2014-03-07T17:20Z",
+   "observed": "Aural only: a loud noise like a jet-engine fan, from the north-east of Pulau Kapas. No aircraft seen; a search of Rhu Muda beach found nothing unusual.",
+   "reported_when_to_whom": "Police reports at Marang district police HQ (date not stated in the fetched text).",
+   "official_response": "None quoted.",
+   "sources": [
+    {
+     "title": "The Star: Missing MH370: Cops get reports on low-flying aircraft and loud noise",
+     "url": "https://thestar.com.my/news/nation/2014/03/12/cops-get-reports-on-lowflying-aircraft-and-loud-noise",
+     "date": "2014-03-12"
+    }
+   ],
+   "conflicts": "At 17:20Z MH370 was at IGARI (6.94 N, 103.59 E), ~195 km north of Marang (computed here).",
+   "test_window_utc": [
+    "2014-03-07T17:05:00Z",
+    "2014-03-07T17:35:00Z"
+   ],
+   "see_km": 25,
+   "low": true,
+   "window_basis": "About 01:20 local (UTC+8), 15 minutes either side; heard only, so 25 km"
+  },
+  {
+   "id": "S09-pangkalansusu-2014",
+   "witness": "'Hendra' and other fishermen from Pangkalan Susu, Langkat, North Sumatra (on a week-long fishing trip)",
+   "place": "Malacca Strait; Antara says the aircraft could be off Idi, East Aceh",
+   "lon": 97.77,
+   "lat": 4.96,
+   "position_basis": "Approximate centroid of Idi (Idi Rayeuk), East Aceh coast, the only place named for where it went down; the boat position is not published. Pangkalan Susu (home port) is ~4.12 N, 98.22 E.",
+   "local_time": "11:00 on 'Sunday, March 8, 2014' (Antara)",
+   "tz": "WIB, UTC+7",
+   "utc": "2014-03-08T04:00Z (if 8 March 11:00 WIB); 2014-03-09T04:00Z if the day 'Sunday' is right",
+   "observed": "A white plane 'crossing and circling'; smoke from the right rear when it circled a second time and tilted left; flying lower, it then 'fell from sight'. 'We suspect the plane crashed into the sea.' Could not reach the spot (large waves, not enough fuel).",
+   "reported_when_to_whom": "Told Antara News (report by Imam Fauzi, 17 March 2014). Not stated whether they told authorities.",
+   "official_response": "No response to this claim found. Related: Indonesian Air Force (Air Cdre Hadi Tjahjanto) said Lhokseumawe radar did not detect MH370 (Jakarta Post, 14 March); a B737 Surveiller search of NE Sumatra waters on 12 March found 'no suspicious objects'; Defence Minister Purnomo Yusgiantoro: Sabang radar did not detect MH370 (Jakarta Post, 19 March).",
+   "sources": [
+    {
+     "title": "Antara: Indonesian fishermen saw plane crash (Hendra)",
+     "url": "https://en.antaranews.com/news/93245/homepage-v2.html",
+     "date": "2014-03-17"
+    },
+    {
+     "title": "Philippine Star: Indonesian fishermen 'saw' plane crash on Mar. 8",
+     "url": "https://www.philstar.com/world/2014/03/18/1302295/indonesian-fishermen-saw-plane-crash-mar.-8",
+     "date": "2014-03-18"
+    },
+    {
+     "title": "The Star / Jakarta Post: Indonesian air force search off Aceh finds nothing",
+     "url": "https://www.thestar.com.my/news/nation/2014/03/12/missing-plane-indonesian-acheh",
+     "date": "2014-03-12"
+    },
+    {
+     "title": "Jakarta Post: RI radar 'did not detect MH370 in Malacca Strait': Air Force",
+     "url": "https://www.thejakartapost.com/news/2014/03/14/ri-radar-did-not-detect-mh370-malacca-strait-air-force.html",
+     "date": "2014-03-14"
+    },
+    {
+     "title": "Jakarta Post: MH370 not detected by Indonesian military radar: Defense Minister",
+     "url": "https://www.thejakartapost.com/news/2014/03/19/mh370-not-detected-indonesian-military-radar-defense-minister",
+     "date": "2014-03-19"
+    }
+   ],
+   "conflicts": "8 March 2014 was a Saturday, not Sunday. Either way the time (04:00Z 8 March or later) is after the last satellite transmission (00:19Z).",
+   "test_window_utc": [
+    "2014-03-08T03:30:00Z",
+    "2014-03-08T04:30:00Z"
+   ],
+   "see_km": 60,
+   "low": true,
+   "window_basis": "11:00 local (UTC+7) on 8 March, 30 minutes either side (the report says Sunday; 8 March 2014 was a Saturday, and 9 March would be later still)"
+  },
+  {
+   "id": "S10-rusli-2019",
+   "witness": "Rusli Kusmin, Indonesian fisherman (30s), based in Pangkalan Susu, with crew 'Eri', 'Beko', 'Kadapi'; presented by Jacob George (CASSA)",
+   "place": "Strait of Malacca, about 2 km from where the plane reportedly hit the water",
+   "lon": null,
+   "lat": null,
+   "position_basis": "No position published; they reportedly recorded GPS coordinates but these were not released in the article.",
+   "local_time": "About 07:30 on 8 March 2014",
+   "tz": "Not stated (WIB UTC+7 if Indonesian time; MYT UTC+8 if Malaysian)",
+   "utc": "2014-03-08T00:30Z if WIB; 2014-03-07T23:30Z if MYT",
+   "observed": "Plane came from the north and flew south, descending 'as if to land'; no explosion, no loud engine noise; thick black smoke around the aircraft, acidic smell; it had sunk by the time they reached the spot; no debris or bodies in two days.",
+   "reported_when_to_whom": "Says they notified Malaysian and Indonesian authorities after returning to shore (officials not named); public only at a press conference in Subang Jaya, 16 January 2019 (George met him in 2017).",
+   "official_response": "None reported.",
+   "sources": [
+    {
+     "title": "FMT: We saw final moments of MH370, say fishermen",
+     "url": "https://www.freemalaysiatoday.com/category/nation/2019/01/16/we-saw-final-moments-of-mh370-say-fishermen/",
+     "date": "2019-01-16"
+    }
+   ],
+   "conflicts": "First made public almost five years later. Same home port as S09 but a different time (07:30 vs 11:00) and description (no circling).",
+   "test_window_utc": null,
+   "see_km": null,
+   "low": null,
+   "window_basis": null
+  }
+ ],
+ "doubts": [
+  "Boat name: no source found for 'Sea Beryl'. Tee's boat is SY Aaza Dana (The Thaiger 2014; CAPTION 2021).",
+  "Kate Tee times and position depend on a third-party analysis (CAPTION, 2021) that maps her narrative onto a boat GPS log hosted by a volunteer site; the log itself was not downloaded here. Her own posts give no clock time with a zone.",
+  "Simple check, Kate Tee: her boat (~6.63 N, 94.44 E) is ~210 km (~113 nm) west of the last military radar point (6.58 N, 96.34 E, 18:22:12Z). At ~19:15Z, 53 min later, an aircraft at typical cruise speed would be far beyond that distance; a pass at 19:15Z needs a slow, low, or indirect path. Not tested against arcs here.",
+  "Simple check, Malaysian east-coast reports (S04-S08): per the SIR timeline in flight-events.json, at 17:30-17:45Z the aircraft was crossing the peninsula westbound from near Kota Bharu (primary target on Kota Bharu radar 17:30:37Z; heading 239 deg towards Penang 17:37:59Z), so the Kelantan times match the radar times but the reported directions (north / NE / towards Bachok) do not. The Marang noise (17:20Z) and the Setiu bus driver (19:45Z) do not match the radar track positions.",
+  "Mike McKay: the email gives no time; 'around midnight' comes from a February 2015 interview (Daily Mail, read only via IBTimes UK / Christian Post). The rig is ~585 km east of IGARI (computed here); McKay himself later said he could not be certain it was MH370.",
+  "Maldives: 06:15 MVT = 01:15Z, about 56 minutes after the last satellite log-on (00:19Z) and close to the failed handshake at 01:15:56Z. The original Haveeru article was not retrieved (Haveeru is defunct); details come from The Star, Minivan News and the 2015 Weekend Australian piece via Malay Mail.",
+  "MNDF statement text: the Maldives Foreign Ministry page returned HTTP 403; the wording used is from The Star and Minivan News quotations.",
+  "Malay Mail articles (Kelantan police handover, Tee 'Australia probes', MNDF radar) returned HTTP 403 and had no Wayback snapshot; only the 2015 Maldives piece was read (via Wayback). Details attributed to them come from search snippets.",
+  "Indonesian 2014 claim (S09): day/date conflict and time after fuel exhaustion; 2019 claim (S10) made public five years later with no published position.",
+  "Malaysian SIR 2018 main body does not discuss any eyewitness sighting; its appendices were not searched. No ATSB report found that addresses any of these sightings by name."
+ ]
+}

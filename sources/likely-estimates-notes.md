@@ -13,6 +13,16 @@ Output: `likely-estimates.json` in this folder (compiled 30 November 2026; file 
 - **ATSB Oct 2014**: 33.5-38.3S on the 7th arc (historical).
 - **Inmarsat (Ashton et al. 2015)**: 34.7S 93.0E. This is the last-contact point of one *example* path, and the authors say it is not unique. It is not an impact estimate. I found no "Inmarsat 38S" figure in any source.
 - **Debris**: the SIR (2018) Fig. 1.12B and Table 1.12A, pp.139-153, give 27 items: 3 confirmed (1 flaperon, 10 left outboard flap, 19 right outboard flap), 7 almost certain, 8 highly likely, 2 likely and 7 not identifiable. Item numbers, dates, place names and classifications are exact as printed.
+- **Items 28-32** (added 3 December 2026): the investigation's *Summary of Possible MH370 Debris Recovered*
+  (updated 30 Dec 2018) adds five Madagascar pieces, handed to Malaysia's Transport Minister on 30 Nov 2018. Item 31, a cabin
+  floor panel from Sandravinany, is "likely from MH370" (p.16) and is now in the debris list and the drift fit. It was found
+  "between late 2016 and late 2017"; the drift test uses 31 Dec 2017, the latest possible date. Items 28-30 and 32 are not
+  identifiable.
+- **Pieces not used in the drift fit** are in `sources/debris-other.json` and drawn as small rings on the debris layer:
+  the 11 official "not identifiable" items, 5 finds that were ruled out (Maldives 2015, Thailand 2016, Kangaroo Island 2016,
+  Queenscliff 2016 and Western Australian beaches), and 5 pieces claimed by others but never officially assessed (the
+  Antsiraka finds reported in 2019-2023 and personal items given to Malaysia in 2016). No newer find was found for 2024-2026,
+  and no Malaysian statement after December 2018 assesses the claimed pieces.
 
 ## Approximate / unofficial
 - **Debris coordinates**: the SIR publishes none. I geocoded place names with OpenStreetMap Nominatim, so these are town, beach or island centroids, flagged in `position_basis`. Two places (three items) could not be resolved and have lat/lon null: Daghatane (item 2) and Antsiraka beach (items 16 and 18). Ilot Bernache (item 10, confirmed) was placed later on the OpenStreetMap islet "Ilot Bernaches" (name match); the SIR gives its find date as 10 May 2016 in Table 1.12A and 8 May 2016 in the text. The SIR puts item 1 in "Saint-Denis", but the flaperon was widely reported as found near Saint-Andre. The SIR names no finders. Ulich et al. 2020 thank Gibson, Begue, Lotter, Kruger and others, but do not match names to items. The ATSB says 18 items were "very likely or almost certain" (Ops search p.106). The SIR's later count is 3 + 7 + 8 = 18 at "highly likely" or above.

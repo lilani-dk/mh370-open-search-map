@@ -3,6 +3,33 @@
   "entries": [
     {
       "date": "2026-12-03",
+      "type": "update",
+      "title": "Airspace from Vietnam to Australia",
+      "text": "The airspace layer now covers the whole route and the arcs: the air traffic regions of Ho Chi Minh, Singapore, Jakarta, Yangon, Chennai, Kolkata, Colombo and Melbourne (which holds the whole search area), India's air defence zones over the Bay of Bengal and the Andaman Islands, and the airways around the route. All from the official AIPs, with the edition used in each popup. Write-up: sources/airspace.md.",
+      "layers": [
+        "as"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "update",
+      "title": "Every examined piece of debris",
+      "text": "The debris layer now holds every piece the investigation examined, 32 in all, plus those ruled out and those only claimed. New: item 31, a cabin floor panel from Madagascar rated likely, and small rings for the pieces that were not identifiable, ruled out, or never assessed. With item 31 my drift fit barely moves (best fit 26.5°S instead of 27.75°S). Write-up: sources/likely-estimates-notes.md and sources/drift.md.",
+      "layers": [
+        "db"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "layer",
+      "title": "Ten eyewitnesses, tested",
+      "text": "A new layer puts the ten reported sightings of 7-8 March 2014 on the map, from Kate Tee's yacht in the Andaman Sea to the Maldives villagers and the oil-rig worker off Vietnam, each tested against the radar track and the satellite arcs. Three are possible: the two Kelantan witnesses (at the place and time of the known crossing, though they reported a different direction) and Kate Tee. Five are ruled out, and two give no position. Possible is not proof. Write-up: sources/witness-sightings.md.",
+      "layers": [
+        "ws"
+      ]
+    },
+    {
+      "date": "2026-12-03",
       "type": "feature",
       "title": "The satellite, on the map",
       "text": "With the arc layers on, the map now shows Inmarsat-3 F1, the satellite that heard MH370, at the point below it over the Indian Ocean, with its name and height. Click it for what it did that night, where it was at the last transmission, how it moved overnight (its orbit was tilted about 1.6°, which the frequency analysis has to correct for), and its launch, builder and design life.",
