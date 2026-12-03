@@ -32,6 +32,22 @@
       "departed": "Singapore, 2026-11-22",
       "destination": "SURVEY SITE (as reported by the ship)",
       "eta_utc": "2026-12-05 (CAPTION: around midday)"
+    },
+    {
+      "ship": "ARMADA 86 05",
+      "utc": "2026-12-03 16:00",
+      "lat": -27.715,
+      "lon": 97.504,
+      "uncertainty_km": 1,
+      "position_basis": "Coordinates as printed in the ship popup of MH370-CAPTION's Armada tracking map (\"2026-12-03 16:00Z, -27.715, 97.504, 9kts, 196°\"), from a screenshot of that popup. 684 km from the 2 Dec 00:00 position in 40 h (9.2 kn), consistent with the reported speed.",
+      "read_from": "MH370-CAPTION's Armada tracking map",
+      "source": "MH370-CAPTION, Armada tracking, ship popup, read by hand on 2026-12-03. https://www.mh370-caption.net/index.php/armada-tracking/",
+      "speed_kn": 9,
+      "course_deg": 196,
+      "status": "Underway",
+      "departed": "Singapore, 2026-11-22",
+      "destination": "SURVEY SITE (as reported by the ship)",
+      "eta_utc": "2026-12-05 (CAPTION: around midday)"
     }
   ]
 }
