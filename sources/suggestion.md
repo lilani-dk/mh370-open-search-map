@@ -8,6 +8,11 @@ the published work and the search ships' AIS. Our assessment, not an official es
 *Added 2 December 2026.* The map has two models of what is left, and they point to different places. I show both,
 labelled, instead of picking one.
 
+*Stand-alone version (3 December 2026):* [lilani-dk/mh370-search-areas](https://github.com/lilani-dk/mh370-search-areas)
+holds both areas, the reasons, what would prove each wrong, the dated forecast and a script that rebuilds both from this
+map at v1.3.0. It also records that A, rebuilt with the 1 December inputs, is 3,736 km² (92 % the same, same starting
+point). The published A stays, because the forecast scores against it.
+
 | | **A: where the published estimates point** | **B: where my combined model points** |
 |---|---|---|
 | Layer | `our-suggestion` | `our-suggestion-b` (`src/suggestion-combined.js`) |
