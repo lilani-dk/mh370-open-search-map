@@ -62,3 +62,13 @@ infrared around the final major turn and checked against other aircraft. Its ans
 
 Data: NASA LAADS DAAC, VNP02MOD/VNP03MOD collection 2 (granules A2014066.1848, .1854, .2024 to .2042) and MYD021KM/MYD03
 collection 7 (A2014066.1905, .1910). Free with a NASA Earthdata account.
+
+**Rigorous re-run (3 December 2026):** [lilani-dk/mh370-contrail-test](https://github.com/lilani-dk/mh370-contrail-test).
+The question was whether a faint contrail could hide below what the eye sees. A matched filter follows each reconstructed
+route (LNAV, CTT, CMT), drifted by every wind from −30 to +30 m/s, at three heights with parallax, through the VIIRS 18:54
+and MODIS 19:05 and 19:10 passes. It is compared with 300 random copies of the route in the same image.
+- **No contrail** in any pass (p 0.20 to 0.93; a contrail would give p near 0). The test finds synthetic contrails of
+  0.1-0.5 K, while real young contrails are 1-4 K. On 14 control nights it gave no false alarms.
+- **Lights:** in the moonless Day/Night Band at 18:54, the spots where the aircraft was look like ordinary sea (45th and
+  67th percentile). An airliner's steady lights are near the noise, so this neither shows nor rules it out.
+- Code, results, images and SHA-256 of every NASA file are in that repository.

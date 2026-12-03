@@ -3,6 +3,13 @@
   "entries": [
     {
       "date": "2026-12-03",
+      "type": "analysis",
+      "title": "MH370's contrail and lights: a rigorous test",
+      "text": "A faint contrail could hide below what the eye sees, so the three night passes over the turn south (VIIRS 18:54, MODIS 19:05 and 19:10 UTC) were searched with a matched filter along each reconstructed route, for every wind and height, against 300 random copies of the route. There is no contrail in any pass. The test finds synthetic contrails far fainter than real ones and gave no false alarms on 14 control nights. In the Day/Night Band, the aircraft's position looks like ordinary sea; its lights are too faint to show or rule out. Write-up: sources/satellite-tests.md; code and results: github.com/lilani-dk/mh370-contrail-test",
+      "layers": []
+    },
+    {
+      "date": "2026-12-03",
       "type": "update",
       "title": "Three misprinted ACARS positions corrected",
       "text": "The official report's table of the first six ACARS positions has three one-digit misprints. The first sample (16:41:43, 103 ft) is printed 9 km south of the runway the aircraft had just left; corrected, it lies over the runway. The 17:01:43 and 17:06:43 samples are printed 10 km off the straight track the aircraft was flying; corrected, they lie on it. The flight path now runs straight after the climb-out, and the Marang witness is 45 km from the track instead of 54 (still ruled out). The printed values stay in the popups. Write-up: sources/flight-events-notes.md.",
