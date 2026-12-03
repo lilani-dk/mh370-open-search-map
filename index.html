@@ -173,6 +173,22 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp .ph .zoom { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 15px; }
 .pp .ph:hover .zoom, .pp .ph:focus-visible .zoom { background: var(--accent); }
 .pp .cap { font-size: 10.5px; line-height: 1.35; color: var(--faint); margin: 0 0 10px; }
+/* Discord card (owner 2026-12-04): top right, left of the map buttons like the measuring card; a plain link in Discord's
+   blurple that loads nothing from Discord until clicked; × hides it for good on this browser (localStorage via store) */
+#dc { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 330px;
+  display: flex; align-items: center; border-radius: 12px; background: #5865f2; color: #fff; box-shadow: var(--shadow); }
+#dc > a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 4px 9px 12px; color: inherit; text-decoration: none; border-radius: 12px 0 0 12px; }
+#dc > a > svg { width: 24px; height: 24px; flex: none; }
+#dc > a > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+#dc strong { font-size: 13px; } #dc > a > div > span { font-size: 11.5px; line-height: 1.3; opacity: .9; }
+#dc .go { flex: none; border-radius: 999px; padding: 7px 13px; background: #fff; color: #3c45a5; font: 600 13px/1 inherit; font-family: inherit; }
+#dc > a:hover .go { background: #eef0ff; }
+#dc > a:focus-visible, .dcx:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.dcx { flex: none; align-self: flex-start; width: 26px; height: 26px; margin: 5px 5px 0 2px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #fff; opacity: .8; cursor: pointer; }
+.dcx svg { width: 14px; height: 14px; } .dcx:hover { opacity: 1; background: rgba(255,255,255,.18); }
+body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has(#ecard:not([hidden])) #dc, body.asking #dc, body.touring #dc, .embed #dc { display: none; }
+@media (max-width: 720px) { #dc { left: max(12px, env(safe-area-inset-left)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: auto; }
+  #dc > a > div > span { display: none; } }
 /* Support box and dialog (owner 2026-12-01): yellow on both themes, dark text for contrast */
 :root { --sup-bg: #fde68a; --sup-fg: #3b2a00; --sup-btn: #1f2937; --sup-btn-fg: #fff; --sup-line: rgba(59,42,0,.18); }
 .support { display: flex; align-items: center; gap: 10px; margin: 0 10px 10px; padding: 10px 10px 10px 12px; border-radius: 12px; background: var(--sup-bg); color: var(--sup-fg); }
@@ -672,6 +688,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
       <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>:
         sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
       <div class="contact"><span>Questions, corrections or data:</span> <a href="mailto:frederik@lilani.dk" id="mailAddr">frederik@lilani.dk</a> <button type="button" class="supcopy" id="mailCopy" aria-label="Copy the email address">Copy</button></div>
+      <div class="contact"><span>Discussion:</span> <a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener">the map's Discord server ↗</a></div>
       <p><a class="dlall" id="dlAll" href="web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a><br>
         <span class="dlnote" id="dlNote">Every layer as GeoJSON, with SOURCES.md, the data licence and the method notes.</span></p>
       <h3>Glossary</h3>
@@ -766,6 +783,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   <p class="dsave">Saved in this browser only. Nothing is uploaded.</p>
 </section>
 <!-- embed: an <iframe> snippet of this view and its layers (owner-approved 2026-12-01) -->
+<div id="dc" class="discord" hidden><a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><div><strong>Join the mapping community on Discord</strong><span>Discuss the analyses, report errors, follow new versions.</span></div><span class="go">Join</span></a><button type="button" class="dcx" id="dcX" aria-label="Close the Discord invitation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
 <section id="ecard" class="card" aria-labelledby="eT" hidden>
   <div class="mhead"><b id="eT">Embed this map</b><button type="button" class="iconbtn" id="eX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <p class="mhint">Paste this into a web page: it shows this view and these layers, without the panel, with a link to the full map.</p>
@@ -2044,6 +2062,9 @@ const TOUR = [
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && step >= 0 && !$('#lb') && !document.querySelector('dialog[open]') && $('#gpop').hidden) end(); });
   // the offer: once, on a first visit (not in an embed, not when a shared link set the layers)
   $('#tourGo').onclick = () => start($('[data-tour]'));
+  // Discord card (owner 2026-12-04): shown until its × is pressed, then hidden for good on this browser
+  if (!EMBED && store.get('discord') !== 'hidden') $('#dc').hidden = false;
+  $('#dcX').onclick = () => { store.set('discord', 'hidden'); $('#dc').hidden = true; };
   // the Layers-tab card: × hides it for good on this browser (localStorage via store); "Start here" in About stays
   if (store.get('tourcard') === 'hidden') $('#tourCard').hidden = true;
   $('#tourHide').onclick = () => { store.set('tourcard', 'hidden'); $('#tourCard').hidden = true; $('#views')?.querySelector('button')?.focus(); };
