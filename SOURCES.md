@@ -179,3 +179,7 @@
 
 - ATSB, *The Operational Search for MH370* (final report, 3 October 2017).
 - Research notes behind this project: "MH370 open data and gaps" (30 November 2026), in the maintainer's research folder.
+
+## Icons
+
+The interface icons are from [Lucide](https://lucide.dev) v1.74.0 (ISC licence, Copyright (c) Lucide Icons and Contributors), copied inline into `index.html` and `timeline/index.html`.
