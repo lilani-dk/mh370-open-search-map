@@ -25,7 +25,7 @@ a necessary condition only. It does not show the witness saw MH370.
 | Kudahuvadhoo villagers | Dhaalu Atoll, Maldives; 01:15-03:00 | **Ruled out.** About an hour or more after the fuel ran out |
 | Mike McKay, Songa Mercur rig | off Vung Tau, Vietnam; about 16:00-18:00 | **Ruled out.** The track is at least 558 km from his rig |
 | Bus driver | Penarik, Setiu; 19:30-20:00 | **Ruled out.** The arcs keep the aircraft at least 337 km away |
-| Eight villagers (noise only) | Marang, Terengganu; 17:05-17:35 | **Ruled out.** The track is 54 km away at the closest, beyond hearing |
+| Eight villagers (noise only) | Marang, Terengganu; 17:05-17:35 | **Ruled out.** The track is 45 km away at the closest, beyond hearing |
 | Fishermen, Pangkalan Susu (2014) | off Idi, Aceh; 03:30-04:30 on 8 March | **Ruled out.** After the fuel ran out |
 | Four police reports, Kelantan | not published | Cannot be tested |
 | Rusli Kusmin (2019) | not published | Cannot be tested |

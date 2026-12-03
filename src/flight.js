@@ -62,9 +62,10 @@ const arcs = HS.filter(h => h.arc <= 6).map(h => {
 // take-off runs north-west to the 14L end. MH370 was cleared for and departed runway 32R (SIR p.1-2).
 const RWY32R = { thr: [101.722, 2.74739], end: [101.702003, 2.77828], source: 'OurAirports runways.csv (WMKK 14L/32R end coordinates, public domain)' };
 // The first ACARS sample (16:41:43: 103 ft, 168 kt, i.e. just after lift-off) is printed as 2.667 N 101.715 E in SIR Table
-// 1.9A, about 9 km south of runway 32R, where the aircraft cannot have been at 103 ft. It stays in the sources but is not
-// drawn: the path starts on the runway instead. (The same table has a known misprint, "01.988" for 101.988; a latitude of
-// 2.767 would fall on the runway, but that is not proven.)
+// 1.9A, about 9 km south of runway 32R. sources/flight-events.json carries it corrected to 2.767 N (2026-12-03: a one-digit
+// misprint, like "01.988" for 101.988 in the same table; 2.767 lies over the runway, 0.6 km from its centreline, and the
+// raw ACARS downlink reads 2.767). It is not drawn: the runway line already passes it. Samples 5 and 6 are corrected the
+// same way (102.434 -> 102.534, 102.713 -> 102.813: the printed points were 10 km off the straight track).
 // IGARI to the last radar point (17:20:31-18:22:12): the military/civil radar track traced from DSTG (2016) Fig. 4.1
 // (sources/radar-traced.geojson, sources/radar-traced.md). It starts at IGARI itself (the traced line passes 1.3 km from it)
 // and ends at the 18:22:12 point E32 (the traced line ends 1.2 km from it), so both published/derived anchors stay.
@@ -160,7 +161,7 @@ const callouts = CALL.map(c => {
   return { type: 'Feature', geometry: { type: 'Point', coordinates: c.at.map(v => +v.toFixed(4)) }, properties: {
     layer: 'flight-events', kind: 'event', id: c.id, time: c.time, title: c.title, tracked_by: c.by, type: c.type, dx: c.dx, dy: c.dy, prio: c.prio,
     method: c.id === 'takeoff' ? 'approximate' : anchorEvent && !/^derived|approximate|NOT official/i.test(anchorEvent.position_basis) ? 'published' : 'approximate',
-    position: c.id === 'takeoff' ? 'The end of KLIA runway 32R (' + RWY32R.source + '); the exact lift-off point is not published. The first ACARS sample (16:41:43, 103 ft) is printed as 2.667 N 101.715 E, about 9 km south of the runway, so it is not used for the marker'
+    position: c.id === 'takeoff' ? 'The end of KLIA runway 32R (' + RWY32R.source + '); the exact lift-off point is not published. The first ACARS sample (16:41:43, 103 ft) lies over the runway at 2.767 N 101.715 E (the report prints 2.667, a misprint 9 km south of the runway)'
       : anchorEvent ? anchorEvent.position_basis + (moved[c.id] ? `. The marker is moved ${moved[c.id].km.toFixed(1)} km onto the radar line traced from DSTG Fig. 4.1 (line time there ~${moved[c.id].time} UTC)` : '') : moved[c.id] ? `No position published: the marker is on the radar line traced from DSTG Fig. 4.1, nearest the ABTOK/KADAX/GOLUD waypoints the ATSB names (line time there ~${moved[c.id].time} UTC)` : c.id === 'logon' ? 'No position published: the marker is where the continued last radar track (heading 289.5, about 500 kt) crosses arc 1, about 47 km past the last radar contact. Approximate' : ['hourly', 'final'].includes(c.id) ? 'No position published: the marker is placed on the arc only to carry the label' : 'No position published: the marker is placed on the drawn path only to carry the label',
     events, sources: [...new Set(c.ids.map(ev).flatMap(e => e.source.split('; ')))], licence } };
 });

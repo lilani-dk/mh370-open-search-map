@@ -15,6 +15,11 @@ Schema as requested, plus some extra keys: `meta`, `path_segments`, `handshakes[
 
 ## Solid (official, numeric)
 - Six ACARS positions 16:41:43-17:06:43 (SIR Table 1.9A, p.113). The SIR prints "01.988" for the 16:51:43 longitude; I read it as 101.988.
+  - Three more one-digit misprints are corrected (2026-12-03): 16:41:43 latitude 2.667 → 2.767 (2.667 is 9 km south of
+    runway 32R at 103 ft; 2.767 lies over the runway), 17:01:43 longitude 102.434 → 102.534 and 17:06:43 102.713 → 102.813
+    (the printed points lie 10.2 and 10.4 km off the straight track through the 16:46:43 and 16:56:43 samples, the
+    corrected ones 0.2 and 0.4 km). The printed values are kept in `printed` on each entry. The raw ACARS downlinks in the
+    full Inmarsat log read the corrected values; see https://github.com/lilani-dk/mh370-inmarsat-recheck (item 7).
 - Waypoint coordinates from the AIP: IGARI (also in SIR p.235 fn 14), VAMPI, MEKAR, NILAM, IGOGU, GUNIP, KADAX, ABTOK, GOLUD, VENLI, GIVAL.
 - All event times listed in SIR Table 1.9C (p.124-130), SIR 1.1 (p.1-20) and ATSB Tables 3 and 4.
 - BTO/BFO from JON Tables 1 and 6. For arcs 1-7 use the rows with use_for_arc=true: 12520 (corrected), 11500, 11740, 12780, 14540, 18040, 18400 (corrected).

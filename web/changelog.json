@@ -4,6 +4,15 @@
     {
       "date": "2026-12-03",
       "type": "update",
+      "title": "Three misprinted ACARS positions corrected",
+      "text": "The official report's table of the first six ACARS positions has three one-digit misprints. The first sample (16:41:43, 103 ft) is printed 9 km south of the runway the aircraft had just left; corrected, it lies over the runway. The 17:01:43 and 17:06:43 samples are printed 10 km off the straight track the aircraft was flying; corrected, they lie on it. The flight path now runs straight after the climb-out, and the Marang witness is 45 km from the track instead of 54 (still ruled out). The printed values stay in the popups. Write-up: sources/flight-events-notes.md.",
+      "layers": [
+        "fl"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "update",
       "title": "Airspace from Vietnam to Australia",
       "text": "The airspace layer now covers the whole route and the arcs: the air traffic regions of Ho Chi Minh, Singapore, Jakarta, Yangon, Chennai, Kolkata, Colombo and Melbourne (which holds the whole search area), India's air defence zones over the Bay of Bengal and the Andaman Islands, and the airways around the route. All from the official AIPs, with the edition used in each popup. Write-up: sources/airspace.md.",
       "layers": [

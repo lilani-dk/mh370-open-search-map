@@ -104,8 +104,8 @@
    ],
    "checks": [],
    "verdict": "ruled out",
-   "why": "At the reported time the radar track is 54 km away at the closest (17:08 UTC), beyond 25 km.",
-   "closest_km": 54
+   "why": "At the reported time the radar track is 45 km away at the closest (17:07 UTC), beyond 25 km.",
+   "closest_km": 45
   },
   {
    "id": "S09-pangkalansusu-2014",

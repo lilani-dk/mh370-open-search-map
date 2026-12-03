@@ -104,15 +104,19 @@
    "id": "E02",
    "time_utc": "2014-03-07T16:41:43Z",
    "time_myt": "2014-03-08T00:41:43+08:00",
-   "lat": 2.667,
+   "lat": 2.767,
    "lon": 101.715,
-   "position_basis": "official: ACARS position sample (3 decimals)",
+   "position_basis": "official: ACARS position sample (3 decimals), one misprinted digit corrected",
    "confidence": "high",
    "tracked_by": "ACARS (sample sent later in the 17:07:29 SATCOM report)",
    "title": "First ACARS position sample (take-off roll, KLIA)",
-   "detail": "First of six 5-minute samples in the 17:07:29 position report: ALT 103 ft, CAS 168.4 kt, fuel 49,200 kg. UGIB p.8 calls 16:41:43 the take-off time; SIR states departure at 1642.",
+   "detail": "First of six 5-minute samples in the 17:07:29 position report: ALT 103 ft, CAS 168.4 kt, fuel 49,200 kg. UGIB p.8 calls 16:41:43 the take-off time; SIR states departure at 1642. The report prints the latitude as 2.667, 9 km south of the runway the aircraft had just left; 2.767 lies over the runway, so it is read as a misprint.",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
-   "page": "p.113 (PDF p.159), Table 1.9A"
+   "page": "p.113 (PDF p.159), Table 1.9A",
+   "printed": {
+    "lat": 2.667
+   },
+   "correction": "SIR Table 1.9A prints 2.667, which is 9 km south of runway 32R at 103 ft just after lift-off; 2.767 lies over the runway. Read as a one-digit misprint (the same table prints \"01.988\" for 101.988)."
   },
   {
    "id": "E03",
@@ -211,14 +215,18 @@
    "time_utc": "2014-03-07T17:06:43Z",
    "time_myt": "2014-03-08T01:06:43+08:00",
    "lat": 5.299,
-   "lon": 102.713,
-   "position_basis": "official: ACARS position sample",
+   "lon": 102.813,
+   "position_basis": "official: ACARS position sample, one misprinted digit corrected",
    "confidence": "high",
    "tracked_by": "ACARS",
    "title": "Last ACARS position sample",
-   "detail": "Last of six samples: ALT 35,004 ft, Mach 0.821, true heading 26.7, fuel 43,800 kg.",
+   "detail": "Last of six samples: ALT 35,004 ft, Mach 0.821, true heading 26.7, fuel 43,800 kg. The report prints the longitude as 102.713 (and 102.434 at 17:01:43): 10 km off the straight track the aircraft was flying. 102.813 and 102.534 lie on it, so they are read as misprints.",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
-   "page": "p.113 (PDF p.159), Table 1.9A"
+   "page": "p.113 (PDF p.159), Table 1.9A",
+   "printed": {
+    "lon": 102.713
+   },
+   "correction": "SIR Table 1.9A prints the longitude 0.1 deg too far west: the printed 17:01:43 and 17:06:43 points lie 10.2 and 10.4 km off the straight track through the 16:46:43 and 16:56:43 samples (true heading 26-28 deg throughout); the corrected ones lie 0.2 and 0.4 km off. Read as a one-digit misprint."
   },
   {
    "id": "E07",
@@ -873,13 +881,17 @@
  ],
  "path": [
   {
-   "lat": 2.667,
+   "lat": 2.767,
    "lon": 101.715,
    "time_utc": "2014-03-07T16:41:43Z",
-   "label": "ACARS position sample 1/6",
+   "label": "ACARS position sample 1/6 (misprint corrected)",
    "basis": "official: ACARS reported position",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
-   "page": "p.113 (PDF p.159), Table 1.9A"
+   "page": "p.113 (PDF p.159), Table 1.9A",
+   "printed": {
+    "lat": 2.667
+   },
+   "correction": "SIR Table 1.9A prints 2.667, which is 9 km south of runway 32R at 103 ft just after lift-off; 2.767 lies over the runway. Read as a one-digit misprint (the same table prints \"01.988\" for 101.988)."
   },
   {
    "lat": 3.074,
@@ -910,21 +922,29 @@
   },
   {
    "lat": 4.708,
-   "lon": 102.434,
+   "lon": 102.534,
    "time_utc": "2014-03-07T17:01:43Z",
-   "label": "ACARS position sample 5/6",
+   "label": "ACARS position sample 5/6 (misprint corrected)",
    "basis": "official: ACARS reported position",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
-   "page": "p.113 (PDF p.159), Table 1.9A"
+   "page": "p.113 (PDF p.159), Table 1.9A",
+   "printed": {
+    "lon": 102.434
+   },
+   "correction": "SIR Table 1.9A prints the longitude 0.1 deg too far west: the printed 17:01:43 and 17:06:43 points lie 10.2 and 10.4 km off the straight track through the 16:46:43 and 16:56:43 samples (true heading 26-28 deg throughout); the corrected ones lie 0.2 and 0.4 km off. Read as a one-digit misprint."
   },
   {
    "lat": 5.299,
-   "lon": 102.713,
+   "lon": 102.813,
    "time_utc": "2014-03-07T17:06:43Z",
-   "label": "ACARS position sample 6/6",
+   "label": "ACARS position sample 6/6 (misprint corrected)",
    "basis": "official: ACARS reported position",
    "source": "Malaysian ICAO Annex 13 Safety Investigation Team, Safety Investigation Report MH370 (9M-MRO), MH370/01/2018, issued 2 July 2018 (\"SIR\")",
-   "page": "p.113 (PDF p.159), Table 1.9A"
+   "page": "p.113 (PDF p.159), Table 1.9A",
+   "printed": {
+    "lon": 102.713
+   },
+   "correction": "SIR Table 1.9A prints the longitude 0.1 deg too far west: the printed 17:01:43 and 17:06:43 points lie 10.2 and 10.4 km off the straight track through the 16:46:43 and 16:56:43 samples (true heading 26-28 deg throughout); the corrected ones lie 0.2 and 0.4 km off. Read as a one-digit misprint."
   },
   {
    "lat": 6.8101,
