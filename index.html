@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MH370 Open Search Map</title>
 <meta name="description" content="Every underwater search for MH370 as open, sourced map layers: the 2014-2017 sonar coverage, the 7th arc and more.">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MH370 Open Search Map">
@@ -60,7 +63,12 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .iconbtn { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; cursor: pointer; color: var(--muted); }
 .iconbtn:hover { background: var(--hover); color: var(--fg); }
 .iconbtn svg { width: 18px; height: 18px; }
-.head .iconbtn { grid-column: 2; grid-row: 1 / 3; }
+.head .iconbtn { grid-column: 3; grid-row: 1 / 3; }
+/* the logo (images/logo.svg, also the favicon): the satellite's rings, the 7th arc solid with the end point on it */
+.head { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; padding-right: 10px; }
+.head .logo { grid-column: 1; grid-row: 1 / 3; align-self: center; display: block; width: 36px; height: 36px; }
+.head h1 { font-size: 19px; white-space: nowrap; }
+.head .eyebrow, .head h1 { grid-column: 2; }
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stat { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
@@ -565,6 +573,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 
 <aside id="panel" class="card" aria-label="Map layers">
   <div class="head">
+    <img class="logo" src="images/logo.svg" alt="" width="36" height="36">
     <div class="eyebrow">Open data · CC BY 4.0</div>
     <h1>MH370 Open Search Map</h1>
     <button class="iconbtn" id="closePanel" data-tip="Hide panel" data-tip-side="bottom" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
