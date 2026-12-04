@@ -687,8 +687,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
         exaggerated so the shape shows (the label says by how much).</p>
       <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>:
         sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
-      <div class="contact"><span>Questions, corrections or data:</span> <a href="mailto:frederik@lilani.dk" id="mailAddr">frederik@lilani.dk</a> <button type="button" class="supcopy" id="mailCopy" aria-label="Copy the email address">Copy</button></div>
-      <div class="contact"><span>Discussion:</span> <a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener">the map's Discord server ↗</a></div>
+      <div class="contact"><span>Questions, corrections or data:</span> <a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener" id="discordLink">the map's Discord server ↗</a></div>
       <p><a class="dlall" id="dlAll" href="web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a><br>
         <span class="dlnote" id="dlNote">Every layer as GeoJSON, with SOURCES.md, the data licence and the method notes.</span></p>
       <h3>Glossary</h3>
@@ -1978,12 +1977,7 @@ document.addEventListener('globemove', () => { history.replaceState(null, '', ha
 }
 if (LINK.globe) setMode('globe', LINK.globe);
 
-// ---- Contact and the data download (About)
-$('#mailCopy').onclick = () => {
-  const b = $('#mailCopy'), addr = $('#mailAddr').textContent.trim(), done = ok => { b.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
-  const pick = () => { const r = document.createRange(); r.selectNodeContents($('#mailAddr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => done(true), () => { pick(); done(false); }); else { pick(); done(false); }
-};
+// ---- The data download (About)
 (async () => { try { const B = await (await fetch('web/data-bundle.json', FRESH)).json();
   $('#dlAll span').textContent = `Download all data (ZIP, ${(B.bytes / 1048576).toFixed(1)} MB)`;
   $('#dlNote').textContent = `All ${B.files} files: every layer as GeoJSON, with SOURCES.md, the data licence and the method notes. Built ${B.built}.`; } catch {} })();

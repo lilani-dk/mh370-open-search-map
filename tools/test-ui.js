@@ -354,7 +354,7 @@ async function shot(p, name) {
   check(await d.eval(`document.querySelectorAll('#glossList dt').length`) >= 15, 'the glossary dialog lists every term');
 
   console.log('contact and data download');
-  check(await d.eval(`document.getElementById('mailAddr').getAttribute('href') === 'mailto:frederik@lilani.dk' && !!document.getElementById('mailCopy')`), 'About: contact email with mailto and Copy');
+  check(await d.eval(`document.getElementById('discordLink').getAttribute('href') === 'https://discord.gg/q5pMdAAwxy' && !document.querySelector('a[href^="mailto:"]')`), 'About: contact is the Discord server, no email');
   const dl = await d.eval(`fetch(document.getElementById('dlAll').getAttribute('href'), { method: 'HEAD' }).then(r => r.status + ' ' + r.headers.get('content-length'))`);
   check(/^200/.test(dl) && /MB/.test(await d.eval(`document.getElementById('dlAll').textContent`)), `"Download all data (ZIP)" link works (${await d.eval(`document.getElementById('dlAll').textContent`)})`);
   {
