@@ -1,0 +1,430 @@
+{
+ "built": "2026-12-03",
+ "script": "src/candidates.js",
+ "best_J": {
+  "mu0": 0.12,
+  "mu10": 3.95,
+  "air10": 6.72
+ },
+ "along_arc_profile_20_41": {
+  "mu0": {
+   "20-33 S": 0.423,
+   "33-36.5 S": 0.232,
+   "36.5-39.5 S": 0.227,
+   "39.5-41 S": 0.118
+  },
+  "mu10": {
+   "20-33 S": 0.064,
+   "33-36.5 S": 0.459,
+   "36.5-39.5 S": 0.404,
+   "39.5-41 S": 0.073
+  },
+  "air10": {
+   "20-33 S": 0.093,
+   "33-36.5 S": 0.313,
+   "36.5-39.5 S": 0.497,
+   "39.5-41 S": 0.097
+  }
+ },
+ "rows": [
+  {
+   "id": "anderson-java",
+   "name": "Anderson (2026), off Java",
+   "basis": "Seismic/hydroacoustic event 01:15:18 UTC (Iannello, 10 Mar 2026)",
+   "lat": -8.36,
+   "lon": 107.92,
+   "from_arc": {
+    "km": 0.4,
+    "nm": 0.2,
+    "arc_lat": -8.36,
+    "side": "west/north-west"
+   },
+   "reachable_after_fuel_exhaustion": true,
+   "fit": {
+    "mu0": {
+     "J": 16.76,
+     "chi_bfo": 16.76,
+     "lr_vs_best": 0.000243
+    },
+    "mu10": {
+     "J": 238.03,
+     "chi_bfo": 32.46,
+     "lr_vs_best": 1.48e-51
+    },
+    "air10": {
+     "J": 234.71,
+     "chi_bfo": 32.66,
+     "lr_vs_best": 3.11e-50
+    }
+   },
+   "searched_share": "outside the searched region (never searched)",
+   "remaining_probability": "outside the model grid (80-108 E, 18-44 S): 0 in the model",
+   "sound": "The HA08 arrival time fits a source at the Java site at ~01:15, so the two numbers are consistent with each other. But 01:15:18 is 56 minutes after the last transmission, when the BFOs show the aircraft already in a steep descent; no impact can happen that late. Anderson links it to something other than the first impact, so it is not an impact time and cannot be tested against the arc in this way. See sources/arc-likelihood.md for the route-fit misfit of a Java end."
+  },
+  {
+   "id": "lyne-pl-hole",
+   "name": "Lyne (2023-2025), Penang-longitude hole",
+   "basis": "Hidden \"riddles\" in the captain's simulator track; \"near where the 33 S latitude intersects the longitude of Penang\" (Lyne, J. Navigation 2024, Fig. 1; Penang airport 100.28 E)",
+   "lat": -33,
+   "lon": 100.28,
+   "from_arc": {
+    "km": 364.2,
+    "nm": 196.7,
+    "arc_lat": -30.97,
+    "side": "east/south-east"
+   },
+   "reachable_after_fuel_exhaustion": false,
+   "fit": "more than 140 NM from the 7th arc: beyond any unpowered glide after fuel exhaustion (ATSB 2015 outer bound; Ulich et al. 2020)",
+   "searched_share": {
+    "atsb_2014_17": 0,
+    "oi_2018": 0,
+    "oi_2025_26": 0
+   },
+   "remaining_probability": {
+    "default": {
+     "share": 0,
+     "density_vs_hpd95_mean": 0
+    },
+    "eof": {
+     "share": 0,
+     "density_vs_hpd95_mean": 0
+    }
+   }
+  },
+  {
+   "id": "ugib-2020",
+   "name": "Ulich, Godfrey, Iannello, Banks (2020) hotspot",
+   "basis": "LNAV route fit with radar and BFO (UGIB 2020 p.52)",
+   "lat": -34.2342,
+   "lon": 93.79,
+   "from_arc": {
+    "km": 3.2,
+    "nm": 1.7,
+    "arc_lat": -34.21,
+    "side": "east/south-east"
+   },
+   "reachable_after_fuel_exhaustion": true,
+   "fit": {
+    "mu0": {
+     "J": 0.13,
+     "chi_bfo": 0.13,
+     "lr_vs_best": 0.997
+    },
+    "mu10": {
+     "J": 4.52,
+     "chi_bfo": 1.02,
+     "lr_vs_best": 0.753
+    },
+    "air10": {
+     "J": 8.24,
+     "chi_bfo": 1.18,
+     "lr_vs_best": 0.467
+    }
+   },
+   "searched_share": {
+    "atsb_2014_17": 0.67,
+    "oi_2018": 0.35,
+    "oi_2025_26": 0
+   },
+   "remaining_probability": {
+    "default": {
+     "share": 0.000085,
+     "density_vs_hpd95_mean": 0.03
+    },
+    "eof": {
+     "share": 0.0000931,
+     "density_vs_hpd95_mean": 0.02
+    }
+   }
+  },
+  {
+   "id": "csiro-2017",
+   "name": "CSIRO drift (Griffin et al. 2017)",
+   "basis": "Drift of debris with measured flaperon leeway; most likely 35.6 S 92.8 E",
+   "lat": -35.6,
+   "lon": 92.8,
+   "from_arc": {
+    "km": 51,
+    "nm": 27.5,
+    "arc_lat": -35.26,
+    "side": "east/south-east"
+   },
+   "reachable_after_fuel_exhaustion": true,
+   "fit": {
+    "mu0": {
+     "J": 0.12,
+     "chi_bfo": 0.12,
+     "lr_vs_best": 1
+    },
+    "mu10": {
+     "J": 4.02,
+     "chi_bfo": 1.14,
+     "lr_vs_best": 0.967
+    },
+    "air10": {
+     "J": 8.16,
+     "chi_bfo": 1.47,
+     "lr_vs_best": 0.487
+    }
+   },
+   "searched_share": {
+    "atsb_2014_17": 0.44,
+    "oi_2018": 0.53,
+    "oi_2025_26": 0.08
+   },
+   "remaining_probability": {
+    "default": {
+     "share": 0.00361,
+     "density_vs_hpd95_mean": 1.11
+    },
+    "eof": {
+     "share": 0.00467,
+     "density_vs_hpd95_mean": 1.16
+    }
+   }
+  },
+  {
+   "id": "smithson-39.5-40",
+   "name": "Smithson (2026), 39.5-40.0 S on the arc",
+   "basis": "Iannello straw poll, 1 Jan 2026: the unsearched 39.5-40.0 S section",
+   "lat": -39.75,
+   "lon": 84.65,
+   "from_arc": {
+    "km": 0,
+    "nm": 0,
+    "arc_lat": -39.75,
+    "side": "east/south-east"
+   },
+   "reachable_after_fuel_exhaustion": true,
+   "fit": {
+    "mu0": {
+     "J": 0.78,
+     "chi_bfo": 0.78,
+     "lr_vs_best": 0.717
+    },
+    "mu10": {
+     "J": 7,
+     "chi_bfo": 3.96,
+     "lr_vs_best": 0.218
+    },
+    "air10": {
+     "J": 8.93,
+     "chi_bfo": 5.01,
+     "lr_vs_best": 0.33
+    }
+   },
+   "searched_share": "outside the searched region (never searched)",
+   "remaining_probability": {
+    "default": {
+     "share": 0.0178,
+     "density_vs_hpd95_mean": 5.17
+    },
+    "eof": {
+     "share": 0.0414,
+     "density_vs_hpd95_mean": 9.75
+    }
+   }
+  },
+  {
+   "id": "eof-lead-1",
+   "name": "This map, evidence-based end of flight, lead 1",
+   "basis": "sources/end-of-flight.md",
+   "lat": -39.58,
+   "lon": 85.34,
+   "from_arc": {
+    "km": 13.2,
+    "nm": 7.1,
+    "arc_lat": -39.48,
+    "side": "east/south-east"
+   },
+   "reachable_after_fuel_exhaustion": true,
+   "fit": {
+    "mu0": {
+     "J": 0.62,
+     "chi_bfo": 0.61,
+     "lr_vs_best": 0.778
+    },
+    "mu10": {
+     "J": 6.54,
+     "chi_bfo": 3.64,
+     "lr_vs_best": 0.274
+    },
+    "air10": {
+     "J": 8.34,
+     "chi_bfo": 4.73,
+     "lr_vs_best": 0.446
+    }
+   },
+   "searched_share": {
+    "atsb_2014_17": 0.16,
+    "oi_2018": 0,
+    "oi_2025_26": 0
+   },
+   "remaining_probability": {
+    "default": {
+     "share": 0.0251,
+     "density_vs_hpd95_mean": 7.32
+    },
+    "eof": {
+     "share": 0.0595,
+     "density_vs_hpd95_mean": 14.04
+    }
+   }
+  },
+  {
+   "id": "stead-lanl",
+   "name": "Stead / LANL (2014) sound, back-projected to the arc",
+   "basis": "HA01 arrival ~00:51:58, bearing 246.9 deg (LA-UR-14-24972, -28179)",
+   "lat": -40.95,
+   "lon": 81.63,
+   "from_arc": {
+    "km": 1,
+    "nm": 0.5,
+    "arc_lat": -40.95,
+    "side": "east/south-east"
+   },
+   "reachable_after_fuel_exhaustion": true,
+   "fit": {
+    "mu0": {
+     "J": 1.84,
+     "chi_bfo": 1.83,
+     "lr_vs_best": 0.424
+    },
+    "mu10": {
+     "J": 9.54,
+     "chi_bfo": 5.7,
+     "lr_vs_best": 0.0612
+    },
+    "air10": {
+     "J": 13.86,
+     "chi_bfo": 6.55,
+     "lr_vs_best": 0.0282
+    }
+   },
+   "searched_share": "outside the searched region (never searched)",
+   "remaining_probability": {
+    "default": {
+     "share": 0.000137,
+     "density_vs_hpd95_mean": 0.04
+    },
+    "eof": {
+     "share": 0.000188,
+     "density_vs_hpd95_mean": 0.04
+    }
+   },
+   "sound": {
+    "arrival": "00:51:58",
+    "bearing": 246.9,
+    "verdict": "too early: the sound left the arc before the end of the flight",
+    "c_needed_km_s": [
+     1.713,
+     1.524
+    ]
+   }
+  },
+  {
+   "id": "kadri-306",
+   "name": "Kadri (2024) 306 deg signal, where its bearing meets the arc",
+   "basis": "HA01 00:54:30, bearing 306.18 deg (Sci. Rep. 14:10102, Table 1)",
+   "lat": -25.76,
+   "lon": 101.35,
+   "from_arc": {
+    "km": 0.1,
+    "nm": 0.1,
+    "arc_lat": -25.76,
+    "side": "west/north-west"
+   },
+   "reachable_after_fuel_exhaustion": true,
+   "fit": {
+    "mu0": {
+     "J": 1.29,
+     "chi_bfo": 1.29,
+     "lr_vs_best": 0.557
+    },
+    "mu10": {
+     "J": 25.25,
+     "chi_bfo": 5.77,
+     "lr_vs_best": 0.0000237
+    },
+    "air10": {
+     "J": 25.86,
+     "chi_bfo": 5.6,
+     "lr_vs_best": 0.0000699
+    }
+   },
+   "searched_share": {
+    "atsb_2014_17": 0,
+    "oi_2018": 0,
+    "oi_2025_26": 0
+   },
+   "remaining_probability": {
+    "default": {
+     "share": 3.97e-8,
+     "density_vs_hpd95_mean": 0
+    },
+    "eof": {
+     "share": 2.14e-8,
+     "density_vs_hpd95_mean": 0
+    }
+   },
+   "sound": {
+    "arrival": "00:54:30",
+    "bearing": 306.18,
+    "verdict": "fits only a glide -140..104 NM from the arc",
+    "c_needed_km_s": [
+     0.859,
+     0.772
+    ]
+   }
+  },
+  {
+   "id": "kadri-2017-E2",
+   "name": "Kadri (2017) E2",
+   "basis": "HA01 00:50:00, bearing 234.6 deg (Sci. Rep. 7:13949)",
+   "lat": -43.487,
+   "lon": 94.47,
+   "from_arc": {
+    "km": 806.1,
+    "nm": 435.2,
+    "arc_lat": -37.76,
+    "side": "east/south-east"
+   },
+   "reachable_after_fuel_exhaustion": false,
+   "fit": "more than 140 NM from the 7th arc: beyond any unpowered glide after fuel exhaustion (ATSB 2015 outer bound; Ulich et al. 2020)",
+   "searched_share": "outside the searched region (never searched)",
+   "remaining_probability": {
+    "default": {
+     "share": 0,
+     "density_vs_hpd95_mean": 0
+    },
+    "eof": {
+     "share": 0,
+     "density_vs_hpd95_mean": 0
+    }
+   },
+   "sound": {
+    "arrival": "00:50:00",
+    "bearing": 234.6,
+    "verdict": "bearing never meets the 7th arc"
+   }
+  }
+ ],
+ "near_arc_strips_25nm": {
+  "default": {
+   "north of 33 S": 0.038,
+   "33-39 S": 0.123,
+   "south of 39 S": 0.116,
+   "total_near": 0.277
+  },
+  "eof": {
+   "north of 33 S": 0.095,
+   "33-39 S": 0.263,
+   "south of 39 S": 0.246,
+   "total_near": 0.605
+  }
+ },
+ "notes": {
+  "fit": "LR vs best = exp(-(J-Jbest)/2): the relative satellite likelihood of the best path ending at that arc latitude (with the manoeuvre cost for mu10/air10).",
+  "grids": "Posteriors are the mean of 800 global draws; share = fraction of the whole remaining probability inside 25 km."
+ }
+}

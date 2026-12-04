@@ -7,5 +7,36 @@
  "chance_of_a_find_so_far": 0,
  "sonar_pod": 0.8,
  "forecast_upper_bound_for_the_season": 0.0404,
- "plain": "No search work seen in the AIS yet this season."
+ "plain": "No search work seen in the AIS yet this season.",
+ "models": {
+  "forecast (default)": {
+   "share_searched": 0,
+   "chance_of_a_find_so_far": 0,
+   "share_before": {
+    "A": 0.0203,
+    "B": 0.0731,
+    "oi_zone": 0.0884
+   },
+   "share_after_update": {
+    "A": 0.0203,
+    "B": 0.0731,
+    "oi_zone": 0.0884
+   }
+  },
+  "evidence-based end of flight": {
+   "share_searched": 0,
+   "chance_of_a_find_so_far": 0,
+   "share_before": {
+    "A": 0.0098,
+    "B": 0.0345,
+    "oi_zone": 0.0923
+   },
+   "share_after_update": {
+    "A": 0.0098,
+    "B": 0.0345,
+    "oi_zone": 0.0923
+   }
+  }
+ },
+ "models_note": "Shares of the whole remaining probability, counted inside the search region box 88-100 E, 30-40 S only (parts of A and B outside it are not counted). The evidence-based model is a comparison, not the forecast."
 }

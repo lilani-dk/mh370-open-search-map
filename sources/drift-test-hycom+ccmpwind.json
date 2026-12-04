@@ -1,0 +1,97 @@
+{
+ "run": "2026-12-04",
+ "currents": "hycom+ccmpwind",
+ "buoys": 335,
+ "results": {
+  "drogued 0 30": {
+   "segments": 908,
+   "median_error_km": 277,
+   "median_no_motion_km": 269,
+   "skill": -0.03
+  },
+  "drogued 0 90": {
+   "segments": 548,
+   "median_error_km": 578,
+   "median_no_motion_km": 509,
+   "skill": -0.14
+  },
+  "drogued 0 180": {
+   "segments": 249,
+   "median_error_km": 856,
+   "median_no_motion_km": 860,
+   "skill": 0
+  },
+  "undrogued 0 30": {
+   "segments": 1640,
+   "median_error_km": 242,
+   "median_no_motion_km": 308,
+   "skill": 0.21
+  },
+  "undrogued 0 90": {
+   "segments": 1253,
+   "median_error_km": 491,
+   "median_no_motion_km": 679,
+   "skill": 0.28
+  },
+  "undrogued 0 180": {
+   "segments": 816,
+   "median_error_km": 740,
+   "median_no_motion_km": 942,
+   "skill": 0.21
+  },
+  "undrogued 0.01 30": {
+   "segments": 1639,
+   "median_error_km": 258,
+   "median_no_motion_km": 308,
+   "skill": 0.16
+  },
+  "undrogued 0.01 90": {
+   "segments": 1243,
+   "median_error_km": 522,
+   "median_no_motion_km": 678,
+   "skill": 0.23
+  },
+  "undrogued 0.01 180": {
+   "segments": 805,
+   "median_error_km": 762,
+   "median_no_motion_km": 938,
+   "skill": 0.19
+  },
+  "undrogued 0.02 30": {
+   "segments": 1638,
+   "median_error_km": 309,
+   "median_no_motion_km": 308,
+   "skill": 0
+  },
+  "undrogued 0.02 90": {
+   "segments": 1217,
+   "median_error_km": 638,
+   "median_no_motion_km": 674,
+   "skill": 0.05
+  },
+  "undrogued 0.02 180": {
+   "segments": 770,
+   "median_error_km": 945,
+   "median_no_motion_km": 926,
+   "skill": -0.02
+  },
+  "undrogued 0.03 30": {
+   "segments": 1630,
+   "median_error_km": 395,
+   "median_no_motion_km": 308,
+   "skill": -0.28
+  },
+  "undrogued 0.03 90": {
+   "segments": 1178,
+   "median_error_km": 887,
+   "median_no_motion_km": 662,
+   "skill": -0.34
+  },
+  "undrogued 0.03 180": {
+   "segments": 694,
+   "median_error_km": 1278,
+   "median_no_motion_km": 900,
+   "skill": -0.42
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "built": "2026-12-03",
+ "script": "src/end-of-flight.js",
+ "prior_no_pilot": [
+  0.2,
+  0.8
+ ],
+ "evidence": [
+  {
+   "id": "final-bfo",
+   "lr": [
+    3,
+    20
+   ],
+   "what": "Final BFOs: descending at 2,900-15,200 ft/min at 00:19:29 and 13,800-25,300 ft/min 8 s later (ATSB, The Operational Search for MH370, 2017, p.101)",
+   "for_no_pilot": "An accelerating, steep descent is what the end-of-flight simulations without a pilot produce (\"high rates of descent broadly consistent with the BFO analysis\", First Principles Review 2016 p.16). ATSB: these rates \"ruled out a controlled unpowered glide with the intent to extend range\".",
+   "for_pilot": "A pilot could have dived and then recovered into a glide or a ditching (Ulich et al. 2020; Blelly & Marchand 2023). The two BFOs cover only 8 seconds.",
+   "why_range": "Low end 3: a deliberate dive followed by a recovery fits the BFOs too, so the ratio cannot be large. High end 20: a pilot trying to glide or ditch would not normally enter a 15,000-25,000 ft/min dive."
+  },
+  {
+   "id": "flaps",
+   "lr": [
+    1.2,
+    3
+   ],
+   "what": "Right outboard flap (Pemba) and flaperon: flaps \"most likely in a retracted position\" (ATSB debris examination, 2 Nov 2016; ATSB 2017 p.101)",
+   "for_no_pilot": "With nobody flying, the flaps stay retracted.",
+   "for_pilot": "A ditching would normally be flown with flaps extended (ATSB: a controlled ditching \"very unlikely\"); a glide for the longest distance would keep them retracted. Vance (2018) reads the flaperon damage as a flaps-down ditching; Kenyon and Exner & Thompson (2021) read the debris as flutter in a high-speed descent.",
+   "why_range": "If half of piloted ends are ditchings with flaps down and half are glides with flaps up, the ratio is about 1.6-2; the range allows for the \"most likely\" being uncertain (1.2) and for ditching being the more likely piloted end (3)."
+  },
+  {
+   "id": "debris-break-up",
+   "lr": [
+    1,
+    3
+   ],
+   "what": "The debris: small fragments, cabin interior pieces, and pieces from both wings and the tail (Malaysian Safety Investigation Report 2018, debris summary; ATSB debris reports 2016-2017)",
+   "for_no_pilot": "A high-energy impact breaks the aircraft into many small pieces, which matches the find list.",
+   "for_pilot": "A successful ditching would leave the fuselage largely intact, but a ditching can also fail and break up; the find list is a few dozen pieces out of tens of thousands.",
+   "why_range": "1 = the fragment evidence says nothing; 3 = it moderately favours a high-energy impact. Not more, because the analyses are not peer reviewed and the pieces were not re-examined after 2018."
+  },
+  {
+   "id": "no-inputs-for-hours",
+   "lr": [
+    0.5,
+    2
+   ],
+   "what": "The flight from about 18:40 to fuel exhaustion fits steady autopilot paths with no intervention (sources/flight-paths.md; DSTG 2016)",
+   "for_no_pilot": "Hours without any sign of input fit an aircraft with nobody acting at the end.",
+   "for_pilot": "A pilot who planned the flight could also have let the autopilot fly until fuel ran out and then taken control.",
+   "why_range": "Either reading is possible; the range is centred on 1."
+  }
+ ],
+ "combined_lr": {
+  "p05": 6.9,
+  "median": 25.4,
+  "p95": 95.1
+ },
+ "w_no_pilot": {
+  "p05": 0.806,
+  "p25": 0.921,
+  "median": 0.962,
+  "p75": 0.982,
+  "p95": 0.994,
+  "mean": 0.94
+ },
+ "no_pilot_kernel": {
+  "choice": "narrow (First Principles Review)",
+  "why": "First Principles Review (ATSB, Dec 2016) p.16-17: the debris (flaps retracted), the final BFOs (unstable flight path) and new simulations (\"likely to be within 15 NM of the 7th arc\") gave \"significantly more weight to the aircraft being located closer to the arc\", and \"99% of the DST Group analysis results lie within 25 NM\"; the DSTG kernel (15 NM disc + 30 NM tail, Davey et al. 2016) came before that evidence. The arc altitude puts the true arc slightly north-west of the 40,000 ft reference arc (footnote 3), not modelled here."
+ }
+}

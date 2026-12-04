@@ -57,15 +57,17 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
   const ox0 = OLON[0], oy0 = OLAT[0], odx = OLON[1] - OLON[0], ody = OLAT[1] - OLAT[0];
   const wx0 = WLON[0], wy0 = WLAT[0], wdx = WLON[1] - WLON[0], wdy = WLAT[1] - WLAT[0];
   // current at (lon, lat, time in days since 8 Mar 00:00); returns null on land
-  const cur = (x, y, td) => { const k = Math.min(days.length - 2, Math.max(0, Math.floor(td))), a = td - k;
+  let cur = (x, y, td) => { const k = Math.min(days.length - 2, Math.max(0, Math.floor(td))), a = td - k;
     const fx = (x - ox0) / odx, fy = (y - oy0) / ody, i = Math.floor(fx), j = Math.floor(fy); if (i < 0 || j < 0 || i >= NX - 1 || j >= NY - 1) return null;
     const bx = fx - i, by = fy - j; let su = 0, sv = 0, sw = 0;
     for (const [di, dj, w] of [[0, 0, (1 - bx) * (1 - by)], [1, 0, bx * (1 - by)], [0, 1, (1 - bx) * by], [1, 1, bx * by]]) {
       const c = (i + di) * NY + (j + dj), u0 = U[k * NC + c], u1 = U[(k + 1) * NC + c]; if (u0 === -32768 || u1 === -32768) continue;
       su += w * ((1 - a) * u0 + a * u1); sv += w * ((1 - a) * V[k * NC + c] + a * V[(k + 1) * NC + c]); sw += w; }
     return sw < 0.5 ? null : [su / sw / 100, sv / sw / 100]; };
-  const wind = (x, y, td) => { const q = Math.min(days.length * 4 - 1, Math.max(0, Math.round(td * 4))), fx = (x - wx0) / wdx, fy = (y - wy0) / wdy, i = Math.round(fx), j = Math.round(fy);
+  let wind = (x, y, td) => { const q = Math.min(days.length * 4 - 1, Math.max(0, Math.round(td * 4))), fx = (x - wx0) / wdx, fy = (y - wy0) / wdy, i = Math.round(fx), j = Math.round(fy);
     if (i < 0 || j < 0 || i >= WX || j >= WY) return [0, 0]; const c = q * WC + j * WX + i; return [WU[c] / 10, WV[c] / 10]; };
+  // drift ensemble: CURRENTS=bran|hycom, STOKES=1 and/or WIND=era5 swap in other fields (src/drift-fields.js); default unchanged
+  const FIELD = await require('./drift-fields').fromEnv(cur, days); cur = FIELD.cur; if (FIELD.wind) wind = FIELD.wind;   // WIND=era5
   // ---- arc and starts
   const arc = JSON.parse(fs.readFileSync(path.join(ROOT, 'layers', 'arc7.geojson'))).features.find(f => f.properties.layer === 'arc7-atsb-reference').geometry.coordinates;
   const onArc = lat => { for (let i = 1; i < arc.length; i++) { const [x0, y0] = arc[i - 1], [x1, y1] = arc[i]; if ((y0 - lat) * (y1 - lat) <= 0 && y0 !== y1) { const a = (lat - y0) / (y1 - y0); return [x0 + a * (x1 - x0), lat, Math.atan2((y1 - y0), (x1 - x0) * Math.cos(lat * rad))]; } } return null; };
@@ -75,7 +77,9 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
       const sgn = nx > 0 ? 1 : -1; starts.push({ lat: +lat.toFixed(3), off, x: ax + sgn * nx * off / (111.32 * Math.cos(ay * rad)), y: ay + sgn * ny * off / 110.57 }); } }
   // ---- finds
   const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'likely-estimates.json')));
-  const finds = SRC.debris.filter(d => d.lat != null).map(d => ({ id: d.id, item: d.item, x: d.lon, y: d.lat, t: (Date.parse(d.found + 'T12:00:00Z') - Date.UTC(2014, 2, 8)) / DAY, flaperon: /flaperon/i.test(d.item) }));
+  // DRIFT_DATES='{"item-04":"2015-12-23"}' replaces find dates (sensitivity runs: earlier sightings, sources/debris-catalogue.md)
+  const DATES = process.env.DRIFT_DATES ? JSON.parse(process.env.DRIFT_DATES) : {};
+  const finds = SRC.debris.filter(d => d.lat != null).map(d => ({ id: d.id, item: d.item, x: d.lon, y: d.lat, t: (Date.parse((DATES[d.id] || d.found) + 'T12:00:00Z') - Date.UTC(2014, 2, 8)) / DAY, flaperon: /flaperon/i.test(d.item) }));
   // ---- run
   const steps = Math.floor((t1 - t0) / (CFG.dt_h * 36e5)), dts = CFG.dt_h * 3600, sig = Math.sqrt(2 * CFG.K_m2s * dts);
   const ca = Math.cos(CFG.leeway_angle_deg * rad), sa = Math.sin(CFG.leeway_angle_deg * rad);   // rotate the wind vector counter-clockwise = to the left
@@ -115,7 +119,7 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
   const best = rows.reduce((a, b) => b.post > a.post ? b : a);
   const cum = []; let c = 0; for (const r of rows) { c += r.post; cum.push([r.lat, c]); }
   const q = v => cum.find(([, cc]) => cc >= v)[0];
-  const out = { run: new Date().toISOString().slice(0, 10), config: CFG, finds: finds.map(f => f.id), best_lat: best.lat, interval_68: [q(0.16), q(0.84)], interval_95: [q(0.025), q(0.975)],
+  const out = { run: new Date().toISOString().slice(0, 10), currents: FIELD.label, ...(process.env.DRIFT_DATES ? { date_overrides: DATES } : {}), config: CFG, finds: finds.map(f => f.id), best_lat: best.lat, interval_68: [q(0.16), q(0.84)], interval_95: [q(0.025), q(0.975)],
     rows: rows.map(r => ({ lat: r.lat, posterior: +r.post.toFixed(5), finds_reached: r.reached, share_to_WA: +r.fwa.toFixed(4), share_to_finds: +r.fany.toFixed(4), expected_WA_finds: +r.expWA.toFixed(2), logL_finds: +r.logFinds.toFixed(2), p: r.p.map(v => +v.toFixed(4)) })) };
   fs.writeFileSync(path.join(ROOT, 'sources', process.env.DRIFT_OUT || 'drift-results.json'), JSON.stringify(out, null, 1) + '\n');
   console.log(`best arc latitude ${best.lat}; 68% ${out.interval_68.join(' to ')}; 95% ${out.interval_95.join(' to ')}`);

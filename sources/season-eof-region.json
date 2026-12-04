@@ -1,0 +1,15 @@
+{
+ "what": "The combined model with the evidence-based end of flight (sources/combined-eof-config.json, 3 December 2026), cut to the search region; each cell is its share of the whole posterior. A comparison model, not the forecast.",
+ "box": [
+  88,
+  -40,
+  100,
+  -30
+ ],
+ "cell_deg": 0.02,
+ "W": 600,
+ "H": 500,
+ "row0": "north",
+ "share_in_region": 0.50337,
+ "from": "data/forecast-eof/combined-post.f32 (node src/combined.js sources/combined-eof-config.json --out=data/combined-eof.json --no-sens --dump=data/forecast-eof)"
+}

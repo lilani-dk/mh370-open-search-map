@@ -1,0 +1,97 @@
+{
+ "run": "2026-12-04",
+ "currents": "bran+ccmpwind",
+ "buoys": 335,
+ "results": {
+  "drogued 0 30": {
+   "segments": 914,
+   "median_error_km": 189,
+   "median_no_motion_km": 269,
+   "skill": 0.3
+  },
+  "drogued 0 90": {
+   "segments": 568,
+   "median_error_km": 409,
+   "median_no_motion_km": 510,
+   "skill": 0.2
+  },
+  "drogued 0 180": {
+   "segments": 260,
+   "median_error_km": 547,
+   "median_no_motion_km": 861,
+   "skill": 0.36
+  },
+  "undrogued 0 30": {
+   "segments": 1643,
+   "median_error_km": 233,
+   "median_no_motion_km": 308,
+   "skill": 0.24
+  },
+  "undrogued 0 90": {
+   "segments": 1262,
+   "median_error_km": 475,
+   "median_no_motion_km": 681,
+   "skill": 0.3
+  },
+  "undrogued 0 180": {
+   "segments": 823,
+   "median_error_km": 712,
+   "median_no_motion_km": 940,
+   "skill": 0.24
+  },
+  "undrogued 0.01 30": {
+   "segments": 1644,
+   "median_error_km": 208,
+   "median_no_motion_km": 308,
+   "skill": 0.33
+  },
+  "undrogued 0.01 90": {
+   "segments": 1256,
+   "median_error_km": 423,
+   "median_no_motion_km": 681,
+   "skill": 0.38
+  },
+  "undrogued 0.01 180": {
+   "segments": 812,
+   "median_error_km": 662,
+   "median_no_motion_km": 941,
+   "skill": 0.3
+  },
+  "undrogued 0.02 30": {
+   "segments": 1643,
+   "median_error_km": 231,
+   "median_no_motion_km": 308,
+   "skill": 0.25
+  },
+  "undrogued 0.02 90": {
+   "segments": 1234,
+   "median_error_km": 493,
+   "median_no_motion_km": 681,
+   "skill": 0.28
+  },
+  "undrogued 0.02 180": {
+   "segments": 781,
+   "median_error_km": 788,
+   "median_no_motion_km": 940,
+   "skill": 0.16
+  },
+  "undrogued 0.03 30": {
+   "segments": 1639,
+   "median_error_km": 294,
+   "median_no_motion_km": 309,
+   "skill": 0.05
+  },
+  "undrogued 0.03 90": {
+   "segments": 1203,
+   "median_error_km": 721,
+   "median_no_motion_km": 672,
+   "skill": -0.07
+  },
+  "undrogued 0.03 180": {
+   "segments": 711,
+   "median_error_km": 1059,
+   "median_no_motion_km": 908,
+   "skill": -0.17
+  }
+ }
+}

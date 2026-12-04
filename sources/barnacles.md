@@ -60,3 +60,44 @@ water temperature it grew in. Can that record tell which part of the 7th arc the
    between 25°S and 38°S.
 2. A higher-resolution drift model (e.g. HYCOM 1/12°, as Al-Qattan et al. used) run forward from the arc, with the same
    matching, to see whether southern routes into Réunion appear.
+
+## Re-check, 3 December 2026: calibration and growth rate (`src/barnacle-recheck.js`, `sources/barnacle-recheck.json`)
+
+**Why.** The match above came out 2-3.5 °C too warm in every band. The published readings of this barnacle's δ18O differ
+from each other by that much (the paper's own two calibrations by 0.6-2 °C; reported gaps of 2-3 °C between the French,
+Australian and US readings), and Mesaglio et al. (2021) measured Lepas growing at 1.05 mm/day on average and up to
+1.45 mm/day (UNSW release, February 2021; the paper is paywalled and its new temperature equation could not be read). So
+I re-ran the match from the raw δ18O profile (Table S7, 18.18 mm from the umbo to the edge, the edge on the find date)
+with two things left open:
+
+- **the calibration**, as an offset c added to the barnacle's temperature, scanned from -4 to +3 °C;
+- **the growth rate**: 0.117 mm/day (the 151 days of the paper's middle age model, but linear), 0.25, 0.5, 1.05 and
+  1.45 mm/day. The paper's own daily series (non-linear age model, its calibration) is kept for comparison.
+
+A path "fits" if its sea temperature (OISST) stays within 1 °C RMS of the barnacle's. Same 4,844 drift paths as above.
+
+| Age model | Record covers | Best offset c | Paths fitting | 35-40°S vs 20-35°S at the best c |
+|---|---|---|---|---|
+| Paper's series (non-linear) | 25 Feb - 29 Jul | +1.25 °C | 6.5 % | **0.17** (against the south) |
+| Linear, 0.117 mm/day | 28 Feb - 29 Jul | +0.25 °C | 31 % | 0.63 |
+| 0.25 mm/day | 19 May - 29 Jul | -1.0 °C | 49 % | 0.78 |
+| 0.5 mm/day | 24 Jun - 29 Jul | -1.25 °C | 30 % | 1.26 |
+| 1.05 mm/day (Mesaglio average) | 12 - 29 Jul | -1.5 °C | 35 % | 1.35 |
+| 1.45 mm/day (Mesaglio fastest) | 17 - 29 Jul | -1.75 °C | 36 % | 1.21 |
+
+**What it shows.**
+
+- **The lean against the far south depends on the age model.** Only the paper's non-linear age model gives it clearly
+  (0.17). With the same profile on a linear time scale it weakens to 0.63, and at any growth rate of 0.5 mm/day or more it
+  reverses slightly (1.2-1.35).
+- **It also depends on the calibration.** For a fixed age model the south-to-north ratio swings with c: from 0.1 to 2.7
+  on the linear 151-day scale, and from 0.45 to 3.5 at 1.05 mm/day. No published calibration settles c.
+- **At Mesaglio's growth rates the barnacle records only the last 12-17 days**, when every path is already near Réunion.
+  It then says nothing about where the flaperon started.
+- **The shape of the record fits better on a linear scale.** The median shape-only misfit is 0.93-1.03 °C at constant
+  growth, against 1.38-1.55 °C with the paper's age model.
+
+**Conclusion.** This barnacle cannot weigh crash latitudes. The earlier "leans against the far south" is an artefact of one
+age model and one calibration. The combined model treats the barnacle as a weak factor (0.5-1). It should be switched off
+by default, and the global sensitivity run (`sources/global-sensitivity.md`) shows how much that matters. Only the large
+flaperon barnacles, if they were ever released, could carry an early-drift record (see "What would settle it").

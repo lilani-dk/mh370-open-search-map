@@ -26,6 +26,10 @@ const ROOT = path.join(__dirname, '..'), J = f => JSON.parse(fs.readFileSync(pat
 const rad = Math.PI / 180, NMKM = 1.852, KX = 111.32, KY = 110.57;
 const args = process.argv.slice(2), flag = k => args.find(a => a === k || a.startsWith(k + '='));
 const FIG = (flag('--fig') || '').split('=')[1] || path.join(ROOT, 'data', 'combined-fig');
+// --out=<file.json>: write the result there instead of sources/combined.json, and the leads next to it (for variant runs;
+// the published files stay as they are)
+const OUT_J = (flag('--out') || '').split('=')[1] || path.join(ROOT, 'sources', 'combined.json');
+const OUT_LEADS = flag('--out') ? OUT_J.replace(/[.]json$/, '-leads.geojson') : path.join(ROOT, 'data', 'combined-leads-draft.geojson');
 
 // ======================================================= CONFIG =======================================================
 const CONFIG = {
@@ -271,8 +275,8 @@ function run(cfg, COV) {
   const aa = cfg.along_arc, eof = cfg.end_of_flight;
   let prior;
   if (aa.prior === 'published_2d') prior = pub2d();
-  else { const U = priorGrid(eof.unpiloted, aa), P = eof.w_unpiloted < 1 ? priorGrid(eof.piloted, aa) : null; prior = new Float64Array(N);
-    for (let i = 0; i < N; i++) prior[i] = eof.w_unpiloted * U[i] + (P ? (1 - eof.w_unpiloted) * P[i] : 0); }
+  else { const U = priorGrid(eof.unpiloted, aa), P = eof.w_unpiloted < 1 ? priorGrid(eof.piloted, aa) : null, m = eof.mix_fpr || 0, UF = m > 0 ? priorGrid('fpr', aa) : null; prior = new Float64Array(N);
+    for (let i = 0; i < N; i++) prior[i] = eof.w_unpiloted * (m > 0 ? (1 - m) * U[i] + m * UF[i] : U[i]) + (P ? (1 - eof.w_unpiloted) * P[i] : 0); }
   const { grid: ev } = evidenceGrid(cfg.factors), { surv, eff, farF } = survival(cfg.searches, COV.C);
   const pe = new Float64Array(N); let tpe = 0; for (let i = 0; i < N; i++) { pe[i] = prior[i] * (isNaN(Lc[i]) ? 0 : ev[i]); tpe += pe[i]; }
   for (let i = 0; i < N; i++) pe[i] /= tpe;
@@ -313,6 +317,7 @@ const overlap = (a, b, LD) => sepKm(a, b) <= LD.keep_km;
   const t0 = Date.now();
   console.log(`grid ${W} x ${H} cells of ${STEP} deg; route-profile reproduction error vs flight-manoeuvre.json ${(100 * reproErr).toFixed(2)}%`);
   const COV = loadCover(CFG0.searches);
+  if (flag('--global')) { require('./global-sens')({ run, COV, CFG0, merge, N, W, H, N0, W0, S0, E0, STEP, Lc, Dc, cellKm2, NMKM, hpd, flag }); return; }
   const D = run(CFG0, COV);
   const LD = CFG0.leads, picks = leads(D.post, LD), H0 = hpd(D.post);
   console.log(`default: P(missed by every search) ${D.missed.toFixed(4)}; HPD km2 50/80/95: ${H0[0.5].km2}/${H0[0.8].km2}/${H0[0.95].km2}`);
@@ -428,7 +433,7 @@ const overlap = (a, b, LD) => sepKm(a, b) <= LD.keep_km;
     leads: LEADS, best_by_band: BYBAND, flag33, sanity_vs_residual: sanity,
     sensitivity: SENS.map(({ _picks, along, default_leads_kept, ...s }) => ({ ...s, default_leads_in_top10: default_leads_kept.filter(Boolean).length })), lead_stability: stability };
   out.meta.runtime_s = Math.round((Date.now() - t0) / 1000);
-  fs.writeFileSync(path.join(ROOT, 'sources', 'combined.json'), JSON.stringify(out, null, 1) + '\n');
+  fs.writeFileSync(OUT_J, JSON.stringify(out, null, 1) + '\n');
 
   // ---- draft layer: HPD contours, leads, flag #33 check
   const { contours } = await import('d3-contour'), lic = 'CC BY 4.0', conf = 'A model, not a finding: only as good as the stated assumptions (src/combined.js CONFIG; sources/combined.md)';
@@ -442,7 +447,7 @@ const overlap = (a, b, LD) => sepKm(a, b) <= LD.keep_km;
       what: `Lead ${l.rank}: ${(100 * l.share_of_posterior).toFixed(2)}% of the combined probability left after every search`, method: 'derived', confidence: conf, licence: lic } }); }
   FE.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [F33.lon, F33.lat] }, properties: { layer: 'combined-draft', kind: 'flag-33-check', ...Object.fromEntries(Object.entries(flag33).filter(([k]) => k !== 'position')),
     what: 'Sonar re-scan flag #33 (far-range edge of the outermost deep-tow line): its combined-model density relative to the median searched cell', method: 'derived', confidence: conf, licence: lic } });
-  fs.writeFileSync(path.join(ROOT, 'data', 'combined-leads-draft.geojson'), JSON.stringify({ type: 'FeatureCollection', features: FE }) + '\n');
+  fs.writeFileSync(OUT_LEADS, JSON.stringify({ type: 'FeatureCollection', features: FE }) + '\n');
 
   // ---- console summary
   console.log('where (prior with evidence / posterior):', JSON.stringify(sh(D.inside)));

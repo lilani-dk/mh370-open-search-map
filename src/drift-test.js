@@ -34,15 +34,17 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
   const ox0 = OLON[0], oy0 = OLAT[0], odx = OLON[1] - OLON[0], ody = OLAT[1] - OLAT[0];
   const wx0 = WLON[0], wy0 = WLAT[0], wdx = WLON[1] - WLON[0], wdy = WLAT[1] - WLAT[0];
   // current at (lon, lat, time in days since 8 Mar 00:00); returns null on land
-  const cur = (x, y, td) => { const k = Math.min(days.length - 2, Math.max(0, Math.floor(td))), a = td - k;
+  let cur = (x, y, td) => { const k = Math.min(days.length - 2, Math.max(0, Math.floor(td))), a = td - k;
     const fx = (x - ox0) / odx, fy = (y - oy0) / ody, i = Math.floor(fx), j = Math.floor(fy); if (i < 0 || j < 0 || i >= NX - 1 || j >= NY - 1) return null;
     const bx = fx - i, by = fy - j; let su = 0, sv = 0, sw = 0;
     for (const [di, dj, w] of [[0, 0, (1 - bx) * (1 - by)], [1, 0, bx * (1 - by)], [0, 1, (1 - bx) * by], [1, 1, bx * by]]) {
       const c = (i + di) * NY + (j + dj), u0 = U[k * NC + c], u1 = U[(k + 1) * NC + c]; if (u0 === -32768 || u1 === -32768) continue;
       su += w * ((1 - a) * u0 + a * u1); sv += w * ((1 - a) * V[k * NC + c] + a * V[(k + 1) * NC + c]); sw += w; }
     return sw < 0.5 ? null : [su / sw / 100, sv / sw / 100]; };
-  const wind = (x, y, td) => { const q = Math.min(days.length * 4 - 1, Math.max(0, Math.round(td * 4))), fx = (x - wx0) / wdx, fy = (y - wy0) / wdy, i = Math.round(fx), j = Math.round(fy);
+  let wind = (x, y, td) => { const q = Math.min(days.length * 4 - 1, Math.max(0, Math.round(td * 4))), fx = (x - wx0) / wdx, fy = (y - wy0) / wdy, i = Math.round(fx), j = Math.round(fy);
     if (i < 0 || j < 0 || i >= WX || j >= WY) return [0, 0]; const c = q * WC + j * WX + i; return [WU[c] / 10, WV[c] / 10]; };
+  // drift ensemble: CURRENTS=bran|hycom, STOKES=1 and/or WIND=era5 swap in other fields (src/drift-fields.js); default unchanged
+  const FIELD = await require('./drift-fields').fromEnv(cur, days); cur = FIELD.cur; if (FIELD.wind) wind = FIELD.wind;   // WIND=era5
   const B = JSON.parse(fs.readFileSync(D('drifters-2014-2016.json')));
   const day0 = Date.UTC(2014, 2, 8) / 1000, dts = CFG.dt_h * 3600, sig = Math.sqrt(2 * CFG.K_m2s * dts), NP = 40;
   const km = (x1, y1, x2, y2) => Math.hypot((x2 - x1) * 111.32 * Math.cos((y1 + y2) / 2 * rad), (y2 - y1) * 110.57);
@@ -70,5 +72,5 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
   for (const [key, r] of Object.entries(res)) { if (!r.model.length) continue; const m = med(r.model), s = med(r.still);
     out[key] = { segments: r.model.length, median_error_km: Math.round(m), median_no_motion_km: Math.round(s), skill: +(1 - m / s).toFixed(2) };
     console.log(key.padEnd(18), 'n=' + String(r.model.length).padStart(4), 'model error', String(Math.round(m)).padStart(4), 'km | buoy moved', String(Math.round(s)).padStart(4), 'km | skill', (1 - m / s).toFixed(2)); }
-  fs.writeFileSync(path.join(ROOT, 'sources', 'drift-test.json'), JSON.stringify({ run: new Date().toISOString().slice(0, 10), buoys: B.length, results: out }, null, 1) + '\n');
+  fs.writeFileSync(path.join(ROOT, 'sources', process.env.DRIFT_OUT || 'drift-test.json'), JSON.stringify({ run: new Date().toISOString().slice(0, 10), currents: FIELD.label, buoys: B.length, results: out }, null, 1) + '\n');
 })().catch(e => { console.error(e); process.exit(1); });
