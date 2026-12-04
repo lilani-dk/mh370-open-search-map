@@ -2,6 +2,15 @@
   "about": "The map's changelog, written by hand, newest first. type: layer (new layer), analysis (a new test or model result), update (new or corrected data in an existing layer), feature (how the map works), fix. layers: the layers' short keys (layers/index.json), switched on by 'Show on map'. Full commit history: https://github.com/lilani-dk/mh370-open-search-map/commits/main",
   "entries": [
     {
+      "date": "2026-12-04",
+      "type": "analysis",
+      "title": "The drift test on six models: still north of the searches",
+      "text": "My debris drift fit ran on one ocean current product (OSCAR) and one wind (MERRA-2), and put the start near 26-27°S. I reran the same test on three current products (OSCAR, BRAN2020, HYCOM) and two winds (MERRA-2, CCMP), weighting each by how well it moves real drifting buoys from 2014-16. Together they put the best start at about 30.75°S (68 %: 31.25-26°S), about 4° further south, mostly because of the wind. The stretch where the satellite data and the searches point, 33-40°S, still gets at most 1 %. The northern pull comes from all 19 placed finds leaning the same way, not from one piece or one product. The buoys favour 1 % windage. The drift layer on the map is unchanged. Write-up: sources/drift-ensemble.md; the finds: sources/debris-catalogue.md",
+      "layers": [
+        "df"
+      ]
+    },
+    {
       "date": "2026-12-03",
       "type": "analysis",
       "title": "MH370's contrail and lights: a rigorous test",
