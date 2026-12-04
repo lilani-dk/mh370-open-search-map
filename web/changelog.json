@@ -4,6 +4,15 @@
     {
       "date": "2026-12-04",
       "type": "analysis",
+      "title": "The flaperon, drifting the way it was measured to drift",
+      "text": "Two more checks of the drift test. First, every Indian Ocean coast weighed by how likely a piece there would be found and reported (people living within 10 km of 882 stretches of coast): the answer stays at 30-31.5°S with at most 3% at 33-40°S, so the empty Western Australian beaches were never what decided. Second, each piece drifting the way its kind would. Only the flaperon has a measured leeway: in tank tests it sailed at 3.29% of the wind, 18° to the left. With that, the flaperon on its own points to 30-38°S, half or more of it inside the searched 33-40°S, and its best start with satellite winds is 37.75°S. With the other published flaperon settings it points north again. The other 18 pieces have no measured leeway, and every choice keeps them north of 33°S. The drift layer on the map is unchanged. Write-ups: sources/drift-reporting.md and sources/drift-leeway.md",
+      "layers": [
+        "df"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "type": "analysis",
       "title": "Real buoys, no ocean model: the drift still points north",
       "text": "To check that the drift answer does not come from an ocean model, I rebuilt the drift test from real drifting buoys only: every NOAA buoy that was ever in the Indian Ocean (3,984 buoys, 1979-2023), with no current or wind model. On the same 19 finds it puts the best start at about 23°S, and 33-40°S gets nothing in any setting. The reason is timing: buoys that crossed the 7th arc at 33-40°S reach the African and island coasts about as often, but 1.5-2 times later, and the debris arrived early. I also tested how much the finds count when pieces found together are linked: the direction holds, but the strength drops sharply. Counted as one piece of evidence, 33-40°S rises from 0% to about 17%. The drift layer on the map is unchanged. Write-ups: sources/drift-buoys.md and sources/drift-clusters.md",
       "layers": [
