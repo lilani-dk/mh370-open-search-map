@@ -35,6 +35,12 @@ that moment are not known; on the map's routes the answer barely moves with heig
 
 - The two BFOs may be affected by the terminal warming up after the power came back; the ATSB judged them usable.
 - Straight on is the furthest a dive goes; a spiral or a turn ends closer to the arc. The no-pilot simulations turned.
+- Engine order (ATSB fuel analysis, `sources/fuel-check.md`): the right engine stopped first; the autopilot's thrust asymmetry
+  compensation keeps the aircraft straight on one engine, so a turn can only start when the second (left) engine stops, about
+  00:17, and the autopilot drops out. The map's 3D view ("The last minutes") has a "Turns, no pilot" option: a left turn that
+  tightens from 00:17 and ends inside the ATSB's no-pilot simulation area, "10 NM forward and 10 NM left" of the flame-out
+  (ATSB, Definition of Underwater Search Areas, 2015, p.13). The simulated paths were not published as numbers, so the shape is a
+  sketch; the heights are the same as "keeps speeding up".
 - A pilot could have pulled out of the dive (Ulich et al. 2020; Blelly and Marchand 2023): that is the glide layer, not this one.
 
 ## Files
