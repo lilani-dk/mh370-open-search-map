@@ -1,0 +1,313 @@
+{
+ "about": "Sourced facts about MH370's aircraft (9M-MRO), its cabin, the people aboard (counts only, no individual passengers) and its cargo, for the Airplane page. Compiled 2026-12-04. Page numbers are the printed page numbers of each report. FI = Factual Information (MOT Malaysia, 8 Mar 2015, ref MH370/01/15). SIR = Safety Investigation Report (Malaysian ICAO Annex 13 Safety Investigation Team, 2 Jul 2018, ref MH370/01/2018).",
+ "source_index": {
+  "FI": {
+   "title": "Factual Information: Safety Investigation for MH370 (9M-MRO), Malaysian ICAO Annex 13 Safety Investigation Team, Ministry of Transport Malaysia, 8 March 2015 (MH370/01/15)",
+   "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"
+  },
+  "SIR": {
+   "title": "Safety Investigation Report MH370 (9M-MRO), Malaysian ICAO Annex 13 Safety Investigation Team, 2 July 2018 (MH370/01/2018)",
+   "url": "http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf",
+   "archive": "https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf"
+  },
+  "BOEING_ACAP": {
+   "title": "Boeing, 777-200/200ER/300 Airplane Characteristics for Airport Planning, D6-58329 Rev E, December 2024",
+   "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf"
+  },
+  "STAR_20140308_NAT": {
+   "title": "The Star, 'Missing flight MH370: 153 Chinese nationals, 38 Malaysians on board', 8 March 2014 (MAS CEO Ahmad Jauhari Yahya press conference, KLIA)",
+   "url": "https://www.thestar.com.my/news/nation/2014/03/08/missing-flight-mh370-153-chinese-nationals-38-malaysians-on-board"
+  },
+  "STAR_20140308_LIST": {
+   "title": "The Star, 'Missing MAS flight: Passenger and crew list (Updated)', 8 March 2014 (list released by Malaysia Airlines)",
+   "url": "https://www.thestar.com.my/news/nation/2014/03/08/missing-plane-passenger-list"
+  },
+  "MKINI_LIST": {
+   "title": "Malaysiakini, MH370 passenger and crew list, March 2014",
+   "url": "https://www.malaysiakini.com/news/258142"
+  },
+  "FLIGHTGLOBAL_CREW": {
+   "title": "FlightGlobal, 'MAS releases details of flight crew aboard missing 777', 8 March 2014",
+   "url": "https://flightglobal.com/mas-releases-details-of-flight-crew-aboard-missing-777/112591.article"
+  },
+  "NBC_NAT": {
+   "title": "NBC News, 'A Breakdown of Passengers Aboard Missing Malaysia Airlines Jet', 7-8 March 2014",
+   "url": "https://www.nbcnews.com/storyline/missing-jet/breakdown-passengers-aboard-missing-malaysia-airlines-jet-n47651"
+  },
+  "STAR_GOMES": {
+   "title": "The Star, 'No one took airport banter seriously: Gomes left for KLIA by taxi and did not return', 16 June 2014",
+   "url": "https://www.thestar.com.my/news/nation/2014/06/16/no-one-took-airport-banter-seriously-gomes-left-for-klia-by-taxi-and-did-not-return"
+  },
+  "AIRFLEETS": {
+   "title": "Airfleets.net, Boeing 777 production list (MSN 28420)",
+   "url": "https://www.airfleets.net/listing/b777-9-lnasc.htm"
+  },
+  "SEATLINK": {
+   "title": "Seatlink, Malaysia Airlines Boeing 777-200/200ER seat map (secondary, undated)",
+   "url": "https://www.seatlink.com/airlines/malaysia-airlines/seat-maps/malaysia-airlines-boeing-777-200-200er-seat-map/"
+  },
+  "SEATMAESTRO": {
+   "title": "SeatMaestro, Malaysia Airlines Boeing 777-200 seat map (secondary, undated)",
+   "url": "https://www.seatmaestro.com/airplanes-seat-maps/malaysia-airlines-boeing-777-200-1/"
+  }
+ },
+
+ "aircraft": {
+  "type": "Boeing 777-2H6ER (777-200ER)",
+  "registration": "9M-MRO",
+  "msn": "28420",
+  "line_no": "404",
+  "first_flight": "2002-05-14",
+  "manufactured": "2002-05-29",
+  "delivered": "2002-05-31",
+  "registered": "2002-06-03",
+  "owner_operator": "Owned by Aircraft Business Malaysia Sdn. Bhd. (lessor), leased to and operated by Malaysia Airlines (MAS)",
+  "engines": "2 x Rolls-Royce RB211 Trent 892B-17. Engine 1 (left) S/N 51463, built Nov 2004, installed 8 May 2013, 40,779 h / 5,574 cycles; Engine 2 (right) S/N 51462, built Oct 2004, installed 15 Jun 2010, 40,046 h / 5,508 cycles (both as of 7 Mar 2014)",
+  "apu": "Allied Signal GTCP 331-500B, S/N P1196, 22,093 h (as of 7 Mar 2014)",
+  "length_m": 63.73,
+  "wingspan_m": 60.93,
+  "height_m": 18.42,
+  "height_note": "Tail height varies with load: 18.42 m (60 ft 5 in) to 18.76 m (61 ft 6 in) for the 777-200 family (Boeing ACAP 2.3.1). Length 209 ft 1 in, span 199 ft 11 in, fuselage width 6.2 m (ACAP 2.2.1). These are type values, not measured on 9M-MRO.",
+  "mtow_kg": 286897,
+  "max_zero_fuel_weight_kg": 195044,
+  "max_landing_weight_kg": 208652,
+  "takeoff_weight_kg": 223469,
+  "zero_fuel_weight_kg": 174369,
+  "landing_weight_planned_kg": 186269,
+  "dry_operating_weight_kg": 143283,
+  "basic_empty_weight_kg": 138918.7,
+  "total_traffic_load_kg": 31086,
+  "centre_of_gravity_takeoff_pct_mac": 33.78,
+  "fuel_kg_at_departure": 49700,
+  "fuel_notes": "Jet A-1. 49,700 kg on board after refuelling as shown on the flight deck (left 24,900, right 24,800), up from 8,200 kg remaining after the previous flight. The ATC flight plan / loadsheet take-off fuel was 49,100 kg; planned trip fuel 37,200 kg; flight plan forecast 11,900 kg on landing in Beijing incl. 7,700 kg diversion fuel. Last ACARS position report (1707:29 UTC) showed 43,800 kg remaining at 35,004 ft.",
+  "usable_fuel_capacity": "45,220 US gal (171,170 L) for the 777-200 high gross weight (ER) option (Boeing ACAP 2.1.3); type value",
+  "flight_hours": 53471.6,
+  "cycles": 7526,
+  "hours_cycles_as_of": "2014-03-07",
+  "last_maintenance": "A1 check on 23 Feb 2014 at 53,301:17 airframe hours and 7,494 cycles; no significant defects noted. Last C check (C1 + A1) 29 Aug - 26 Sep 2013; last D check (with A4, C2, CX) 25 May - 26 Jun 2010. Certificate of Airworthiness M.0938 valid to 2 Jun 2014.",
+  "history": [
+   "Cabin retrofit 17 Aug - 8 Sep 2006: from 12 First / 33 Business / 233 Economy to 35 Business / 247 Economy (FAA STC No. STO1493SE as printed).",
+   "9 Aug 2012: right wing tip damaged in a taxi collision with a China Eastern A340-600 (B-6050) at Shanghai Pudong; repaired by a Boeing AOG team in Shanghai 22 Sep - 3 Oct 2012."
+  ],
+  "sources": [
+   {"ref": "FI", "pages": "22 (sections 1.6.1-1.6.2.1: airframe, engines, APU)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+   {"ref": "FI", "pages": "23-26 (1.6.3 airworthiness, ownership, maintenance table 1.6B, major repair 1.6.3.2 incl. Boeing report ref WB175/W8134/LN404, cabin change 1.6.3.3)"},
+   {"ref": "FI", "pages": "29-30 (1.6.4 weight and balance table 1.6E, 1.6.5 fuel)"},
+   {"ref": "SIR", "pages": "39-50 (same data in sections 1.6.1-1.6.5; weight table 1.6D on p.50); line number 404 confirmed in the debris section ('Boeing 777 aircraft line number 404, registered 9M-MRO')", "url": "http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf"},
+   {"ref": "BOEING_ACAP", "pages": "2-4 (2.1.3 RR-engine weights; MTOW 286,897 kg = 632,500 lb option, MZFW 195,044 kg), 2-8 (2.2.1 dimensions), 2-10 (2.3.1 tail height)", "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf"},
+   {"ref": "AIRFLEETS", "note": "first flight 14 May 2002 only; secondary source, the site blocked automated reading so it was seen via a search-result summary", "url": "https://www.airfleets.net/listing/b777-9-lnasc.htm"}
+  ],
+  "gaps": [
+   "first_flight is not in the official reports; 2002-05-14 comes only from a fleet database (Airfleets) and should be treated as secondary.",
+   "The weight table in both the FI and SIR is laid out so the 'Maximum' column is offset from the rows. 286,897 kg is clearly max take-off weight (stated in the text). Reading the column as max ZFW 195,044 and max landing 208,652 kg is our interpretation; Boeing's ACAP lists 195,044 kg as the max ZFW for this weight option (matches), but gives 206,384 kg max landing weight for Rolls-Royce aircraft (208,652 kg is the GE figure), so the 208,652 kg label is uncertain.",
+   "Dry operating weight: the 2009 weight schedule says 145,150 kg, but the loadsheet figure in the weight table is 143,283 kg. The table's numbers add up with 143,283 (143,283 + 31,086 = 174,369 ZFW; + 49,100 fuel = 223,469 TOW).",
+   "Fuel at departure: 49,700 kg (flight-deck indication after refuelling) vs 49,100 kg (take-off fuel in the flight plan / loadsheet). The difference is presumably taxi fuel, but the reports do not say so.",
+   "Dimensions and fuel capacity are Boeing type values for the 777-200/-200ER, not figures from the MH370 reports."
+  ]
+ },
+
+ "cabin": {
+  "total_seats": 282,
+  "total_seats_note": "The FI and SIR text (1.6.3.3 and appendix 1.6E.5) say 35 Business + 247 Economy = 282. The police seating diagram reproduced in SIR Figure 1.18O shows 'Business class 10/35, Economy class 217/249, Total 227/284', and SIR 1.18.3 says 'economy class with a total of 249 seats'. The sources disagree (282 vs 284).",
+  "class_names": "MAS called its business class 'Golden Club Class' (GCC); the reports write 'Golden Class Club'.",
+  "classes": [
+   {
+    "name": "Business",
+    "seats": 35,
+    "layout": "2-3-2",
+    "seat_letters": "A C | D E G | J K",
+    "rows": "1-5",
+    "rows_note": "Rows 1-4 between doors 1 and 2, row 5 just behind door 2 (5 x 7 = 35). Read from the row strip and seat letters in SIR Figures 1.18O and 1.18P; the SIR text only says the 10 business passengers sat in rows 1 to 4.",
+    "seat_pitch_in": null,
+    "seat_pitch_note": "Not in the official reports. Secondary seat-map sites disagree: Seatlink gives 62 in (angle-flat seats, 18.5 in wide); SeatMaestro gives 75 (no unit). Neither is dated to 2014.",
+    "seat_type": "Seats from BE Aerospace (FI appendix 1.6E.5); secondary seat maps call them angle-flat"
+   },
+   {
+    "name": "Economy",
+    "seats": 247,
+    "seats_alt": 249,
+    "layout": "2-5-2",
+    "seat_letters": "A C | D E F G H | J K",
+    "rows": "11-27 and 29-41",
+    "missing_rows": "There are no rows 6-10 (numbering jumps from business row 5 to economy row 11), no row 13, and no row 28 (between the two economy sections, at doors 3). Read from the row strip in SIR Figure 1.18O; the SIR text says the forward economy section is rows 11-27 and the rear section rows 29-41, and the figure titles skip row 13 (Seats 11, 12, 14 & 15).",
+    "seat_pitch_in": null,
+    "seat_pitch_note": "Not in the official reports. SeatMaestro gives 34 (no unit), width 18; Seatlink describes a 2-5-2 economy cabin with 247 seats. Neither is dated to 2014.",
+    "seat_type": "Seats from BE Aerospace (FI appendix 1.6E.5)"
+   }
+  ],
+  "doors": [
+   "Four Type A passenger/service doors on each side (8 in total, 1L-4L and 1R-4R), each with a window and each fitted with a slide raft for emergency use.",
+   "The minimum cabin crew for dispatch is 8, one per door (MAS / Civil Aviation Regulation)."
+  ],
+  "galleys_lavatories": "The reports give no count. The seating diagram (SIR Fig. 1.18O, from the Royal Malaysia Police) marks galleys and lavatories at the door 1, door 2, door 3 and rear (door 4) areas, plus bassinet positions. The FI mentions a rear galley (a rack above the rear galley at station 2100) and that oxygen masks also serve the lavatories.",
+  "crew_rest": "One crew rest area in the forward cabin behind the cockpit (flight crew), and a cabin crew rest compartment in the aft lower lobe, reached through a door next to door 3R. It has its own oxygen masks.",
+  "flight_deck_door": "Reinforced, electrically locked cockpit door with blowout panels; a Flight Deck Entry Video Surveillance System lets the pilots see the cockpit doorway and the forward galley area.",
+  "cargo_holds": "Forward, aft and bulk cargo compartments under the cabin with a powered loading system, fire-resistant linings, smoke detection and fire extinguishing (FI appendix 1.6E.5). Type capacity for the Rolls-Royce 777-200: forward 18 LD3, aft 14 LD3, bulk 600 cu ft; 160.3 m3 lower deck in all (Boeing ACAP 2.1.3).",
+  "source": [
+   {"ref": "FI", "pages": "26 (1.6.3.3 cabin configuration change); appendix 1.6E.5 (cabin and cargo compartments), 1.6E.15.2 (passenger oxygen)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+   {"ref": "FI", "pages": "84 (1.17.2.3.2 in-flight services: two cabins GCC and EY; 8 doors, minimum 8 cabin crew)"},
+   {"ref": "SIR", "pages": "45 (cabin configuration), 75 (cabin, doors, crew rest, FDEVSS), 263-272 (1.18.3 passengers' seating positions, Figures 1.18O-1.18W)", "url": "http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf"},
+   {"ref": "BOEING_ACAP", "pages": "2-4", "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf"},
+   {"ref": "SEATLINK", "note": "secondary; pitch and layout only", "url": "https://www.seatlink.com/airlines/malaysia-airlines/seat-maps/malaysia-airlines-boeing-777-200-200er-seat-map/"},
+   {"ref": "SEATMAESTRO", "note": "secondary; pitch only", "url": "https://www.seatmaestro.com/airplanes-seat-maps/malaysia-airlines-boeing-777-200-1/"}
+  ],
+  "gaps": [
+   "Seat pitch is not in any official source; the secondary seat maps disagree with each other and are undated, so seat_pitch_in is null.",
+   "Economy seat count: 247 (FI/SIR text) vs 249 (SIR seating diagram and SIR 1.18.3).",
+   "The row ranges and 2-3-2 / 2-5-2 layouts come from reading the low-resolution police diagrams in the SIR (seat letters and row strip), not from a written LOPA. The MAS LOPA for 9M-MRO is not public.",
+   "SeatGuru and the Internet Archive could not be reached (SeatGuru redirects to Tripadvisor; the Wayback Machine was offline on 2026-12-04), so no archived 2014 seat map was checked."
+  ]
+ },
+
+ "occupants": {
+  "passengers": 227,
+  "crew": 12,
+  "crew_breakdown": {"flight_crew": 2, "cabin_crew": 10},
+  "total": 239,
+  "by_class": {"business": 10, "economy": 217},
+  "by_class_note": "SIR 1.18.3: 10 passengers in business (rows 1-4), 127 in the forward economy section (rows 11-27) and 90 in the rear economy section (rows 29-41).",
+  "children": 3,
+  "infants": 2,
+  "children_infants_note": "SIR: 227 passengers 'including 3 children and 2 infants'. MAS's 8 March 2014 release counted 2 infants (one Chinese, one in the US count) and NBC reported the US count as 'including two children'; the SIR figure is used here.",
+  "nationalities": [
+   {"country": "China", "count": 153},
+   {"country": "Malaysia", "count": 38},
+   {"country": "Indonesia", "count": 7},
+   {"country": "Australia", "count": 6},
+   {"country": "India", "count": 5},
+   {"country": "France", "count": 4},
+   {"country": "United States", "count": 3},
+   {"country": "Ukraine", "count": 2},
+   {"country": "Canada", "count": 2},
+   {"country": "New Zealand", "count": 2},
+   {"country": "Netherlands", "count": 1},
+   {"country": "Russia", "count": 1},
+   {"country": "Chinese Taipei (Taiwan)", "count": 1},
+   {"country": "Iran (travelling on a stolen Italian passport)", "count": 1},
+   {"country": "Iran (travelling on a stolen Austrian passport)", "count": 1}
+  ],
+  "nationalities_sum": 227,
+  "nationalities_note": "From SIR Table 1.18H, which lists the last two as 'Italy* (Iran)' and 'Austria* (Iran)': '* Travelling on stolen passports and discovered to be Iranian citizen'. All 12 crew were Malaysian, so Malaysians aboard were 50 in total. Passengers came from 14 countries.",
+  "sources": [
+   {"ref": "SIR", "pages": "263-264 (1.18.3: Tables 1.18G and 1.18H, passengers' seating positions, children and infants)", "url": "http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf"},
+   {"ref": "FI", "pages": "12 (1.2: 239 persons; manifest released on the MOT website), 102 (1.18.2: 227 passengers)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+   {"ref": "STAR_20140308_NAT", "note": "MAS's first count, 8 March 2014", "url": "https://www.thestar.com.my/news/nation/2014/03/08/missing-flight-mh370-153-chinese-nationals-38-malaysians-on-board"},
+   {"ref": "NBC_NAT", "note": "MAS's corrected count, 8 March 2014", "url": "https://www.nbcnews.com/storyline/missing-jet/breakdown-passengers-aboard-missing-malaysia-airlines-jet-n47651"}
+  ],
+  "disagreements": [
+   "MAS's first count at the 8 March 2014 press conference gave 4 Americans and 3 French; MAS later corrected this to 3 US and 4 French (NBC), which matches the SIR.",
+   "MAS's 8 March 2014 count listed Italy 1 and Austria 1; these were two Iranians using stolen passports (SIR Table 1.18H).",
+   "Some press lists give China 152 + 1 infant, others 153 including the infant; the SIR gives 153. One NBC version lists Australia 7 and leaves out Taiwan; the SIR gives Australia 6 and Chinese Taipei 1. Malaysiakini's list gives China 158, which does not add up with its other counts.",
+   "The official manifest PDF that the FI links to (mot.gov.my/my/Newsroom/ReportMH370/MH370%20-%20Passenger%20Manifest.pdf) now returns 404."
+  ]
+ },
+
+ "crew": [
+  {
+   "role": "Captain (Pilot in Command)",
+   "name": "Zaharie Ahmad Shah",
+   "age": 53,
+   "experience": "18,423:40 total flight hours, 8,659:40 hours on the B777. Joined MAS as a cadet pilot on 15 June 1981; B777 captain since 22 Sep 1998; B777 Type Rating Instructor and Examiner since Nov 2007. ATPL, licence valid to 14 May 2014.",
+   "note": "MAS's 8 March 2014 release gave 18,365 total flight hours.",
+   "source": [
+    {"ref": "FI", "pages": "13 (1.5.2)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+    {"ref": "SIR", "pages": "26", "url": "http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf"},
+    {"ref": "STAR_20140308_NAT", "note": "name, 53, 18,365 h, with MAS since 1981", "url": "https://www.thestar.com.my/news/nation/2014/03/08/missing-flight-mh370-153-chinese-nationals-38-malaysians-on-board"}
+   ]
+  },
+  {
+   "role": "First Officer",
+   "name": "Fariq Ab Hamid",
+   "age": 27,
+   "experience": "2,813:42 total flight hours, 39:11 hours on the B777. Joined MAS on 23 July 2007; B777 first officer since 4 Nov 2013. This was his last training flight before his check-out.",
+   "note": "MAS's 8 March 2014 release gave 2,763 total flight hours. The name is also written Fariq Abdul Hamid.",
+   "source": [
+    {"ref": "FI", "pages": "14 (1.5.3)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+    {"ref": "STAR_20140308_NAT", "note": "name, 27, 2,763 h, joined 2007", "url": "https://www.thestar.com.my/news/nation/2014/03/08/missing-flight-mh370-153-chinese-nationals-38-malaysians-on-board"}
+   ]
+  },
+  {
+   "role": "In-flight Supervisor (IFS)",
+   "name": "Patrick Francis Gomes",
+   "age": 55,
+   "experience": "Joined MAS 19 November 1979; 35 years' experience; IFS since 27 March 2000. Ratings A330/B777/B747.",
+   "name_source_note": "The official reports do not name the cabin crew. The name comes from the MAS crew list and The Star (16 June 2014), which calls him the flight's in-flight supervisor.",
+   "source": [
+    {"ref": "FI", "pages": "15 (1.5.4 a)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+    {"ref": "STAR_GOMES", "url": "https://www.thestar.com.my/news/nation/2014/06/16/no-one-took-airport-banter-seriously-gomes-left-for-klia-by-taxi-and-did-not-return"}
+   ]
+  },
+  {
+   "role": "Chief Steward (CS)",
+   "name": "Andrew Nari",
+   "age": 49,
+   "experience": "Joined MAS 13 November 1989; 25 years' experience; Chief Steward since 6 March 2000. Ratings A330/B777/A380.",
+   "name_source_note": "Name and rank from the March 2014 crew list as published by Malaysiakini ('Andrew Nari, 50, Chief steward'). The FI gives the Chief Steward's age as 49.",
+   "source": [
+    {"ref": "FI", "pages": "15-16 (1.5.4 b)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+    {"ref": "MKINI_LIST", "url": "https://www.malaysiakini.com/news/258142"}
+   ]
+  },
+  {"role": "Chief Stewardess (CSS)", "name": null, "age": 49, "experience": "Joined MAS 2 January 1990; 24 years' experience; CSS since 22 October 2003. Ratings A330/B777/A380.", "source": [{"ref": "FI", "pages": "16 (1.5.4 c)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"}]},
+  {"role": "Leading Steward (LS)", "name": null, "age": 42, "experience": "Joined MAS 5 October 1995; 19 years' experience; LS since 28 May 2005. Ratings B737/B777/A380.", "source": [{"ref": "FI", "pages": "16-17 (1.5.4 d)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"}]},
+  {"role": "Leading Stewardess (LSS)", "name": null, "age": 42, "experience": "Joined MAS 18 August 1992; 22 years' experience; LSS since 9 May 2004. Ratings B737/B777/A380.", "source": [{"ref": "FI", "pages": "17 (1.5.4 e)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"}]},
+  {"role": "Flight Stewardess (FSS) 1", "name": null, "age": 42, "experience": "Joined MAS 18 January 1992; 22 years' experience; wide-body FSS since 18 January 1993. Ratings A330/B777/A380.", "source": [{"ref": "FI", "pages": "17-18 (1.5.4 f)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"}]},
+  {"role": "Flight Stewardess (FSS) 2", "name": null, "age": 39, "experience": "Joined MAS 16 April 1996; 18 years' experience; wide-body FSS since 1 October 2001. Ratings A330/B777/A380.", "source": [{"ref": "FI", "pages": "18 (1.5.4 g)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"}]},
+  {"role": "Flight Steward (FS) 1", "name": null, "age": 46, "experience": "Joined MAS 16 April 1996; 18 years' experience; wide-body FS since 3 December 2001. Ratings B737/B777/A380.", "source": [{"ref": "FI", "pages": "18-19 (1.5.4 h)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"}]},
+  {"role": "Flight Steward (FS) 2", "name": null, "age": 41, "experience": "Joined MAS 13 February 1997; 17 years' experience; wide-body FS since 15 February 2002. Ratings B737/B777/A380.", "source": [{"ref": "FI", "pages": "19 (1.5.4 i)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"}]},
+  {"role": "Flight Steward (FS) 3", "name": null, "age": 34, "experience": "Joined MAS 27 September 2001; 13 years' experience. Ratings B737/B777/A380.", "source": [{"ref": "FI", "pages": "19-20 (1.5.4 j)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"}]}
+ ],
+ "crew_other_names": {
+  "names": ["Goh Sock Lay", "Tan Ser Kuin", "Wan Swaid Wan Ismail", "Junaidi Mohd Kassim", "Mohd Hazrin Mohamed Hasnan", "Ng Yar Chien", "Foong Wai Yueng", "Tan Size Hiang"],
+  "note": "The other 8 cabin crew as named in the crew list Malaysia Airlines released on 8 March 2014. No official source matches these names to the roles and ages above, so the page should show them as a list, not attach them to roles. All 12 crew were Malaysian.",
+  "source": [
+   {"ref": "STAR_20140308_LIST", "url": "https://www.thestar.com.my/news/nation/2014/03/08/missing-plane-passenger-list"},
+   {"ref": "MKINI_LIST", "url": "https://www.malaysiakini.com/news/258142"}
+  ]
+ },
+ "crew_notes": [
+  "The cabin crew's experience ranged from 13 years (most junior) to 35 years (most senior); all certificates were valid and all were well rested (FI 1.5.4, p.15).",
+  "MAS's normal cabin crew for a 777-200 was 11 (1 IFS, 2 chief steward/ess, 2 leading steward/ess, 6 flight steward/ess). MH370 departed with 10, one fewer than normal, during an acute cabin crew shortage at MAS; the legal minimum is 8, one per door (FI p.84; SIR p.421).",
+  "The FI's table layout for five of the cabin crew (b, d, f, h, j) puts the labels and values out of line; the values above were matched in order (sex, age, marital status, join date, ratings, appraisal, licence validity, experience, duty hours, last promotion). The SIR repeats the same values."
+ ],
+
+ "cargo": {
+  "total_kg": 10806,
+  "total_note": "Cargo 10,806 kg gross (FI/SIR). The seven consignments in Table 1.18A add up to 9,953 kg net. Load in the holds (cargo + baggage) on the loadsheet was 14,296 kg, 'matched the recorded cargo weight and distribution'.",
+  "baggage_kg": 3324,
+  "passenger_weight_kg": 17015,
+  "load_in_compartments_kg": 14296,
+  "items": [
+   {"description": "Assorted books (Scholastic)", "shipper": "Grolier (M) Sdn Bhd, Balakong, Selangor", "pieces": null, "weight_kg": 2250, "notes": "Agent Kerry Logistics (M), Subang Jaya; to CNPSEC, Beijing. AWB 232-12009141"},
+   {"description": "Lithium-ion batteries, walkie-talkie accessories and chargers", "shipper": "Motorola Solutions (M), Bayan Lepas, Penang", "pieces": null, "weight_kg": 2453, "notes": "Only 221 kg of the 2,453 kg were Li-ion batteries; the rest were chargers and radio accessories. Two battery models: PMNN4073AR (7.4 V, 11.8 Wh) and PMNN4081BRC (7.4 V, 11.1 Wh). Packed under IATA/ICAO Section II (PI 965-970), so not regulated as dangerous goods. Trucked from Penang, inspected physically and by Customs but not security-screened in Penang, and not screened again at KLIA. Loaded at 90348C (47R) and PMC5871 (23L, 23R). Agent NNR Global Logistic; to Motorola Solutions, Tianjin. AWB 232-10677085 (FI) / 232-0677085 (SIR)"},
+   {"description": "Electrical parts (capacitors)", "shipper": "Panasonic Industrial Devices Sales, Shah Alam", "pieces": null, "weight_kg": 26, "notes": "Agent Panalpina; to Continental Automotive Systems, Changchun. AWB 232-12022382"},
+   {"description": "Vehicle electronic chips", "shipper": "Freescale Semiconductor, Petaling Jaya", "pieces": null, "weight_kg": 6, "notes": "Agent Panalpina; to Continental Automotive Systems, Changchun. AWB 232-12022404"},
+   {"description": "Electronic measuring equipment", "shipper": "Agilent Technologies, Bayan Baru, Penang", "pieces": null, "weight_kg": 646, "notes": "Agent Kintetsu World Express; to Agilent Technologies, Beijing. AWB 232-10664905"},
+   {"description": "Fresh mangosteens", "shipper": "Poh Seng Kian, Muar, Johor", "pieces": 4, "weight_kg": 4566, "notes": "4 ULD containers: AKE3497MH 1,128 kg (41L), AKE90787MH 1,152 kg (41F as printed), AKE3372MH 1,148 kg (43L), AKE8535MH 1,138 kg (44L). Packed in 8-9 kg plastic baskets with a water-soaked sponge on top; about 2,500 kg from Muar, the rest from Sumatra, Indonesia; inspected by FAMA. To Beijing GuangChangMing Trading. AWB 232-12007306"},
+   {"description": "Courier documents", "shipper": "Malaysian Express Worldwide, Subang Jaya", "pieces": null, "weight_kg": 6, "notes": "To UPS Parcel Delivery, Beijing. AWB 232-11873632"}
+  ],
+  "hold_positions": "Mangosteen ULDs at 41L, 41F, 43L and 44L; Motorola consignment at 47R (container 90348C) and 23L/23R (pallet PMC5871). The other consignments' positions are in the scanned loading instruction (FI/SIR Appendix 1.18H) and were not extracted.",
+  "context": "Jan-May 2014: 99 shipments of Li-ion batteries and 85 of mangosteens on MAS flights to Beijing; the two were carried together 36 times.",
+  "sources": [
+   {"ref": "FI", "pages": "102-108 (1.18.2, Table 1.18A, 1.18.2.1, 1.18.2.2)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+   {"ref": "SIR", "pages": "252-262 (1.18.2, Table 1.18F, Figure 1.18N)", "url": "http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf"}
+  ],
+  "gaps": [
+   "Piece counts per consignment (except the 4 mangosteen ULDs) are only in the scanned cargo manifest (Appendix 1.18H), which was not transcribed.",
+   "The number of individual Li-ion batteries is not stated (only 221 kg; packed 24 per carton).",
+   "Mangosteen positions: the FI and SIR text give AKE3497MH at 41L and AKE90787MH at '41F'; the table in SIR Figure 1.18N lists them the other way round (41F, 41L). '41F' is unusual for a position code and may be a typo.",
+   "Weights do not quite add up: passengers 17,015 + baggage 3,324 = 20,339 kg, but the loadsheet's 'Passenger & Luggage' is 16,790 kg; cargo 10,806 + baggage 3,324 = 14,130 kg vs 14,296 kg load in compartments. The reports do not explain this. The FI also calls the 223,469 kg take-off weight 'Max Take-off Weight' in 1.18.2; it is the actual take-off weight (max is 286,897 kg)."
+  ]
+ },
+
+ "service": {
+  "meal_service_timing": null,
+  "cabin_crew_plan": "Two cabins: Golden Club Class (GCC) and Economy (EY). On a 777-200 the IFS runs the whole cabin; 4 cabin crew work in GCC (2 chief steward/ess helped by 2 crew) and 6 in EY, split into two sections, each led by a leading steward/ess with 2 crew. This is the standard 11-crew plan; MH370 had 10.",
+  "notes": "The SIR says MAS set the 11-crew complement to cover in-flight service 'including serving passenger meals'. Neither report says when meals were planned or served on MH370.",
+  "source": [
+   {"ref": "FI", "pages": "84 (1.17.2.3.2 c)", "url": "https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf"},
+   {"ref": "SIR", "pages": "421", "url": "http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf"}
+  ],
+  "gaps": ["No official source documents the meal service timing or catering for MH370."]
+ }
+}

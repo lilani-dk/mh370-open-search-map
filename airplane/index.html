@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Airplane · MH370 Open Search Map</title>
+<meta name="description" content="9M-MRO, the Boeing 777-200ER that flew MH370, in 3D: the cabin by class, the crew at their stations, and the cargo in the holds, each fact with its source.">
+<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/airplane/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MH370 Open Search Map">
+<meta property="og:title" content="The MH370 aircraft, 9M-MRO, in 3D">
+<meta property="og:description" content="The cabin by class, the crew at their stations and the cargo in the holds, each fact with its source.">
+<meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/airplane/">
+<meta property="og:image" content="https://lilani-dk.github.io/mh370-open-search-map/images/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* the map's tokens (index.html), so every page looks and switches alike */
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
+  --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+  /* the model's colours (read by the script) */
+  --m-shell: #9fb4cc; --m-wire: #5d7898; --m-floor: #d9e2ec; --m-biz: #7c5cff; --m-eco: #1c9bd6; --m-crew: #e8590c; --m-cargo: #c08a2e; --m-bag: #8a6e4b; --m-bat: #e03131; --m-fruit: #2f9e44; --m-sel: #fab005; --m-exit: #e03131;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --m-shell: #2b4466; --m-wire: #6f93bf; --m-floor: #1a2738; --m-biz: #9775fa; --m-eco: #339af0; --m-crew: #ff922b; --m-cargo: #e0a340; --m-bag: #a98b65; --m-bat: #ff6b6b; --m-fruit: #51cf66; --m-sel: #ffd43b; --m-exit: #ff6b6b; } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --m-shell: #2b4466; --m-wire: #6f93bf; --m-floor: #1a2738; --m-biz: #9775fa; --m-eco: #339af0; --m-crew: #ff922b; --m-cargo: #e0a340; --m-bag: #a98b65; --m-bat: #ff6b6b; --m-fruit: #51cf66; --m-sel: #ffd43b; --m-exit: #ff6b6b; }
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 10px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.top p { margin: 0; max-width: 66ch; color: var(--muted); }
+.pnav { display: flex; gap: 20px; margin-bottom: 14px; border-bottom: 1px solid var(--line); width: max-content; max-width: 100%; }
+.pnav a { position: relative; padding: 2px 0 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.pnav a:hover { color: var(--fg); } .pnav a[aria-current="page"] { color: var(--fg); } .pnav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+.pnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 14px; text-decoration: none; box-shadow: var(--shadow); }
+.back svg { width: 16px; height: 16px; }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+section { padding-block: 26px; } section + section { border-top: 1px solid var(--line); }
+.lead { max-width: 70ch; color: var(--muted); margin: 0 0 18px; }
+.card { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+/* the stage: the model and the details beside it */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: stretch; }
+@media (max-width: 980px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.view { position: relative; min-height: 420px; height: min(680px, 74vh); overflow: hidden; }
+.view canvas { display: block; width: 100%; height: 100%; touch-action: none; border-radius: 16px; }
+.view .bar { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; pointer-events: none; }
+.view .bar > * { pointer-events: auto; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.seg button { font: 600 13px/1 Inter, system-ui, sans-serif; white-space: nowrap; color: var(--muted); background: none; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; transition: background .15s, color .15s; }
+.seg button svg { width: 16px; height: 16px; }
+.seg button:hover { color: var(--fg); }
+.seg button[aria-checked="true"], .seg button[aria-pressed="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+.seg button:focus-visible, .lst button:focus-visible, .info button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.view .hintb { position: absolute; left: 12px; bottom: 12px; font-size: 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100% - 24px); }
+.view .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 12px)); background: var(--panel-solid); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow); }
+/* callouts, as on the map: a dot on the aircraft, a leader line, a box; click for the details */
+.cls { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 16px; }
+.cls svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cls line { stroke: var(--fg); stroke-width: 1.3; opacity: .55; }
+.cl-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); pointer-events: auto; cursor: pointer; padding: 0; transition: transform .12s, box-shadow .12s; }
+.cl-dot:hover, .cl-dot.hot { transform: scale(1.4); box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 2px 8px rgba(0,0,0,.5); }
+.cl-box { position: absolute; width: max-content; max-width: 210px; padding: 6px 10px 7px; border-radius: 12px; cursor: pointer; pointer-events: auto; text-align: left; font: inherit;
+  background: var(--panel); color: var(--fg); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  display: grid; gap: 1px; font-size: 12px; line-height: 1.3; }
+.cl-box:hover, .cl-box.hot { border-color: var(--accent); z-index: 2; }
+.cl-box b { font: 600 12px/1.2 var(--mono); letter-spacing: -.01em; } .cl-box b small { font-size: 10px; color: var(--muted); font-weight: 500; }
+.cl-t { font-weight: 600; text-wrap: balance; }
+.cl-by { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: baseline; } .cl-by i { flex: none; width: 7px; height: 7px; border-radius: 50%; transform: translateY(-1px); }
+.cl-dot:focus-visible, .cl-box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 620px) { .cl-box { max-width: 150px; font-size: 11px; } .cl-box .cl-by { display: none; } }
+.view .err { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+/* the details card */
+.info { padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; max-height: min(680px, 74vh); overflow: auto; }
+@media (max-width: 980px) { .info { max-height: none; } }
+.info .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.info h3 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -.01em; }
+.info p { margin: 0; font-size: 14px; color: var(--muted); }
+.info dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 13.5px; }
+.info dt { color: var(--muted); } .info dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.info .src { font-size: 12.5px; color: var(--faint); } .info .src a { color: var(--muted); }
+.info .note { font-size: 13px; padding: 9px 11px; border-radius: 10px; background: var(--accent-soft); color: var(--fg); }
+.info .backbtn { align-self: flex-start; border: 1px solid var(--line); background: none; color: var(--fg); border-radius: 8px; padding: 6px 10px; font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
+.info .backbtn:hover { background: var(--hover); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+/* the lists under the stage */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.cols .card { padding: 16px 18px; min-width: 0; }
+.cols h3 { margin: 0 0 10px; font-size: 16px; }
+.lst { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lst button { width: 100%; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; border: 0; background: none; color: var(--fg); font: 14px/1.35 Inter, system-ui, sans-serif; padding: 7px 8px; border-radius: 9px; cursor: pointer; }
+.lst button:hover, .lst button[aria-current="true"] { background: var(--hover); }
+.lst button small { display: block; color: var(--muted); font-size: 12.5px; }
+.lst button .v { font: 500 13px var(--mono); color: var(--muted); white-space: nowrap; }
+.bars { display: grid; gap: 6px; font-size: 13.5px; }
+.bars .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+.bars .r i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--hover); overflow: hidden; } .bars .r i b { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.bars .r span:last-of-type { font: 500 13px var(--mono); color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr { cursor: pointer; } tbody tr:hover, tbody tr[aria-current="true"] { background: var(--hover); }
+.gaps { font-size: 13px; color: var(--muted); max-width: 80ch; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+@media (max-width: 620px) { .seg button { padding: 8px 10px; } .seg button span.t { display: none; } .view { height: 62vh; min-height: 360px; } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<header class="wrap top">
+  <div>
+    <nav class="pnav" aria-label="Pages"><a href="../">Map</a><a href="../timeline/">Timeline</a><a href="../arcs/">Arcs</a><a href="./" aria-current="page">Airplane</a></nav>
+    <h1>The airplane: 9M-MRO</h1>
+    <p>The Boeing 777-200ER that flew MH370 on 8 March 2014, with the people and the cargo aboard. Turn it, look from the side or from above, and click a seat, a crew member or a container. Every number has its source; where something was never published, the page says so.</p>
+  </div>
+  <a class="back" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the map</a>
+</header>
+<main>
+<section class="wrap" aria-label="The aircraft in 3D">
+  <div class="stage">
+    <div class="card view" id="view">
+      <canvas id="cv" aria-label="A 3D model of 9M-MRO. Use the lists under it to pick a seat, a crew member or a cargo item."></canvas>
+      <div class="bar">
+        <div class="seg" role="radiogroup" aria-label="View">
+          <button type="button" role="radio" data-view="iso" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span class="t">3D</span></button>
+          <button type="button" role="radio" data-view="side" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h16a3 3 0 0 0 3-2l1-1H6L3 6H2z"/><path d="M9 13l-3 5h3l5-5"/></svg><span class="t">Side</span></button>
+          <button type="button" role="radio" data-view="top" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3 13l9-4 9 4M8 21l4-2 4 2"/></svg><span class="t">Top</span></button>
+        </div>
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" data-show="cabin" aria-pressed="true">Cabin</button>
+          <button type="button" data-show="cargo" aria-pressed="true">Cargo</button>
+          <button type="button" data-show="shell" aria-pressed="true">Hull</button>
+          <button type="button" data-show="notes" aria-pressed="true">Notes</button>
+          <button type="button" data-show="debris" aria-pressed="true">Debris</button>
+        </div>
+      </div>
+      <div class="cls" id="cls"><svg id="clsvg" aria-hidden="true"></svg></div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="hintb" id="hintb">Drag to turn, scroll or pinch to zoom. Positions in the cabin and the holds are drawn to show the layout, not where each person or box was.</div>
+      <div class="err" id="err" hidden></div>
+    </div>
+    <aside class="card info" id="info" aria-live="polite"></aside>
+  </div>
+</section>
+<section class="wrap" aria-labelledby="h-lists">
+  <h2 id="h-lists">Who and what was aboard</h2>
+  <p class="lead">The same items as in the model. Pick one to fly to it.</p>
+  <div class="cols">
+    <div class="card"><h3>Crew</h3><ul class="lst" id="crewList"></ul></div>
+    <div class="card"><h3>Passengers</h3><div id="paxBox"></div></div>
+  </div>
+</section>
+<section class="wrap" aria-labelledby="h-cargo">
+  <h2 id="h-cargo">The cargo list</h2>
+  <p class="lead" id="cargoLead"></p>
+  <div class="card" style="padding: 6px 10px"><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col" class="num">Pieces</th><th scope="col" class="num">Weight</th><th scope="col">Notes</th></tr></thead><tbody id="cargoBody"></tbody></table></div></div>
+  <p class="gaps" id="gaps"></p>
+</section>
+</main>
+<footer><div class="wrap"><span>MH370 Open Search Map. Sources: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/airplane.md">sources/airplane.md</a>. The model is my own simplified drawing of a 777-200ER from its published dimensions.</span><a href="../">Back to the map</a></div></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fmt = n => n == null ? '–' : Number(n).toLocaleString('en');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const refTitle = r => { const t = D && D.source_index && D.source_index[r] && D.source_index[r].title; return t ? (t.length > 70 ? t.slice(0, 68).replace(/[ ,;:]+S*$/, '') + '…' : t) : r; };
+const REFN = { FI: 'Factual Information, 2015', SIR: 'Safety Investigation Report, 2018' };
+const link = s => s && s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || (s.ref ? (REFN[s.ref] || refTitle(s.ref)) + (s.pages ? ', p. ' + String(s.pages).split(' (')[0] : '') : s.url))}</a>` : (typeof s === 'string' && /^https?:/.test(s) ? `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : esc(s || ''));
+const srcLine = s => { const a = Array.isArray(s) ? s : s ? [s] : []; return a.length ? `<div class="src">Source: ${a.map(link).join(' · ')}</div>` : ''; };
+
+let D;
+try { D = await (await fetch('../sources/airplane.json', { cache: 'no-cache' })).json(); }
+catch { $('#err').hidden = false; $('#err').textContent = 'The aircraft data (sources/airplane.json) could not be loaded.'; throw new Error('no data'); }
+
+// ---------------------------------------------------------------- the layout (metres; x along the aircraft, nose +x; y up; z to the right wing)
+const AC = D.aircraft || {}, LEN = AC.length_m || 63.7, HALF = LEN / 2, R = 3.1, FLOOR = -0.85, HOLD = -2.0;
+const classes = (D.cabin && D.cabin.classes) || [];
+const cls = n => classes.find(c => new RegExp(n, 'i').test(c.name || '')) || {};
+const BIZ = cls('business'), ECO = cls('economy');
+const groupsOf = lay => String(lay || '').split('-').map(Number).filter(n => n > 0);
+// seats across the cabin for a layout like 2-2-2 or 3-3-3: z of each seat, aisles between the groups
+function across(lay, w) {
+  const g = groupsOf(lay); if (!g.length) return [];
+  const gap = 0.55, total = g.reduce((a, n) => a + n * w, 0) + gap * (g.length - 1); let z = -total / 2; const out = [];
+  g.forEach((n, i) => { for (let k = 0; k < n; k++) out.push(z + w * (k + 0.5)); z += n * w + (i < g.length - 1 ? gap : 0); });
+  return out;
+}
+// rows from x0 backwards with pitch p, skipping the exit gaps, until n seats are placed
+function rows(n, lay, w, x0, p, gaps = []) {
+  const zs = across(lay, w), seats = []; let x = x0, r = 0;
+  while (seats.length < n && zs.length) { for (const [a, b] of gaps) if (x <= a && x > b) x = b; for (const z of zs) { if (seats.length < n) seats.push({ x, z, row: r }); } x -= p; r++; }
+  return seats;
+}
+const SEC = [];   // the cabin sections: seats, label, passengers in it
+function section(n, lay, w, xs, label, cls) { const zs = across(lay, w), out = []; let r = 0; while (out.length < n && zs.length) { const x = xs(r); for (const z of zs) if (out.length < n) out.push({ x, z, sec: SEC.length }); r++; } SEC.push({ seats: out, label, cls }); return out; }
+const bizLay = BIZ.layout || '2-3-2', ecoLay = ECO.layout || '2-5-2', perBiz = across(bizLay, 0.62).length || 7, perEco = across(ecoLay, 0.46).length || 9;
+const BIZ_X = [23.4, 21.95, 20.5, 19.05, 16.2];
+const bizA = section(Math.min(BIZ.seats || 0, perBiz * 4), bizLay, 0.62, r => BIZ_X[r], 'Business, rows 1-4', 'biz');
+const bizB = section(Math.max(0, (BIZ.seats || 0) - perBiz * 4), bizLay, 0.62, r => BIZ_X[4 + r], 'Business, row 5', 'biz');
+const BIZ_SEATS = [...bizA, ...bizB];
+const ecoStart = 14.6;
+const ecoA = section(Math.min(ECO.seats || 0, perEco * 16), ecoLay, 0.46, r => ecoStart - r * 0.84, 'Forward economy, rows 11-27', 'eco');
+const ecoB = section(Math.max(0, (ECO.seats || 0) - perEco * 16), ecoLay, 0.46, r => -0.8 - r * 0.84, 'Rear economy, rows 29-41', 'eco');
+const ECO_SEATS = [...ecoA, ...ecoB];
+const occ = (D.occupants && D.occupants.by_class) || {};
+const paxTotal = (D.occupants && D.occupants.passengers) || 0;
+// which seats show a person: the real number per class where it is published, spread evenly (seat numbers were never published)
+function fill(seats, n) { if (!n) return []; const step = seats.length / n, out = []; for (let i = 0; i < n; i++) out.push(Math.min(seats.length - 1, Math.floor(i * step + step / 2))); return out; }
+let bizN = occ.business, ecoN = occ.economy;
+const byClassKnown = bizN != null && ecoN != null;
+if (!byClassKnown) { bizN = 0; ecoN = 0; }
+const bcn = (D.occupants && D.occupants.by_class_note) || '', num = re => { const m = re.exec(bcn); return m ? +m[1] : null; };
+const fwdN = num(/(\d+) in the forward economy/), rearN = num(/(\d+) in the rear economy/);
+const SEC_N = [bizN, 0, fwdN != null ? fwdN : Math.round(ecoN * ecoA.length / (ECO_SEATS.length || 1)), rearN != null ? rearN : ecoN - Math.round(ecoN * ecoA.length / (ECO_SEATS.length || 1))];
+SEC.forEach((x, i) => { x.n = SEC_N[i] || 0; });
+
+// ---------------------------------------------------------------- three.js scene
+const cv = $('#cv'), view = $('#view');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 2000);
+const controls = new OrbitControls(camera, cv);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 6; controls.maxDistance = 260; controls.target.set(0, -1, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(30, 60, 40); scene.add(sun);
+const M = {};   // materials, coloured from the CSS tokens
+const mat = (k, o = {}) => (M[k] = new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0.05, ...o }));
+mat('shell', { transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide });
+mat('solid', { transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
+mat('floor', { transparent: true, opacity: 0.55, side: THREE.DoubleSide });
+mat('seat'); mat('person'); mat('crew'); mat('box'); mat('exit', { side: THREE.DoubleSide });
+M.wire = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.55 });
+const shellGroup = new THREE.Group(), cabinGroup = new THREE.Group(), cargoGroup = new THREE.Group();
+scene.add(shellGroup, cabinGroup, cargoGroup);
+
+// fuselage: a lathe along x, the tail cone swept up underneath
+const prof = [[-HALF, 0.25], [-HALF + 2.8, 0.9], [-HALF + 6.8, 1.9], [-HALF + 11.8, 2.8], [-HALF + 15.8, R], [HALF - 9.8, R], [HALF - 6.8, 2.95], [HALF - 4.3, 2.5], [HALF - 2.3, 1.8], [HALF - 1.0, 1.1], [HALF - 0.25, 0.5], [HALF, 0.02]];
+const rAt = x => { for (let i = 1; i < prof.length; i++) if (x <= prof[i][0]) { const [x0, r0] = prof[i - 1], [x1, r1] = prof[i]; return r0 + (r1 - r0) * (x - x0) / (x1 - x0); } return 0; };
+const lift = (x, y) => { const k = x < -HALF + 15.8 ? Math.pow((-HALF + 15.8 - x) / 15.8, 1.4) * 2.2 : 0; return y + k * Math.max(0, -y) / R; };
+{
+  const g = new THREE.LatheGeometry(prof.map(([x, r]) => new THREE.Vector2(r, x)), 64); g.rotateZ(-Math.PI / 2);
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, lift(p.getX(i), p.getY(i))); g.computeVertexNormals();
+  shellGroup.add(new THREE.Mesh(g, M.shell));
+  // the wireframe: lines along the body and rings every 2.5 m
+  const pts = [];
+  for (let a = 0; a < 16; a++) { const t = a / 16 * Math.PI * 2; let last = null; for (let x = -HALF; x <= HALF; x += 0.5) { const r = rAt(x), q = new THREE.Vector3(x, lift(x, r * Math.cos(t)), r * Math.sin(t)); if (last) pts.push(last, q); last = q; } }
+  for (let x = -HALF + 1.5; x < HALF - 0.5; x += 2.5) { const r = rAt(x); let last = null; for (let a = 0; a <= 48; a++) { const t = a / 48 * Math.PI * 2, q = new THREE.Vector3(x, lift(x, r * Math.cos(t)), r * Math.sin(t)); if (last) pts.push(last, q); last = q; } }
+  shellGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), M.wire));
+}
+// a flat part from an outline in (x, span) metres, thickness t, mirrored for both sides
+function surface(outline, t, place, both = true) {
+  const s = new THREE.Shape(outline.map(([x, z]) => new THREE.Vector2(x, z)));
+  const g = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }); g.rotateX(Math.PI / 2);
+  const out = []; for (const side of both ? [1, -1] : [1]) { const m = new THREE.Mesh(g, M.solid); m.scale.z = side; place(m, side); shellGroup.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), M.wire); e.scale.z = side; place(e, side); shellGroup.add(e); out.push(m); }
+  return out;
+}
+const SPAN = (AC.wingspan_m || 60.9) / 2;
+surface([[4.2, 2.6], [-14.2, SPAN], [-16.9, SPAN], [-9.6, 9.5], [-10.4, 2.6]], 0.45, (m, s) => { m.position.y = -1.7; m.rotation.x = -s * 0.1; });                 // wings, 6 degrees dihedral
+surface([[-24.4, 0.6], [-29.6, 10.7], [-31.1, 10.7], [-30.4, 0.6]], 0.25, (m, s) => { m.position.y = 0.9; m.rotation.x = -s * 0.12; });                         // tailplane
+surface([[-21.8, 0], [-29.4, 9.6], [-31.4, 9.6], [-31.4, 0]], 0.35, m => { m.rotation.x = -Math.PI / 2; m.position.set(0, 2.4, 0.175); }, false);             // fin
+// engines (Trent 892): nacelles under the wings
+for (const s of [1, -1]) {
+  const n = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.25, 6.4, 32, 1, true), M.solid); n.rotation.z = Math.PI / 2; n.position.set(1.4, -3.5, s * 9.7); shellGroup.add(n);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(1.55, 1.25, 6.4, 24, 1, true), 1), M.wire); e.rotation.z = Math.PI / 2; e.position.copy(n.position); shellGroup.add(e);
+  const py = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.4, 0.35), M.solid); py.position.set(-0.6, -2.4, s * 9.7); shellGroup.add(py);
+}
+// the cabin floor and the hold floor
+{ const f = new THREE.Mesh(new THREE.BoxGeometry(HALF - 2.2 + 22.4, 0.06, 5.5), M.floor); f.position.set((HALF - 2.2 - 22.4) / 2, FLOOR, 0); cabinGroup.add(f); }
+// exits L1-L4 / R1-R4: red marks on the hull
+const EXITS = [25.0, 17.6, 0.0, -13.4];
+for (const x of EXITS) for (const s of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.9), M.exit); m.position.set(x, FLOOR + 1.05, s * (R + 0.02)); m.rotation.y = s > 0 ? 0 : Math.PI; shellGroup.add(m); }
+
+// seats and people: instanced, so 282 seats stay cheap
+const seatGeo = mergeGeometries([new THREE.BoxGeometry(0.5, 0.12, 0.44).translate(0, 0.42, 0), new THREE.BoxGeometry(0.1, 0.75, 0.44).translate(-0.24, 0.75, 0)]);
+const bizGeo = seatGeo.clone().scale(1.35, 1, 1.3);
+const personGeo = mergeGeometries([new THREE.CapsuleGeometry(0.17, 0.42, 4, 8).translate(-0.06, 0.82, 0), new THREE.SphereGeometry(0.13, 12, 8).translate(-0.04, 1.32, 0)]);
+const tmp = new THREE.Object3D(), col = new THREE.Color();
+function instanced(geo, material, items, y) {
+  const m = new THREE.InstancedMesh(geo, material, Math.max(1, items.length)); m.count = items.length;
+  items.forEach((s, i) => { tmp.position.set(s.x, y, s.z); tmp.rotation.set(0, 0, 0); tmp.updateMatrix(); m.setMatrixAt(i, tmp.matrix); m.setColorAt(i, col.set(0xffffff)); });
+  m.instanceMatrix.needsUpdate = true; cabinGroup.add(m); return m;
+}
+const bizMesh = instanced(bizGeo, M.seat, BIZ_SEATS, FLOOR), ecoMesh = instanced(seatGeo, M.seat, ECO_SEATS, FLOOR);
+const bizPax = fill(bizA, SEC[0].n).map(i => bizA[i]), ecoPax = [...fill(ecoA, SEC[2].n).map(i => ecoA[i]), ...fill(ecoB, SEC[3].n).map(i => ecoB[i])];
+const paxMesh = instanced(personGeo, M.person, [...bizPax, ...ecoPax], FLOOR);
+const PAXCOL = ['#3b5bdb', '#2b8a3e', '#c92a2a', '#5f3dc4', '#e67700', '#0b7285', '#495057', '#a61e4d', '#364fc7', '#087f5b'];
+[...bizPax, ...ecoPax].forEach((_, i) => paxMesh.setColorAt(i, col.set(PAXCOL[(i * 7) % PAXCOL.length])));
+
+// crew: two in the cockpit, the cabin crew at the galleys and doors, two with a trolley in the aisle
+const crew = (D.crew || []).map((c, i) => ({ ...c, i }));
+const isPilot = c => /captain|first officer|pilot/i.test(c.role || '');
+const pilots = crew.filter(isPilot), cabin = crew.filter(c => !isPilot(c));
+const aisleZ = across(ECO.layout || '3-3-3', 0.46).length ? (() => { const g = groupsOf(ECO.layout || '3-3-3'), w = 0.46, gap = 0.55, total = g.reduce((a, n) => a + n * w, 0) + gap * (g.length - 1); return -total / 2 + g[0] * w + gap / 2; })() : -0.9;
+const STATIONS = [[26.0, 0.9], [26.0, -0.9], [17.6, 0.9], [17.6, -0.9], [0.0, 1.4], [0.0, -1.4], [-14.6, 1.0], [-14.6, -1.0]];
+const crewSpots = [];
+pilots.forEach((c, k) => crewSpots.push({ c, x: HALF - 3.4, z: k === 0 ? -0.55 : 0.55, sit: true, where: k === 0 ? 'Left seat of the cockpit' : 'Right seat of the cockpit' }));
+let trolleyCrew = [];
+cabin.forEach((c, k) => {
+  if (k === 1 || k === 2) { trolleyCrew.push(c); return; }   // two walk the trolley
+  const st = STATIONS[crewSpots.length % STATIONS.length]; crewSpots.push({ c, x: st[0], z: st[1], where: 'At a galley or door station' });
+});
+const crewMeshes = [];
+const crewGeoSit = personGeo, crewGeoStand = mergeGeometries([new THREE.CapsuleGeometry(0.17, 0.85, 4, 8).translate(0, 0.62, 0), new THREE.SphereGeometry(0.13, 12, 8).translate(0, 1.32, 0)]);
+const cockpitSeats = [];
+for (const s of crewSpots) {
+  const m = new THREE.Mesh(s.sit ? crewGeoSit : crewGeoStand, M.crew); m.position.set(s.x, s.sit ? FLOOR : FLOOR, s.z); if (!s.sit) m.position.y = FLOOR + 0.05; m.userData = { kind: 'crew', spot: s }; cabinGroup.add(m); crewMeshes.push(m);
+  if (s.sit) { const cs = new THREE.Mesh(bizGeo, M.seat); cs.position.set(s.x, FLOOR, s.z); cabinGroup.add(cs); cockpitSeats.push(cs); }
+}
+const trolley = new THREE.Group(); cabinGroup.add(trolley);
+{ const b = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.0, 0.3), M.box); b.position.y = FLOOR + 0.55; trolley.add(b); b.userData = { kind: 'trolley' }; crewMeshes.push(b); }
+trolleyCrew.forEach((c, k) => { const m = new THREE.Mesh(crewGeoStand, M.crew); m.position.set(k ? -0.75 : 0.75, FLOOR + 0.05, 0); m.userData = { kind: 'crew', spot: { c, where: 'In the aisle with the trolley (drawn: the service timing is not known)', trolley: true } }; trolley.add(m); crewMeshes.push(m); });
+trolley.position.set(ecoStart - 6, 0, aisleZ);
+// the trolley walks the forward economy aisle
+const trolleyA = ecoStart - 1.0, trolleyB = ecoStart - 15 * 0.84 + 1.0;
+
+// cargo: LD3 containers in the forward and aft holds, coloured by the item they stand for (hold positions were not published)
+const cargoItems = ((D.cargo && D.cargo.items) || []).filter(i => i.weight_kg > 0);
+const totalKg = cargoItems.reduce((a, i) => a + i.weight_kg, 0);
+const SLOTS = []; for (let x = 19.2; x > 6.8; x -= 1.62) for (const z of [-0.8, 0.8]) SLOTS.push({ x, z, hold: 'Forward hold' });
+for (let x = -4.6; x > -14.4; x -= 1.62) for (const z of [-0.8, 0.8]) SLOTS.push({ x, z, hold: 'Aft hold' });
+const kindCol = it => /mangosteen|fruit/i.test(it.description) ? 'fruit' : /lithium|batter/i.test(it.description) ? 'bat' : /bag/i.test(it.description) ? 'bag' : 'cargo';
+const boxes = [];
+{
+  // each item gets at least one container, the rest in proportion to weight
+  let n = SLOTS.length, left = n - cargoItems.length; const share = cargoItems.map(it => 1 + Math.floor(left * it.weight_kg / (totalKg || 1)));
+  let si = 0; cargoItems.forEach((it, k) => { for (let j = 0; j < share[k] && si < n; j++, si++) boxes.push({ ...SLOTS[si], it, k }); });
+  const g = new THREE.BoxGeometry(1.5, 1.55, 1.5); const m = new THREE.InstancedMesh(g, M.box, Math.max(1, boxes.length)); m.count = boxes.length;
+  boxes.forEach((b, i) => { tmp.position.set(b.x, HOLD, b.z); tmp.updateMatrix(); m.setMatrixAt(i, tmp.matrix); });
+  m.userData.kind = 'cargo'; cargoGroup.add(m); var cargoMesh = m;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), M.wire); for (const b of boxes) { const c = e.clone(); c.position.set(b.x, HOLD, b.z); cargoGroup.add(c); }
+}
+
+// ---------------------------------------------------------------- colours from the theme
+function paint() {
+  const c = k => new THREE.Color(css(k) || '#888');
+  M.shell.color = c('--m-shell'); M.solid.color = c('--m-shell'); M.wire.color = c('--m-wire'); M.floor.color = c('--m-floor');
+  M.crew.color = c('--m-crew'); M.exit.color = c('--m-exit'); M.box.color = c('--m-cargo'); M.seat.color.set(0xffffff); M.person.color.set(0xffffff);
+  const biz = c('--m-biz'), eco = c('--m-eco');
+  BIZ_SEATS.forEach((_, i) => bizMesh.setColorAt(i, biz)); ECO_SEATS.forEach((_, i) => ecoMesh.setColorAt(i, eco)); cockpitSeats.forEach(s => { s.material = M.seat; });
+  for (const m of [bizMesh, ecoMesh]) if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  boxes.forEach((b, i) => cargoMesh.setColorAt(i, c('--m-' + kindCol(b.it)))); if (cargoMesh.instanceColor) cargoMesh.instanceColor.needsUpdate = true;
+  M.sel = c('--m-sel'); mark(); render();
+}
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+
+// ---------------------------------------------------------------- views and the glide between them
+const POSE = {
+  iso: { dir: new THREE.Vector3(0.62, 0.62, 0.48), up: new THREE.Vector3(0, 1, 0), fit: 1.0 },
+  side: { dir: new THREE.Vector3(0, 0.02, 1), up: new THREE.Vector3(0, 1, 0), fit: 1.0 },
+  top: { dir: new THREE.Vector3(0, 1, 0.0001), up: new THREE.Vector3(1, 0, 0), fit: 1.0 },
+};
+let mode = 'iso', anim = null;
+function fitDist(m) {
+  const a = camera.aspect, t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const w = m === 'top' ? (AC.wingspan_m || 61) : LEN, h = m === 'top' ? LEN : m === 'side' ? 20 : 40;
+  const across = m === 'top' ? [w, h] : [w, h];
+  return Math.max(across[0] * 0.56 / (t * a), across[1] * 0.6 / t) * (m === 'iso' ? 0.78 : 1);
+}
+function poseOf(m, target = new THREE.Vector3(0, -1, 0), dist) {
+  const p = POSE[m]; return { pos: target.clone().add(p.dir.clone().normalize().multiplyScalar(dist ?? fitDist(m))), target: target.clone(), up: p.up.clone() };
+}
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function glide(to, ms = 1300) {
+  const from = { pos: camera.position.clone(), target: controls.target.clone(), up: camera.up.clone() };
+  if (reduce) ms = 1;
+  // swing around the target (not through the model): interpolate the direction on the sphere, and the distance
+  const d0 = from.pos.clone().sub(from.target), d1 = to.pos.clone().sub(to.target), r0 = d0.length(), r1 = d1.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(d0.clone().normalize(), d1.clone().normalize()), qi = new THREE.Quaternion();
+  anim = { t0: performance.now(), ms, step: k => {
+    const e = ease(k); qi.identity().slerp(q, e);
+    const tg = from.target.clone().lerp(to.target, e), dir = d0.clone().normalize().applyQuaternion(qi).multiplyScalar(r0 + (r1 - r0) * e);
+    camera.position.copy(tg).add(dir); controls.target.copy(tg); camera.up.copy(from.up).lerp(to.up, e).normalize(); camera.lookAt(tg);
+  } };
+  controls.enabled = false;
+}
+function setMode(m) {
+  mode = m; for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-checked', String(b.dataset.view === m));
+  glide(poseOf(m));
+}
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.view)));
+document.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
+  if (b.dataset.show === 'notes' || b.dataset.show === 'debris') { CL_ON[b.dataset.show] = on; render(); return; }
+  ({ cabin: cabinGroup, cargo: cargoGroup, shell: shellGroup })[b.dataset.show].visible = on; render();
+}));
+
+// ---------------------------------------------------------------- picking
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let sel = null;   // { kind, ... }
+function pickAt(e) {
+  const r = cv.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
+  const targets = []; if (cabinGroup.visible) targets.push(paxMesh, bizMesh, ecoMesh, ...crewMeshes); if (cargoGroup.visible) targets.push(cargoMesh);
+  const h = ray.intersectObjects(targets, false)[0]; if (!h) return null;
+  const o = h.object;
+  if (o === paxMesh || o === bizMesh || o === ecoMesh) {
+    const all = [...bizPax, ...ecoPax], s = o === paxMesh ? all[h.instanceId] : (o === bizMesh ? BIZ_SEATS : ECO_SEATS)[h.instanceId];
+    const biz = o === paxMesh ? h.instanceId < bizPax.length : o === bizMesh; return { kind: 'seat', s, biz, person: o === paxMesh, label: (biz ? 'Business' : 'Economy') + (o === paxMesh ? ': a passenger' : ': a seat') };
+  }
+  if (o === cargoMesh) { const b = boxes[h.instanceId]; return { kind: 'cargo', b, k: b.k, label: b.it.description }; }
+  if (o.userData.kind === 'trolley') return { kind: 'trolley', label: 'The service trolley' };
+  const sp = o.userData.spot; return { kind: 'crew', sp, label: `${sp.c.role}${sp.c.name ? ': ' + sp.c.name : ''}` };
+}
+let down = null;
+cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+cv.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const p = pickAt(e); select(p, true); });
+cv.addEventListener('pointermove', e => {
+  if (e.buttons) { $('#tip').hidden = true; return; }
+  const p = pickAt(e), tip = $('#tip'); cv.style.cursor = p ? 'pointer' : '';
+  if (!p) { tip.hidden = true; return; } const r = view.getBoundingClientRect(); tip.hidden = false; tip.textContent = p.label; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
+});
+cv.addEventListener('pointerleave', () => { $('#tip').hidden = true; });
+// the selected item: a ring under it, and its own colour
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.06, 8, 40), new THREE.MeshBasicMaterial()); ring.rotation.x = Math.PI / 2; ring.visible = false; scene.add(ring);
+function mark() {
+  ring.material.color = M.sel || new THREE.Color('#fab005'); ring.visible = false;
+  if (!sel) return render();
+  let p = null, s = 0.55;
+  if (sel.kind === 'seat') p = new THREE.Vector3(sel.s.x, FLOOR + 0.03, sel.s.z);
+  if (sel.kind === 'crew') { const m = crewMeshes.find(m => m.userData.spot && m.userData.spot.c === sel.sp.c); if (m) { p = new THREE.Vector3(); m.getWorldPosition(p); p.y = FLOOR + 0.03; } }
+  if (sel.kind === 'cargo') { p = new THREE.Vector3(sel.b.x, HOLD - 0.76, sel.b.z); s = 1.15; }
+  for (const c of allCl || []) c.box.setAttribute('aria-pressed', String(sel.kind === 'callout' && sel.c === c));
+  if (p) { ring.position.copy(p); ring.scale.setScalar(s / 0.55); ring.visible = true; }
+  render();
+}
+function flyTo(p) { if (mode !== 'iso') { mode = 'iso'; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.view === 'iso'))); } glide(poseOf('iso', p, 11)); }
+function select(p, fly) {
+  sel = p; mark(); showInfo();
+  if (p && fly) {
+    const at = p.kind === 'seat' ? new THREE.Vector3(p.s.x, FLOOR + 0.8, p.s.z) : p.kind === 'cargo' ? new THREE.Vector3(p.b.x, HOLD, p.b.z) : p.kind === 'crew' ? (() => { const m = crewMeshes.find(m => m.userData.spot && m.userData.spot.c === p.sp.c); const v = new THREE.Vector3(); m && m.getWorldPosition(v); v.y = FLOOR + 0.9; return v; })() : null;
+    if (at) flyTo(at);
+  }
+  document.querySelectorAll('#crewList button').forEach(b => b.setAttribute('aria-current', String(!!p && p.kind === 'crew' && +b.dataset.i === p.sp.c.i)));
+  document.querySelectorAll('#cargoBody tr').forEach(r => r.setAttribute('aria-current', String(!!p && p.kind === 'cargo' && +r.dataset.k === p.k)));
+}
+
+// ---------------------------------------------------------------- the details card
+const occT = D.occupants || {};
+const nat = (occT.nationalities || []).slice().sort((a, b) => b.count - a.count);
+function showInfo() {
+  const box = $('#info'); let h = '';
+  const back = '<button type="button" class="backbtn" data-back>← The aircraft</button>';
+  if (!sel) {
+    h = `<div class="eyebrow">The aircraft</div><h3>${esc(AC.type || 'Boeing 777-200ER')}, ${esc(AC.registration || '9M-MRO')}</h3>
+      <dl>${[['Serial number (MSN)', AC.msn], ['First flight', AC.first_flight], ['Delivered', AC.delivered], ['Engines', ENG], ['APU', AC.apu && String(AC.apu).split(',')[0]], ['Length', AC.length_m && AC.length_m + ' m'], ['Wingspan', AC.wingspan_m && AC.wingspan_m + ' m'],
+        ['Flight hours', fmt(AC.flight_hours)], ['Cycles', fmt(AC.cycles)], ['Take-off weight', AC.takeoff_weight_kg && fmt(AC.takeoff_weight_kg) + ' kg'], ['Fuel at departure', AC.fuel_kg_at_departure && fmt(AC.fuel_kg_at_departure) + ' kg'],
+        ['Seats', D.cabin && `${D.cabin.total_seats} (${BIZ.seats} business, ${ECO.seats} economy)`], ['Last check', AC.last_maintenance && String(AC.last_maintenance).split(/ at |[.;]/)[0]], ['Aboard', paxTotal && `${paxTotal} passengers, ${crew.length} crew`]].filter(([, v]) => v != null && v !== '' && v !== '–').map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <p><span class="sw" style="background:${css('--m-biz')}"></span>Business <span class="sw" style="background:${css('--m-eco')};margin-left:10px"></span>Economy <span class="sw" style="background:${css('--m-crew')};margin-left:10px"></span>Crew <span class="sw" style="background:${css('--m-cargo')};margin-left:10px"></span>Cargo</p>
+      ${srcLine(AC.sources)}`;
+  } else if (sel.kind === 'seat') {
+    const c = sel.biz ? BIZ : ECO, n = sel.biz ? bizN : ecoN, sc = SEC[sel.s.sec];
+    h = `${back}<div class="eyebrow">${esc(sc ? sc.label : (sel.biz ? 'Business' : 'Economy'))}</div><h3>${sel.person ? 'A passenger in this section' : 'A seat in this section'}</h3>
+      <dl>${[['Passengers in this section', sc && byClassKnown ? `${sc.n} of ${sc.seats.length} seats` : null], ['Class', `${c.name || ''}: ${n} passengers, ${c.seats} seats`], ['Layout', c.layout], ['Rows', c.rows], ['Seat letters', c.seat_letters], ['Seat pitch', c.seat_pitch_in && c.seat_pitch_in + ' in']].filter(([, v]) => v != null && v !== '').map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <div class="note">Who sat where was never published, so the figures are not anyone in particular: they show ${byClassKnown ? 'how full each section was, from the official counts' : 'the cabin layout'}. Out of respect for the passengers and their families, this page names no one who was not crew.</div>
+      <p>${paxTotal} passengers from ${nat.length || 'many'} countries were aboard${occT.children != null ? `, ${occT.children} of them children` : ''}${occT.infants != null ? ` and ${occT.infants} infants` : ''}.</p>${srcLine(D.cabin && D.cabin.source)}`;
+  } else if (sel.kind === 'crew') {
+    const c = sel.sp.c;
+    h = `${back}<div class="eyebrow">Crew${c.name ? '' : ' · name not linked to this role in the sources'}</div><h3>${esc(c.name || c.role)}</h3><dl>${[['Role', c.role], ['Age', c.age], ['Experience', c.experience], ['Note', c.note]].filter(([, v]) => v != null && v !== '').map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <p>${esc(sel.sp.where)}.${sel.sp.sit ? '' : ' Where each cabin crew member was at any moment is not known; the stations are drawn to show the crew\'s places.'}</p>${srcLine(c.source)}`;
+  } else if (sel.kind === 'callout') {
+    h = back + calloutInfo(sel.c);
+  } else if (sel.kind === 'trolley') {
+    h = `${back}<div class="eyebrow">The cabin</div><h3>The service trolley</h3><p>Two of the cabin crew drawn with a trolley in the aisle. When the meal service happened is not documented; it is here to show the cabin as it worked.</p>`;
+  } else if (sel.kind === 'cargo') {
+    const it = sel.b.it;
+    h = `${back}<div class="eyebrow">Cargo: ${esc(sel.b.hold)}</div><h3>${esc(it.description)}</h3><dl>${[['Pieces', it.pieces != null ? fmt(it.pieces) : null], ['Weight', fmt(it.weight_kg) + ' kg'], ['Share of the cargo', totalKg ? (it.weight_kg / totalKg * 100).toFixed(1) + ' %' : null]].filter(([, v]) => v != null).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      ${it.notes ? `<p>${esc(it.notes)}</p>` : ''}<div class="note">The report gives the loading positions of only some containers (see the notes). The drawing colours the containers in proportion to the weights in the manifest, not by those positions.</div>${srcLine(D.cargo && D.cargo.sources)}`;
+  }
+  box.innerHTML = h; const b = box.querySelector('[data-back]'); if (b) b.addEventListener('click', () => { select(null); setMode(mode); });
+}
+
+// ---------------------------------------------------------------- the lists
+$('#crewList').innerHTML = crew.map(c => `<li><button type="button" data-i="${c.i}"><span class="sw" style="background:var(--m-crew)"></span><span>${esc(c.name || c.role)}<small>${esc(c.role)}${c.age ? ', ' + esc(c.age) : ''}</small></span><span class="v"></span></button></li>`).join('') || '<li>Not loaded.</li>';
+$('#crewList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = crew[+b.dataset.i];
+  const m = crewMeshes.find(m => m.userData.spot && m.userData.spot.c === c); select({ kind: 'crew', sp: m.userData.spot, label: c.role }, true); $('#view').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
+{
+  const max = nat.length ? nat[0].count : 1;
+  $('#paxBox').innerHTML = `<p class="gaps" style="margin:0 0 10px">${paxTotal} passengers${byClassKnown ? `: ${bizN} in business, ${ecoN} in economy` : ''}. By nationality, as in the official manifest:</p>
+    <div class="bars">${nat.map(n => `<div class="r"><span>${esc(n.country)}</span><span>${n.count}</span><i><b style="width:${(n.count / max * 100).toFixed(1)}%"></b></i></div>`).join('')}</div>
+    <p class="gaps" style="margin:12px 0 0">The page shows no passenger names and no seat numbers: the seats were never published, and the people were not public figures. ${srcLine(occT.sources)}</p>
+    <p style="margin:10px 0 0"><button type="button" class="seg" style="padding:6px 12px;border-radius:9px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:var(--fg)" data-cabin>Show the cabin</button></p>`;
+  $('#paxBox [data-cabin]').addEventListener('click', () => { const s = ECO_SEATS[Math.floor(ECO_SEATS.length / 3)] || BIZ_SEATS[0]; if (s) select({ kind: 'seat', s, biz: !ECO_SEATS.length, person: false }, true); $('#view').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
+}
+$('#cargoLead').textContent = D.cargo ? `${fmt(D.cargo.total_kg || totalKg)} kg of cargo, as listed in the official report. Pick a row to see where it is drawn.` : 'The cargo list could not be loaded.';
+$('#cargoBody').innerHTML = cargoItems.map((it, k) => `<tr data-k="${k}" tabindex="0"><td><span class="sw" style="background:var(--m-${kindCol(it)})"></span>${esc(it.description)}</td><td class="num">${it.pieces != null ? fmt(it.pieces) : '–'}</td><td class="num">${fmt(it.weight_kg)} kg</td><td>${esc(it.notes || '')}</td></tr>`).join('');
+const pickRow = r => { const k = +r.dataset.k, b = boxes.find(b => b.k === k); if (b) { select({ kind: 'cargo', b, k }, true); $('#view').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } };
+$('#cargoBody').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) pickRow(r); });
+$('#cargoBody').addEventListener('keydown', e => { const r = e.target.closest('tr'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickRow(r); } });
+{ const g = [AC.gaps, D.cabin && D.cabin.gaps, D.cargo && D.cargo.gaps].flat().filter(Boolean).map(x => typeof x === 'string' ? x : x.text || ''); $('#gaps').innerHTML = g.length ? '<b>Not published, or sources disagree:</b> ' + g.map(esc).join(' ') + ' Details: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/airplane.md">sources/airplane.md</a>.' : ''; }
+
+// ---------------------------------------------------------------- callouts: facts about the aircraft and the debris found
+const SIR = { url: 'https://web.archive.org/web/2018id_/http://mh370.mot.gov.my/MH370SafetyInvestigationReport.pdf', title: 'Safety Investigation Report MH370, 2018' };
+const FI15 = { url: 'https://www.mot.gov.my/en/Laporan%20MH%20370/Factual%20Information%20Safety%20Investigation%20For%20MH370.pdf', title: 'Factual Information, 2015' };
+const DEBRIS_SUM = { url: 'https://www.mot.gov.my/en/Laporan%20MH%20370/Summary%20of%20Debris%20Recovered%20-%20Updated%2030%20Dec%202018.pdf', title: 'Summary of Possible MH370 Debris Recovered, 30 Dec 2018' };
+const NOTE_C = '#4dabf7';
+const ENG = String(AC.engines || 'Rolls-Royce Trent 892').split('. ')[0].replace(/^2 x /, '2 × ');
+const NOTES = [
+  { at: [5.0, -3.5, 9.7], b: 'Rolls-Royce', t: 'Trent 892 engines', by: 'Engines',
+    body: `<p>${esc(AC.engines || 'Two Rolls-Royce Trent 892 engines')}</p><p>The ATSB's end-of-flight analysis has both engines running out of fuel shortly before the last satellite log-on at 00:19:29 UTC, one after the other.</p><p>A piece of an engine cowling with a Rolls-Royce stencil and a right engine fan cowling were found in South Africa and Mozambique in 2016 (switch on "Debris").</p>`, src: [FI15, { url: 'https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf', title: 'ATSB, The Operational Search for MH370, 2017' }] },
+  { at: [-12.5, 3.25, 0], b: '18:25-00:19', bs: 'UTC', t: 'Satellite antenna', by: 'Inmarsat link',
+    body: '<p>After the transponder went silent, the aircraft\'s satellite unit logged on again at 18:25 and answered hourly "handshakes" until 00:19. Their timing gives the seven arcs; their frequency gives the direction south. The antenna is on top of the fuselage (drawn at an approximate place).</p><p><a href="../arcs/">How the arcs are made</a></p>', src: [SIR] },
+  { at: [-20.5, 2.1, 0], b: 'Honeywell', t: 'Flight recorders (never found)', by: 'Flight data and cockpit voice recorder',
+    body: '<p>A Honeywell SSFDR 4700 (the last 25 hours of flight data) and a Honeywell SSCVR 6022 (the last 2 hours of cockpit sound), in a rack above the rear cabin ceiling. The flight data recorder\'s underwater beacon battery had expired in December 2012.</p><p><a href="https://github.com/lilani-dk/mh370-if-found">If MH370 were found: what the recorders could still tell us</a></p>', src: [FI15] },
+  { at: [24.5, -2.2, 0], b: '17:07 / 17:21', bs: 'UTC', t: 'Under the cockpit: the equipment bay', by: 'ACARS and transponder',
+    body: '<p>The last ACARS report came at 17:07 UTC. The transponder stopped at 17:21, near waypoint IGARI, and the aircraft turned back across the peninsula. Both systems sit in the main equipment centre under the cockpit floor.</p><p><a href="../">See the flight on the map</a></p>', src: [SIR] },
+  { at: [HALF - 2.4, 0.6, 0], b: '17:19', bs: 'UTC', t: '"Good night Malaysian three seven zero"', by: 'Cockpit: the last radio call',
+    body: '<p>The last words from the cockpit to Malaysian air traffic control, as the aircraft left Malaysian airspace. Two minutes later the transponder went silent.</p>', src: [SIR] },
+];
+// where each piece of debris came from on the airframe (approximate places on the drawing)
+const SPOT = [[/flaperon/i, [-10.6, -1.9, 12]], [/right outboard flap/i, [-12.3, -2.0, 17.5]], [/left outboard flap/i, [-12.3, -2.0, -17.5]], [/no\. ?7 flap support/i, [-11.6, -2.6, 20]],
+  [/no\. ?1 flap support/i, [-10.2, -2.6, -6.5]], [/horizontal stabiliser/i, [-29, 1.0, 5.5]], [/vertical stabiliser/i, [-28.2, 7.2, 0.2]], [/nose cowl/i, [4.6, -3.0, -9.7]],
+  [/right hand engine fan cowling/i, [2.2, -5.0, 9.7]], [/door r1/i, [25.0, 0.4, 2.7]], [/seat back/i, [9.5, 0.1, -1.4]], [/right wing trailing edge/i, [-11.0, -1.75, 7.5]],
+  [/left wing trailing edge/i, [-11.0, -1.75, -7.5]], [/right aft wing to body/i, [-9.5, -2.9, 2.9]], [/aileron/i, [-15.6, -2.2, 26.3]]];
+const CLS = { confirmed: ['#e8590c', 'Confirmed'], almost: ['#f59f00', 'Almost certainly'], highly: ['#fcc419', 'Highly likely'] };
+const fdate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+let DEBRIS = [];
+try {
+  const g = await (await fetch('../layers/debris.geojson')).json(); const seen = new Map();
+  for (const ft of g.features) { const p = ft.properties; if (p.kind !== 'debris' || !CLS[p.class]) continue; const sp = SPOT.find(([re]) => re.test(p.item)); if (!sp) continue;
+    const key = sp[1].join(); if (seen.has(key)) { seen.get(key).more.push(p); continue; }
+    const d = { at: sp[1], p, more: [] }; seen.set(key, d); DEBRIS.push(d); }
+} catch {}
+const CL_ON = { notes: true, debris: true };
+const clRoot = $('#cls'), clSvg = $('#clsvg');
+const allCl = [...NOTES.map((n, i) => ({ ...n, kind: 'note', id: 'n' + i, c: NOTE_C })),
+  ...DEBRIS.map((d, i) => ({ kind: 'debris', id: 'd' + i, at: d.at, d, c: CLS[d.p.class][0], b: 'Found ' + fdate(d.p.found), t: d.p.item.replace(/\s*\(.*\)$/, ''), by: CLS[d.p.class][1] + ' · ' + String(d.p.place).split(',').slice(-1)[0].trim() }))];
+for (const c of allCl) {
+  c.v = new THREE.Vector3(...c.at);
+  c.dot = document.createElement('button'); c.dot.type = 'button'; c.dot.className = 'cl-dot'; c.dot.style.background = c.c; c.dot.setAttribute('aria-label', c.t);
+  c.box = document.createElement('button'); c.box.type = 'button'; c.box.className = 'cl-box';
+  c.box.innerHTML = `<b>${esc(c.b)}${c.bs ? ` <small>${esc(c.bs)}</small>` : ''}</b><span class="cl-t">${esc(c.t)}</span><span class="cl-by"><i style="background:${c.c}"></i>${esc(c.by)}</span>`;
+  c.line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); clSvg.append(c.line); clRoot.append(c.dot, c.box);
+  const hot = on => { c.dot.classList.toggle('hot', on); c.box.classList.toggle('hot', on); };
+  for (const el of [c.dot, c.box]) { el.addEventListener('click', () => select({ kind: 'callout', c }, false)); el.addEventListener('pointerenter', () => hot(true)); el.addEventListener('pointerleave', () => hot(false)); }
+}
+const proj = new THREE.Vector3(), centre = new THREE.Vector3(0, -1, 0);
+function placeCallouts() {
+  const w = clRoot.clientWidth, h = clRoot.clientHeight, placed = [];
+  centre.copy(controls.target).project(camera); const cx = (centre.x + 1) / 2 * w, cy = (1 - centre.y) / 2 * h;
+  const close = camera.position.distanceTo(controls.target) < 30;   // flown in to an item: only the dots
+  const dots = [];
+  const cr = clRoot.getBoundingClientRect(); for (const el of view.querySelectorAll('.seg')) { const b = el.getBoundingClientRect(); placed.push([b.left - cr.left, b.top - cr.top, b.right - cr.left, b.bottom - cr.top]); }
+  for (const c of allCl) { if (!CL_ON[c.kind === "note" ? "notes" : "debris"]) continue; proj.copy(c.v).project(camera); if (proj.z < 1) { const x = (proj.x + 1) / 2 * w, y = (1 - proj.y) / 2 * h; dots.push([x - 9, y - 9, x + 9, y + 9]); } }
+  for (const c of allCl) {
+    const on = CL_ON[c.kind === "note" ? "notes" : "debris"];
+    proj.copy(c.v).project(camera); const vis = on && proj.z < 1 && Math.abs(proj.x) < 1.05 && Math.abs(proj.y) < 1.05;
+    c.dot.hidden = c.box.hidden = !vis; c.line.style.display = vis ? '' : 'none'; if (!vis) continue;
+    const x = (proj.x + 1) / 2 * w, y = (1 - proj.y) / 2 * h; c.dot.style.left = x + 'px'; c.dot.style.top = y + 'px';
+    if (close || (anim && !reduce)) { c.box.hidden = true; c.line.style.display = 'none'; continue; }
+    let dx = x - cx, dy = y - cy; const L0 = Math.hypot(dx, dy) || 1; dx /= L0; dy /= L0;
+    const bw = c.box.offsetWidth || 160, bh = c.box.offsetHeight || 44; let ok = null;
+    for (let L = 46; L <= 260 && !ok; L += 18) {
+      const bx = x + dx * L + (dx < 0 ? -bw : 0), by = y + dy * L - bh / 2, r = [bx, by, bx + bw, by + bh];
+      if (r[0] < 4 || r[1] < 8 || r[2] > w - 4 || r[3] > h - 40) continue;
+      if (placed.some(q => r[0] < q[2] + 6 && r[2] > q[0] - 6 && r[1] < q[3] + 6 && r[3] > q[1] - 6)) continue;
+      if (dots.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) continue;
+      ok = { bx, by, ex: dx < 0 ? bx + bw : bx, ey: by + bh / 2, r };
+    }
+    if (!ok) { c.box.hidden = true; c.line.style.display = 'none'; continue; }
+    placed.push(ok.r); c.box.style.left = ok.bx + 'px'; c.box.style.top = ok.by + 'px';
+    c.line.setAttribute('x1', x); c.line.setAttribute('y1', y); c.line.setAttribute('x2', ok.ex); c.line.setAttribute('y2', ok.ey);
+  }
+}
+function calloutInfo(c) {
+  if (c.kind === 'note') return `<div class="eyebrow">${esc(c.by)}</div><h3>${esc(c.t)}</h3>${c.body}${srcLine(c.src)}`;
+  const all = [c.d.p, ...c.d.more];
+  return `<div class="eyebrow">Debris found · ${esc(CLS[c.d.p.class][1])}</div><h3>${esc(c.d.p.item)}</h3>` + all.map(p => `<dl><dt>Found</dt><dd>${esc(fdate(p.found))}</dd><dt>Where</dt><dd>${esc(p.place)}</dd><dt>Verdict</dt><dd>${esc(p.classification || CLS[p.class][1])}</dd></dl>${p.picture_link ? `<p><a href="${esc(p.picture_link)}" target="_blank" rel="noopener">${esc(p.picture_label || 'See the photos')} ↗</a></p>` : ''}`).join('') +
+    `<div class="note">The dot shows where this part sat on the aircraft (approximate). Where it washed up is on the map.</div><p><a href="../#4/-18/60/l=db">See the debris on the map</a></p><div class="src">Source: ${esc(c.d.p.source || '')}${c.d.p.page ? ', ' + esc(c.d.p.page) : ''} · ${link(DEBRIS_SUM)}</div>`;
+}
+
+// ---------------------------------------------------------------- size, loop
+function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+let dirty = true; const render = () => { dirty = true; };
+new ResizeObserver(() => { size(); if (!anim && !sel) { const p = poseOf(mode, controls.target); camera.position.copy(p.pos); camera.up.copy(p.up); camera.lookAt(p.target); } render(); }).observe(view);
+size(); { const p = poseOf('iso'); camera.position.copy(p.pos); camera.up.copy(p.up); controls.target.copy(p.target); camera.lookAt(p.target); }
+controls.addEventListener('change', render);
+let tPrev = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now;
+  if (anim) { const k = Math.min(1, (now - anim.t0) / anim.ms); anim.step(k); dirty = true; if (k >= 1) { anim = null; controls.enabled = true; controls.enableRotate = mode === 'iso'; } }
+  if (!reduce && cabinGroup.visible) {   // the trolley walks slowly up and down economy
+    const a = trolleyA, b = trolleyB;
+    trolley.userData.t = (trolley.userData.t || 0) + dt * 0.035; const u = (Math.sin(trolley.userData.t * Math.PI * 2 - Math.PI / 2) + 1) / 2; trolley.position.x = a + (b - a) * u;
+    if (sel && sel.kind === 'crew' && sel.sp.trolley) mark(); dirty = true;
+  }
+  if (controls.enabled) controls.update();
+  if (dirty) { renderer.render(scene, camera); placeCallouts(); dirty = false; }
+}
+paint(); showInfo(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

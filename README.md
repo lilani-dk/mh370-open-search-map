@@ -140,6 +140,13 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
 
 Corrections and better sources are welcome as issues.
 
+## The airplane
+
+[The airplane page](https://lilani-dk.github.io/mh370-open-search-map/airplane/) shows 9M-MRO in 3D (turn it, or glide to a side or top view):
+the seats by class, the 12 crew by role, the cargo holds with the full cargo list, notes on the engines, the satellite antenna and
+the recorders, and where each piece of found debris sat on the aircraft. Its data and sources: [sources/airplane.json](sources/airplane.json),
+[sources/airplane.md](sources/airplane.md). Passenger names and seat numbers were never published, so the page shows none.
+
 ## Related study
 
 [If MH370 were found](https://github.com/lilani-dk/mh370-if-found): what would be left on the seabed after 12+ years, what state the
