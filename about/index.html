@@ -61,6 +61,7 @@ a { color: var(--accent); }
 :root[data-theme="dark"] { --obs: #4ade80; --obs-bg: rgba(74, 222, 128, .13); --trc: #fbbf24; --trc-bg: rgba(251, 191, 36, .13); --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; }
 .eyebrow { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .top { padding-block: 34px 6px; }
+.top > div { flex: 1 1 100%; min-width: 0; }   /* the stats cards span the full content width */
 .top h1 { max-width: 28ch; }
 .top .lead { font-size: 17px; line-height: 1.55; max-width: 62ch; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
