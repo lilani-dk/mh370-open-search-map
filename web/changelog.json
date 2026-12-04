@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-04",
+      "type": "analysis",
+      "title": "What if it went north?",
+      "text": "If the satellite frequency data is set aside, could the timing alone send MH370 north? Yes, though less well: the best northern route turns at 18:41 UTC, flies a 338° great circle at 430 knots up the Bay of Bengal, over Nepal and western Tibet, and ends in southern Kazakhstan at 00:19 UTC. The same fit pointing south still fits the timing better (chi-square 11 against 20 on 7 timings). What rules the north out is the frequency (off by 31-75 Hz on the northern route, within 7 Hz on the southern), the silence of every radar on the way, and the debris in the western Indian Ocean. New layer, off by default; write-up: sources/north-paths.md",
+      "layers": [
+        "np"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "layer",
       "title": "The search ships' trips, hour by hour",
       "text": "A new layer shows the search ships' finished trips as hourly AIS tracks: Seabed Constructor in 2018, ARMADA 78 06 and ARMADA 86 05 in 2025-26, and the Chinese research ship TAN SUO YI HAO in April 2025. The data comes from MH370-CAPTION and is shown with their credit. The 2025-26 \"probably searched\" area is now drawn from these hourly positions instead of Global Fishing Watch's slow-movement boxes: every hour a ship moved under 5 knots in the search region, widened by 2.5 km so the total matches the 7,571 km² Malaysia reported. The shape follows the ships' real survey lines, and shows a few strips the boxes missed.",
