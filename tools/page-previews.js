@@ -1,5 +1,5 @@
 // Social previews (1280 x 640) for the subpages, in the style of tools/social-preview.js: the page's own picture on the right
-// (the 3D aircraft, the seven rings, the timeline) and the title laid over the left side, dark theme.
+// (the 3D aircraft, the 3D globe with the seven rings, the timeline) and the title laid over the left side, dark theme.
 //   node tools/page-previews.js [base-url] [page...]   -> images/preview-airplane.jpg, preview-arcs.jpg, preview-timeline.jpg
 // Needs a local server on BASE and the headless Chrome helper (CHROME_HELPER).
 const { open, sleep } = require(process.env.CHROME_HELPER || 'C:/Users/Rapand/Desktop/Coding/maskivo/tools/test/chrome');
@@ -34,8 +34,10 @@ const PAGES = {
       const m = document.getElementById('map');
       for (const el of document.body.children) if (el.tagName !== 'SCRIPT') el.style.display = 'none';
       document.body.appendChild(m);
-      Object.assign(m.style, { position: 'fixed', left: '300px', top: '0', width: '1280px', height: '640px', zIndex: 1, borderRadius: 0, border: 0, margin: 0 });
-      document.querySelectorAll('.leaflet-control-container, .leaflet-tooltip').forEach(e => e.style.display = 'none');
+      // the 3D globe (since 2026-12-04), seen from the satellite; a box taller than the image so the globe is drawn larger;
+      // the view buttons and the note hidden
+      Object.assign(m.style, { position: 'fixed', left: '380px', top: '-300px', width: '960px', height: '1100px', zIndex: 1, borderRadius: 0, border: 0, margin: 0, flex: 'none', minHeight: '0', background: 'transparent', boxShadow: 'none' });
+      m.querySelectorAll('.gviews, .gnote').forEach(e => e.style.display = 'none');
       document.body.style.overflow = 'hidden'; window.scrollTo(0, 0);
       window.dispatchEvent(new Event('resize'));
     })()`,
