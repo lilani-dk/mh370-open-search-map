@@ -120,7 +120,8 @@ section { padding-block: 26px; } section + section { border-top: 1px solid var(-
 .lst button:hover, .lst button[aria-current="true"] { background: var(--hover); }
 .lst button small { display: block; color: var(--muted); font-size: 12.5px; }
 .lst button .v { font: 500 13px var(--mono); color: var(--muted); white-space: nowrap; }
-.bars { display: grid; gap: 6px; font-size: 13.5px; }
+.bars { display: grid; gap: 0; font-size: 13.5px; }
+.bars .r { padding-block: 8px; } .bars .r + .r { border-top: 1px dashed var(--line); }
 .bars .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
 .bars .r i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--hover); overflow: hidden; } .bars .r i b { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .bars .r span:last-of-type { font: 500 13px var(--mono); color: var(--muted); }
