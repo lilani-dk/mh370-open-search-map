@@ -31,17 +31,18 @@
   --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
   --ring: #e8890c; --sat: #7c3aed; --ges: #0ca678; --earth: #dbe4ee; --earth-line: #9fb2c6;
+  --m-shell: #9fb4cc; --m-wire: #5d7898;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
   --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
   --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
-  --ring: #fab005; --sat: #b197fc; --ges: #38d9a9; --earth: #13202f; --earth-line: #33475d; } }
+  --ring: #fab005; --sat: #b197fc; --ges: #38d9a9; --earth: #13202f; --earth-line: #33475d; --m-shell: #2b4466; --m-wire: #6f93bf; } }
 :root[data-theme="dark"] {
   --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
   --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
   --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
-  --ring: #fab005; --sat: #b197fc; --ges: #38d9a9; --earth: #13202f; --earth-line: #33475d; }
+  --ring: #fab005; --sat: #b197fc; --ges: #38d9a9; --earth: #13202f; --earth-line: #33475d; --m-shell: #2b4466; --m-wire: #6f93bf; }
 * { box-sizing: border-box; }
 html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 html::-webkit-scrollbar { width: 10px; } html::-webkit-scrollbar-track { background: var(--bg); }
@@ -64,6 +65,14 @@ a { color: var(--accent); }
 .top > div { flex: 1 1 100%; min-width: 0; }   /* the stats cards span the full content width */
 .top h1 { max-width: 28ch; }
 .top .lead { font-size: 17px; line-height: 1.55; max-width: 62ch; }
+/* the hero: the text left, the aircraft (9M-MRO) in 3D right; on phones the aircraft under the text */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 8px 28px; align-items: center; }
+.hero > div { min-width: 0; }
+.plane { position: relative; height: 300px; margin: -20px -10px -20px 0; }
+.plane canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; } .plane canvas:active { cursor: grabbing; }
+.plane a { position: absolute; right: 6px; bottom: 4px; font: 500 12px/1.2 var(--mono); color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 8px; }
+.plane a:hover { color: var(--fg); background: var(--hover); }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } .plane { height: 220px; margin: 0 -8px -8px; } }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font: 600 14px/1.2 Inter, system-ui, sans-serif; text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--panel-solid); }
 .btn svg { width: 16px; height: 16px; flex: none; } .btn:hover { border-color: var(--accent); } .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -152,6 +161,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var
 <!-- /topnav -->
 <header class="wrap top">
   <div>
+    <div class="hero"><div>
     <div class="eyebrow">About this map</div>
     <h1>Every underwater search for MH370, as open layers you can check</h1>
     <p class="lead">An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc. Every shape carries its source, its method and how far to trust it. Click any shape on the map to see where it came from.</p>
@@ -160,6 +170,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var
       <a class="btn" href="../"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Open the map</a>
       <a class="btn" id="dlTop" href="../web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a>
     </div>
+    </div><div class="plane" id="plane"><a href="../airplane/">9M-MRO · B777-200ER · open in 3D →</a></div></div>
     <div class="stats">
       <div><b>120,604</b><span>km² sonar coverage, 2014–17</span></div>
       <div><b>~112,000</b><span>km² Ocean Infinity, 2018 (reported)</span></div>
@@ -272,6 +283,62 @@ const GROUPS = [
 (async () => { try { const B = await (await fetch('../web/data-bundle.json', { cache: 'no-cache' })).json(), mb = (B.bytes / 1048576).toFixed(1);
   $('#dlAll span').textContent = `Download all data (ZIP, ${mb} MB)`; $('#dlTop span').textContent = `Download all data (ZIP, ${mb} MB)`;
   $('#dlNote').textContent = `All ${B.files} files: every layer as GeoJSON, with SOURCES.md, the data licence and the method notes. Built ${B.built}.`; } catch {} })();
+</script>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+// the hero's aircraft (owner 2026-12-04): 9M-MRO's outside, as on the Airplane page (the same shapes, without the cabin), turning slowly; drag to turn it
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const box = document.getElementById('plane');
+try {
+  const cv = document.createElement('canvas'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'The aircraft, 9M-MRO, a Boeing 777-200ER, in 3D'); box.prepend(cv);
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 1, 2000);
+  camera.position.set(-78, 46, 112);
+  const controls = new OrbitControls(camera, cv);
+  Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, enableZoom: false, enablePan: false, minPolarAngle: 0.35, maxPolarAngle: 2.2 });
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(30, 60, 40); scene.add(sun);
+  const solid = new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0.05, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide });
+  const shell = solid.clone(); shell.opacity = 0.12;
+  const wire = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.7 });
+  const g0 = new THREE.Group(); scene.add(g0);
+  const HALF = 63.7 / 2, R = 3.1, SPAN = 60.9 / 2;
+  const prof = [[-HALF, 0.25], [-HALF + 2.8, 0.9], [-HALF + 6.8, 1.9], [-HALF + 11.8, 2.8], [-HALF + 15.8, R], [HALF - 9.8, R], [HALF - 6.8, 2.95], [HALF - 4.3, 2.5], [HALF - 2.3, 1.8], [HALF - 1.0, 1.1], [HALF - 0.25, 0.5], [HALF, 0.02]];
+  const rAt = x => { for (let i = 1; i < prof.length; i++) if (x <= prof[i][0]) { const [x0, r0] = prof[i - 1], [x1, r1] = prof[i]; return r0 + (r1 - r0) * (x - x0) / (x1 - x0); } return 0; };
+  const lift = (x, y) => { const k = x < -HALF + 15.8 ? Math.pow((-HALF + 15.8 - x) / 15.8, 1.4) * 2.2 : 0; return y + k * Math.max(0, -y) / R; };
+  { const g = new THREE.LatheGeometry(prof.map(([x, r]) => new THREE.Vector2(r, x)), 48); g.rotateZ(-Math.PI / 2);
+    const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, lift(p.getX(i), p.getY(i))); g.computeVertexNormals();
+    g0.add(new THREE.Mesh(g, shell));
+    const pts = [];
+    for (let a = 0; a < 12; a++) { const t = a / 12 * Math.PI * 2; let last = null; for (let x = -HALF; x <= HALF; x += 0.5) { const r = rAt(x), q = new THREE.Vector3(x, lift(x, r * Math.cos(t)), r * Math.sin(t)); if (last) pts.push(last, q); last = q; } }
+    for (let x = -HALF + 1.5; x < HALF - 0.5; x += 3) { const r = rAt(x); let last = null; for (let a = 0; a <= 40; a++) { const t = a / 40 * Math.PI * 2, q = new THREE.Vector3(x, lift(x, r * Math.cos(t)), r * Math.sin(t)); if (last) pts.push(last, q); last = q; } }
+    g0.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), wire)); }
+  function surface(outline, t, place, both = true) {
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(outline.map(([x, z]) => new THREE.Vector2(x, z))), { depth: t, bevelEnabled: false }); g.rotateX(Math.PI / 2);
+    for (const side of both ? [1, -1] : [1]) for (const o of [new THREE.Mesh(g, solid), new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), wire)]) { o.scale.z = side; place(o, side); g0.add(o); }
+  }
+  surface([[4.2, 2.6], [-14.2, SPAN], [-16.9, SPAN], [-9.6, 9.5], [-10.4, 2.6]], 0.45, (m, s) => { m.position.y = -1.7; m.rotation.x = -s * 0.1; });
+  surface([[-24.4, 0.6], [-29.6, 10.7], [-31.1, 10.7], [-30.4, 0.6]], 0.25, (m, s) => { m.position.y = 0.9; m.rotation.x = -s * 0.12; });
+  surface([[-21.8, 0], [-29.4, 9.6], [-31.4, 9.6], [-31.4, 0]], 0.35, m => { m.rotation.x = -Math.PI / 2; m.position.set(0, 2.4, 0.175); }, false);
+  for (const s of [1, -1]) {
+    const n = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.25, 6.4, 32, 1, true), solid); n.rotation.z = Math.PI / 2; n.position.set(1.4, -3.5, s * 9.7); g0.add(n);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(1.55, 1.25, 6.4, 20, 1, true), 1), wire); e.rotation.z = Math.PI / 2; e.position.copy(n.position); g0.add(e);
+    const py = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.4, 0.35), solid); py.position.set(-0.6, -2.4, s * 9.7); g0.add(py);
+  }
+  g0.position.y = 1;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  const paint = () => { const sh = new THREE.Color(css('--m-shell') || '#888'); solid.color = sh; shell.color = sh; wire.color = new THREE.Color(css('--m-wire') || '#666'); };
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h;
+    // the whole wingspan in view at any width
+    const half = Math.atan(Math.tan(13 * Math.PI / 180) * camera.aspect); camera.position.setLength(Math.max(70, (w < 600 ? 40 : 35) / Math.tan(half))); camera.updateProjectionMatrix(); };
+  size(); new ResizeObserver(size).observe(box);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  controls.autoRotate = !still.matches; controls.autoRotateSpeed = 0.6;
+  let on = true; new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(box);
+  (function loop() { requestAnimationFrame(loop); if (!on && !controls.autoRotate) return; if (on) { controls.update(); renderer.render(scene, camera); } })();
+} catch (e) { box.hidden = true; }
 </script>
 </body>
 </html>
