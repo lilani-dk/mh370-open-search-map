@@ -1152,6 +1152,10 @@ function style(colour, p) {
   if (p.kind === 'ship-route') return { color: colour, weight: 2.5, opacity: .9, dashArray: p.source && /events only/.test(p.source) ? '6 6' : null };
   if (p.kind === 'ship-enroute') return { color: colour, weight: 2.5, opacity: .75, dashArray: '2 7', lineCap: 'round' };   // estimated, to the search zone
   if (p.kind === 'np-path') return { color: p.colour, weight: p.best ? 3 : 1.4, opacity: p.best ? .95 : .5, dashArray: '8 6' };   // north-paths: the timing-only northern fits
+  if (p.kind === 'ds-15') return { color: p.colour, weight: 1.2, dashArray: '4 4', fillColor: p.colour, fillOpacity: .06 };   // descent: 15 NM, the dive, where it meets the sea
+  if (p.kind === 'ds-line') return { color: p.colour, weight: 1.5, opacity: .7, dashArray: '2 5' };
+  if (p.kind === 'ds-sea') return { color: p.colour, weight: 6, opacity: .9, lineCap: 'round' };
+  if (p.kind === 'ds-arc') return { radius: 5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
   if (p.kind === 'ha-path') return { color: p.colour, weight: p.ref ? 2 : 2.4, opacity: .95, dashArray: p.ref ? '4 6' : null };   // hold-after: one colour per hold length
   if (p.kind === 'ha-hold') return { radius: 7, color: p.colour, weight: 2.5, fillColor: p.colour, fillOpacity: .15, dashArray: '3 3' };
   if (p.kind === 'ha-end') return { radius: 5.5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };

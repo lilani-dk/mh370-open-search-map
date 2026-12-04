@@ -1,0 +1,70 @@
+{
+ "about": "The descent after 00:19 from the last two BFOs, on the main routes. A thought experiment for the owner (2026-12-04), not a search area.",
+ "bfo": {
+  "00:19:29": 182,
+  "00:19:37": -2,
+  "bias_hz": 150
+ },
+ "assumptions": {
+  "height_at_001929_ft": [
+   20000,
+   35000
+  ],
+  "dive_ground_speed_kt": [
+   300,
+   500
+  ],
+  "fast": "the downward acceleration goes on to the sea",
+  "slow": "the vertical speed of 00:19:37 is held to the sea"
+ },
+ "routes": [
+  {
+   "mode": "CTT",
+   "route": "red route (constant true track)",
+   "at_001929": {
+    "lat": -37.7501,
+    "lon": 88.8898,
+    "track_deg": 186.7
+   },
+   "vs_001929_ftmin": -4418,
+   "vs_001937_ftmin": -14941,
+   "accel_g": -0.68,
+   "to_sea_s": [
+    39,
+    144
+   ],
+   "to_sea_km": [
+    6.1,
+    37.1
+   ],
+   "to_sea_nm": [
+    3.3,
+    20
+   ]
+  },
+  {
+   "mode": "LNAV",
+   "route": "cyan route (great circle)",
+   "at_001929": {
+    "lat": -38.1906,
+    "lon": 88.0878,
+    "track_deg": 189
+   },
+   "vs_001929_ftmin": -4449,
+   "vs_001937_ftmin": -14969,
+   "accel_g": -0.68,
+   "to_sea_s": [
+    39,
+    144
+   ],
+   "to_sea_km": [
+    6.1,
+    37
+   ],
+   "to_sea_nm": [
+    3.3,
+    20
+   ]
+  }
+ ]
+}
