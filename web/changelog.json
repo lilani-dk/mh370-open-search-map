@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-04",
+      "type": "analysis",
+      "title": "What if it turned south later?",
+      "text": "The routes on the map turn south before the 18:40 phone call, because the call's frequency says the aircraft was already flying south. If that one value is set aside and the turn is held later, the aircraft keeps flying north-west up the Andaman Sea first. A turn up to about 18:45 still fits as well, and ends a little further south on the 7th arc (38.03°S). From 18:50 the satellite timings stop fitting, and a turn at 19:10 or later does not fit at all: the plane is too far from the satellite by 19:41. New layer in What if, off by default; write-up: sources/late-turn.md",
+      "layers": [
+        "lt"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "layer",
       "title": "If it went north: airports on the way",
       "text": "A companion to the northern what-if route: the 25 airports and strips along it with a runway long enough for a 777 (1,830 m or more), from OurAirports. Each popup gives the runway, the height above sea level and roughly when the route would pass. Filled dots are within gliding range of where the best northern route runs out of fuel: Manas International and Kant Air Base near Bishkek, and Lugovoy in Kazakhstan. The map can also be dragged further north, west and east now.",

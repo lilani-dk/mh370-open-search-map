@@ -117,7 +117,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .seg button[aria-pressed="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 
 .about { padding: 6px 8px; font-size: 13px; color: var(--muted); display: grid; gap: 10px; }
-.about p { margin: 0; } .about a { color: var(--accent); text-decoration: none; } .about a:hover { text-decoration: underline; }
+.about p { margin: 0; } .about .abmade { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; } .about a { color: var(--accent); text-decoration: none; } .about a:hover { text-decoration: underline; }
 .about h3 { margin: 6px 0 0; font-size: 13px; color: var(--fg); }
 .legend { display: grid; gap: 7px; }
 .legend div { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: center; }
@@ -164,7 +164,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .leaflet-marker-icon.ship { background: none; border: 0; display: flex; align-items: center; gap: 4px; width: auto !important; white-space: nowrap; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
 .leaflet-marker-icon.ship.old svg path { fill: #adb5bd; }
 /* the ship and its label come above every other marker and callout box while hovered or focused (owner 2026-12-04) */
-.leaflet-marker-icon.ship:hover, .leaflet-marker-icon.ship:focus, .leaflet-marker-icon.ship:focus-within { z-index: 100001 !important; }
+.leaflet-marker-icon.ship:hover, .leaflet-marker-icon.ship:focus, .leaflet-marker-icon.ship:focus-within, .leaflet-marker-icon.sat:hover, .leaflet-marker-icon.sat:focus { z-index: 100001 !important; }
 .leaflet-marker-icon.ship.old span { color: #ced4da; }
 .leaflet-marker-icon.sat { background: none; border: 0; display: flex; align-items: center; gap: 5px; width: auto !important; white-space: nowrap; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
 .leaflet-marker-icon.sat span { font: 500 11.5px/1.35 system-ui, sans-serif; color: #fff; background: rgba(15,20,30,.8); padding: 3px 6px; border-radius: 6px; }
@@ -762,6 +762,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <h3>Glossary</h3>
     <p>Plain explanations of the terms the map uses, from BTO to the 7th arc.</p>
     <button type="button" class="newsmore" data-gloss>Open the glossary</button>
+    <p class="abmade">Made by <a href="https://frederik.lilani.dk" target="_blank" rel="noopener">Frederik Lilani</a>. © 2026 Frederik Lilani. Code under the MIT licence, map layers under CC BY 4.0: free to reuse with credit.</p>
   </div></div>
 </dialog>
 <dialog id="updDlg" class="upddlg" aria-labelledby="updT">
@@ -1079,7 +1080,7 @@ function shipIcon(p, ll) {
   // hourly positions read from MH370-CAPTION (src/caption-track.js) are current: yellow, with the hour in the label
   const auto = p.method === 'read automatically every hour', old = !auto && (p.age_days > 7 || p.method === 'read by hand'), label = old || auto ? (p.method === 'read by hand' || auto ? 'last reported position' : 'last known position') : '';
   const t = p.seen_utc ? new Date(p.seen_utc.replace(' ', 'T') + 'Z') : null, day = t ? t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + (auto ? ', ' + p.seen_utc.slice(11, 16) + ' UTC' : '') : '';
-  return L.marker(ll, { icon: L.divIcon({ className: 'ship' + (old ? ' old' : ''), html: `${svg}<span><b>${esc(p.ship)}</b>${label ? `<br>${label}<br>${esc(day)}` : ''}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: true, title: '', riseOnHover: true, riseOffset: 100001 });
+  return L.marker(ll, { icon: L.divIcon({ className: 'ship' + (old ? ' old' : ''), html: `${svg}<span><b>${esc(p.ship)}</b>${label ? `<br>${label}<br>${esc(day)}` : ''}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: true, title: '', zIndexOffset: 20000, riseOnHover: true, riseOffset: 100001 });   // above the callouts, which rise to 100000 when hovered
 }
 // the satellite of the arcs (src/satellite.js): an SVG satellite with its name. Both arc layers bring it along, so when
 // both are on only the first copy is shown
@@ -1087,7 +1088,7 @@ const SATS = new Set();
 function satSync() { let first = true; for (const m of SATS) { const el = m.getElement(); if (el) el.style.display = first ? '' : 'none'; first = false; } }
 function satIcon(p, ll) {
   const svg = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g stroke="#111" stroke-width="1.2" stroke-linejoin="round"><rect x="1.5" y="12" width="9" height="8" rx="1" fill="#7c3aed"/><rect x="21.5" y="12" width="9" height="8" rx="1" fill="#7c3aed"/><path d="M10.5 16h2M19.5 16h2" fill="none"/><rect x="12.5" y="11.5" width="7" height="9" rx="1.2" fill="#e9d5ff"/><path d="M16 11.5V8" fill="none"/><ellipse cx="16" cy="7" rx="3.2" ry="1.6" fill="#fff"/></g><path d="M6 12v8M26 12v8" stroke="#c4b5fd" stroke-width=".8"/></svg>';
-  const m = L.marker(ll, { icon: L.divIcon({ className: 'sat', html: `${svg}<span><b>${esc(p.name)}</b><br><small>${esc(p.height_km.toLocaleString('en'))} km up</small></span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), keyboard: true, title: '' });
+  const m = L.marker(ll, { icon: L.divIcon({ className: 'sat', html: `${svg}<span><b>${esc(p.name)}</b><br><small>${esc(p.height_km.toLocaleString('en'))} km up</small></span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), keyboard: true, title: '', zIndexOffset: 20000, riseOnHover: true, riseOffset: 100001 });
   m.on('add', () => { SATS.add(m); satSync(); }).on('remove', () => { SATS.delete(m); satSync(); });
   return m;
 }
@@ -1151,6 +1152,8 @@ function style(colour, p) {
   if (p.kind === 'ship-route') return { color: colour, weight: 2.5, opacity: .9, dashArray: p.source && /events only/.test(p.source) ? '6 6' : null };
   if (p.kind === 'ship-enroute') return { color: colour, weight: 2.5, opacity: .75, dashArray: '2 7', lineCap: 'round' };   // estimated, to the search zone
   if (p.kind === 'np-path') return { color: p.colour, weight: p.best ? 3 : 1.4, opacity: p.best ? .95 : .5, dashArray: '8 6' };   // north-paths: the timing-only northern fits
+  if (p.kind === 'lt-path') return { color: p.colour, weight: p.ref ? 2 : 2.4, opacity: .95, dashArray: p.ref ? '4 6' : null };   // late-turn: one colour per turn time
+  if (p.kind === 'lt-end') return { radius: 5.5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
   if (p.kind === 'np-airport') return { radius: p.big ? 6 : 4.5, color: p.colour, weight: 2, fillColor: p.near_end ? p.colour : '#fff', fillOpacity: 1 };   // north-airports: filled = within glide of the end
   if (p.kind === 'np-arc') return { radius: 5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
   if (p.kind === 'ship-hourly') return { color: p.colour || colour, weight: 1.6, opacity: .8 };   // caption-tracks: one colour per ship
