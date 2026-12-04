@@ -5,7 +5,7 @@
       "date": "2026-12-04",
       "type": "feature",
       "title": "New navigation, and two new pages: The last minutes and About",
-      "text": "Every page now has the same bar at the top: Map, Timeline, Arcs, Airplane, The last minutes and About. The last minutes, from the end of the fuel to the sea, is now a page of its own with a larger 3D view, the player, the five phases, what the last two satellite messages say and what the view does not show. About is a page too, with how far to trust each layer, the full glossary with a search, the latest updates and all the data to download.",
+      "text": "Every page now has the same navigation down the left edge (a tab bar along the bottom on phones): Map, Timeline, Arcs, Airplane, The last minutes and About. The last minutes, from the end of the fuel to the sea, is now a page of its own with a larger 3D view, the player, the five phases, what the last two satellite messages say and what the view does not show. About is a page too, with how far to trust each layer, the full glossary with a search, the latest updates and all the data to download.",
       "link": {
         "url": "https://lilani-dk.github.io/mh370-open-search-map/last-minutes/",
         "label": "Open The last minutes"

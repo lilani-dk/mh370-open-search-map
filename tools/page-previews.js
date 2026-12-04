@@ -62,7 +62,7 @@ const PAGES = {
     setup: `(() => {
       const m = document.getElementById('map');
       for (const el of document.body.children) if (el.tagName !== 'SCRIPT' && el !== m) el.style.display = 'none';
-      Object.assign(m.style, { top: '0' }); window.dispatchEvent(new Event('resize'));
+      Object.assign(m.style, { top: '0', left: '0', bottom: '0' }); window.dispatchEvent(new Event('resize'));
       document.querySelectorAll('.leaflet-control-container').forEach(e => e.style.display = 'none');
       if (window.map) map.setView([-30, 88], 4, { animate: false });
     })()`,

@@ -43,13 +43,13 @@
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body { font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
-#map { position: fixed; inset: var(--navh, 0px) 0 0 0; background: var(--bg); }
+#map { position: fixed; inset: 0 0 var(--navb, 0px) var(--navw, 0px); background: var(--bg); }
 #map.neardot, #map.neardot .leaflet-interactive { cursor: pointer !important; }   /* near a dot: a click opens it */
 
 /* floating glass cards */
 .card { background: var(--panel); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
   border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
-#panel { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); left: max(16px, env(safe-area-inset-left)); bottom: 16px;
+#panel { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); left: calc(var(--navw, 0px) + 16px); bottom: 16px;
   width: 360px; display: flex; flex-direction: column; overflow: hidden; transition: transform .25s ease, opacity .25s ease; }
 #panel.closed { transform: translateX(calc(-100% - 24px)); opacity: 0; pointer-events: none; }
 .head { padding: 18px 18px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; }
@@ -128,7 +128,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .legend.lkeys div { grid-template-columns: 78px 1fr; } .legend.lkeys .lb { margin: 0; justify-self: start; }
 
 /* map controls */
-#openPanel { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); left: max(16px, env(safe-area-inset-left)); display: none;
+#openPanel { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); left: calc(var(--navw, 0px) + 16px); display: none;
   align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 13.5px; }
 #openPanel svg { width: 18px; height: 18px; }
 #panel.closed ~ #openPanel { display: flex; }
@@ -367,12 +367,12 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 
 /* ---- time slider, measuring tool, what's new (owner-approved 2026-12-01) ---- */
 /* time bar: bottom centre of the free map area (between the panel and the scale/coordinates), a pill until opened */
-#tbar { position: fixed; z-index: 1000; bottom: 30px; left: calc(392px + (100vw - 392px - 300px) / 2); transform: translateX(-50%); padding: 3px; border-radius: 14px; max-width: calc(100vw - 32px); }
+#tbar { position: fixed; z-index: 1000; bottom: 30px; left: calc((392px + var(--navw, 0px)) + (100vw - (392px + var(--navw, 0px)) - 300px) / 2); transform: translateX(-50%); padding: 3px; border-radius: 14px; max-width: calc(100vw - 32px); }
 /* (owner 2026-12-01) the bar keeps the place it has with the panel open, also when the panel is closed: no jump */
-#tbar.open { width: min(480px, calc(100vw - 392px - 316px)); min-width: 320px; }
+#tbar.open { width: min(480px, calc(100vw - (392px + var(--navw, 0px)) - 316px)); min-width: 320px; }
 /* the Globe view's bar (seabed depth): the same place as the time bar, which it replaces in that view */
-#gbar { position: fixed; z-index: 1000; bottom: 30px; left: calc(392px + (100vw - 392px - 300px) / 2); transform: translateX(-50%); padding: 3px; border-radius: 14px; max-width: calc(100vw - 32px); }
-#gbar.open { width: min(440px, calc(100vw - 392px - 316px)); min-width: 320px; }
+#gbar { position: fixed; z-index: 1000; bottom: 30px; left: calc((392px + var(--navw, 0px)) + (100vw - (392px + var(--navw, 0px)) - 300px) / 2); transform: translateX(-50%); padding: 3px; border-radius: 14px; max-width: calc(100vw - 32px); }
+#gbar.open { width: min(440px, calc(100vw - (392px + var(--navw, 0px)) - 316px)); min-width: 320px; }
 .gbrow { display: flex; align-items: center; gap: 8px; padding: 4px 8px 2px 10px; }
 .gbrow label { font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .gbrow input[type="range"] { flex: 1; min-width: 0; height: 28px; accent-color: var(--accent); cursor: pointer; }
@@ -435,7 +435,7 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .dpin span { padding: 4px 7px; border-radius: 6px; background: rgba(10,16,26,.82); color: #fff; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 .dpin span:empty { display: none; }
 .dlab span { display: inline-block; transform: translate(-50%, -50%); padding: 2px 6px; border-radius: 6px; background: rgba(10,16,26,.82); color: #fff; font: 600 11.5px/1.3 var(--mono); white-space: nowrap; }
-@media (max-width: 720px) { #dcard { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); left: 16px; right: 16px; width: auto; } }
+@media (max-width: 720px) { #dcard { top: auto; bottom: calc(92px + var(--navb, 0px)); left: 16px; right: 16px; width: auto; } }
 .mbtns button { flex: 1; border: 1px solid var(--line); background: var(--hover); border-radius: 9px; padding: 6px 4px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .mbtns button:hover:not(:disabled) { border-color: var(--muted); } .mbtns button:disabled { opacity: .45; cursor: default; }
 #map.measuring, #map.measuring .leaflet-interactive, #map.measuring .leaflet-marker-icon, #map.measuring .cl-dot, #map.measuring .cl-box { cursor: crosshair !important; }
@@ -497,8 +497,8 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .mbtns .primary:hover:not(:disabled) { filter: brightness(1.08); }
 .tourbtn:focus-visible, .gq:focus-visible, .gall:focus-visible, .tourdots button:focus-visible, #fullLink:focus-visible, #eCode:focus-visible, .dlall:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* the first-visit offer and the tour card: top centre of the free map area */
-#tourAsk, #tour { position: fixed; z-index: 1002; top: calc(var(--navh, 0px) + 16px); left: calc(392px + (100vw - 392px - 70px) / 2); transform: translateX(-50%); }
-body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw - 16px - 70px) / 2); }
+#tourAsk, #tour { position: fixed; z-index: 1002; top: calc(var(--navh, 0px) + 16px); left: calc((392px + var(--navw, 0px)) + (100vw - (392px + var(--navw, 0px)) - 70px) / 2); transform: translateX(-50%); }
+body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(var(--navw, 0px) + 16px + (100vw - var(--navw, 0px) - 16px - 70px) / 2); }
 #tourAsk { width: min(340px, calc(100vw - 32px)); padding: 12px 14px; }
 #tourAsk p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); } #tourAsk p b { color: var(--fg); }
 #tour { width: min(400px, calc(100vw - 32px)); padding: 10px 14px 12px; }
@@ -541,7 +541,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
 @media (max-width: 1100px) and (min-width: 721px) {
   /* not enough room between the panel and the scale: the time bar goes above the scale, on the right */
   #tbar, body.panel-closed #tbar, #gbar { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; bottom: 80px; }
-  #tbar.open, body.panel-closed #tbar.open, #gbar.open { width: min(440px, calc(100vw - 424px)); }
+  #tbar.open, body.panel-closed #tbar.open, #gbar.open { width: min(440px, calc(100vw - 424px - var(--navw, 0px))); }
 }
 @media (max-width: 720px) {
   #tbar, body.panel-closed #tbar, #gbar { top: calc(var(--navh, 0px) + 16px); bottom: auto; left: max(16px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 86px); }
@@ -550,31 +550,31 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
   .tbrow .tball { margin-left: auto; }
   .tbticks { display: none; }
   .tbpop { top: calc(100% + 8px); bottom: auto; left: 0; right: auto; width: 100%; }
-  #mcard { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); left: 16px; right: 16px; width: auto; }
+  #mcard { top: auto; bottom: calc(92px + var(--navb, 0px)); left: 16px; right: 16px; width: auto; }
   #tourAsk, #tour, body.panel-closed #tourAsk, body.panel-closed #tour { left: 16px; right: 70px; width: auto; transform: none; }
   #tour { max-height: 52vh; overflow-y: auto; }
   body.touring #tbar, body.touring #tourAsk, body.asking #tbar { display: none; }
-  #ecard { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); left: 16px; right: 16px; width: auto; }
+  #ecard { top: auto; bottom: calc(92px + var(--navb, 0px)); left: 16px; right: 16px; width: auto; }
   .msegs { max-height: 72px; }
   body.measuring #br { display: none; }
 }
 @media (max-width: 720px) {
-  #panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62vh; border-radius: 18px 18px 0 0; border-bottom: 0;
-    padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  #panel { top: auto; left: 0; right: 0; bottom: var(--navb, 0px); width: auto; max-height: 62vh; border-radius: 18px 18px 0 0; border-bottom: 0;
+    padding-bottom: 0; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
   #panel.closed { transform: translateY(calc(100% + 24px)); }
   #panel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--track); margin: 8px auto 0; }
   .head { padding-top: 10px; }
   #closePanel svg { transform: rotate(-90deg); }
-  #openPanel { top: auto; bottom: calc(34px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+  #openPanel { top: auto; bottom: calc(34px + var(--navb, 0px)); left: 50%; transform: translateX(-50%); }
   #readout { display: none; }
   .cl-box { max-width: 170px; padding: 5px 8px 6px; font-size: 11px; border-radius: 10px; } .cl-box b { font-size: 12px; } .cl-by { font-size: 10.5px; }
-  #br { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  #br { bottom: calc(92px + var(--navb, 0px)); }
   body:not(.panel-closed) #br { display: none; }
   body:not(.panel-closed) .leaflet-bottom { display: none; }
   body:not(.panel-closed) #globe .cesium-widget-credits { display: none; }
 }
 /* ---- Globe view (CesiumJS, globe.js; owner chose it 2026-12-01): the same layers on a 3D globe with the seabed in 3D ---- */
-#globe { position: fixed; inset: var(--navh, 0px) 0 0 0; background: #02030a; display: none; }
+#globe { position: fixed; inset: 0 0 var(--navb, 0px) var(--navw, 0px); background: #02030a; display: none; }
 body.globe #globe { display: block; }
 body.globe #map { visibility: hidden; }
 body.globe #tbar, body.globe .mtool, body.globe #mcard, body.globe #dcard, body.globe #br .leaflet-control-scale { display: none !important; }
@@ -601,8 +601,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 </head>
 <body>
 <!-- topnav -->
-<header class="tnav fixed"><div class="tnav-in"><a class="tnav-brand" href="./"><img src="images/logo.svg" alt="" width="28" height="28"><span>MH370 Open Search Map</span></a><nav class="tnav-links" aria-label="Pages"><a href="./" aria-current="page">Map</a><a href="timeline/">Timeline</a><a href="arcs/">Arcs</a><a href="airplane/">Airplane</a><span class="tnav-sep" aria-hidden="true"></span><a href="last-minutes/">The last minutes</a><a href="about/">About</a></nav></div></header>
-<script>{ const a = document.querySelector('.tnav-links [aria-current]'), n = a && a.parentNode; if (n && a.offsetLeft + a.offsetWidth > n.clientWidth - 24) n.scrollLeft = a.offsetLeft - 12; }</script>
+<header class="tnav"><div class="tnav-in"><a class="tnav-brand" href="./" title="MH370 Open Search Map"><img src="images/logo.svg" alt="" width="34" height="34"><span>MH370 Open Search Map</span></a><nav class="tnav-links" aria-label="Pages"><a href="./" title="The map" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Map</a><a href="timeline/" title="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Timeline</a><a href="arcs/" title="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg>Arcs</a><a href="airplane/" title="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Airplane</a><span class="tnav-sep" aria-hidden="true"></span><a href="last-minutes/" title="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg>Last minutes</a><a href="about/" title="About this map"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>About</a></nav></div></header>
 <!-- /topnav -->
 <div id="map" aria-label="Map"></div>
 <div id="globe" aria-label="3D globe"></div>
