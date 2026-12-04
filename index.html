@@ -2192,7 +2192,7 @@ if (LINK.globe) setMode('globe', LINK.globe);
     const plane = new THREE.Group(); { const m = new THREE.MeshStandardMaterial({ color: fg, roughness: .5 }), b = new THREE.Mesh(new THREE.CapsuleGeometry(.12, 1.1, 4, 12), m); b.rotation.z = Math.PI / 2; plane.add(b);
       const w = new THREE.Shape([[-.1, 0], [.22, 0], [-.25, .8], [-.42, .8]].map(([x, y]) => new THREE.Vector2(x, y))), wg = new THREE.ExtrudeGeometry(w, { depth: .03, bevelEnabled: false });
       const w1 = new THREE.Mesh(wg, m); w1.rotation.x = -Math.PI / 2; const w2 = w1.clone(); w2.rotation.x = Math.PI / 2; w2.scale.z = -1; plane.add(w1, w2);
-      const tf = new THREE.Mesh(new THREE.BoxGeometry(.24, .32, .03), m); tf.position.set(-.58, .16, 0); plane.add(tf); plane.scale.setScalar(2.4); }
+      const tf = new THREE.Mesh(new THREE.BoxGeometry(.24, .32, .03), m); tf.position.set(-.58, .16, 0); plane.add(tf); }
     scene.add(plane);
     const label = (v, cls, html) => { const e = document.createElement('span'); if (cls) e.className = cls; e.innerHTML = html; lab.append(e); labels.push({ v, e }); return e; };
     function path() {
@@ -2218,7 +2218,8 @@ if (LINK.globe) setMode('globe', LINK.globe);
       // frame the whole profile: a sphere around it, seen from the front, a little from the left and above
       const zs = GT.map(p => p[1]), xs = GT.map(p => p[0]), lo = new THREE.Vector3(Math.min(...xs), 0, Math.min(-2, ...zs)), hi = new THREE.Vector3(Math.max(...xs) + 2, Y(38000), 2), c = lo.clone().add(hi).multiplyScalar(.5), rad = lo.distanceTo(hi) / 2;
       const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect), dist = rad / Math.sin(Math.min(vf, hf)) * .92;
-      ctl.target.copy(c); if (!moved) cam.position.copy(c).add((kind === 'turn' ? new THREE.Vector3(-.55, .8, .75) : new THREE.Vector3(-.28, .3, 1)).normalize().multiplyScalar(dist)); ctl.update(); render();
+      plane.scale.setScalar(rad * .24);   // the plane is a symbol, not to scale: sized to the framed scene so it reads the same in every option
+      ctl.target.copy(c); if (!moved) cam.position.copy(c).add((kind === 'turn' ? new THREE.Vector3(-.55, .8, .75) : new THREE.Vector3(-.28, .45, 1)).normalize().multiplyScalar(dist)); ctl.update(); render();
     }
     const tmp = new THREE.Vector3();
     function render() { r.render(scene, cam); const w = box.clientWidth, h = box.clientHeight;
