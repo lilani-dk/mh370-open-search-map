@@ -506,6 +506,14 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .dskey li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; } .dskey b { font: italic 600 15px Georgia, 'Times New Roman', serif; }
 .dskey em { font: 600 10.5px/1 Inter, system-ui, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; margin-left: 4px; background: var(--hover); color: var(--muted); }
 .dskey em.measured { color: var(--accent); }
+.ds3d { position: relative; aspect-ratio: 640 / 330; max-width: 100%; border-radius: 12px; overflow: hidden; cursor: grab; touch-action: pan-y;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--panel-solid)), var(--panel-solid) 60%); border: 1px solid var(--line); }
+.ds3d:active { cursor: grabbing; } .ds3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ds3l { position: absolute; inset: 0; pointer-events: none; }
+.ds3l span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 11px/1.2 Inter, system-ui, sans-serif; color: var(--fg); padding: 3px 7px; border-radius: 7px; background: color-mix(in srgb, var(--panel-solid) 80%, transparent); border: 1px solid var(--line); }
+.ds3l span.ph { font: italic 600 15px Georgia, 'Times New Roman', serif; background: none; border: 0; padding: 0; }
+.ds3l span.arc { color: #f08c00; border-color: color-mix(in srgb, #f08c00 45%, transparent); }
+.ds3n { position: absolute; left: 10px; right: 10px; bottom: 6px; margin: 0; font-size: 11px; color: var(--muted); pointer-events: none; }
 .dschart .grid { stroke: var(--line); } .dschart .sea { fill: #1c7ed6; opacity: .25; }
 .dschart .mk { stroke: var(--fg); stroke-dasharray: 3 4; opacity: .5; } .dschart .mkt { fill: var(--fg); font-weight: 600; }
 .updhead { display: grid; gap: 10px; padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
@@ -650,6 +658,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 #globe.hot { cursor: pointer; }
 @media (max-width: 720px) { .gpp { max-width: calc(100vw - 86px); } }
 </style>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body>
 <div id="map" aria-label="Map"></div>
@@ -802,10 +811,11 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <div class="dsctl">
       <span class="dslab" id="dsLabH">Height at 00:19:29</span><div class="dsseg" role="radiogroup" aria-labelledby="dsLabH"><button type="button" role="radio" data-h="35000">35,000 ft</button><button type="button" role="radio" data-h="30000" aria-checked="true">30,000 ft</button><button type="button" role="radio" data-h="25000">25,000 ft</button></div>
       <span class="dslab" id="dsLabK">After 00:19:37</span><div class="dsseg" role="radiogroup" aria-labelledby="dsLabK"><button type="button" role="radio" data-k="fast" aria-checked="true">Keeps speeding up</button><button type="button" role="radio" data-k="slow">Holds its rate</button></div>
+      <span class="dslab" id="dsLabV">View</span><div class="dsseg" role="radiogroup" aria-labelledby="dsLabV"><button type="button" role="radio" data-v="chart" aria-checked="true">Chart</button><button type="button" role="radio" data-v="3d">3D</button></div>
       <button type="button" class="dsplay" id="dsPlay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>Play</span></button>
     </div>
   </div>
-  <div class="updbody"><div class="dsread" id="dsRead" aria-live="polite"></div><svg class="dschart" id="dsChart" viewBox="0 0 640 300" role="img" aria-labelledby="descT"></svg><ol class="dskey" id="dsKey"></ol>
+  <div class="updbody"><div class="dsread" id="dsRead" aria-live="polite"></div><svg class="dschart" id="dsChart" viewBox="0 0 640 300" role="img" aria-labelledby="descT"></svg><div class="ds3d" id="ds3d" hidden><canvas aria-hidden="true"></canvas><div class="ds3l" aria-hidden="true"></div><p class="ds3n">Drag to turn. Heights drawn 4 times taller than they are; over the ground a steady 450 knots is assumed.</p></div><ol class="dskey" id="dsKey"></ol>
     <p class="updfoot">A dive that goes on like this; a pilot pulling out of it could glide much further (the layer "If it was glided"). Method and caveats: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/descent.md" target="_blank" rel="noopener">sources/descent.md</a>.</p></div>
 </dialog>
 <dialog id="updDlg" class="upddlg" aria-labelledby="updT">
@@ -2104,7 +2114,7 @@ if (LINK.globe) setMode('globe', LINK.globe);
 // on, either still speeding up (capped at 30,000 ft/min) or holding the 00:19:37 rate; e the sea. A plane rides the line on Play.
 { const dlg = $('#descDlg'), svg = $('#dsChart'), read = $('#dsRead'), key = $('#dsKey'), FTM = 3.28084, W = 640, H = 300, L = 62, Rt = 18, T = 30, B = 46;
   const VMAX = -30000 / FTM / 60, OUT = -150, START = -180;   // m/s; seconds from 00:19:29: engines out about 00:17, view from 00:16:30
-  let vs = -22.4, acc = -6.7, h0 = 30000, kind = 'fast', raf = 0;
+  let vs = -22.4, acc = -6.7, h0 = 30000, kind = 'fast', raf = 0, S3 = null, view = 'chart', lastT = START;
   const vAfter = t => { const v = kind === 'fast' || t <= 8 ? vs + acc * t : vs + acc * 8; return Math.max(VMAX, v); };   // m/s at t >= 0
   const hAt = t => { if (t <= OUT) return 35000; if (t <= 0) return 35000 + (h0 - 35000) * (t - OUT) / -OUT;   // ft
     let m = h0 / FTM; for (let s = 0; s < t; s += 0.25) m += vAfter(s + 0.125) * Math.min(0.25, t - s); return Math.max(0, m * FTM); };
@@ -2115,6 +2125,7 @@ if (LINK.globe) setMode('globe', LINK.globe);
   const PH = [['a', 'Level at 35,000 ft on autopilot, the last engine still running', 'assumed'], ['b', 'Both engines out (about 00:17), the autopilot drops out and it starts down. When and how fast is not known', 'assumed'],
     ['c', 'The two satellite messages, 8 s apart: the descent rate from their frequencies', 'from the data'], ['d', 'The dive goes on', 'assumed'], ['e', 'The sea', '']];
   function draw(t) {
+    lastT = t;
     const end = tSea(), t1 = Math.max(60, Math.ceil(end / 30) * 30), span = t1 - START, hMax = 38000;
     const x = s => L + (W - L - Rt) * (s - START) / span, y = f => T + (H - T - B) * (1 - f / hMax);
     let g = '';
@@ -2129,7 +2140,7 @@ if (LINK.globe) setMode('globe', LINK.globe);
     g += `<text class="mkt" x="${x(0) - 4}" y="${T - 10}" text-anchor="end">00:19:29</text><text class="mkt" x="${x(8) + 4}" y="${T - 10}">00:19:37</text><text class="mkt" x="${x(end) + 4}" y="${y(0) - 6}">${clock(end)}</text>`;
     const tt = Math.min(t, end), px = x(tt), py = y(hAt(tt)), dx = x(tt + 2) - x(tt), dy = y(hAt(Math.min(tt + 2, end))) - py, ang = Math.atan2(dy, dx) * 180 / Math.PI;
     g += `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${ang.toFixed(1)})"><g class="plane"><path class="b" d="M-3 1.5 L-11 7.5 L-7.5 7.5 L4 2 Z"/><path class="b" d="M-27 -1.5 C-24.5 -3.6 -21 -3.6 -17 -3.6 L10 -3.6 C15 -3.6 18.6 -1.8 19.4 0 C18.6 1.8 15.5 3 11 3 L-19 3 C-22.5 3 -25 1.6 -27 -1.5 Z"/><path class="b" d="M-18 -3.4 L-24.5 -13 L-21 -13 L-12.5 -3.4 Z"/><rect class="b" x="-1.5" y="2.4" width="9.5" height="4.2" rx="2.1"/><path class="w" d="M13.2 -2.5 L16 -2.5 L17.6 -0.9 L13.2 -0.9 Z"/></g></g>`;
-    svg.innerHTML = g;
+    svg.innerHTML = g; if (S3) S3.at(tt);
     read.innerHTML = `<div><span>Time</span>${clock(tt)} UTC</div><div><span>Height</span>${fmt(hAt(tt))} ft</div><div><span>Going down</span>${fmt(Math.max(0, -vAt(tt)))} ft/min</div><div><span>Sea at</span>${clock(end)}</div>`;
   }
   key.innerHTML = PH.map(([l, txt, how]) => `<li><b>${l}</b><span>${txt}${how ? ` <em class="${how === 'assumed' ? 'assumed' : 'measured'}">${how}</em>` : ''}</span></li>`).join('');
@@ -2143,7 +2154,66 @@ if (LINK.globe) setMode('globe', LINK.globe);
   }
   for (const b of dlg.querySelectorAll('.dsseg button')) b.addEventListener('click', () => {
     for (const o of b.parentNode.children) o.setAttribute('aria-checked', o === b ? 'true' : 'false');
-    if (b.dataset.h) h0 = +b.dataset.h; else kind = b.dataset.k; stop(); draw(START); });
+    if (b.dataset.v) { setView(b.dataset.v); return; }
+    if (b.dataset.h) h0 = +b.dataset.h; else kind = b.dataset.k; stop(); if (S3) S3.path(); draw(START); });
+  // the 3D view (owner 2026-12-04): the same numbers as the chart, flown over the sea past the 7th arc; three.js loads on first use
+  async function setView(v) {
+    view = v; const box = $('#ds3d'); svg.style.display = v === '3d' ? 'none' : ''; box.hidden = v !== '3d';
+    if (v === '3d' && !S3) { try { S3 = await make3d(box); } catch (e) { console.warn(e); S3 = null; svg.style.display = ''; box.hidden = true; return; } }
+    if (S3) { S3.size(); S3.path(); S3.at(Math.min(lastT, tSea())); }
+  }
+  async function make3d(box) {
+    const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+    const cv = box.querySelector('canvas'), lab = box.querySelector('.ds3l'), css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#888';
+    const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 640 / 330, .1, 500);
+    const KT = 450, EX = 4, NM = 6076.12;                    // knots over the ground (assumed); heights drawn EX times taller
+    const X = t => (t - START) * KT / 3600, Y = ft => ft / NM * EX;   // scene units: nautical miles
+    const accent = new THREE.Color(css('--accent')), fg = new THREE.Color(css('--fg'));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-10, 20, 15); scene.add(sun);
+    // the sea, with a 2 NM grid, and the 7th arc on it, passing under the 00:19:29 point
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: '#1c7ed6', transparent: true, opacity: .28, roughness: .9 })); sea.rotation.x = -Math.PI / 2; sea.position.x = 15; scene.add(sea);
+    const grid = new THREE.GridHelper(90, 45, css('--line'), css('--line')); grid.position.set(15, .01, 0); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+    const x0 = X(0), RA = 60, arcPts = []; for (let a = -.36; a <= .36; a += .01) arcPts.push(new THREE.Vector3(x0 - RA + RA * Math.cos(a), .03, RA * Math.sin(a)));
+    const arc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts), 80, .09, 6), new THREE.MeshBasicMaterial({ color: '#f08c00' })); scene.add(arc);
+    const world = new THREE.Group(); scene.add(world);
+    const pathMat = new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: .35, roughness: .4 }), curMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: .35 });
+    const mkMat = new THREE.LineDashedMaterial({ color: fg, dashSize: .25, gapSize: .2, transparent: true, opacity: .55 });
+    let pathObj = null, splash = null, end = 0, labels = [];
+    const plane = new THREE.Group(); { const m = new THREE.MeshStandardMaterial({ color: fg, roughness: .5 }), b = new THREE.Mesh(new THREE.CapsuleGeometry(.12, 1.1, 4, 12), m); b.rotation.z = Math.PI / 2; plane.add(b);
+      const w = new THREE.Shape([[-.1, 0], [.22, 0], [-.25, .8], [-.42, .8]].map(([x, y]) => new THREE.Vector2(x, y))), wg = new THREE.ExtrudeGeometry(w, { depth: .03, bevelEnabled: false });
+      const w1 = new THREE.Mesh(wg, m); w1.rotation.x = -Math.PI / 2; const w2 = w1.clone(); w2.rotation.x = Math.PI / 2; w2.scale.z = -1; plane.add(w1, w2);
+      const tf = new THREE.Mesh(new THREE.BoxGeometry(.24, .32, .03), m); tf.position.set(-.58, .16, 0); plane.add(tf); plane.scale.setScalar(2.4); }
+    scene.add(plane);
+    const label = (v, cls, html) => { const e = document.createElement('span'); if (cls) e.className = cls; e.innerHTML = html; lab.append(e); labels.push({ v, e }); return e; };
+    function path() {
+      while (world.children.length) world.remove(world.children[0]); lab.innerHTML = ''; labels = [];
+      end = tSea(); const P = []; for (let t = START; t <= end; t += 1) P.push(new THREE.Vector3(X(t), Y(hAt(t)), 0)); P.push(new THREE.Vector3(X(end), 0, 0));
+      world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 400, .07, 8), pathMat));
+      const cur = []; for (let t = START; t <= end; t += 6) cur.push(new THREE.Vector3(X(t), Y(hAt(t)), 0), new THREE.Vector3(X(t), 0, 0)); world.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cur), curMat));
+      const cuts = [START, OUT, 0, 8, end];
+      [OUT, 0, 8].forEach(t => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(X(t), 0, 0), new THREE.Vector3(X(t), Y(38000), 0)]), mkMat); l.computeLineDistances(); world.add(l); });
+      label(new THREE.Vector3(X(4), Y(38000) + 1.2, 0), '', '00:19:29 and 00:19:37');
+      PH.slice(0, 4).forEach(([l], k) => label(new THREE.Vector3(X((cuts[k] + cuts[k + 1]) / 2), -.6, 1.2), 'ph', l));
+      label(new THREE.Vector3(X(end) + 3.2, Y(5000), 0), '', clock(end) + ', the sea'); label(new THREE.Vector3(x0 - RA + RA * Math.cos(.14), .2, RA * Math.sin(.14)), 'arc', '7th arc');
+      splash = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.8, 48), new THREE.MeshBasicMaterial({ color: fg, transparent: true, opacity: .8, side: THREE.DoubleSide })); splash.rotation.x = -Math.PI / 2; splash.position.set(X(end), .05, 0); splash.renderOrder = 3; splash.material.depthTest = false; splash.visible = false; world.add(splash);
+      // frame the whole profile: a sphere around it, seen from the front, a little from the left and above
+      const lo = new THREE.Vector3(X(START), 0, -2), hi = new THREE.Vector3(X(end) + 2, Y(38000), 2), c = lo.clone().add(hi).multiplyScalar(.5), rad = lo.distanceTo(hi) / 2;
+      const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect), dist = rad / Math.sin(Math.min(vf, hf)) * .92;
+      ctl.target.copy(c); if (!moved) cam.position.copy(c).add(new THREE.Vector3(-.28, .3, 1).normalize().multiplyScalar(dist)); ctl.update(); render();
+    }
+    const tmp = new THREE.Vector3();
+    function render() { r.render(scene, cam); const w = box.clientWidth, h = box.clientHeight;
+      for (const l of labels) { tmp.copy(l.v).project(cam); l.e.style.left = (tmp.x + 1) / 2 * w + 'px'; l.e.style.top = (1 - tmp.y) / 2 * h + 'px'; l.e.style.visibility = tmp.z < 1 ? '' : 'hidden'; } }
+    function at(t) { const tt = Math.min(t, end), a = new THREE.Vector3(X(tt), Y(hAt(tt)), 0), b = new THREE.Vector3(X(Math.min(tt + 2, end)), Y(hAt(Math.min(tt + 2, end))), 0);
+      plane.position.copy(a); plane.rotation.set(0, 0, Math.atan2(b.y - a.y, b.x - a.x || 1e-6)); plane.visible = tt < end - .5;
+      if (splash) { splash.visible = tt >= end - .5; } render(); }
+    const ctl = new OrbitControls(cam, cv); ctl.enableZoom = false; ctl.enablePan = false; ctl.minPolarAngle = .35; ctl.maxPolarAngle = 1.5; let moved = false;
+    ctl.addEventListener('change', () => { render(); }); ctl.addEventListener('start', () => { moved = true; });
+    function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); render(); }
+    new ResizeObserver(size).observe(box);
+    return { path, at, size };
+  }
   $('#dsPlay').addEventListener('click', play);
   $('#descX').addEventListener('click', () => { stop(); dlg.close(); });
   dlg.addEventListener('close', stop);
