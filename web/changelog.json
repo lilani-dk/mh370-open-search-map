@@ -1,6 +1,17 @@
 {
-  "about": "The map's changelog, written by hand, newest first. type: layer (new layer), analysis (a new test or model result), update (new or corrected data in an existing layer), feature (how the map works), fix. layers: the layers' short keys (layers/index.json), switched on by 'Show on map'. Full commit history: https://github.com/lilani-dk/mh370-open-search-map/commits/main",
+  "about": "The map's changelog, written by hand, newest first. type: layer (new layer), analysis (a new test or model result), update (new or corrected data in an existing layer), feature (how the map works), fix. link: an optional {url, label} shown as a button. layers: the layers' short keys (layers/index.json), switched on by 'Show on map'. Full commit history: https://github.com/lilani-dk/mh370-open-search-map/commits/main",
   "entries": [
+    {
+      "date": "2026-12-04",
+      "type": "analysis",
+      "title": "If MH370 were found: what would be left, and what it could tell us",
+      "text": "A sourced study of what the wreck would look like after more than 12 years at 3,500-4,500 m: the debris field a high-speed dive would leave, what the cold deep sea preserves and what it does not, the state of the two flight recorders and what each could still hold (the voice recorder keeps only the last two hours, so the 17:21 turn-back was recorded over), 20 clues ranked by how likely they are to survive, who would lead a recovery under ICAO Annex 13, and which questions a find could and could not answer.",
+      "link": {
+        "url": "https://github.com/lilani-dk/mh370-if-found",
+        "label": "Read the study on GitHub"
+      },
+      "layers": []
+    },
     {
       "date": "2026-12-04",
       "type": "analysis",
