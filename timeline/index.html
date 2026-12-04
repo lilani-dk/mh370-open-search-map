@@ -203,7 +203,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
     const span = isSpan(e), when = span ? `${day(e.date)} – ${day(e.end)}` : day(e.date, e.precision);
     return `<div class="meta"><span class="tag">${esc(TAG[e.cat])}</span><time class="${span ? 'rng' : 'd'}" datetime="${esc(e.date)}">${esc(when)}</time>${span ? `<span class="dur">${Math.round((Date.parse(e.end) - Date.parse(e.date)) / 864e5) + 1} days</span>` : ''}</div>
       <${h}>${esc(e.title)}</${h}><p>${esc(e.text)}</p>
-      ${e.kind === 'night' ? night(e) : (e.map ? `<div class="acts"><a class="maplink" href="../#${esc(e.map)}">${MAPI}View on map</a></div>` : '')}
+      ${e.kind === 'night' ? night(e) : (e.map || e.link ? `<div class="acts">${e.map ? `<a class="maplink" href="../#${esc(e.map)}">${MAPI}View on map</a>` : ''}${e.link ? `<a class="maplink" href="${esc(e.link.url.replace('https://lilani-dk.github.io/mh370-open-search-map/', '../'))}"${e.link.url.startsWith('https://lilani-dk.github.io/mh370-open-search-map/') ? '' : ' target="_blank" rel="noopener"'}>${esc(e.link.label)}${e.link.url.startsWith('https://lilani-dk.github.io/mh370-open-search-map/') ? '' : ' ↗'}</a>` : ''}</div>` : '')}
       <div class="src">Source: ${esc(e.source)}</div>`;
   };
   // one card per day: the first entry in full, the rest behind "Show n more" (spans and the night block keep their own card)

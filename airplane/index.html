@@ -131,6 +131,34 @@ th { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color:
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tbody tr { cursor: pointer; } tbody tr:hover, tbody tr[aria-current="true"] { background: var(--hover); }
 .gaps { font-size: 13px; color: var(--muted); }
+/* the cargo: one card per consignment, each with its own small 3D model in a tinted "box" (owner 2026-12-04) */
+.cgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.cg { --k: var(--m-cargo); display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.cg[aria-current="true"] { border-color: var(--k); box-shadow: 0 0 0 1px var(--k), var(--shadow); }
+.cg-stage { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 15px 15px 0 0; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--k) 30%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--k) 8%, var(--panel-solid)), color-mix(in srgb, var(--k) 16%, var(--panel-solid)));
+  border-bottom: 1px solid color-mix(in srgb, var(--k) 30%, var(--line)); }
+.cg-stage::after { content: ""; position: absolute; inset: 10px; border: 1px dashed color-mix(in srgb, var(--k) 40%, transparent); border-radius: 10px; pointer-events: none; }
+.cg-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cg-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cg-w { position: absolute; left: 20px; top: 16px; font: 700 22px/1 var(--mono); color: var(--fg); letter-spacing: -.02em; text-align: left; }
+.cg-w small { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+.cg-tag { position: absolute; right: 18px; top: 16px; font: 700 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--k); background: color-mix(in srgb, var(--panel-solid) 80%, transparent); border: 1px solid color-mix(in srgb, var(--k) 45%, transparent); padding: 5px 8px; border-radius: 999px; }
+.cg-b { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.cg-b h3 { margin: 0; font-size: 15.5px; line-height: 1.3; text-wrap: balance; }
+.cg-route { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.cg-route b { color: var(--fg); font-weight: 600; }
+.cg-bar { height: 5px; border-radius: 3px; background: var(--hover); overflow: hidden; } .cg-bar i { display: block; height: 100%; background: var(--k); border-radius: 3px; }
+.cg-fact { margin: 0; font-size: 13px; line-height: 1.45; }
+.cg details { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.cg summary { cursor: pointer; color: var(--accent); font-weight: 600; width: max-content; }
+.cg details p { margin: 6px 0 0; }
+.cg-acts { margin-top: auto; padding-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cg-show { border: 1px solid var(--line); background: none; color: var(--fg); font: 600 12.5px/1 Inter, system-ui, sans-serif; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.cg-show:hover { border-color: var(--k); } .cg-show:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cg-n { font: 500 12px var(--mono); color: var(--muted); }
+.cgsum { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+.cgsum b { font: 700 15px var(--mono); color: var(--fg); margin-right: 4px; }
 footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
 @media (max-width: 620px) { .seg button { padding: 8px 10px; } .seg button span.t { display: none; } .view { height: 62vh; min-height: 360px; } }
@@ -184,7 +212,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
 <section class="wrap" aria-labelledby="h-cargo">
   <h2 id="h-cargo">The cargo list</h2>
   <p class="lead" id="cargoLead"></p>
-  <div class="card" style="padding: 6px 10px"><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col" class="num">Pieces</th><th scope="col" class="num">Weight</th><th scope="col">Notes</th></tr></thead><tbody id="cargoBody"></tbody></table></div></div>
+  <p class="cgsum" id="cargoSum"></p>
+  <ul class="cgrid" id="cargoGrid"></ul>
   <p class="gaps" id="gaps"></p>
 </section>
 </main>
@@ -470,7 +499,7 @@ function select(p, fly) {
     if (at) flyTo(at);
   }
   document.querySelectorAll('#crewList button').forEach(b => b.setAttribute('aria-current', String(!!p && p.kind === 'crew' && +b.dataset.i === p.sp.c.i)));
-  document.querySelectorAll('#cargoBody tr').forEach(r => r.setAttribute('aria-current', String(!!p && p.kind === 'cargo' && +r.dataset.k === p.k)));
+  document.querySelectorAll('#cargoGrid .cg').forEach(r => r.setAttribute('aria-current', String(!!p && p.kind === 'cargo' && +r.dataset.k === p.k)));
 }
 
 // ---------------------------------------------------------------- the details card
@@ -520,11 +549,121 @@ $('#crewList').addEventListener('click', e => { const b = e.target.closest('butt
     <p style="margin:10px 0 0"><button type="button" class="seg" style="padding:6px 12px;border-radius:9px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:var(--fg)" data-cabin>Show the cabin</button></p>`;
   $('#paxBox [data-cabin]').addEventListener('click', () => { const s = ECO_SEATS[Math.floor(ECO_SEATS.length / 3)] || BIZ_SEATS[0]; if (s) select({ kind: 'seat', s, biz: !ECO_SEATS.length, person: false }, true); $('#view').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
 }
-$('#cargoLead').textContent = D.cargo ? `${fmt(D.cargo.total_kg || totalKg)} kg of cargo, as listed in the official report. Pick a row to see where it is drawn.` : 'The cargo list could not be loaded.';
-$('#cargoBody').innerHTML = cargoItems.map((it, k) => `<tr data-k="${k}" tabindex="0"><td><span class="sw" style="background:var(--m-${kindCol(it)})"></span>${esc(it.description)}</td><td class="num">${it.pieces != null ? fmt(it.pieces) : '–'}</td><td class="num">${fmt(it.weight_kg)} kg</td><td>${esc(it.notes || '')}</td></tr>`).join('');
-const pickRow = r => { const k = +r.dataset.k, b = boxes.find(b => b.k === k); if (b) { select({ kind: 'cargo', b, k }, true); $('#view').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } };
-$('#cargoBody').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) pickRow(r); });
-$('#cargoBody').addEventListener('keydown', e => { const r = e.target.closest('tr'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickRow(r); } });
+// ---------------------------------------------------------------- the cargo cards, each with a small 3D model of what was in it
+$('#cargoLead').textContent = D.cargo ? 'Every consignment in the official cargo manifest, heaviest first. Pick one to see where it is drawn in the holds.' : 'The cargo list could not be loaded.';
+{
+  const C = D.cargo || {}, listed = cargoItems.reduce((a, it) => a + (it.weight_kg || 0), 0);
+  $('#cargoSum').innerHTML = [[fmt(C.total_kg || listed) + ' kg', 'cargo (gross)'], [fmt(cargoItems.length), 'consignments'], C.baggage_kg && [fmt(C.baggage_kg) + ' kg', 'checked baggage'], C.load_in_compartments_kg && [fmt(C.load_in_compartments_kg) + ' kg', 'in the holds in all']]
+    .filter(Boolean).map(([v, l]) => `<span><b>${esc(v)}</b>${esc(l)}</span>`).join('');
+}
+const cgKind = it => { const d = it.description; return /mangosteen|fruit/i.test(d) ? 'fruit' : /batter|walkie/i.test(d) ? 'radio' : /book/i.test(d) ? 'books' : /capacitor/i.test(d) ? 'caps' : /chip/i.test(d) ? 'chip' : /measur/i.test(d) ? 'scope' : /document|courier/i.test(d) ? 'docs' : 'box'; };
+const CG_TAG = { fruit: 'Perishable', radio: 'Li-ion', books: 'Printed matter', caps: 'Electronics', chip: 'Electronics', scope: 'Instruments', docs: 'Courier', box: 'General' };
+// one short line from the manifest notes, where there is one worth lifting out
+const CG_FACT = { radio: 'Only 221 kg of it were Li-ion batteries; the rest were chargers and radio accessories.', fruit: 'Four ULD containers, the fruit packed in 8-9 kg plastic baskets with a wet sponge on top.' };
+const cgTo = it => { const m = /(?:^|[;.]\s*)to ([^.;]+?)(?:\.|;|$)/i.exec(it.notes || ''); return m ? m[1].trim() : ''; };
+const cgList = cargoItems.map((it, k) => ({ it, k, kind: cgKind(it) })).sort((a, b) => b.it.weight_kg - a.it.weight_kg);
+const cgMax = Math.max(...cgList.map(c => c.it.weight_kg), 1);
+$('#cargoGrid').innerHTML = cgList.map(({ it, k, kind }) => {
+  const col = kindCol(it), to = cgTo(it);
+  return `<li class="card cg" data-k="${k}" style="--k:var(--m-${col === 'cargo' ? 'cargo' : col})">
+    <button type="button" class="cg-stage" data-k="${k}" aria-label="Show ${esc(it.description)} in the holds"><canvas width="560" height="350" aria-hidden="true"></canvas>
+      <span class="cg-w">${fmt(it.weight_kg)}<small>kg</small></span><span class="cg-tag">${esc(CG_TAG[kind])}</span></button>
+    <div class="cg-b"><h3>${esc(it.description)}</h3>
+      <p class="cg-route">${it.shipper ? `From <b>${esc(it.shipper)}</b>` : ''}${to ? `${it.shipper ? '<br>' : ''}To <b>${esc(to)}</b>` : ''}</p>
+      <div class="cg-bar" title="${fmt(it.weight_kg)} kg"><i style="width:${Math.max(1.5, it.weight_kg / cgMax * 100).toFixed(1)}%"></i></div>
+      ${CG_FACT[kind] ? `<p class="cg-fact">${esc(CG_FACT[kind])}</p>` : ''}
+      ${it.notes ? `<details><summary>Manifest details</summary><p>${esc(it.notes)}</p></details>` : ''}
+      <div class="cg-acts"><button type="button" class="cg-show" data-k="${k}">Show in the plane</button>${it.pieces != null ? `<span class="cg-n">${fmt(it.pieces)} pieces</span>` : ''}</div>
+    </div></li>`;
+}).join('');
+const pickCargo = k => { const b = boxes.find(b => b.k === k); if (b) { select({ kind: 'cargo', b, k }, true); $('#view').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } };
+$('#cargoGrid').addEventListener('click', e => { const b = e.target.closest('.cg-stage, .cg-show'); if (b) pickCargo(+b.dataset.k); });
+
+// the small models: one shared renderer draws each scene, then copies the picture into the card's own canvas
+const CGM = (() => {
+  const W = 560, H = 350;
+  let r; try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); } catch { return null; }
+  r.setPixelRatio(1); r.setSize(W, H, false); r.setClearColor(0x000000, 0);
+  const cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 100); cam.position.set(4.4, 3.1, 5.2); cam.lookAt(0, 0.15, 0);
+  const sm = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.62, metalness: 0.04, ...o });
+  const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); return o; };
+  const cyl = (rt, rb, h, m, x = 0, y = 0, z = 0, seg = 28) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); return o; };
+  const B = {
+    books() { const g = new THREE.Group(), cols = ['#b83a2e', '#2f6fb5', '#e0a526', '#2a9d8f', '#7b4bb3', '#d9604c'], pg = sm('#f3ead6', { roughness: 0.9 });
+      let y = 0; [[1.7, .26, 1.2], [1.55, .2, 1.1], [1.62, .32, 1.15], [1.4, .18, 1.0], [1.5, .24, 1.05], [1.3, .3, .95]].forEach(([w, h, d], i) => {
+        const b = new THREE.Group(), cv = sm(cols[i]); b.add(box(w, .035, d, cv, 0, h / 2 - .0175), box(w, .035, d, cv, 0, -h / 2 + .0175), box(.05, h, d, cv, -w / 2 + .025), box(w - .08, h - .06, d - .06, pg, .01));
+        b.position.y = y + h / 2; b.rotation.y = [0.05, -0.12, 0.18, -0.05, 0.1, -0.2][i]; y += h; g.add(b); });
+      return g; },
+    radio() { const g = new THREE.Group(), blk = sm('#262a31', { roughness: 0.5 }), dk = sm('#15181c'), y0 = 0;
+      const base = box(1.0, .28, .78, sm('#3a4049'), -.55, .14, 0); g.add(base, box(.62, .06, .36, dk, -.55, .29, 0));
+      const radio = new THREE.Group(); radio.add(box(.56, 1.25, .34, blk), box(.44, .38, .02, dk, 0, -.2, .18), box(.34, .16, .02, sm('#7fd1ff', { emissive: '#2a7fb0', emissiveIntensity: .6 }), 0, .28, .18),
+        cyl(.045, .045, .75, blk, .15, 1.0, 0), cyl(.08, .08, .14, dk, -.13, .69, 0), box(.5, .4, .38, sm('#202328'), 0, -.48, -.01));
+      radio.position.set(-.55, .95, 0); g.add(radio);
+      const bat = new THREE.Group(); bat.add(box(.52, .16, .88, sm('#1d2025')), box(.36, .02, .44, sm('#f2c230'), 0, .09, .1), box(.2, .021, .1, sm('#e03131'), 0, .092, -.22));
+      bat.position.set(.65, .08, .25); bat.rotation.y = -.35; g.add(bat);
+      const bat2 = bat.clone(); bat2.position.set(.75, .24, .2); bat2.rotation.y = -.15; g.add(bat2);
+      return g; },
+    caps() { const g = new THREE.Group(), pcb = sm('#1f7a4d', { roughness: .5 }), top = sm('#c9ced6', { metalness: .6, roughness: .3 });
+      g.add(box(2.2, .08, 1.5, pcb, 0, .04, 0));
+      [[-.7, -.35, .22, .9, '#2c5fb0'], [-.15, -.4, .2, .75, '#2c5fb0'], [.4, -.35, .18, .6, '#1d1d1d'], [.85, -.3, .14, .45, '#2c5fb0'], [-.6, .35, .16, .55, '#1d1d1d'], [-.1, .35, .25, 1.0, '#2c5fb0'], [.45, .38, .15, .5, '#2c5fb0'], [.85, .38, .11, .35, '#c58b2a']]
+        .forEach(([x, z, rr, h, c]) => { g.add(cyl(rr, rr, h, sm(c, { roughness: .45 }), x, .08 + h / 2, z), cyl(rr * .96, rr * .96, .02, top, x, .09 + h, z), box(rr * .3, h * .9, .01, sm('#d8dde4'), x + rr * .35, .08 + h / 2, z + rr * .99)); });
+      return g; },
+    chip() { const g = new THREE.Group(), pcb = sm('#1f7a4d', { roughness: .5 }), pin = sm('#cfd4da', { metalness: .7, roughness: .3 }), ic = sm('#17191c', { roughness: .4 });
+      g.add(box(2.2, .07, 1.7, pcb, 0, .035, 0));
+      const chipAt = (cx, cz, sz, n) => { g.add(box(sz, .12, sz, ic, cx, .13, cz)); const st = sz / (n + 1);
+        for (let i = 1; i <= n; i++) { const o = -sz / 2 + i * st; g.add(box(.05, .03, .16, pin, cx + o, .085, cz + sz / 2 + .06), box(.05, .03, .16, pin, cx + o, .085, cz - sz / 2 - .06), box(.16, .03, .05, pin, cx + sz / 2 + .06, .085, cz + o), box(.16, .03, .05, pin, cx - sz / 2 - .06, .085, cz + o)); }
+        g.add(cyl(.04, .04, .01, sm('#3b4048'), cx - sz / 2 + .12, .195, cz - sz / 2 + .12, 16)); };
+      chipAt(-.35, 0, .85, 8); chipAt(.68, -.35, .4, 4); chipAt(.68, .38, .4, 4);
+      for (let i = 0; i < 6; i++) g.add(box(.9, .005, .025, sm('#c9a23a', { metalness: .5 }), -.35, .072, -.75 + i * .02 + (i > 2 ? 1.45 : 0)));
+      return g; },
+    scope() { const g = new THREE.Group(), body = sm('#c3c9d1', { roughness: .5 }), dk = sm('#2a2f36');
+      g.add(box(2.0, 1.15, 1.1, body, 0, .6, 0), box(1.9, 1.05, .04, dk, 0, .6, .56), box(1.05, .72, .02, sm('#0a1812', { emissive: '#0b2a1b', emissiveIntensity: .5 }), -.35, .62, .585));
+      const pts = []; for (let i = 0; i <= 80; i++) { const t = i / 80; pts.push(new THREE.Vector3(-.82 + t * .94, .62 + Math.sin(t * Math.PI * 6) * .18 * Math.exp(-t * 1.5), .6)); }
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#5cf09a' })));
+      [[.45, .85], [.72, .85], [.45, .55], [.72, .55]].forEach(([x, y]) => { const k = cyl(.09, .09, .08, sm('#d9dee5'), x, y, .6, 20); k.rotation.x = Math.PI / 2; g.add(k); });
+      for (let i = 0; i < 4; i++) g.add(box(.1, .06, .03, sm(i ? '#8d96a3' : '#e8590c'), .4 + i * .14, .3, .59));
+      g.add(box(.12, .08, .9, dk, -.85, .04, 0), box(.12, .08, .9, dk, .85, .04, 0));
+      return g; },
+    fruit() { const g = new THREE.Group(), bsk = sm('#3d7fc4', { roughness: .55 }), skin = sm('#4b1d3f', { roughness: .45 }), cal = sm('#5f8f36');
+      // an AKE container behind (the contoured lower-deck ULD), then a basket of fruit in front of it
+      const sh = new THREE.Shape([[0, 0], [1.56, 0], [1.56, 1.63], [-.45, 1.63], [-.45, 1.1]].map(([x, y]) => new THREE.Vector2(x, y)));
+      const ug = new THREE.ExtrudeGeometry(sh, { depth: 1.5, bevelEnabled: false }); ug.translate(-.55, 0, -.75);
+      const uld = new THREE.Mesh(ug, sm('#9aa7b6', { metalness: .5, roughness: .4, transparent: true, opacity: .35 })); uld.add(new THREE.LineSegments(new THREE.EdgesGeometry(ug), new THREE.LineBasicMaterial({ color: '#c8d2de' })));
+      uld.position.set(-.25, 0, -.85); uld.rotation.y = .1; uld.scale.setScalar(.95); g.add(uld);
+      const bk = new THREE.Group(); bk.add(box(1.5, .05, 1.0, bsk, 0, .025), box(1.5, .48, .05, bsk, 0, .24, .5), box(1.5, .48, .05, bsk, 0, .24, -.5), box(.05, .48, 1.0, bsk, .75, .24), box(.05, .48, 1.0, bsk, -.75, .24));
+      for (let i = 0; i < 5; i++) bk.add(box(.08, .3, .012, sm('#2b6aa8'), -.5 + i * .25, .24, .51));
+      bk.add(box(1.3, .1, .85, sm('#e5c64a', { roughness: .95 }), 0, .55, .02));   // the wet sponge on top
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { const m = new THREE.Group(); m.add(new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 16), skin)); const c = cyl(.11, .06, .06, cal, 0, .2, 0, 6); m.add(c, cyl(.02, .02, .1, cal, 0, .27, 0, 8)); m.position.set(-.45 + i * .45, .38, -.2 + j * .4); m.visible = false; bk.add(m); }
+      bk.children.filter(c => c.visible === false).forEach(c => bk.remove(c));
+      bk.position.set(.35, 0, .45); g.add(bk);
+      [[1.35, .2, 1.25], [1.0, .2, 1.4], [1.45, .2, .8], [1.3, .52, 1.05]].forEach(([x, y, z]) => { const m = new THREE.Group(); m.add(new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 16), skin)); m.add(cyl(.11, .06, .06, cal, 0, .2, 0, 6), cyl(.02, .02, .1, cal, 0, .27, 0, 8)); m.position.set(x, y, z); g.add(m); });
+      return g; },
+    docs() { const g = new THREE.Group(), env = sm('#ead8b0', { roughness: .9 }), paper = sm('#f7f7f4', { roughness: .95 }), ink = sm('#9aa3ad');
+      for (let i = 0; i < 4; i++) { const p = new THREE.Group(); p.add(box(1.1, .012, 1.45, paper)); for (let l = 0; l < 7; l++) p.add(box(l % 3 === 2 ? .5 : .8, .002, .03, ink, -.08 + (l % 3 === 2 ? -.15 : 0), .008, -.5 + l * .14)); p.position.set(-.5 + i * .03, .01 + i * .014, -.1 + i * .02); p.rotation.y = .25 - i * .09; g.add(p); }
+      const e = new THREE.Group(); e.add(box(1.6, .04, 1.1, env)); const fl = new THREE.Shape([new THREE.Vector2(-.8, .55), new THREE.Vector2(.8, .55), new THREE.Vector2(0, -.05)]);
+      const fg = new THREE.ExtrudeGeometry(fl, { depth: .01, bevelEnabled: false }); fg.rotateX(-Math.PI / 2); const f2 = new THREE.Mesh(fg, sm('#dcc596', { roughness: .9 })); f2.position.y = .021; e.add(f2);
+      e.add(box(.5, .006, .3, sm('#ffffff'), .42, .023, .28), box(.16, .007, .5, sm('#c8102e'), -.62, .024, 0));
+      e.position.set(.45, .06, .35); e.rotation.y = -.2; g.add(e);
+      return g; },
+    box() { const g = new THREE.Group(); g.add(box(1.4, 1.0, 1.1, sm('#b98d57', { roughness: .95 }), 0, .5), box(1.41, .1, .3, sm('#d9c39b'), 0, 1.0)); return g; },
+  };
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7a8c, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(3, 6, 4); scene.add(sun); const rim = new THREE.DirectionalLight(0x9cc4ff, .7); rim.position.set(-4, 2, -3); scene.add(rim);
+  const ZOOM = { radio: 1.3, docs: 1.25, fruit: 1.15, caps: 1.05, chip: 1.05 };
+  const models = {}, fit = g => { const bb = new THREE.Box3().setFromObject(g), sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3()); const k = 2.7 * (ZOOM[g.userData.kind] || 1) / Math.max(sz.x, sz.z, sz.y * 1.75);
+    const w = new THREE.Group(); g.position.sub(new THREE.Vector3(c.x, bb.min.y, c.z)); w.add(g); w.scale.setScalar(k); w.position.y = -.8; return w; };
+  const draw = (canvas, kind, ang) => { const m = models[kind] ||= fit(Object.assign(B[kind] ? B[kind]() : B.box(), { userData: { kind } })); scene.add(m); m.rotation.y = ang; r.render(scene, cam); scene.remove(m);
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, W, H); ctx.drawImage(r.domElement, 0, 0, W, H); };
+  return { draw };
+})();
+if (CGM) document.querySelectorAll('#cargoGrid .cg').forEach(li => {
+  const k = +li.dataset.k, kind = cgKind(cargoItems[k]), cv = li.querySelector('canvas'), A0 = -.35; let a = A0, raf = 0, on = false;
+  CGM.draw(cv, kind, a);
+  if (reduce) return;
+  const tick = () => { a += .012; CGM.draw(cv, kind, a); raf = on || Math.abs(((a - A0) % (Math.PI * 2))) > .02 ? requestAnimationFrame(tick) : 0; if (!raf) { a = A0; CGM.draw(cv, kind, a); } };
+  const start = () => { on = true; if (!raf) raf = requestAnimationFrame(tick); }, stop = () => { on = false; };
+  li.addEventListener('pointerenter', start); li.addEventListener('pointerleave', stop); li.addEventListener('focusin', start); li.addEventListener('focusout', stop);
+});
 { const g = [AC.gaps, D.cabin && D.cabin.gaps, D.cargo && D.cargo.gaps].flat().filter(Boolean).map(x => typeof x === 'string' ? x : x.text || ''); $('#gaps').innerHTML = g.length ? '<b>Not published, or sources disagree:</b> ' + g.map(esc).join(' ') + ' Details: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/airplane.md">sources/airplane.md</a>.' : ''; }
 
 // ---------------------------------------------------------------- callouts: facts about the aircraft and the debris found

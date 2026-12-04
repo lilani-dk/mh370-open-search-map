@@ -103,6 +103,17 @@ section + section { border-top: 1px solid var(--line); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: center; }
 @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
 .two p { margin: 0 0 12px; max-width: 62ch; }
+.sat3d .s3 { position: relative; aspect-ratio: 16 / 11; max-width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); cursor: grab;
+  background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--sat) 14%, transparent), transparent 70%), var(--panel-solid, var(--bg)); touch-action: pan-y; }
+.sat3d .s3:active { cursor: grabbing; }
+.sat3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.s3l { position: absolute; inset: 0; pointer-events: none; }
+.s3l span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 12px/1.2 Inter, system-ui, sans-serif; color: var(--fg); padding: 4px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent); border: 1px solid var(--line); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.s3l span.r { color: var(--ring); border-color: color-mix(in srgb, var(--ring) 45%, transparent); }
+.s3l span.s { color: var(--sat); border-color: color-mix(in srgb, var(--sat) 45%, transparent); }
+.s3l span small { display: block; font: 500 10.5px var(--mono, ui-monospace, monospace); color: var(--muted); margin-top: 1px; }
+.s3hint { position: absolute; right: 10px; bottom: 8px; font-size: 11.5px; color: var(--muted); pointer-events: none; }
 figure { margin: 0; } figure svg { width: 100%; height: auto; display: block; } figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .fact { padding: 14px 16px; }
@@ -113,6 +124,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
 footer ul { margin: 6px 0 0; padding-left: 18px; }
 </style>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body>
 <header class="wrap top">
@@ -155,24 +167,12 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
       <p>The satellite, Inmarsat-3F1, hung almost still about 35,800 km above the equator at 64.5°E, west of Sumatra. It drifted slightly during the night (its latitude moved between 1.6°N and 0.5°N), which the calculation includes.</p>
       <p>The ring is drawn for an aircraft at 35,000 ft. A different altitude moves it by only a few kilometres.</p>
     </div>
-    <figure>
-      <svg viewBox="0 0 520 330" role="img" aria-labelledby="sv-t">
-        <title id="sv-t">Side view: the satellite above the equator and two aircraft positions at the same distance from it, on opposite sides of a ring</title>
-        <path d="M-20 330 Q260 170 540 330 Z" fill="var(--earth)" stroke="var(--earth-line)" stroke-width="1.5"/>
-        <line x1="260" y1="38" x2="260" y2="218" stroke="var(--sat)" stroke-width="1.2" stroke-dasharray="4 5"/><line x1="260" y1="241" x2="260" y2="251" stroke="var(--sat)" stroke-width="1.2" stroke-dasharray="4 5"/>
-        <circle cx="260" cy="251" r="5" fill="var(--sat)"/>
-        <text x="260" y="234" fill="var(--muted)" font-size="12.5" font-family="Inter, sans-serif" text-anchor="middle" paint-order="stroke" stroke="var(--bg)" stroke-width="4">point under the satellite</text>
-        <line x1="260" y1="38" x2="112" y2="268" stroke="var(--ring)" stroke-width="2.2"/>
-        <line x1="260" y1="38" x2="408" y2="268" stroke="var(--ring)" stroke-width="2.2"/>
-        <circle cx="112" cy="268" r="6" fill="var(--ring)"/><circle cx="408" cy="268" r="6" fill="var(--ring)"/>
-        <text x="60" y="296" fill="var(--fg)" font-size="12.5" font-family="Inter, sans-serif">aircraft here…</text>
-        <text x="356" y="296" fill="var(--fg)" font-size="12.5" font-family="Inter, sans-serif">…or here</text>
-        <text x="179.3" y="148.7" text-anchor="middle" fill="var(--ring)" font-size="13" font-weight="600" font-family="Inter, sans-serif" transform="rotate(-57.2 179.3 148.7)">same distance</text>
-        <text x="340.7" y="148.7" text-anchor="middle" fill="var(--ring)" font-size="13" font-weight="600" font-family="Inter, sans-serif" transform="rotate(57.2 340.7 148.7)">same distance</text>
-        <rect x="243" y="22" width="34" height="18" rx="3" fill="var(--sat)"/><rect x="215" y="27" width="24" height="8" fill="var(--sat)" opacity=".6"/><rect x="281" y="27" width="24" height="8" fill="var(--sat)" opacity=".6"/>
-        <text x="312" y="24" fill="var(--muted)" font-size="12.5" font-family="Inter, sans-serif">Inmarsat-3F1, ~35,800 km up</text>
-      </svg>
-      <figcaption>Not to scale. Seen from above, all the points at the same distance make a ring.</figcaption>
+    <figure class="sat3d">
+      <div class="s3" id="s3" role="img" aria-label="3D sketch: the Inmarsat-3F1 satellite above the Earth, a cone of equal distance from it, and the ring where the cone meets the Earth, with two aircraft on opposite sides of the ring">
+        <canvas id="s3cv" aria-hidden="true"></canvas><div class="s3l" id="s3l" aria-hidden="true"></div>
+        <div class="s3hint" aria-hidden="true">Drag to turn</div>
+      </div>
+      <figcaption>Not to scale. Every point on the orange ring is the same distance from the satellite, so each gives the same timing.</figcaption>
     </figure>
   </div>
 </section>
@@ -275,5 +275,84 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
   show(6);
 })();
 </script>
+<script type="module">
+// "Why a ring": a 3D sketch in the style of the airplane page (owner 2026-12-04). Not to scale: the Earth, the satellite on
+// its pole-like axis above the sub-satellite point, the cone of equal distance and the ring where it meets the Earth.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const box = document.getElementById('s3'), cv = document.getElementById('s3cv'), lab = document.getElementById('s3l');
+if (box && cv) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch { renderer = null; }
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 16 / 11, 0.1, 200);
+    const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#888';
+    const R = 3, H = 2.9, TH = 0.95;   // Earth radius, satellite height, the ring's angle from the sub-satellite point (radians)
+    const SAT = new THREE.Vector3(0, R + H, 0), ringY = R * Math.cos(TH), ringR = R * Math.sin(TH);
+    // materials, coloured from the page's tokens
+    const M = { earth: new THREE.MeshStandardMaterial({ roughness: .85, metalness: 0, transparent: true, opacity: .96 }), grat: new THREE.LineBasicMaterial({ transparent: true, opacity: .55 }),
+      ring: new THREE.MeshStandardMaterial({ roughness: .4, emissiveIntensity: .45 }), cone: new THREE.MeshBasicMaterial({ transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false }),
+      ray: new THREE.LineBasicMaterial({ transparent: true, opacity: .28 }), hot: new THREE.LineBasicMaterial({}), sat: new THREE.MeshStandardMaterial({ roughness: .45, metalness: .3 }),
+      panel: new THREE.MeshStandardMaterial({ roughness: .35, metalness: .5 }), panelLine: new THREE.LineBasicMaterial({ transparent: true, opacity: .7 }), dash: new THREE.LineDashedMaterial({ dashSize: .14, gapSize: .12 }),
+      plane: new THREE.MeshStandardMaterial({ roughness: .5 }), sub: new THREE.MeshStandardMaterial({ roughness: .4 }) };
+    const paint = () => { const ring = new THREE.Color(css('--ring')), sat = new THREE.Color(css('--sat'));
+      M.earth.color.set(css('--earth')); M.grat.color.set(css('--earth-line')); M.ring.color.copy(ring); M.ring.emissive.copy(ring); M.cone.color.copy(ring); M.ray.color.copy(ring); M.hot.color.copy(ring);
+      M.sat.color.copy(sat); M.panel.color.copy(sat).lerp(new THREE.Color('#1b2a4a'), .55); M.panelLine.color.copy(sat); M.dash.color.copy(sat); M.sub.color.copy(sat); M.plane.color.set(css('--fg')); render(); };
+    // the Earth: a sphere with a 15-degree graticule and the equator drawn a little stronger
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), M.earth); scene.add(earth);
+    const gl = []; const P = (lat, lon, r = R * 1.002) => new THREE.Vector3(r * Math.cos(lat) * Math.sin(lon), r * Math.sin(lat), r * Math.cos(lat) * Math.cos(lon));
+    // the sub-satellite point sits at the top of the drawing, so "latitude" here is measured from it
+    for (let la = -75; la <= 75; la += 15) for (let lo = 0; lo < 360; lo += 3) gl.push(P(la * Math.PI / 180, lo * Math.PI / 180), P(la * Math.PI / 180, (lo + 3) * Math.PI / 180));
+    for (let lo = 0; lo < 180; lo += 15) for (let la = 0; la < 360; la += 3) { const q = (x, a) => { const v = P(a * Math.PI / 180 - Math.PI / 2, 0); return v.applyAxisAngle(new THREE.Vector3(0, 1, 0), x * Math.PI / 180); }; gl.push(q(lo, la), q(lo, la + 3)); }
+    const grat = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gl), M.grat); grat.rotation.x = Math.PI / 2; scene.add(grat);
+    // the ring on the Earth's surface, the cone of equal distance and some of its rays
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(ringR * 1.004, .045, 12, 180), M.ring); ring.rotation.x = Math.PI / 2; ring.position.y = ringY * 1.004; scene.add(ring);
+    const N = 96, cp = [SAT.x, SAT.y, SAT.z], ci = [];
+    for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2; cp.push(ringR * Math.cos(a), ringY, ringR * Math.sin(a)); if (i) ci.push(0, i, i + 1); }
+    const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3)); cg.setIndex(ci); scene.add(new THREE.Mesh(cg, M.cone));
+    const rays = []; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; rays.push(SAT, new THREE.Vector3(ringR * Math.cos(a), ringY, ringR * Math.sin(a))); }
+    scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(rays), M.ray));
+    // two aircraft on opposite sides of the ring, each with its bright "same distance" line
+    const AC = [Math.PI + .12, .12].map(a => new THREE.Vector3(ringR * Math.cos(a), ringY, ringR * Math.sin(a)).normalize().multiplyScalar(R + .1));
+    const plane = () => { const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CapsuleGeometry(.055, .5, 4, 12), M.plane); body.rotation.z = Math.PI / 2; g.add(body);
+      const w = new THREE.Shape([[-.05, 0], [.1, 0], [-.12, .36], [-.2, .36]].map(([x, y]) => new THREE.Vector2(x, y))), wg = new THREE.ExtrudeGeometry(w, { depth: .015, bevelEnabled: false });
+      const w1 = new THREE.Mesh(wg, M.plane); w1.rotation.x = -Math.PI / 2; const w2 = w1.clone(); w2.scale.z = -1; w2.rotation.x = Math.PI / 2; g.add(w1, w2);
+      const t = new THREE.Mesh(new THREE.BoxGeometry(.1, .14, .012), M.plane); t.position.set(-.26, .07, 0); g.add(t); g.scale.setScalar(1.8); return g; };
+    AC.forEach((p, i) => { const g = plane(); g.position.copy(p); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p.clone().normalize()); g.rotateY(i ? .6 : 2.4); scene.add(g);
+      const len = SAT.distanceTo(p), t = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, len, 10), M.ring); t.position.copy(SAT).lerp(p, .5); t.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p.clone().sub(SAT).normalize()); scene.add(t); });
+    // the satellite: a body with two solar wings and a dish, and the dashed line down to the point under it
+    const sat = new THREE.Group(); sat.add(new THREE.Mesh(new THREE.BoxGeometry(.42, .36, .36), M.sat));
+    [-1, 1].forEach(sd => { const pn = new THREE.Mesh(new THREE.BoxGeometry(.9, .02, .34), M.panel); pn.position.x = sd * .72; sat.add(pn);
+      const ls = []; for (let i = 0; i <= 4; i++) { const x = sd * (.27 + i * .225); ls.push(new THREE.Vector3(x, .012, -.17), new THREE.Vector3(x, .012, .17)); } ls.push(new THREE.Vector3(sd * .27, .012, 0), new THREE.Vector3(sd * 1.17, .012, 0));
+      sat.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ls), M.panelLine)); const arm = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .1), M.sat); arm.rotation.z = Math.PI / 2; arm.position.x = sd * .24; sat.add(arm); });
+    const dish = new THREE.Mesh(new THREE.SphereGeometry(.18, 20, 10, 0, Math.PI * 2, 0, Math.PI / 3), M.sat); dish.rotation.x = Math.PI; dish.position.y = -.3; sat.add(dish);
+    sat.position.copy(SAT); sat.rotation.x = .55; scene.add(sat);
+    const dl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([SAT.clone().add(new THREE.Vector3(0, -.32, 0)), new THREE.Vector3(0, R, 0)]), M.dash); dl.computeLineDistances(); scene.add(dl);
+    const sub = new THREE.Mesh(new THREE.SphereGeometry(.08, 16, 12), M.sub); sub.position.set(0, R * 1.003, 0); scene.add(sub);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(5, 9, 6); scene.add(sun);
+    // labels, placed over their 3D anchors on every frame
+    const L = [[SAT.clone().add(new THREE.Vector3(1.9, .1, 0)), 's', 'Inmarsat-3F1<small>~35,800 km up</small>'], [new THREE.Vector3(0, R - .05, 1.1), 's', 'point under the satellite'],
+      [AC[0].clone().add(new THREE.Vector3(-.2, -.45, .3)), '', 'aircraft here…'], [AC[1].clone().add(new THREE.Vector3(.2, -.45, .3)), '', '…or here'],
+      [SAT.clone().lerp(AC[0], .5).add(new THREE.Vector3(-.95, 0, 0)), 'r', 'same distance'], [SAT.clone().lerp(AC[1], .5).add(new THREE.Vector3(.95, 0, 0)), 'r', 'same distance']]
+      .map(([v, c, h]) => { const e = document.createElement('span'); if (c) e.className = c; e.innerHTML = h; lab.append(e); return { v, e }; });
+    const tmp = new THREE.Vector3();
+    const place = () => { const w = box.clientWidth, h = box.clientHeight; for (const l of L) { tmp.copy(l.v).project(cam); l.e.style.left = (tmp.x + 1) / 2 * w + 'px'; l.e.style.top = (1 - tmp.y) / 2 * h + 'px'; l.e.style.visibility = tmp.z < 1 ? '' : 'hidden'; } };
+    cam.position.set(1.2, 8.2, 14);
+    const ctl = new OrbitControls(cam, cv); ctl.target.set(0, 3.75, 0); ctl.enableZoom = false; ctl.enablePan = false; ctl.enableDamping = true; ctl.minPolarAngle = .5; ctl.maxPolarAngle = 1.45;
+    ctl.autoRotate = false; ctl.update();
+    function render() { renderer.render(scene, cam); place(); }
+    const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); render(); };
+    new ResizeObserver(size).observe(box); size(); paint();
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+    // run only while the figure is on screen; stop turning once someone drags it
+    let vis = false; new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) loop(); }).observe(box);
+    ctl.addEventListener('start', () => { ctl.autoRotate = false; });
+    let raf = 0; function loop() { if (raf) return; raf = requestAnimationFrame(function f() { raf = 0; if (!vis) return; ctl.update(); render(); raf = requestAnimationFrame(f); }); }
+  }
+}
+</script>
+
 </body>
 </html>

@@ -41,7 +41,8 @@ for (const [k, list] of Object.entries(pubs)) {
     text: `${e.by}. ${e.basis}`, source: k, map: `4/-33/95/l=a7.${TIERS[tier]}`, tier });
 }
 // the map's own changes
-for (const c of CL) out.push({ date: c.date, precision: 'day', cat: 'map', title: c.title, text: c.text, source: 'This map (Updates)', map: c.layers.length ? `4/-25/95/l=${c.layers.join('.')}` : '' });
+for (const c of CL) out.push({ date: c.date, precision: 'day', cat: 'map', title: c.title, text: c.text, source: 'This map (Updates)', map: (c.layers || []).length ? `4/-25/95/l=${c.layers.join('.')}` : '',
+  link: c.link && String(c.link.url).startsWith('https://') ? { url: c.link.url, label: c.link.label || 'Open' } : undefined });
 
 // newest first; on the same day: map changes last, so MH370 events lead
 const rank = { map: 1 };
