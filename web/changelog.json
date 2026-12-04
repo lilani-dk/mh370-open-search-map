@@ -3,6 +3,16 @@
   "entries": [
     {
       "date": "2026-12-04",
+      "type": "layer",
+      "title": "The search ships' trips, hour by hour",
+      "text": "A new layer shows the search ships' finished trips as hourly AIS tracks: Seabed Constructor in 2018, ARMADA 78 06 and ARMADA 86 05 in 2025-26, and the Chinese research ship TAN SUO YI HAO in April 2025. The data comes from MH370-CAPTION and is shown with their credit. The 2025-26 \"probably searched\" area is now drawn from these hourly positions instead of Global Fishing Watch's slow-movement boxes: every hour a ship moved under 5 knots in the search region, widened by 2.5 km so the total matches the 7,571 km² Malaysia reported. The shape follows the ships' real survey lines, and shows a few strips the boxes missed.",
+      "layers": [
+        "ct",
+        "sh25"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "update",
       "title": "The search ship, updated every hour",
       "text": "ARMADA 86 05's position now comes every hour from MH370-CAPTION's public Armada tracking map (hourly AIS, about 90 minutes behind real time), while Global Fishing Watch has nothing newer. The route shows every hourly position since the ship left Singapore, and the ship's popup says where each position comes from. Hovering the ship brings it above the other labels.",

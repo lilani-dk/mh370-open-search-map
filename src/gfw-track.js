@@ -43,19 +43,38 @@ const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gf
   const R = foot(best.k), grid = Float64Array.from(R.grid);
   const mp = contours().size([R.W, R.H]).thresholds([0.5])(grid)[0];
   const toLL = ([x, y]) => [+(ZONE.west + x * step).toFixed(4), +(ZONE.north - y * step).toFixed(4)];
-  const geom = { type: 'MultiPolygon', coordinates: mp.coordinates.map(p => p.map(rg => dp(rg, 0.6).map(toLL)).filter(rg => rg.length >= 4)).filter(p => p.length) };
-  const licence = 'AIS data: Global Fishing Watch (globalfishingwatch.org), non-commercial use with attribution; this layer CC BY 4.0';
+  let geom = { type: 'MultiPolygon', coordinates: mp.coordinates.map(p => p.map(rg => dp(rg, 0.6).map(toLL)).filter(rg => rg.length >= 4)).filter(p => p.length) };
+  const GFW_LICENCE = 'AIS data: Global Fishing Watch (globalfishingwatch.org), non-commercial use with attribution; this layer CC BY 4.0';
+  const CAP_LICENCE = 'Footprint drawn from MH370-CAPTION (mh370-caption.net) hourly AIS, shown with credit and not covered by CC BY; event dots: Global Fishing Watch, non-commercial use with attribution';
+  let licence = GFW_LICENCE;
   const days = s => s.slice(0, 10);
+  // Hourly tracks (owner 2026-12-04): MH370-CAPTION's hourly AIS of the 2025-26 trips (src/caption-phases.js) give a much
+  // finer footprint than GFW's loitering boxes: every hour moving under 5 kn inside the zone, widened by a width calibrated
+  // the same way to the reported total. GFW's events stay as dots; without the CAPTION file the boxes are used as before.
+  const FP = require('./ship-footprint');
+  const capFile = path.join(ROOT, 'sources', 'caption-phases.json');
+  const trips = fs.existsSync(capFile) ? JSON.parse(fs.readFileSync(capFile, 'utf8')).trips.filter(t => SHIPS[t.ship] && t.points[0].utc < SEASON2_FROM) : [];
+  let track = null;
+  if (trips.length) {
+    const segs = trips.flatMap(t => FP.slowSegments(t.points)), G = FP.distanceGrid(segs);
+    let tb = null; for (let w = 0.25; w <= 15; w += 0.25) { const a = FP.areaWithin(G, w); if (!tb || Math.abs(a - REPORTED_KM2) < Math.abs(tb.a - REPORTED_KM2)) tb = { w, a }; }
+    const ts = segs.flatMap(([p, q]) => [p.utc, q.utc]).sort();   // first and last slow hour, not the transits
+    track = { w: tb.w, a: tb.a, hours: segs.length, trips: trips.map(t => t.phase), from: ts[0], to: ts[ts.length - 1] };
+    geom = await FP.polygon(G, tb.w); licence = CAP_LICENCE;
+    console.log(`2025-26 from CAPTION's hourly tracks: ${segs.length} slow hours in the zone, width ${tb.w} km -> ${Math.round(tb.a)} km2 (GFW boxes: ${best.k} km)`);
+  }
   const features = [{ type: 'Feature', geometry: geom, properties: { layer: 'oi-2025-ship', kind: 'ship-footprint',
     what: 'Probably searched in 2025-26 (from the ships\' AIS)', area_km2: Math.round(area({ type: 'Feature', geometry: geom, properties: {} }) / 1e6),
-    dates: `${days(z[0].start)} to ${days(z[z.length - 1].end)}`, ships: Object.keys(SHIPS).join(', '),
-    rule: `Where the ships loitered (moved slowly, as while their AUVs search), widened by ${best.k} km; ${best.k} km makes the total match the ${REPORTED_KM2.toLocaleString('en')} km2 Malaysia reported as searched`,
+    dates: track ? `${days(track.from)} to ${days(track.to)}` : `${days(z[0].start)} to ${days(z[z.length - 1].end)}`, ships: Object.keys(SHIPS).join(', '),
+    rule: track ? `Every hour the ships moved under 5 knots inside the search region (${track.hours.toLocaleString('en')} hours of hourly AIS), widened by ${track.w} km; ${track.w} km makes the total match the ${REPORTED_KM2.toLocaleString('en')} km2 Malaysia reported as searched`
+      : `Where the ships loitered (moved slowly, as while their AUVs search), widened by ${best.k} km; ${best.k} km makes the total match the ${REPORTED_KM2.toLocaleString('en')} km2 Malaysia reported as searched`,
     method: 'approximate', confidence: 'An approximation from the ships\' positions, not the sonar coverage. AUVs can work further from the ship, and slow movement is not always searching',
-    source: 'Global Fishing Watch API v3, public-global-loitering-events (AIS); reported total: Malaysia AAIB / Ministry of Transport, 8 March 2026', fetched: new Date().toISOString().slice(0, 10), licence } }];
+    source: track ? `MH370-CAPTION hourly AIS (${track.trips.join('; ')}), https://www.mh370-caption.net/index.php/2025-armada-78-06-paths/; dots: Global Fishing Watch API v3 loitering events; reported total: Malaysia AAIB / Ministry of Transport, 8 March 2026`
+      : 'Global Fishing Watch API v3, public-global-loitering-events (AIS); reported total: Malaysia AAIB / Ministry of Transport, 8 March 2026', fetched: new Date().toISOString().slice(0, 10), licence } }];
   for (const e of z) features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+e.position.lon.toFixed(3), +e.position.lat.toFixed(3)] }, properties: {
     layer: 'oi-2025-ship', kind: 'ship-event', what: `${e.ship}: slow movement ${e.start.slice(0, 16).replace('T', ' ')} UTC`, ship: e.ship,
     from_utc: e.start.slice(0, 16).replace('T', ' '), to_utc: e.end.slice(0, 16).replace('T', ' '), hours: +((Date.parse(e.end) - Date.parse(e.start)) / 36e5).toFixed(1),
-    method: 'observed', source: 'Global Fishing Watch API v3, loitering event ' + e.id, licence } });
+    method: 'observed', source: 'Global Fishing Watch API v3, loitering event ' + e.id, licence: GFW_LICENCE } });
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-2025-ship.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
   // 2026-27: same widening, own layer
   const f26 = [];
@@ -64,11 +83,11 @@ const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gf
     f26.push({ type: 'Feature', geometry: g2, properties: { layer: 'oi-2026-ship', kind: 'ship-footprint', what: "Probably searched in 2026-27 so far (from the ships' AIS)",
       area_km2: Math.round(area({ type: 'Feature', geometry: g2, properties: {} }) / 1e6), dates: `${days(z26[0].start)} to ${days(z26[z26.length - 1].end)}`, ships: Object.keys(SHIPS).join(', '),
       rule: `Where the ships loitered, widened by ${best.k} km, the widening calibrated on the 2025-26 season`, method: 'approximate',
-      confidence: "An approximation from the ships' positions, not the sonar coverage, about 4 days behind", source: 'Global Fishing Watch API v3, public-global-loitering-events (AIS)', fetched: new Date().toISOString().slice(0, 10), licence } });
+      confidence: "An approximation from the ships' positions, not the sonar coverage, about 4 days behind", source: 'Global Fishing Watch API v3, public-global-loitering-events (AIS)', fetched: new Date().toISOString().slice(0, 10), licence: GFW_LICENCE } });
     for (const e of z26) f26.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+e.position.lon.toFixed(3), +e.position.lat.toFixed(3)] }, properties: {
       layer: 'oi-2026-ship', kind: 'ship-event', what: `${e.ship}: slow movement ${e.start.slice(0, 16).replace('T', ' ')} UTC`, ship: e.ship,
       from_utc: e.start.slice(0, 16).replace('T', ' '), to_utc: e.end.slice(0, 16).replace('T', ' '), hours: +((Date.parse(e.end) - Date.parse(e.start)) / 36e5).toFixed(1),
-      method: 'observed', source: 'Global Fishing Watch API v3, loitering event ' + e.id, licence } }); }
+      method: 'observed', source: 'Global Fishing Watch API v3, loitering event ' + e.id, licence: GFW_LICENCE } }); }
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-2026-ship.geojson'), JSON.stringify({ type: 'FeatureCollection', features: f26 }) + '\n');
   console.log(`2026-27: ${z26.length} events in the zone${z26.length ? ', ' + f26[0].properties.area_km2 + ' km2' : ''}`);
   console.log(`${z.length} events in the zone (${z[0].start.slice(0, 10)} to ${z[z.length - 1].end.slice(0, 10)}); AUV widening ${best.k} km -> ${Math.round(best.a)} km2 (reported ${REPORTED_KM2})`);

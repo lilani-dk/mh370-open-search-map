@@ -91,6 +91,13 @@
 - **Global Fishing Watch API v3**, loitering events (AIS) for ARMADA 78 06 (MMSI 563198900) and ARMADA 86 05 (MMSI 563283200),
   https://globalfishingwatch.org/our-apis/. Non-commercial use with attribution; delay about 3-4 days. Data and map by
   Global Fishing Watch, credited on the layer.
+- **MH370-CAPTION** hourly AIS tracks of the finished trips (`src/caption-phases.js`, run by hand ->
+  `sources/caption-phases.json`, `layers/caption-tracks.geojson`): Seabed Constructor 2018 (phases 1-4), ARMADA 78 06 2025
+  (phases 1-2), TAN SUO YI HAO (April 2025), ARMADA 86 05 2025-26 (phase 3), https://www.mh370-caption.net/index.php/2025-armada-78-06-paths/
+  (data files on trise5631.github.io). CAPTION does not name its AIS feed. Shown with credit; not covered by this map's CC BY
+  licence. Since 2026-12-04 the 2025-26 "probably searched" footprint is drawn from these tracks (`src/ship-footprint.js`):
+  every hour the ships moved under 5 knots inside 30-40°S, 88-100°E, widened by 2.5 km. The Global Fishing Watch events
+  stay as dots, and are the fallback if the CAPTION file is missing.
 - Reported total searched in 2025-26 (7,571 km², used to calibrate the footprint): Malaysia AAIB / Ministry of Transport,
   8 March 2026 (reported by The Star).
 - Ship route between AIS positions (`src/gfw-live.js` with `src/sea-route.js`): where a straight line between two positions
