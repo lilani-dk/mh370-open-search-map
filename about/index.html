@@ -62,6 +62,8 @@ a { color: var(--accent); }
 :root[data-theme="dark"] { --obs: #4ade80; --obs-bg: rgba(74, 222, 128, .13); --trc: #fbbf24; --trc-bg: rgba(251, 191, 36, .13); --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; }
 .eyebrow { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .top { padding-block: 34px 30px; }
+/* a line the full window width between the hero and the page (owner 2026-12-04), under the floating navigation too */
+.band { border-bottom: 1px solid var(--line); margin-left: calc(-1 * var(--navw, 0px)); padding-left: var(--navw, 0px); }
 .top > div { flex: 1 1 100%; min-width: 0; }   /* the stats cards span the full content width */
 .top h1 { max-width: 28ch; }
 .top .lead { font-size: 17px; line-height: 1.55; max-width: 62ch; }
@@ -77,7 +79,7 @@ a { color: var(--accent); }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font: 600 14px/1.2 Inter, system-ui, sans-serif; text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--panel-solid); }
 .btn svg { width: 16px; height: 16px; flex: none; } .btn:hover { border-color: var(--accent); } .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); } .btn.primary:hover { filter: brightness(1.08); }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: 30px; }
 .stats div { display: grid; gap: 4px; padding: 16px 18px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; }
 .stats b { font: 600 30px/1.1 var(--mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .stats span { font-size: 13.5px; color: var(--muted); }
@@ -159,7 +161,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var
   const n = ((await (await fetch('../web/changelog.json', { cache: 'no-cache' })).json()).entries || [])[0]?.date; if (!n) return;
   if (!seen) localStorage.setItem(k, n); else if (n > seen) document.querySelectorAll('.tnav [data-updot]').forEach(d => d.hidden = false); } catch {} })();</script>
 <!-- /topnav -->
-<header class="wrap top">
+<header class="band"><div class="wrap top">
   <div>
     <div class="hero"><div>
     <div class="eyebrow">About this map</div>
@@ -171,14 +173,16 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var
       <a class="btn" id="dlTop" href="../web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a>
     </div>
     </div><div class="plane" id="plane"><a href="../airplane/">9M-MRO · B777-200ER · open in 3D →</a></div></div>
+  </div>
+</div></header>
+<main>
+<div class="wrap">
     <div class="stats">
       <div><b>120,604</b><span>km² sonar coverage, 2014–17</span></div>
       <div><b>~112,000</b><span>km² Ocean Infinity, 2018 (reported)</span></div>
       <div><b>7,428</b><span>km² left in the 2025–27 contract</span></div>
     </div>
-  </div>
-</header>
-<main>
+</div>
 <div class="wrap cols">
   <div class="main">
     <section aria-labelledby="trH">
