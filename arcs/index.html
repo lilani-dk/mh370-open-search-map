@@ -97,6 +97,9 @@ section + section { border-top: 1px solid var(--line); }
 .glab { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .glab span { position: absolute; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; font: 600 12px/1.25 Inter, system-ui, sans-serif; color: var(--fg); padding: 4px 8px; border-radius: 8px;
   background: color-mix(in srgb, var(--panel-solid) 85%, transparent); border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+/* phones: the Perth label under its dot, so it stays clear of the arc label above it */
+#map.narrow .glab span.g { transform: translate(-50%, 10px); } #map.narrow .glab span.s:first-child { transform: translate(-50%, -6px); }
+@media (max-width: 560px) { #map { min-height: 480px; } }
 .glab span small { display: block; font: 500 10.5px var(--mono); color: var(--muted); margin-top: 1px; }
 .glab span.s { border-color: color-mix(in srgb, var(--sat) 50%, transparent); } .glab span.g { border-color: color-mix(in srgb, var(--ges) 55%, transparent); } .glab span.r { border-color: var(--ring); }
 .gviews { position: absolute; left: 12px; top: 12px; display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: color-mix(in srgb, var(--panel-solid) 85%, transparent); border: 1px solid var(--line); }
@@ -270,7 +273,7 @@ function globe() {
   const world = new THREE.Group(); scene.add(world);
   const tube = (pts, rad, mat) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(8, pts.length * 2), rad, 6), mat);
   const labels = []; const label = (v, cls, html, surf) => { const e = document.createElement('span'); if (cls) e.className = cls; e.innerHTML = html; lab.append(e); labels.push({ v, e, surf }); return e; };
-  const ctl = new OrbitControls(cam, cv); ctl.enablePan = false; ctl.minDistance = 2.2; ctl.maxDistance = 30; ctl.enableDamping = true;
+  const ctl = new OrbitControls(cam, cv); ctl.enablePan = false; ctl.minDistance = 2.2; ctl.maxDistance = 45; ctl.enableDamping = true;
   function build() {
     while (world.children.length) world.remove(world.children[0]); lab.innerHTML = ''; labels.length = 0;
     const p = D.pings[cur], ring = css('--ring'), faint = css('--faint'), sc = css('--sat'), ges = css('--ges'), acc = css('--accent');
@@ -300,11 +303,14 @@ function globe() {
   }
   // the two views; the camera glides between them
   const sv0 = () => V(D.pings[cur].subsat[0], D.pings[cur].subsat[1], 1);
+  // in a narrow box (phones) the camera stands further back with a narrower lens, so the globe fills the width and the satellite stays in view
+  let narrow = false, view = 'sat';
   const POSE = { sat: () => { const s = sv0(), up = new THREE.Vector3(0, 1, 0), side = up.clone().cross(s).normalize();
-                   return { pos: s.clone().multiplyScalar(GEO + 2.4).add(up.multiplyScalar(.42)).add(side.multiplyScalar(-.38)), tgt: V(-8, 66, 0) }; },
-                 side: () => { const s = sv0(), side = new THREE.Vector3(0, 1, 0).cross(s).normalize(), c = s.clone().multiplyScalar(GEO / 2 - .2); return { pos: c.clone().add(side.multiplyScalar(-17)).add(new THREE.Vector3(0, 3.5, 0)), tgt: c }; } };
+                   return narrow ? { pos: s.clone().multiplyScalar(GEO + 5).add(up.clone().multiplyScalar(.95)).add(side.multiplyScalar(-.16)), tgt: V(-8, 66, 0).lerp(s.clone().multiplyScalar(GEO).sub(up.multiplyScalar(.3)), .3) }
+                                 : { pos: s.clone().multiplyScalar(GEO + 2.4).add(up.multiplyScalar(.42)).add(side.multiplyScalar(-.38)), tgt: V(-8, 66, 0) }; },
+                 side: () => { const s = sv0(), side = new THREE.Vector3(0, 1, 0).cross(s).normalize(), c = s.clone().multiplyScalar(narrow ? GEO / 2 + .4 : GEO / 2 - .2); return { pos: c.clone().add(side.multiplyScalar(narrow ? -42 : -17)).add(new THREE.Vector3(0, narrow ? 8 : 3.5, 0)), tgt: c }; } };
   let anim = 0;
-  function go(k, instant) { const to = POSE[k](), p0 = cam.position.clone(), t0 = ctl.target.clone(), T0 = performance.now(), dur = instant || reduce ? 0 : 1300;
+  function go(k, instant) { view = k; const to = POSE[k](), p0 = cam.position.clone(), t0 = ctl.target.clone(), T0 = performance.now(), dur = instant || reduce ? 0 : 1300;
     cancelAnimationFrame(anim); const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const step = now => { const u = dur ? Math.min(1, (now - T0) / dur) : 1, e = ease(u); cam.position.lerpVectors(p0, to.pos, e); ctl.target.lerpVectors(t0, to.tgt, e); ctl.update(); render(); if (u < 1) anim = requestAnimationFrame(step); };
     anim = requestAnimationFrame(step); }
@@ -313,7 +319,9 @@ function globe() {
     for (const l of labels) { tmp.copy(l.v).project(cam); let vis = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1;
       if (vis && l.surf) { toCam.copy(cam.position).sub(l.v); vis = toCam.dot(l.v) > 0; }
       l.e.style.left = (tmp.x + 1) / 2 * w + 'px'; l.e.style.top = (1 - tmp.y) / 2 * h + 'px'; l.e.style.visibility = vis ? '' : 'hidden'; } }
-  function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); render(); }
+  function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h;
+    const n = w < 560; cam.fov = n ? 19 : 30; cam.updateProjectionMatrix(); box.classList.toggle('narrow', n); sat.scale.setScalar(n ? .14 : .1);
+    if (n !== narrow) { narrow = n; go(view, true); } else render(); }
   new ResizeObserver(size).observe(box);
   let loopOn = false; const loop = () => { if (!loopOn) return; ctl.update(); render(); requestAnimationFrame(loop); };
   ctl.addEventListener('start', () => { cancelAnimationFrame(anim); loopOn = true; loop(); }); ctl.addEventListener('end', () => { setTimeout(() => { loopOn = false; }, 600); });
