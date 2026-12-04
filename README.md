@@ -140,6 +140,11 @@ zoom 12 the viewer draws the full data in `layers/`. Use `layers/` for any analy
 
 Corrections and better sources are welcome as issues.
 
+## Related study
+
+[If MH370 were found](https://github.com/lilani-dk/mh370-if-found): what would be left on the seabed after 12+ years, what state the
+flight recorders would be in, 20 clues ranked by how likely they are to survive, and what a find could and could not answer.
+
 ## Sources and licences
 
 See [SOURCES.md](SOURCES.md). Code: MIT (`LICENSE`). Map layers: CC BY 4.0 (`LICENSE-DATA.md`); the official layers are
