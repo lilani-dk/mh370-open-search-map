@@ -4,6 +4,15 @@
     {
       "date": "2026-12-04",
       "type": "analysis",
+      "title": "Real buoys, no ocean model: the drift still points north",
+      "text": "To check that the drift answer does not come from an ocean model, I rebuilt the drift test from real drifting buoys only: every NOAA buoy that was ever in the Indian Ocean (3,984 buoys, 1979-2023), with no current or wind model. On the same 19 finds it puts the best start at about 23°S, and 33-40°S gets nothing in any setting. The reason is timing: buoys that crossed the 7th arc at 33-40°S reach the African and island coasts about as often, but 1.5-2 times later, and the debris arrived early. I also tested how much the finds count when pieces found together are linked: the direction holds, but the strength drops sharply. Counted as one piece of evidence, 33-40°S rises from 0% to about 17%. The drift layer on the map is unchanged. Write-ups: sources/drift-buoys.md and sources/drift-clusters.md",
+      "layers": [
+        "df"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "type": "analysis",
       "title": "The drift test on six models: still north of the searches",
       "text": "My debris drift fit ran on one ocean current product (OSCAR) and one wind (MERRA-2), and put the start near 26-27°S. I reran the same test on three current products (OSCAR, BRAN2020, HYCOM) and two winds (MERRA-2, CCMP), weighting each by how well it moves real drifting buoys from 2014-16. Together they put the best start at about 30.75°S (68 %: 31.25-26°S), about 4° further south, mostly because of the wind. The stretch where the satellite data and the searches point, 33-40°S, still gets at most 1 %. The northern pull comes from all 19 placed finds leaning the same way, not from one piece or one product. The buoys favour 1 % windage. The drift layer on the map is unchanged. Write-up: sources/drift-ensemble.md; the finds: sources/debris-catalogue.md",
       "layers": [
