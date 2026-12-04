@@ -1,0 +1,484 @@
+{
+ "built": "2026-12-04",
+ "script": "src/drift-leeway.js",
+ "thin_random_weights": {
+  "0.005": 0.00125,
+  "0.01": 0.0213,
+  "0.015": 0.06955,
+  "0.02": 0.1192,
+  "0.025": 0.1328,
+  "0.03": 0.1059,
+  "0.0329": 0.55
+ },
+ "kinds": {
+  "item-01": "flaperon",
+  "item-02": "skin",
+  "item-03": "skin",
+  "item-04": "skin",
+  "item-05": "interior",
+  "item-06": "skin",
+  "item-08": "skin",
+  "item-09": "skin",
+  "item-10": "flap",
+  "item-11": "interior",
+  "item-15": "skin",
+  "item-19": "flap",
+  "item-20": "skin",
+  "item-22": "skin",
+  "item-26": "flap",
+  "item-27": "skin",
+  "item-07": "skin",
+  "item-12": "skin",
+  "item-31": "interior"
+ },
+ "results": [
+  {
+   "wind": "merra",
+   "label": "As before: 0.5/1.5/2.5 % for every piece",
+   "best_lat": -26.75,
+   "interval_68": [
+    -30.75,
+    -26
+   ],
+   "bands": {
+    "20-25.5 S": 0.022,
+    "25.5-30 S": 0.601,
+    "30-33 S": 0.377,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Buoy windage: 1 % for every piece",
+   "best_lat": -22.5,
+   "interval_68": [
+    -22.75,
+    -22
+   ],
+   "bands": {
+    "20-25.5 S": 1,
+    "25.5-30 S": 0,
+    "30-33 S": 0,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Flaperon 3.29 % at 18° left (DGA), rest as before",
+   "best_lat": -30.5,
+   "interval_68": [
+    -30.75,
+    -26.25
+   ],
+   "bands": {
+    "20-25.5 S": 0.018,
+    "25.5-30 S": 0.469,
+    "30-33 S": 0.513,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Flaperon 2.76 % at 32° left, rest as before",
+   "best_lat": -26.5,
+   "interval_68": [
+    -30.75,
+    -26
+   ],
+   "bands": {
+    "20-25.5 S": 0.022,
+    "25.5-30 S": 0.659,
+    "30-33 S": 0.319,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Flaperon 1.5 % at 20° left (CSIRO-like), rest as before",
+   "best_lat": -30.5,
+   "interval_68": [
+    -30.75,
+    -26
+   ],
+   "bands": {
+    "20-25.5 S": 0.045,
+    "25.5-30 S": 0.502,
+    "30-33 S": 0.453,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "By kind, flaperon 3.29 % at 18° left (DGA)",
+   "best_lat": -26,
+   "interval_68": [
+    -27,
+    -25
+   ],
+   "bands": {
+    "20-25.5 S": 0.233,
+    "25.5-30 S": 0.714,
+    "30-33 S": 0.053,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "By kind, flaperon 2.76 % at 32° left",
+   "best_lat": -26.25,
+   "interval_68": [
+    -26.75,
+    -23.75
+   ],
+   "bands": {
+    "20-25.5 S": 0.32,
+    "25.5-30 S": 0.656,
+    "30-33 S": 0.025,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "By kind, flaperon 1.5 % at 20° left (CSIRO-like)",
+   "best_lat": -25.5,
+   "interval_68": [
+    -26.5,
+    -23
+   ],
+   "bands": {
+    "20-25.5 S": 0.532,
+    "25.5-30 S": 0.442,
+    "30-33 S": 0.025,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Thin random (Nesterov), flaperon DGA",
+   "best_lat": -30.5,
+   "interval_68": [
+    -31,
+    -30.25
+   ],
+   "bands": {
+    "20-25.5 S": 0,
+    "25.5-30 S": 0.062,
+    "30-33 S": 0.938,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Flaperon alone, 0.015",
+   "best_lat": -24,
+   "interval_68": [
+    -30.25,
+    -22
+   ],
+   "bands": {
+    "20-25.5 S": 0.464,
+    "25.5-30 S": 0.355,
+    "30-33 S": 0.159,
+    "33-36.5 S": 0.022,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Flaperon alone, 0.025",
+   "best_lat": -27.25,
+   "interval_68": [
+    -33.25,
+    -26.75
+   ],
+   "bands": {
+    "20-25.5 S": 0.049,
+    "25.5-30 S": 0.438,
+    "30-33 S": 0.321,
+    "33-36.5 S": 0.184,
+    "36.5-40 S": 0.008
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Flaperon alone, 0.0329-18L",
+   "best_lat": -30.25,
+   "interval_68": [
+    -37.75,
+    -28.25
+   ],
+   "bands": {
+    "20-25.5 S": 0.051,
+    "25.5-30 S": 0.216,
+    "30-33 S": 0.224,
+    "33-36.5 S": 0.238,
+    "36.5-40 S": 0.27
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Flaperon alone, 0.0276-32L",
+   "best_lat": -23.25,
+   "interval_68": [
+    -29.25,
+    -21.5
+   ],
+   "bands": {
+    "20-25.5 S": 0.645,
+    "25.5-30 S": 0.207,
+    "30-33 S": 0.089,
+    "33-36.5 S": 0.059,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "merra",
+   "label": "Flaperon alone, 0.015-20L",
+   "best_lat": -22.25,
+   "interval_68": [
+    -28.5,
+    -21
+   ],
+   "bands": {
+    "20-25.5 S": 0.757,
+    "25.5-30 S": 0.119,
+    "30-33 S": 0.103,
+    "33-36.5 S": 0.015,
+    "36.5-40 S": 0.007
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "As before: 0.5/1.5/2.5 % for every piece",
+   "best_lat": -30.5,
+   "interval_68": [
+    -31.25,
+    -27
+   ],
+   "bands": {
+    "20-25.5 S": 0.001,
+    "25.5-30 S": 0.236,
+    "30-33 S": 0.762,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Buoy windage: 1 % for every piece",
+   "best_lat": -21.75,
+   "interval_68": [
+    -22.75,
+    -21
+   ],
+   "bands": {
+    "20-25.5 S": 0.995,
+    "25.5-30 S": 0.005,
+    "30-33 S": 0,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Flaperon 3.29 % at 18° left (DGA), rest as before",
+   "best_lat": -30.5,
+   "interval_68": [
+    -31.25,
+    -27.25
+   ],
+   "bands": {
+    "20-25.5 S": 0.001,
+    "25.5-30 S": 0.214,
+    "30-33 S": 0.785,
+    "33-36.5 S": 0.001,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Flaperon 2.76 % at 32° left, rest as before",
+   "best_lat": -30.5,
+   "interval_68": [
+    -31.25,
+    -26.5
+   ],
+   "bands": {
+    "20-25.5 S": 0.003,
+    "25.5-30 S": 0.344,
+    "30-33 S": 0.653,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Flaperon 1.5 % at 20° left (CSIRO-like), rest as before",
+   "best_lat": -30.5,
+   "interval_68": [
+    -31,
+    -26.75
+   ],
+   "bands": {
+    "20-25.5 S": 0.003,
+    "25.5-30 S": 0.275,
+    "30-33 S": 0.722,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "By kind, flaperon 3.29 % at 18° left (DGA)",
+   "best_lat": -27,
+   "interval_68": [
+    -30.75,
+    -26.25
+   ],
+   "bands": {
+    "20-25.5 S": 0.066,
+    "25.5-30 S": 0.7,
+    "30-33 S": 0.233,
+    "33-36.5 S": 0.001,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "By kind, flaperon 2.76 % at 32° left",
+   "best_lat": -26.5,
+   "interval_68": [
+    -27.25,
+    -25.5
+   ],
+   "bands": {
+    "20-25.5 S": 0.13,
+    "25.5-30 S": 0.753,
+    "30-33 S": 0.116,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "By kind, flaperon 1.5 % at 20° left (CSIRO-like)",
+   "best_lat": -27,
+   "interval_68": [
+    -27.5,
+    -25
+   ],
+   "bands": {
+    "20-25.5 S": 0.206,
+    "25.5-30 S": 0.664,
+    "30-33 S": 0.13,
+    "33-36.5 S": 0,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Thin random (Nesterov), flaperon DGA",
+   "best_lat": -30.5,
+   "interval_68": [
+    -31.5,
+    -27.25
+   ],
+   "bands": {
+    "20-25.5 S": 0,
+    "25.5-30 S": 0.196,
+    "30-33 S": 0.803,
+    "33-36.5 S": 0.001,
+    "36.5-40 S": 0
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Flaperon alone, 0.015",
+   "best_lat": -30.5,
+   "interval_68": [
+    -31,
+    -22.5
+   ],
+   "bands": {
+    "20-25.5 S": 0.378,
+    "25.5-30 S": 0.353,
+    "30-33 S": 0.205,
+    "33-36.5 S": 0.062,
+    "36.5-40 S": 0.002
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Flaperon alone, 0.025",
+   "best_lat": -31.5,
+   "interval_68": [
+    -35,
+    -28.25
+   ],
+   "bands": {
+    "20-25.5 S": 0.01,
+    "25.5-30 S": 0.3,
+    "30-33 S": 0.32,
+    "33-36.5 S": 0.314,
+    "36.5-40 S": 0.056
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Flaperon alone, 0.0329-18L",
+   "best_lat": -37.75,
+   "interval_68": [
+    -38.5,
+    -29.5
+   ],
+   "bands": {
+    "20-25.5 S": 0.015,
+    "25.5-30 S": 0.162,
+    "30-33 S": 0.181,
+    "33-36.5 S": 0.296,
+    "36.5-40 S": 0.346
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Flaperon alone, 0.0276-32L",
+   "best_lat": -22.75,
+   "interval_68": [
+    -32.5,
+    -22.25
+   ],
+   "bands": {
+    "20-25.5 S": 0.449,
+    "25.5-30 S": 0.298,
+    "30-33 S": 0.103,
+    "33-36.5 S": 0.058,
+    "36.5-40 S": 0.092
+   }
+  },
+  {
+   "wind": "ccmp",
+   "label": "Flaperon alone, 0.015-20L",
+   "best_lat": -22.5,
+   "interval_68": [
+    -30,
+    -21.25
+   ],
+   "bands": {
+    "20-25.5 S": 0.652,
+    "25.5-30 S": 0.188,
+    "30-33 S": 0.113,
+    "33-36.5 S": 0.026,
+    "36.5-40 S": 0.021
+   }
+  }
+ ]
+}

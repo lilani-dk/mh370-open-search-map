@@ -1,0 +1,513 @@
+{
+ "built": "2026-12-04",
+ "script": "src/drift-reporting.js",
+ "finds_to_cells": {
+  "item-01": {
+   "cell": 107,
+   "lon": 55.5,
+   "lat": -20.5,
+   "region": "Reunion, Mauritius, Rodrigues",
+   "pop_10km": 431299
+  },
+  "item-02": {
+   "cell": 68,
+   "lon": 33.5,
+   "lat": -25.5,
+   "region": "Mozambique",
+   "pop_10km": 229968
+  },
+  "item-03": {
+   "cell": 93,
+   "lon": 35.5,
+   "lat": -21.5,
+   "region": "Mozambique",
+   "pop_10km": 124061
+  },
+  "item-04": {
+   "cell": 12,
+   "lon": 22.5,
+   "lat": -34.5,
+   "region": "South Africa",
+   "pop_10km": 271374
+  },
+  "item-05": {
+   "cell": 120,
+   "lon": 63.5,
+   "lat": -19.5,
+   "region": "Reunion, Mauritius, Rodrigues",
+   "pop_10km": 42552
+  },
+  "item-06": {
+   "cell": 76,
+   "lon": 34.5,
+   "lat": -24.5,
+   "region": "Mozambique",
+   "pop_10km": 120959
+  },
+  "item-08": {
+   "cell": 108,
+   "lon": 57.5,
+   "lat": -20.5,
+   "region": "Reunion, Mauritius, Rodrigues",
+   "pop_10km": 824993
+  },
+  "item-09": {
+   "cell": 67,
+   "lon": 32.5,
+   "lat": -25.5,
+   "region": "Mozambique",
+   "pop_10km": 1785312
+  },
+  "item-10": {
+   "cell": 108,
+   "lon": 57.5,
+   "lat": -20.5,
+   "region": "Reunion, Mauritius, Rodrigues",
+   "pop_10km": 824993
+  },
+  "item-11": {
+   "cell": 143,
+   "lon": 49.5,
+   "lat": -16.5,
+   "region": "Madagascar",
+   "pop_10km": 112091
+  },
+  "item-15": {
+   "cell": 143,
+   "lon": 49.5,
+   "lat": -16.5,
+   "region": "Madagascar",
+   "pop_10km": 112091
+  },
+  "item-19": {
+   "cell": 245,
+   "lon": 39.5,
+   "lat": -5.5,
+   "region": "Tanzania",
+   "pop_10km": 823184
+  },
+  "item-20": {
+   "cell": 64,
+   "lon": 32.5,
+   "lat": -26.5,
+   "region": "Mozambique",
+   "pop_10km": 44009
+  },
+  "item-22": {
+   "cell": 82,
+   "lon": 35.5,
+   "lat": -23.5,
+   "region": "Mozambique",
+   "pop_10km": 319418
+  },
+  "item-26": {
+   "cell": 12,
+   "lon": 22.5,
+   "lat": -34.5,
+   "region": "South Africa",
+   "pop_10km": 271374
+  },
+  "item-27": {
+   "cell": 41,
+   "lon": 29.5,
+   "lat": -32.5,
+   "region": "South Africa",
+   "pop_10km": 27322
+  },
+  "item-07": {
+   "cell": 64,
+   "lon": 32.5,
+   "lat": -26.5,
+   "region": "Mozambique",
+   "pop_10km": 44009
+  },
+  "item-12": {
+   "cell": 143,
+   "lon": 49.5,
+   "lat": -16.5,
+   "region": "Madagascar",
+   "pop_10km": 112091
+  },
+  "item-31": {
+   "cell": 80,
+   "lon": 47.5,
+   "lat": -24.5,
+   "region": "Madagascar",
+   "pop_10km": 45104
+  }
+ },
+ "results": [
+  {
+   "wind": "merra",
+   "gamma": 0,
+   "where_only": {
+    "best_lat": -30.25,
+    "interval_68": [
+     -31,
+     -29.75
+    ],
+    "bands": {
+     "20-25.5 S": 0.001,
+     "25.5-30 S": 0.178,
+     "30-33 S": 0.821,
+     "33-36.5 S": 0.001,
+     "36.5-40 S": 0
+    }
+   },
+   "where_and_when": {
+    "best_lat": -31.5,
+    "interval_68": [
+     -31.75,
+     -31
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0.006,
+     "30-33 S": 0.994,
+     "33-36.5 S": 0,
+     "36.5-40 S": 0
+    }
+   },
+   "expected_finds_percent": {
+    "start_26S": {
+     "Madagascar": 42.5,
+     "Tanzania": 17.1,
+     "Reunion, Mauritius, Rodrigues": 9.3,
+     "other (Arabia, small islands, inland seas)": 7.7,
+     "Mozambique": 7.3,
+     "Western Australia": 7.1,
+     "Kenya, Somalia": 5.7,
+     "South Africa": 2.4,
+     "Indonesia": 0.7,
+     "India, Sri Lanka, Bay of Bengal": 0.2,
+     "Southern Australia": 0,
+     "North-west Australia": 0
+    },
+    "start_37_5S": {
+     "Western Australia": 39,
+     "Madagascar": 22.2,
+     "Tanzania": 13.8,
+     "other (Arabia, small islands, inland seas)": 7.4,
+     "Kenya, Somalia": 4.9,
+     "Reunion, Mauritius, Rodrigues": 4.6,
+     "Mozambique": 4.2,
+     "Indonesia": 1.8,
+     "Southern Australia": 1.5,
+     "South Africa": 0.5,
+     "India, Sri Lanka, Bay of Bengal": 0.1,
+     "North-west Australia": 0.1
+    }
+   }
+  },
+  {
+   "wind": "merra",
+   "gamma": 0.5,
+   "where_only": {
+    "best_lat": -30.25,
+    "interval_68": [
+     -31,
+     -29.75
+    ],
+    "bands": {
+     "20-25.5 S": 0.001,
+     "25.5-30 S": 0.165,
+     "30-33 S": 0.831,
+     "33-36.5 S": 0.004,
+     "36.5-40 S": 0
+    }
+   },
+   "where_and_when": {
+    "best_lat": -31.5,
+    "interval_68": [
+     -31.75,
+     -30.75
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0.013,
+     "30-33 S": 0.987,
+     "33-36.5 S": 0,
+     "36.5-40 S": 0
+    }
+   },
+   "expected_finds_percent": {
+    "start_26S": {
+     "Madagascar": 35.1,
+     "Tanzania": 23.6,
+     "Reunion, Mauritius, Rodrigues": 17.8,
+     "Kenya, Somalia": 7.4,
+     "Mozambique": 6.6,
+     "other (Arabia, small islands, inland seas)": 4.1,
+     "South Africa": 2.9,
+     "Western Australia": 1.4,
+     "Indonesia": 1,
+     "India, Sri Lanka, Bay of Bengal": 0.2,
+     "North-west Australia": 0,
+     "Southern Australia": 0
+    },
+    "start_37_5S": {
+     "Tanzania": 27.5,
+     "Madagascar": 25.4,
+     "Western Australia": 12.1,
+     "Reunion, Mauritius, Rodrigues": 12,
+     "Kenya, Somalia": 9,
+     "Mozambique": 5.5,
+     "other (Arabia, small islands, inland seas)": 4.1,
+     "Indonesia": 3.4,
+     "South Africa": 0.9,
+     "Southern Australia": 0.1,
+     "India, Sri Lanka, Bay of Bengal": 0.1,
+     "North-west Australia": 0
+    }
+   }
+  },
+  {
+   "wind": "merra",
+   "gamma": 1,
+   "where_only": {
+    "best_lat": -30.25,
+    "interval_68": [
+     -30.75,
+     -29.75
+    ],
+    "bands": {
+     "20-25.5 S": 0.001,
+     "25.5-30 S": 0.16,
+     "30-33 S": 0.837,
+     "33-36.5 S": 0.002,
+     "36.5-40 S": 0
+    }
+   },
+   "where_and_when": {
+    "best_lat": -30.75,
+    "interval_68": [
+     -31.5,
+     -30.5
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0.025,
+     "30-33 S": 0.975,
+     "33-36.5 S": 0,
+     "36.5-40 S": 0
+    }
+   },
+   "expected_finds_percent": {
+    "start_26S": {
+     "Tanzania": 34.6,
+     "Reunion, Mauritius, Rodrigues": 22.4,
+     "Madagascar": 20.8,
+     "Kenya, Somalia": 8.2,
+     "Mozambique": 4.6,
+     "other (Arabia, small islands, inland seas)": 3.5,
+     "South Africa": 3.3,
+     "Indonesia": 1.2,
+     "Western Australia": 0.9,
+     "India, Sri Lanka, Bay of Bengal": 0.4,
+     "North-west Australia": 0,
+     "Southern Australia": 0
+    },
+    "start_37_5S": {
+     "Tanzania": 41.5,
+     "Reunion, Mauritius, Rodrigues": 15.1,
+     "Madagascar": 14.8,
+     "Kenya, Somalia": 10,
+     "Western Australia": 6.8,
+     "Indonesia": 4.2,
+     "Mozambique": 3.6,
+     "other (Arabia, small islands, inland seas)": 3,
+     "South Africa": 1,
+     "India, Sri Lanka, Bay of Bengal": 0,
+     "North-west Australia": 0,
+     "Southern Australia": 0
+    }
+   }
+  },
+  {
+   "wind": "ccmp",
+   "gamma": 0,
+   "where_only": {
+    "best_lat": -30.25,
+    "interval_68": [
+     -31.75,
+     -30
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0.097,
+     "30-33 S": 0.886,
+     "33-36.5 S": 0.017,
+     "36.5-40 S": 0
+    }
+   },
+   "where_and_when": {
+    "best_lat": -30.5,
+    "interval_68": [
+     -31,
+     -30.5
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0,
+     "30-33 S": 1,
+     "33-36.5 S": 0,
+     "36.5-40 S": 0
+    }
+   },
+   "expected_finds_percent": {
+    "start_26S": {
+     "Madagascar": 42.1,
+     "Tanzania": 20.2,
+     "Mozambique": 8.2,
+     "other (Arabia, small islands, inland seas)": 8,
+     "Reunion, Mauritius, Rodrigues": 7.6,
+     "Kenya, Somalia": 5.8,
+     "Western Australia": 5,
+     "South Africa": 2.4,
+     "Indonesia": 0.4,
+     "India, Sri Lanka, Bay of Bengal": 0.2,
+     "Southern Australia": 0,
+     "North-west Australia": 0
+    },
+    "start_37_5S": {
+     "Western Australia": 28.6,
+     "Madagascar": 24.4,
+     "Tanzania": 17.5,
+     "other (Arabia, small islands, inland seas)": 9,
+     "Kenya, Somalia": 7.2,
+     "Mozambique": 5.1,
+     "Reunion, Mauritius, Rodrigues": 4.8,
+     "Indonesia": 1.6,
+     "Southern Australia": 1,
+     "South Africa": 0.6,
+     "India, Sri Lanka, Bay of Bengal": 0.1,
+     "North-west Australia": 0.1
+    }
+   }
+  },
+  {
+   "wind": "ccmp",
+   "gamma": 0.5,
+   "where_only": {
+    "best_lat": -30.25,
+    "interval_68": [
+     -31.75,
+     -30
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0.115,
+     "30-33 S": 0.853,
+     "33-36.5 S": 0.032,
+     "36.5-40 S": 0
+    }
+   },
+   "where_and_when": {
+    "best_lat": -30.5,
+    "interval_68": [
+     -31.25,
+     -30.5
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0,
+     "30-33 S": 1,
+     "33-36.5 S": 0,
+     "36.5-40 S": 0
+    }
+   },
+   "expected_finds_percent": {
+    "start_26S": {
+     "Madagascar": 33.9,
+     "Tanzania": 28.2,
+     "Reunion, Mauritius, Rodrigues": 14.1,
+     "Kenya, Somalia": 7.7,
+     "Mozambique": 7.2,
+     "other (Arabia, small islands, inland seas)": 4.3,
+     "South Africa": 2.9,
+     "Western Australia": 1,
+     "Indonesia": 0.6,
+     "India, Sri Lanka, Bay of Bengal": 0.2,
+     "North-west Australia": 0,
+     "Southern Australia": 0
+    },
+    "start_37_5S": {
+     "Tanzania": 31.4,
+     "Madagascar": 24.3,
+     "Kenya, Somalia": 11.4,
+     "Reunion, Mauritius, Rodrigues": 11.1,
+     "Western Australia": 8.1,
+     "Mozambique": 5.8,
+     "other (Arabia, small islands, inland seas)": 4,
+     "Indonesia": 2.7,
+     "South Africa": 0.9,
+     "India, Sri Lanka, Bay of Bengal": 0.1,
+     "Southern Australia": 0.1,
+     "North-west Australia": 0
+    }
+   }
+  },
+  {
+   "wind": "ccmp",
+   "gamma": 1,
+   "where_only": {
+    "best_lat": -30.25,
+    "interval_68": [
+     -31.5,
+     -30
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0.117,
+     "30-33 S": 0.869,
+     "33-36.5 S": 0.014,
+     "36.5-40 S": 0
+    }
+   },
+   "where_and_when": {
+    "best_lat": -30.5,
+    "interval_68": [
+     -31,
+     -30.5
+    ],
+    "bands": {
+     "20-25.5 S": 0,
+     "25.5-30 S": 0,
+     "30-33 S": 1,
+     "33-36.5 S": 0,
+     "36.5-40 S": 0
+    }
+   },
+   "expected_finds_percent": {
+    "start_26S": {
+     "Tanzania": 41.3,
+     "Madagascar": 19.5,
+     "Reunion, Mauritius, Rodrigues": 17.3,
+     "Kenya, Somalia": 8.5,
+     "Mozambique": 4.8,
+     "other (Arabia, small islands, inland seas)": 3.7,
+     "South Africa": 3.2,
+     "Indonesia": 0.8,
+     "Western Australia": 0.6,
+     "India, Sri Lanka, Bay of Bengal": 0.2,
+     "North-west Australia": 0,
+     "Southern Australia": 0
+    },
+    "start_37_5S": {
+     "Tanzania": 45.6,
+     "Madagascar": 13.5,
+     "Reunion, Mauritius, Rodrigues": 13.3,
+     "Kenya, Somalia": 12.3,
+     "Western Australia": 4.5,
+     "Mozambique": 3.6,
+     "Indonesia": 3.3,
+     "other (Arabia, small islands, inland seas)": 2.7,
+     "South Africa": 1.1,
+     "India, Sri Lanka, Bay of Bengal": 0.1,
+     "North-west Australia": 0,
+     "Southern Australia": 0
+    }
+   }
+  }
+ ]
+}

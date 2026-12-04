@@ -80,6 +80,17 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
   // DRIFT_DATES='{"item-04":"2015-12-23"}' replaces find dates (sensitivity runs: earlier sightings, sources/debris-catalogue.md)
   const DATES = process.env.DRIFT_DATES ? JSON.parse(process.env.DRIFT_DATES) : {};
   const finds = SRC.debris.filter(d => d.lat != null).map(d => ({ id: d.id, item: d.item, x: d.lon, y: d.lat, t: (Date.parse((DATES[d.id] || d.found) + 'T12:00:00Z') - Date.UTC(2014, 2, 8)) / DAY, flaperon: /flaperon/i.test(d.item) }));
+  // ---- optional: coast cells (DRIFT_COAST=sources/coast-cells.json, src/coast-effort.js): for every start, the share of its
+  // particles that came within R km of each 1° stretch of the Indian Ocean coast by the end; for the reporting-effort test
+  // (src/drift-reporting.js). Lookup on a 0.25° grid: a box counts for a cell if its centre is within R km of the cell's coast.
+  const COAST = process.env.DRIFT_COAST ? JSON.parse(fs.readFileSync(path.join(ROOT, process.env.DRIFT_COAST))).cells : null;
+  const coastBox = new Map(), coastHit = COAST ? new Float64Array(starts.length * COAST.length) : null;
+  if (COAST) for (const [ci, cc] of COAST.entries()) for (const [px, py] of cc.pts) {
+    const r = CFG.R_km / 110.57, rx = r / Math.cos(py * rad);
+    for (let bx = Math.floor((px - rx) * 4); bx <= Math.floor((px + rx) * 4); bx++) for (let by = Math.floor((py - r) * 4); by <= Math.floor((py + r) * 4); by++) {
+      const cx = (bx + .5) / 4, cy = (by + .5) / 4; if (Math.hypot((cx - px) * 111.32 * Math.cos(cy * rad), (cy - py) * 110.57) > CFG.R_km) continue;
+      const k = bx * 100000 + by; let a = coastBox.get(k); if (!a) coastBox.set(k, a = new Set()); a.add(ci); } }
+  for (const [k, v] of coastBox) coastBox.set(k, Int32Array.from(v));
   // ---- run
   const steps = Math.floor((t1 - t0) / (CFG.dt_h * 36e5)), dts = CFG.dt_h * 3600, sig = Math.sqrt(2 * CFG.K_m2s * dts);
   const ca = Math.cos(CFG.leeway_angle_deg * rad), sa = Math.sin(CFG.leeway_angle_deg * rad);   // rotate the wind vector counter-clockwise = to the left
@@ -89,7 +100,7 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
   const PATHS = process.env.DRIFT_PATHS ? finds.map(() => []) : null, MAXP = 300, trk = [];
   for (const [si, s] of starts.entries()) {
     for (const wnd of CFG.windage) for (let n = 0; n < CFG.per_start; n++) {
-      let x = s.x, y = s.y, alive = true, wa = 0, anyFind = 0; const got = new Uint8Array(finds.length); if (PATHS) { trk.length = 0; trk.push([+x.toFixed(2), +y.toFixed(2)]); }
+      let x = s.x, y = s.y, alive = true, wa = 0, anyFind = 0; const got = new Uint8Array(finds.length), cgot = COAST ? new Uint8Array(COAST.length) : null; if (PATHS) { trk.length = 0; trk.push([+x.toFixed(2), +y.toFixed(2)]); }
       for (let st = 0; st < steps && alive; st++) {
         const td = ts + st * dts / 86400, c = cur(x, y, td); if (!c) { alive = false; break; }   // ran aground on the coarse grid
         const w0 = wind(x, y, td), w = [w0[0] * ca - w0[1] * sa, w0[0] * sa + w0[1] * ca], ux = c[0] + wnd * w[0] + sig * gauss() / dts, vy = c[1] + wnd * w[1] + sig * gauss() / dts;
@@ -98,11 +109,13 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
         if ((st & 3) === 3) for (const [fi, f] of finds.entries()) { if (got[fi] || td > f.t) continue; if (f.flaperon && td < f.t - CFG.flaperon_window_days) continue;
           const dx = (x - f.x) * 111.32 * Math.cos(y * rad), dy = (y - f.y) * 110.57; if (dx * dx + dy * dy < R2) { got[fi] = 1;
             if (PATHS) { const P = PATHS[fi], rec = { lat: s.lat, off: s.off, wnd, days: +td.toFixed(0), path: [...trk, [+x.toFixed(2), +y.toFixed(2)]] }; if (P.length < MAXP) P.push(rec); else { const k = Math.floor(rnd() * (P.length + 1)); if (k < MAXP) P[k] = rec; } } } }
+        if (COAST && (st & 3) === 3) { const a = coastBox.get(Math.floor(x * 4) * 100000 + Math.floor(y * 4)); if (a) for (const ci of a) cgot[ci] = 1; }
         if ((st & 3) === 3) { if (!anyFind) for (const f of finds) { const dx = (x - f.x) * 111.32 * Math.cos(y * rad), dy = (y - f.y) * 110.57; if (dx * dx + dy * dy < R2) { anyFind = 1; break; } }
           if (!wa && x > 110) for (let k = 1; k < WA.length; k++) { const [ax, ay] = WA[k - 1], [bx, by] = WA[k]; const cx = Math.cos(y * rad) * 111.32, px = (x - ax) * cx, py = (y - ay) * 110.57, qx = (bx - ax) * cx, qy = (by - ay) * 110.57; const tt = Math.max(0, Math.min(1, (px * qx + py * qy) / (qx * qx + qy * qy))); if ((px - tt * qx) ** 2 + (py - tt * qy) ** 2 < R2) { wa = 1; break; } } }
       }
       if (process.env.DRIFT_DEBUG && n === 0) console.log(`  start ${s.lat}/${s.off} windage ${wnd}: end ${y.toFixed(2)} ${x.toFixed(2)}, moved ${Math.hypot((x - s.x) * 111.32 * Math.cos(y * rad), (y - s.y) * 110.57).toFixed(0)} km${alive ? '' : ' (aground)'}`);
       for (let fi = 0; fi < finds.length; fi++) if (got[fi]) hit[si * finds.length + fi] += 1 / (CFG.per_start * CFG.windage.length);
+      if (COAST) for (let ci = 0; ci < COAST.length; ci++) if (cgot[ci]) coastHit[si * COAST.length + ci] += 1 / (CFG.per_start * CFG.windage.length);
       waHit[si] += wa / (CFG.per_start * CFG.windage.length); anyHit[si] += anyFind / (CFG.per_start * CFG.windage.length);
     }
     if (si % 20 === 0) console.log(`start ${si + 1}/${starts.length} (${s.lat}, ${s.off} km)`);
@@ -121,6 +134,8 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return 
   const q = v => cum.find(([, cc]) => cc >= v)[0];
   const out = { run: new Date().toISOString().slice(0, 10), currents: FIELD.label, ...(process.env.DRIFT_DATES ? { date_overrides: DATES } : {}), config: CFG, finds: finds.map(f => f.id), best_lat: best.lat, interval_68: [q(0.16), q(0.84)], interval_95: [q(0.025), q(0.975)],
     rows: rows.map(r => ({ lat: r.lat, posterior: +r.post.toFixed(5), finds_reached: r.reached, share_to_WA: +r.fwa.toFixed(4), share_to_finds: +r.fany.toFixed(4), expected_WA_finds: +r.expWA.toFixed(2), logL_finds: +r.logFinds.toFixed(2), p: r.p.map(v => +v.toFixed(4)) })) };
+  if (COAST) { out.coast_cells = process.env.DRIFT_COAST; out.coast = lats.map(lat => { const ss = starts.map((s, i) => [s, i]).filter(([s]) => Math.abs(s.lat - lat) <= CFG.smooth_deg + 1e-9);
+    return COAST.map((_, ci) => +(ss.reduce((a, [, i]) => a + coastHit[i * COAST.length + ci], 0) / ss.length).toFixed(5)); }); }
   fs.writeFileSync(path.join(ROOT, 'sources', process.env.DRIFT_OUT || 'drift-results.json'), JSON.stringify(out, null, 1) + '\n');
   console.log(`best arc latitude ${best.lat}; 68% ${out.interval_68.join(' to ')}; 95% ${out.interval_95.join(' to ')}`);
   for (const r of rows.filter((_, i) => i % 2 === 0)) console.log(r.lat.toFixed(2), 'post', r.post.toFixed(4), 'finds reached', r.reached + '/' + finds.length, 'to WA', (100 * r.fwa).toFixed(1) + '%', 'to finds', (100 * r.fany).toFixed(1) + '%', 'exp WA finds', r.expWA.toFixed(1));
