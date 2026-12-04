@@ -10,17 +10,23 @@ const LINKS = [
   ['arcs/', 'Arcs', 'How the satellite arcs are made', '<path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/>'],
   ['airplane/', 'Airplane', 'The airplane, 9M-MRO, in 3D', '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>'],
   ['last-minutes/', 'Last minutes', 'The last minutes, from the side', '<path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/>'],
+  ['updates/', 'Updates', 'Updates: what changed on the map', '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>'],
   ['about/', 'About', 'About this map', '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'],
 ];
 const SPLIT = 'last-minutes/';   // two cards, like the map's toolbar groups: the explainers, then the flight's end and About
 for (const [dir] of LINKS) {
   const file = path.join(ROOT, dir, 'index.html'); if (!fs.existsSync(file)) { console.warn('missing', file); continue; }
   const up = dir ? '../' : '';
-  const link = ([d, label, title, icon]) => `<a href="${up}${d || './'}" aria-label="${title}"${d === dir ? ' aria-current="page"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${icon}</svg><span class="tl" aria-hidden="true">${label}</span></a>`;
+  const link = ([d, label, title, icon]) => `<a href="${up}${d || './'}" aria-label="${title}"${d === dir ? ' aria-current="page"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${icon}</svg><span class="tl" aria-hidden="true">${label}</span>${d === 'updates/' ? '<span class="ndot" data-updot hidden></span>' : ''}</a>`;
   const k = LINKS.findIndex(l => l[0] === SPLIT);
   const bar = `<!-- topnav -->
 <header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="${up || './'}" aria-label="MH370 Open Search Map"><img src="${up}images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div>` +
     `<nav class="tnav-links" aria-label="Pages"><div class="tnav-card">${LINKS.slice(0, k).map(link).join('')}</div><div class="tnav-card">${LINKS.slice(k).map(link).join('')}</div></nav></div></header>
+` +
+    // a dot on Updates while the newest entry is newer than the last visit to Updates (the first visit starts the count)
+    `<script>(async () => { try { const k = 'mh370map.updseen', seen = localStorage.getItem(k); if (/[?]embed/.test(location.search) || //updates/$/.test(location.pathname)) return;
+  const n = ((await (await fetch('${up}web/changelog.json', { cache: 'no-cache' })).json()).entries || [])[0]?.date; if (!n) return;
+  if (!seen) localStorage.setItem(k, n); else if (n > seen) document.querySelectorAll('.tnav [data-updot]').forEach(d => d.hidden = false); } catch {} })();</script>
 <!-- /topnav -->`;
   let s = fs.readFileSync(file, 'utf8');
   const css = `<link rel="stylesheet" href="${up}web/topnav.css">`;

@@ -82,6 +82,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .tabs { display: flex; gap: 4px; margin: 0 18px; padding: 3px; border-radius: 11px; background: var(--hover); }
 .tabs button { flex: 1; border: 0; background: transparent; padding: 6px 8px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.tabs button:not([aria-selected="true"]):hover { color: var(--fg); background: var(--hover); }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .scroll { flex: 1; overflow-y: auto; padding: 8px 10px 14px; min-height: 0; }
 /* one slim scrollbar style for the panel and the popups */
 .scroll, .leaflet-popup-content, .updbody { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
@@ -129,7 +131,11 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 
 /* map controls */
 #openPanel { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); left: calc(var(--navw, 0px) + 16px); display: none;
-  align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 13.5px; }
+  align-items: center; gap: 8px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--fg); }
+/* like the toolbar cards (owner 2026-12-04): a 38px icon button in a floating card; the word only on phones */
+#openPanel .opi { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; }
+#openPanel:hover .opi { background: var(--hover); } #openPanel .opl { display: none; }
+#openPanel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #openPanel svg { width: 18px; height: 18px; }
 #panel.closed ~ #openPanel { display: flex; }
 .ctl { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right)); top: calc(var(--navh, 0px) + 16px); display: flex; flex-direction: column; gap: 8px; }
@@ -473,7 +479,6 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .updshow { justify-self: start; margin-top: 2px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: none; color: var(--accent); font: 600 12px/1 inherit; font-family: inherit; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
 .updshow:hover { border-color: var(--accent); } a.updshow { text-decoration: none; } .updshow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .updfoot { margin-top: 10px; font-size: 12px; color: var(--muted); } .updfoot a { color: var(--accent); }
-#updBtn { position: relative; } #updBtn .dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: #f03e3e; box-shadow: 0 0 0 2px var(--panel-solid); }
 /* what's new (About tab) */
 .news { display: grid; gap: 8px; }
 .news ol { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--line); display: grid; gap: 7px; }
@@ -565,7 +570,8 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(var(--navw, 0px
   #panel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--track); margin: 8px auto 0; }
   .head { padding-top: 10px; }
   #closePanel svg { transform: rotate(-90deg); }
-  #openPanel { top: auto; bottom: calc(34px + var(--navb, 0px)); left: 50%; transform: translateX(-50%); }
+  #openPanel { top: auto; bottom: calc(34px + var(--navb, 0px)); left: 50%; transform: translateX(-50%); padding: 9px 14px 9px 10px; border-radius: 16px; }
+  #openPanel .opi { width: auto; height: auto; } #openPanel:hover .opi { background: none; } #openPanel .opl { display: inline; }
   #readout { display: none; }
   .cl-box { max-width: 170px; padding: 5px 8px 6px; font-size: 11px; border-radius: 10px; } .cl-box b { font-size: 12px; } .cl-by { font-size: 10.5px; }
   #br { bottom: calc(92px + var(--navb, 0px)); }
@@ -601,7 +607,10 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 </head>
 <body>
 <!-- topnav -->
-<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="./" aria-label="MH370 Open Search Map"><img src="images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div><nav class="tnav-links" aria-label="Pages"><div class="tnav-card"><a href="./" aria-label="The map" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="tl" aria-hidden="true">Map</span></a><a href="timeline/" aria-label="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="tl" aria-hidden="true">Timeline</span></a><a href="arcs/" aria-label="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg><span class="tl" aria-hidden="true">Arcs</span></a><a href="airplane/" aria-label="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span class="tl" aria-hidden="true">Airplane</span></a></div><div class="tnav-card"><a href="last-minutes/" aria-label="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="tl" aria-hidden="true">Last minutes</span></a><a href="about/" aria-label="About this map"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="tl" aria-hidden="true">About</span></a></div></nav></div></header>
+<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="./" aria-label="MH370 Open Search Map"><img src="images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div><nav class="tnav-links" aria-label="Pages"><div class="tnav-card"><a href="./" aria-label="The map" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="tl" aria-hidden="true">Map</span></a><a href="timeline/" aria-label="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="tl" aria-hidden="true">Timeline</span></a><a href="arcs/" aria-label="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg><span class="tl" aria-hidden="true">Arcs</span></a><a href="airplane/" aria-label="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span class="tl" aria-hidden="true">Airplane</span></a></div><div class="tnav-card"><a href="last-minutes/" aria-label="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="tl" aria-hidden="true">Last minutes</span></a><a href="updates/" aria-label="Updates: what changed on the map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="tl" aria-hidden="true">Updates</span><span class="ndot" data-updot hidden></span></a><a href="about/" aria-label="About this map"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="tl" aria-hidden="true">About</span></a></div></nav></div></header>
+<script>(async () => { try { const k = 'mh370map.updseen', seen = localStorage.getItem(k); if (/[?]embed/.test(location.search) || //updates/$/.test(location.pathname)) return;
+  const n = ((await (await fetch('web/changelog.json', { cache: 'no-cache' })).json()).entries || [])[0]?.date; if (!n) return;
+  if (!seen) localStorage.setItem(k, n); else if (n > seen) document.querySelectorAll('.tnav [data-updot]').forEach(d => d.hidden = false); } catch {} })();</script>
 <!-- /topnav -->
 <div id="map" aria-label="Map"></div>
 <div id="globe" aria-label="3D globe"></div>
@@ -682,15 +691,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   </div>
   <div class="updbody"><dl class="gloss" id="glossList" aria-labelledby="glossH"></dl><p class="updfoot" id="glossNone" hidden>No term matches.</p></div>
 </dialog>
-<dialog id="updDlg" class="upddlg" aria-labelledby="updT">
-  <div class="updhead">
-    <div class="suphead"><h2 id="updT">Updates</h2><button type="button" class="iconbtn" id="updX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <p>What changed on the map, newest first. "Show on map" switches on the layers it is about.</p>
-    <div class="updchips" role="group" aria-label="Show only"><button type="button" data-uf="" aria-pressed="true">All</button><button type="button" data-uf="layer" aria-pressed="false">New layers</button><button type="button" data-uf="analysis" aria-pressed="false">Analyses</button><button type="button" data-uf="update" aria-pressed="false">Data updates</button><button type="button" data-uf="feature" aria-pressed="false">Features</button><button type="button" data-uf="fix" aria-pressed="false">Fixes</button></div>
-  </div>
-  <div class="updbody" id="updBody"><p>Loading…</p></div>
-</dialog>
-<button id="openPanel" class="card" aria-label="Show layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Layers</button>
+<button id="openPanel" class="card" aria-label="Show layers" data-tip="Show layers" data-tip-side="right"><span class="opi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><span class="opl">Layers</span></button>
 
 <div class="ctl">
   <div class="card" id="fsCard">
@@ -712,7 +713,6 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   <div class="card">
     <button class="iconbtn" id="share" data-tip="Copy a link to this view" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
     <button class="iconbtn" id="embed" data-tip="Embed this map" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button>
-    <button class="iconbtn" id="updBtn" aria-label="Updates: what changed on the map" data-tip="Updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="dot" hidden></span></button>
   </div>
 </div>
 <!-- measuring tool (owner-approved 2026-12-01): great-circle distances in km and NM -->
@@ -836,7 +836,7 @@ const fitDefault = opts => MODE === 'globe' ? G.fit(DEFAULT_BOUNDS) : map.fitBou
 // the map stays inside the region of the story (Malaysia, the search area off Perth, the debris coasts of Africa, with room
 // around them for popups) and
 // never zooms out so far that the region is smaller than the screen
-const REGION = L.latLngBounds([-70, -35], [62, 205]);   // room around the "if it went north" routes (end 44N) and to drag past the edges
+const REGION = L.latLngBounds([-70, -110], [62, 280]);   // room around the "if it went north" routes (end 44N) and to drag past the edges; east-west loosened (owner 2026-12-04)
 const map = L.map('map', { preferCanvas: true, zoomControl: false, maxBounds: REGION, maxBoundsViscosity: 1, maxZoom: 14 });
 // Dots always on top of lines and areas (owner 2026-12-04): lines and dots share one canvas, drawn in the order they were
 // added, so a layer switched on later covered earlier dots. After anything is added, every dot is moved back to the top,
@@ -1763,45 +1763,20 @@ $('#measure').addEventListener('click', () => { if (dr.on) drawEnd(true); }, tru
   };
   const show = el => { if (!el.dataset.tip || document.querySelector('dialog[open]')) return; cur = el; clearTimeout(timer); el.setAttribute('aria-describedby', 'tip'); place(el); tip.classList.add('on'); };
   const hide = () => { clearTimeout(timer); if (cur) cur.removeAttribute('aria-describedby'); cur = null; tip.classList.remove('on'); };
-  document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('[data-tip]'); if (el === cur) return; if (!el) return hide(); clearTimeout(timer); timer = setTimeout(() => show(el), cur ? 0 : 350); });
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('[data-tip]'); if (el === cur) return; if (!el) return hide(); show(el); });   // at once, like the navigation (owner 2026-12-04)
   document.addEventListener('pointerout', e => { const el = e.target.closest('[data-tip]'); if (el && !el.contains(e.relatedTarget)) hide(); });
   document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el && el.matches(':focus-visible')) show(el); else hide(); });
   document.addEventListener('focusout', hide); document.addEventListener('pointerdown', hide); document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
   addEventListener('scroll', hide, true); addEventListener('resize', hide);
 })();
 
-// ---- Updates (owner 2026-12-02): the hand-written changelog (web/changelog.json) in its own dialog, opened from the toolbar,
-// from About (which keeps the latest three) and by #updates. A dot on the toolbar button until the newest entry has been seen.
-(async () => {
-  const dlg = $('#updDlg'), body = $('#updBody'), btn = $('#updBtn'), dot = btn.querySelector('.dot'), box = $('#news');
-  const HIST = '<a href="https://github.com/lilani-dk/mh370-open-search-map/commits/main" target="_blank" rel="noopener">every change on GitHub ↗</a>';
-  const TAG = { layer: 'New layer', analysis: 'Analysis', update: 'Data update', feature: 'Feature', fix: 'Fix' };
-  const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  let C; try { C = await (await fetch('web/changelog.json', FRESH)).json(); } catch { box.innerHTML = `<p>See ${HIST}</p>`; body.innerHTML = `<p>Could not load the updates. See ${HIST}</p>`; return; }
-  const list = C.entries || [], newest = list[0] ? list[0].date : '', seen = store.get('updseen') || '';
-  const isNew = e => !EMBED && seen && e.date > seen;   // first visit: nothing is "new"
-  if (!EMBED && newest && newest > seen && seen) dot.hidden = false;
-  const item = (e, i) => `<article class="upditem${isNew(e) ? ' new' : ''}"><h3><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span>${esc(e.title)}${isNew(e) ? '<span class="updnew">New</span>' : ''}</h3>` +
-    `<p>${esc(e.text)}</p>${e.link && String(e.link.url).startsWith('https://') ? `<a class="updshow" href="${esc(e.link.url)}" target="_blank" rel="noopener">${esc(e.link.label || 'Open')} ↗</a>` : ''}${(e.layers || []).length ? `<button type="button" class="updshow" data-i="${i}"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Show on map</button>` : ''}</article>`;
-  let filter = '';
-  const draw = () => { let last = '', html = '';
-    list.forEach((e, i) => { if (filter && e.type !== filter) return; if (e.date !== last) { html += `<h3 class="updday"><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></h3>`; last = e.date; } html += item(e, i); });
-    body.innerHTML = (html || '<p>Nothing of this kind yet.</p>') + `<p class="updfoot">Small fixes and daily data refreshes are not listed: see ${HIST}.</p>`; };
-  if (box) box.innerHTML = `<ol aria-label="Latest updates, newest first">${list.slice(0, 3).map(e => `<li><button type="button" class="newscard" data-upd><span class="newsmeta"><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></span><span class="newstitle">${esc(e.title)}</span></button></li>`).join('')}</ol>`;
-  const open = () => { filter = ''; dlg.querySelectorAll('.updchips button').forEach(b => b.setAttribute('aria-pressed', String(!b.dataset.uf))); draw(); dlg.showModal(); body.scrollTop = 0;
-    if (newest) store.set('updseen', newest); dot.hidden = true; };
-  btn.addEventListener('click', open);
-  document.addEventListener('click', e => { if (e.target.closest('[data-upd]')) { e.preventDefault(); open(); } });
-  dlg.querySelector('.updchips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.uf;
-    dlg.querySelectorAll('.updchips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); body.scrollTop = 0; });
-  body.addEventListener('click', e => { const b = e.target.closest('.updshow'); if (!b) return; const keys = new Set(list[+b.dataset.i].layers);
-    const go = () => { for (const l of ALL) if (keys.has(layerKey(l))) setLayer(l, true); };
-    if (ALL.length) go(); else document.addEventListener('layersready', go, { once: true });
-    dlg.close(); });
-  $('#updX').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
-  if (location.hash === '#updates') open();
-})();
+// ---- Updates: a page of its own since 2026-12-04 (updates/). Old #updates links lead there; its "Show on map" links come
+// back as #show=<key>.<key> and switch those layers on (the others stay as they were).
+if (location.hash === '#updates') location.replace('updates/');
+if (/^#show=/.test(location.hash)) { const keys = new Set(decodeURIComponent(location.hash.slice(6)).split('.').filter(Boolean));
+  history.replaceState(null, '', location.pathname + location.search);
+  const go = () => { for (const l of ALL) if (keys.has(layerKey(l))) setLayer(l, true); };
+  if (layersReady) go(); else document.addEventListener('layersready', go, { once: true }); }
 
 // ---- Glossary (owner-approved 2026-12-01): plain explanations of the map's terms. In popups, layer notes and the layer
 // drawer, the first use of a term gets a small "?" that opens the explanation in our own popover (at most one per term

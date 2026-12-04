@@ -100,16 +100,35 @@ section { padding-block: 22px; }
 .updtag.layer { color: var(--obs); background: var(--obs-bg); } .updtag.analysis { color: var(--ours); background: var(--ours-bg); }
 .updtag.update { color: var(--mod); background: var(--mod-bg); } .updtag.feature { color: var(--accent); background: var(--accent-soft); } .updtag.fix { color: var(--trc); background: var(--trc-bg); }
 .more { font-weight: 600; font-size: 13.5px; text-decoration: none; } .more:hover { text-decoration: underline; }
-.gloss-h { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; }
-.gloss-h h2 { margin: 0; }
+/* glossary (owner 2026-12-04): terms grouped by theme, each group a heading beside its terms, rows with dashed lines */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gl { padding-top: 34px; }
+.gl-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 24px; }
+.gl-head h2 { margin: 0 0 6px; } .gl-head .sub { margin: 0; }
 .gsearch { position: relative; width: min(320px, 100%); }
-.gsearch input { width: 100%; font: 14px Inter, system-ui, sans-serif; color: var(--fg); background: var(--panel-solid); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 36px; }
+.gsearch input { width: 100%; font: 14px Inter, system-ui, sans-serif; color: var(--fg); background: var(--panel-solid); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px 11px 38px; }
 .gsearch input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
-.gsearch svg { position: absolute; left: 11px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); }
-.gloss { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.gloss > div { padding: 14px 16px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: calc(var(--navh, 0px) + 16px); }
-.gloss > div:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-.gloss dt { font-weight: 700; margin-bottom: 4px; } .gloss dd { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.gsearch svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); }
+.gchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 8px; }
+.gchips button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-solid); color: var(--fg); font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.gchips button .n { font: 500 12px var(--mono); color: var(--muted); }
+.gchips button:hover { border-color: var(--accent); }
+.gchips button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); } .gchips button[aria-pressed="true"] .n { color: inherit; opacity: .7; }
+.gchips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ggroup { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 8px 32px; padding-block: 22px; border-top: 1px solid var(--line); }
+.ggroup:first-child { border-top: 0; }
+.ggroup > header { align-self: start; position: sticky; top: 16px; }
+.ggroup > header h3 { margin: 0 0 4px; font-size: 16px; letter-spacing: -.01em; }
+.ggroup > header p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.gloss-dl { margin: 0; }
+.gloss-dl > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 22px; padding: 13px 12px; margin: 0 -12px; border-radius: 12px; scroll-margin-top: 24px; }
+.gloss-dl > div + div { border-top: 1px dashed var(--line); }
+.gloss-dl > div:target { background: var(--accent-soft); border-top-color: transparent; }
+.gloss-dl dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-weight: 700; font-size: 15px; line-height: 1.35; }
+.gloss-dl dt .ab { font: 600 13px/1 var(--mono); padding: 4px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.gloss-dl dt .long { font-weight: 500; font-size: 13.5px; color: var(--muted); }
+.gloss-dl dd { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--fg); max-width: 70ch; }
+.gloss-dl mark { background: color-mix(in srgb, var(--accent) 25%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
 .none { color: var(--muted); }
 .data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
 .data p { margin: 0 0 10px; font-size: 14px; }
@@ -117,13 +136,18 @@ section { padding-block: 22px; }
 code { font: 13px var(--mono); }
 footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; margin-top: 18px; }
 @media (max-width: 980px) { .cols { grid-template-columns: minmax(0, 1fr); } .aside { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .stats, .trust, .track, .gloss, .data, .aside { grid-template-columns: minmax(0, 1fr); } .stats b { font-size: 24px; } }
+@media (max-width: 900px) { .ggroup { grid-template-columns: minmax(0, 1fr); } .ggroup > header { position: static; } }
+@media (max-width: 640px) { .gloss-dl > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .stats, .trust, .track, .data, .aside { grid-template-columns: minmax(0, 1fr); } .stats b { font-size: 24px; } }
 </style>
 <link rel="stylesheet" href="../web/topnav.css">
 </head>
 <body>
 <!-- topnav -->
-<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="../" aria-label="MH370 Open Search Map"><img src="../images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div><nav class="tnav-links" aria-label="Pages"><div class="tnav-card"><a href=".././" aria-label="The map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="tl" aria-hidden="true">Map</span></a><a href="../timeline/" aria-label="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="tl" aria-hidden="true">Timeline</span></a><a href="../arcs/" aria-label="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg><span class="tl" aria-hidden="true">Arcs</span></a><a href="../airplane/" aria-label="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span class="tl" aria-hidden="true">Airplane</span></a></div><div class="tnav-card"><a href="../last-minutes/" aria-label="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="tl" aria-hidden="true">Last minutes</span></a><a href="../about/" aria-label="About this map" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="tl" aria-hidden="true">About</span></a></div></nav></div></header>
+<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="../" aria-label="MH370 Open Search Map"><img src="../images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div><nav class="tnav-links" aria-label="Pages"><div class="tnav-card"><a href=".././" aria-label="The map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="tl" aria-hidden="true">Map</span></a><a href="../timeline/" aria-label="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="tl" aria-hidden="true">Timeline</span></a><a href="../arcs/" aria-label="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg><span class="tl" aria-hidden="true">Arcs</span></a><a href="../airplane/" aria-label="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span class="tl" aria-hidden="true">Airplane</span></a></div><div class="tnav-card"><a href="../last-minutes/" aria-label="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="tl" aria-hidden="true">Last minutes</span></a><a href="../updates/" aria-label="Updates: what changed on the map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="tl" aria-hidden="true">Updates</span><span class="ndot" data-updot hidden></span></a><a href="../about/" aria-label="About this map" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="tl" aria-hidden="true">About</span></a></div></nav></div></header>
+<script>(async () => { try { const k = 'mh370map.updseen', seen = localStorage.getItem(k); if (/[?]embed/.test(location.search) || //updates/$/.test(location.pathname)) return;
+  const n = ((await (await fetch('../web/changelog.json', { cache: 'no-cache' })).json()).entries || [])[0]?.date; if (!n) return;
+  if (!seen) localStorage.setItem(k, n); else if (n > seen) document.querySelectorAll('.tnav [data-updot]').forEach(d => d.hidden = false); } catch {} })();</script>
 <!-- /topnav -->
 <header class="wrap top">
   <div>
@@ -179,15 +203,18 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var
     </section>
   </div>
   <aside class="aside" aria-label="Updates and contact">
-    <div class="box"><h2>What's new</h2><ol class="news" id="news"><li><p>Loading the latest changes…</p></li></ol><a class="more" href="../#updates">See all updates →</a></div>
+    <div class="box"><h2>What's new</h2><ol class="news" id="news"><li><p>Loading the latest changes…</p></li></ol><a class="more" href="../updates/">See all updates →</a></div>
     <div class="box"><h2>Questions and corrections</h2><p>Questions, corrections or data are welcome on <a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener">the map's Discord server ↗</a>, or as issues on <a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">GitHub ↗</a>.</p></div>
   </aside>
 </div>
-<section class="wrap" aria-labelledby="glH" id="glossary">
-  <div class="gloss-h"><div><h2 id="glH">Glossary</h2><p class="sub" style="margin:0">Plain explanations of the terms the map uses, from BTO to the 7th arc.</p></div>
-    <label class="gsearch"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the glossary</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="gq" placeholder="Search the glossary" autocomplete="off"></label></div>
-  <dl class="gloss" id="gloss"></dl>
-  <p class="none" id="gnone" hidden>No term matches.</p>
+<section class="wrap gl" aria-labelledby="glH" id="glossary">
+  <div class="gl-head">
+    <div><h2 id="glH">Glossary</h2><p class="sub">Plain explanations of the terms the map uses, from BTO to the 7th arc. On the map, a small "?" after a term opens the same text.</p></div>
+    <label class="gsearch"><span class="vh">Search the glossary</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="gq" placeholder="Search 21 terms" autocomplete="off"></label>
+  </div>
+  <div class="gchips" id="gchips" role="group" aria-label="Show only"></div>
+  <div id="gloss"></div>
+  <p class="none" id="gnone" hidden>No term matches. Try a shorter word.</p>
 </section>
 <section class="wrap" aria-labelledby="dcH">
   <h2 id="dcH">Data and code</h2>
@@ -207,16 +234,38 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var
 <script src="../web/glossary.js"></script>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-// the glossary, all of it, with a search; #g-<id> links to one term
-$('#gloss').innerHTML = GLOSS.map(g => `<div id="g-${g.id}"><dt>${esc(g.term)}</dt><dd>${esc(g.text)}</dd></div>`).join('');
-$('#gq').addEventListener('input', e => { const w = e.target.value.trim().toLowerCase(); let n = 0;
-  for (const d of $('#gloss').children) { const hit = !w || d.textContent.toLowerCase().includes(w); d.hidden = !hit; if (hit) n++; }
-  $('#gnone').hidden = n > 0; });
+// the glossary (owner 2026-12-04): by theme, a search that marks the matches, and #g-<id> links to one term
+const GROUPS = [
+  ['sat', 'The satellite data', 'What the Inmarsat log recorded, and how it turns into the arcs.', ['bto', 'bfo', 'arc7', 'handshake', 'inmarsat']],
+  ['track', 'Tracking the flight', 'What saw the aircraft before it disappeared from radar.', ['acars', 'primary', 'secondary', 'transponder', 'igari']],
+  ['search', 'Searching the seabed', 'The tools of the underwater searches and how they graded what they found.', ['deeptow', 'auv', 'sas', 'contact']],
+  ['drift', 'Drift, ships and pictures from space', 'Where debris could float, and what ships and satellites saw.', ['drift', 'windage', 'modis', 'ais']],
+  ['map', 'Reading the map', 'How the map labels and combines what it shows.', ['hpd', 'traced', 'model']],
+];
+{ const BY = Object.fromEntries(GLOSS.map(g => [g.id, g])), used = new Set(GROUPS.flatMap(g => g[3]));
+  const rest = GLOSS.filter(g => !used.has(g.id)).map(g => g.id); if (rest.length) GROUPS.push(['more', 'More terms', '', rest]);   // a new term never goes missing
+  const name = t => { const m = t.match(/^(.+?) \((.+)\)$/); if (!m) return esc(t);
+    return /^[A-Z0-9-]{2,6}$/.test(m[1]) ? `<span class="ab">${esc(m[1])}</span><span class="long">${esc(m[2])}</span>` : `${esc(m[1])} <span class="long">${esc(m[2])}</span>`; };
+  $('#gloss').innerHTML = GROUPS.map(([k, t, p, ids]) => `<section class="ggroup" data-g="${k}" aria-labelledby="gg-${k}"><header><h3 id="gg-${k}">${esc(t)}</h3>${p ? `<p>${esc(p)}</p>` : ''}</header><dl class="gloss-dl">` +
+    ids.filter(id => BY[id]).map(id => `<div id="g-${id}" data-text="${esc((BY[id].term + ' ' + BY[id].text).toLowerCase())}"><dt>${name(BY[id].term)}</dt><dd data-raw="${esc(BY[id].text)}">${esc(BY[id].text)}</dd></div>`).join('') + '</dl></section>').join('');
+  $('#gchips').innerHTML = [['', 'All', GLOSS.length], ...GROUPS.map(g => [g[0], g[1], g[3].length])].map(([k, t, n]) => `<button type="button" data-g="${k}" aria-pressed="${!k}">${esc(t)}<span class="n">${n}</span></button>`).join('');
+  let group = '';
+  const run = () => { const w = $('#gq').value.trim().toLowerCase(); let n = 0;
+    for (const sec of $('#gloss').children) { let shown = 0; const on = !group || sec.dataset.g === group;
+      for (const row of sec.querySelectorAll('.gloss-dl > div')) { const hit = on && (!w || row.dataset.text.includes(w)); row.hidden = !hit; if (hit) shown++;
+        const dd = row.querySelector('dd'), raw = dd.dataset.raw;
+        dd.innerHTML = w && hit ? esc(raw).replace(new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`) : esc(raw); }
+      sec.hidden = !shown; n += shown; }
+    $('#gnone').hidden = n > 0; };
+  $('#gq').addEventListener('input', run);
+  $('#gchips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; group = b.dataset.g;
+    document.querySelectorAll('#gchips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); run(); });
+  if (/^#g-/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' }); }
 // what's new: the latest four from the changelog
 (async () => { const TAG = { layer: 'New layer', analysis: 'Analysis', update: 'Data update', feature: 'Feature', fix: 'Fix' };
   const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   try { const C = await (await fetch('../web/changelog.json', { cache: 'no-cache' })).json();
-    $('#news').innerHTML = (C.entries || []).slice(0, 4).map(e => `<li><a href="../#updates"><span class="nm"><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></span><span class="nt">${esc(e.title)}</span></a></li>`).join('');
+    $('#news').innerHTML = (C.entries || []).slice(0, 4).map(e => `<li><a href="../updates/"><span class="nm"><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></span><span class="nt">${esc(e.title)}</span></a></li>`).join('');
   } catch { $('#news').innerHTML = '<li><p>See every change on <a href="https://github.com/lilani-dk/mh370-open-search-map/commits/main" target="_blank" rel="noopener">GitHub ↗</a>.</p></li>'; } })();
 // the data download: its size and file count
 (async () => { try { const B = await (await fetch('../web/data-bundle.json', { cache: 'no-cache' })).json(), mb = (B.bytes / 1048576).toFixed(1);

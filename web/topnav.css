@@ -14,6 +14,7 @@ body { padding-left: var(--navw); }
 .tnav a[aria-current="page"] { background: var(--accent); color: var(--accent-fg); }
 .tnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tnav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tnav .ndot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #f03e3e; box-shadow: 0 0 0 2px var(--panel-solid); }
 .tnav-brand img { width: 28px; height: 28px; display: block; }
 /* the name: a tooltip to the right, like the map's own tips */
 .tnav .tl { position: absolute; left: calc(100% + 14px); top: 50%; transform: translate(-4px, -50%); white-space: nowrap; padding: 6px 10px; border-radius: 8px;

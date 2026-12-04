@@ -67,6 +67,17 @@ const PAGES = {
       if (window.map) map.setView([-30, 88], 4, { animate: false });
     })()`,
   },
+  updates: {
+    eyebrow: 'MH370 · What changed', title: 'Updates',
+    lead: 'New layers, analyses, data updates and features, newest first.',
+    setup: `(() => {
+      const t = document.getElementById('list'), r = t.getBoundingClientRect();
+      for (const el of document.body.children) if (el.tagName !== 'SCRIPT') el.style.display = 'none';
+      document.body.appendChild(t);
+      Object.assign(t.style, { position: 'fixed', left: '560px', top: '40px', width: r.width + 'px', zIndex: 1, transform: 'scale(.86)', transformOrigin: '0 0', margin: 0 });
+      document.body.style.overflow = 'hidden'; window.scrollTo(0, 0);
+    })()`,
+  },
   timeline: {
     eyebrow: 'MH370 · 2014 to today', title: 'The MH370<br>timeline',
     lead: 'The flight, the searches, the debris, the reports and the estimates, each with its source.',
