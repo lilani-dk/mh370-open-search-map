@@ -9,7 +9,7 @@ publishes them as GeoJSON layers that anyone can download, check and reuse.
 
 **Open the map: https://lilani-dk.github.io/mh370-open-search-map/**
 
-Questions, corrections or data: [frederik@lilani.dk](mailto:frederik@lilani.dk) (or open an issue).
+Questions, corrections or data: join the map's [Discord server](https://discord.gg/q5pMdAAwxy), or open an issue.
 
 **Status: work in progress.** Version 0.3: the whole 2014–2017 search, official where Geoscience Australia offers vector
 data, traced from its raster layers where it doesn't. The union comes to **120,604 km²**, which matches the ATSB's figure of

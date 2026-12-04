@@ -1,0 +1,6 @@
+# Shown on GitHub's "New issue" page: issues stay open for errors and data; questions and discussion go to Discord
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and discussion on Discord
+    url: https://discord.gg/q5pMdAAwxy
+    about: Ask about the map, the data or the analyses, and follow new versions, on the map's Discord server.
