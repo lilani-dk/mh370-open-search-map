@@ -56,12 +56,6 @@ a { color: var(--accent); }
 .top { padding-block: 28px 10px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
 .top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .top p { margin: 0; max-width: 64ch; color: var(--muted); }
-.pnav { display: flex; gap: 20px; margin-bottom: 14px; border-bottom: 1px solid var(--line); width: max-content; }
-.pnav a { position: relative; padding: 2px 0 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
-.pnav a:hover { color: var(--fg); } .pnav a[aria-current="page"] { color: var(--fg); } .pnav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
-.pnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 14px; text-decoration: none; box-shadow: var(--shadow); }
-.back svg { width: 16px; height: 16px; }
 h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
 section { padding-block: 26px; }
 section + section { border-top: 1px solid var(--line); }
@@ -135,15 +129,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
 footer ul { margin: 6px 0 0; padding-left: 18px; }
 </style>
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+<link rel="stylesheet" href="../web/topnav.css">
 </head>
 <body>
+<!-- topnav -->
+<header class="tnav"><div class="tnav-in"><a class="tnav-brand" href="../"><img src="../images/logo.svg" alt="" width="28" height="28"><span>MH370 Open Search Map</span></a><nav class="tnav-links" aria-label="Pages"><a href=".././">Map</a><a href="../timeline/">Timeline</a><a href="../arcs/" aria-current="page">Arcs</a><a href="../airplane/">Airplane</a><span class="tnav-sep" aria-hidden="true"></span><a href="../last-minutes/">The last minutes</a><a href="../about/">About</a></nav></div></header>
+<script>{ const a = document.querySelector('.tnav-links [aria-current]'), n = a && a.parentNode; if (n && a.offsetLeft + a.offsetWidth > n.clientWidth - 24) n.scrollLeft = a.offsetLeft - 12; }</script>
+<!-- /topnav -->
 <header class="wrap top">
   <div>
-    <nav class="pnav" aria-label="Pages"><a href="../">Map</a><a href="../timeline/">Timeline</a><a href="./" aria-current="page">Arcs</a><a href="../airplane/">Airplane</a></nav>
     <h1>How the satellite arcs are made</h1>
     <p>After its radar track was lost, MH370 answered seven automatic "pings" from an Inmarsat satellite. Each one recorded how long the signal took. That one number puts the aircraft somewhere on a ring around the point under the satellite. Here are the real numbers, ping by ping.</p>
   </div>
-  <a class="back" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the map</a>
 </header>
 
 <main>

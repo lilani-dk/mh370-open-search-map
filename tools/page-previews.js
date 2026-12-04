@@ -1,6 +1,6 @@
 // Social previews (1280 x 640) for the subpages, in the style of tools/social-preview.js: the page's own picture on the right
 // (the 3D aircraft, the 3D globe with the seven rings, the timeline) and the title laid over the left side, dark theme.
-//   node tools/page-previews.js [base-url] [page...]   -> images/preview-airplane.jpg, preview-arcs.jpg, preview-timeline.jpg
+//   node tools/page-previews.js [base-url] [page...]   -> images/preview-<page>.jpg (airplane, arcs, last-minutes, about, timeline)
 // Needs a local server on BASE and the headless Chrome helper (CHROME_HELPER).
 const { open, sleep } = require(process.env.CHROME_HELPER || 'C:/Users/Rapand/Desktop/Coding/maskivo/tools/test/chrome');
 const fs = require('fs'), path = require('path');
@@ -42,6 +42,31 @@ const PAGES = {
       window.dispatchEvent(new Event('resize'));
     })()`,
   },
+  'last-minutes': {
+    eyebrow: 'MH370 · 00:16 to 00:21 UTC', title: 'The last<br>minutes',
+    lead: 'From the end of the fuel to the sea, in 3D: what the last two satellite messages say.',
+    // the 3D descent view right of the title, the player and the note hidden
+    setup: `(() => {
+      const v = document.getElementById('ds3d');
+      for (const el of document.body.children) if (el.tagName !== 'SCRIPT') el.style.display = 'none';
+      document.body.appendChild(v);
+      Object.assign(v.style, { position: 'fixed', left: '360px', top: '0', width: '920px', height: '640px', zIndex: 1, borderRadius: 0, border: '0', aspectRatio: 'auto', background: 'none', boxShadow: 'none' });
+      v.querySelectorAll('.ds3n').forEach(e => e.style.display = 'none');
+      document.body.style.overflow = 'hidden'; window.scrollTo(0, 0);
+    })()`,
+  },
+  about: {
+    eyebrow: 'MH370 · About', title: 'Every search,<br>open to check',
+    lead: 'Every underwater search for MH370 as open layers, each with its source, method and how far to trust it.',
+    path: '',   // the map itself, without its controls
+    setup: `(() => {
+      const m = document.getElementById('map');
+      for (const el of document.body.children) if (el.tagName !== 'SCRIPT' && el !== m) el.style.display = 'none';
+      Object.assign(m.style, { top: '0' }); window.dispatchEvent(new Event('resize'));
+      document.querySelectorAll('.leaflet-control-container').forEach(e => e.style.display = 'none');
+      if (window.map) map.setView([-30, 88], 4, { animate: false });
+    })()`,
+  },
   timeline: {
     eyebrow: 'MH370 · 2014 to today', title: 'The MH370<br>timeline',
     lead: 'The flight, the searches, the debris, the reports and the estimates, each with its source.',
@@ -72,7 +97,7 @@ const overlay = (o) => `(() => {
   const p = await open({ width: 1280, height: 640 });
   for (const [name, o] of Object.entries(PAGES)) {
     if (ONLY.length && !ONLY.includes(name)) continue;
-    await p.goto(BASE + name + '/'); await sleep(500);
+    await p.goto(BASE + (o.path ?? name + '/')); await sleep(500);
     await p.eval(`localStorage.setItem('mh370map.theme', 'dark'); location.reload(); 0`); await sleep(5000);
     await p.eval(o.setup + '; 0'); await sleep(3000);
     if (o.after) { await p.eval(o.after + '; 0'); await sleep(300); }

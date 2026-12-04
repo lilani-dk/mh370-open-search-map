@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · MH370 Open Search Map</title>
+<meta name="description" content="About the MH370 Open Search Map: every underwater search for MH370 as open layers you can check, how far to trust each layer, the glossary, the data and the code.">
+<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MH370 Open Search Map">
+<meta property="og:title" content="About the MH370 Open Search Map">
+<meta property="og:description" content="Every underwater search for MH370, as open layers you can check: sources, methods, glossary and all the data.">
+<meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/about/">
+<meta property="og:image" content="https://lilani-dk.github.io/mh370-open-search-map/images/preview-about.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="About the MH370 Open Search Map: the searched areas along the 7th arc">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* the map's tokens (index.html), so the pages look and switch alike */
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
+  --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+  --ring: #e8890c; --sat: #7c3aed; --ges: #0ca678; --earth: #dbe4ee; --earth-line: #9fb2c6;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --ring: #fab005; --sat: #b197fc; --ges: #38d9a9; --earth: #13202f; --earth-line: #33475d; } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --ring: #fab005; --sat: #b197fc; --ges: #38d9a9; --earth: #13202f; --earth-line: #33475d; }
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+html::-webkit-scrollbar { width: 10px; } html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--bg); } html::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+html::-webkit-scrollbar-button { display: none; }
+.slim { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.slim::-webkit-scrollbar { height: 8px; width: 8px; } .slim::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; } .slim::-webkit-scrollbar-button { display: none; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 10px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.top p { margin: 0; max-width: 64ch; color: var(--muted); }
+:root { --obs: #15803d; --obs-bg: rgba(21, 128, 61, .12); --trc: #a16207; --trc-bg: rgba(161, 98, 7, .13); --mod: #7c3aed; --mod-bg: rgba(124, 58, 237, .12); --ours: #c2410c; --ours-bg: rgba(194, 65, 12, .12); --live: #dc2626; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --obs: #4ade80; --obs-bg: rgba(74, 222, 128, .13); --trc: #fbbf24; --trc-bg: rgba(251, 191, 36, .13); --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; } }
+:root[data-theme="dark"] { --obs: #4ade80; --obs-bg: rgba(74, 222, 128, .13); --trc: #fbbf24; --trc-bg: rgba(251, 191, 36, .13); --mod: #c4b5fd; --mod-bg: rgba(196, 181, 253, .14); --ours: #fb923c; --ours-bg: rgba(251, 146, 60, .14); --live: #f87171; }
+.eyebrow { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.top { padding-block: 34px 6px; }
+.top h1 { max-width: 28ch; }
+.top .lead { font-size: 17px; line-height: 1.55; max-width: 62ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font: 600 14px/1.2 Inter, system-ui, sans-serif; text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--panel-solid); }
+.btn svg { width: 16px; height: 16px; flex: none; } .btn:hover { border-color: var(--accent); } .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); } .btn.primary:hover { filter: brightness(1.08); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+.stats div { display: grid; gap: 4px; padding: 16px 18px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; }
+.stats b { font: 600 30px/1.1 var(--mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13.5px; color: var(--muted); }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+section { padding-block: 22px; }
+.sub { margin: 0 0 14px; color: var(--muted); max-width: 68ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+.cols > div { min-width: 0; }
+.main section:first-child { padding-top: 6px; }
+.main p { max-width: 70ch; }
+.aside { display: grid; gap: 14px; position: sticky; top: calc(var(--navh, 0px) + 16px); padding-top: 6px; }
+.box { padding: 16px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; display: grid; gap: 10px; }
+.box h2 { font-size: 15px; margin: 0; } .box p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.lb { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
+.lb.obs { color: var(--obs); background: var(--obs-bg); } .lb.tr { color: var(--trc); background: var(--trc-bg); } .lb.mod { color: var(--mod); background: var(--mod-bg); }
+.lb.ours { color: var(--ours); background: var(--ours-bg); } .lb.live { color: #fff; background: var(--live); }
+.trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.trust div { display: grid; gap: 8px; align-content: start; justify-items: start; padding: 14px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; font-size: 14px; line-height: 1.45; }
+.track { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; font-size: 14px; }
+.track li { display: flex; gap: 10px; align-items: center; }
+.track i { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+.news { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.news li + li { border-top: 1px dashed var(--line); }
+.news a { display: grid; gap: 4px; padding: 10px 0; color: var(--fg); text-decoration: none; }
+.news a:hover .nt { color: var(--accent); }
+.nm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nm time { font: 500 12px var(--mono); color: var(--muted); }
+.nt { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.updtag { font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+.updtag.layer { color: var(--obs); background: var(--obs-bg); } .updtag.analysis { color: var(--ours); background: var(--ours-bg); }
+.updtag.update { color: var(--mod); background: var(--mod-bg); } .updtag.feature { color: var(--accent); background: var(--accent-soft); } .updtag.fix { color: var(--trc); background: var(--trc-bg); }
+.more { font-weight: 600; font-size: 13.5px; text-decoration: none; } .more:hover { text-decoration: underline; }
+.gloss-h { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; }
+.gloss-h h2 { margin: 0; }
+.gsearch { position: relative; width: min(320px, 100%); }
+.gsearch input { width: 100%; font: 14px Inter, system-ui, sans-serif; color: var(--fg); background: var(--panel-solid); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 36px; }
+.gsearch input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.gsearch svg { position: absolute; left: 11px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); }
+.gloss { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gloss > div { padding: 14px 16px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: calc(var(--navh, 0px) + 16px); }
+.gloss > div:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.gloss dt { font-weight: 700; margin-bottom: 4px; } .gloss dd { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.none { color: var(--muted); }
+.data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+.data p { margin: 0 0 10px; font-size: 14px; }
+.dlnote { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+code { font: 13px var(--mono); }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; margin-top: 18px; }
+@media (max-width: 980px) { .cols { grid-template-columns: minmax(0, 1fr); } .aside { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .stats, .trust, .track, .gloss, .data, .aside { grid-template-columns: minmax(0, 1fr); } .stats b { font-size: 24px; } }
+</style>
+<link rel="stylesheet" href="../web/topnav.css">
+</head>
+<body>
+<!-- topnav -->
+<header class="tnav"><div class="tnav-in"><a class="tnav-brand" href="../"><img src="../images/logo.svg" alt="" width="28" height="28"><span>MH370 Open Search Map</span></a><nav class="tnav-links" aria-label="Pages"><a href=".././">Map</a><a href="../timeline/">Timeline</a><a href="../arcs/">Arcs</a><a href="../airplane/">Airplane</a><span class="tnav-sep" aria-hidden="true"></span><a href="../last-minutes/">The last minutes</a><a href="../about/" aria-current="page">About</a></nav></div></header>
+<script>{ const a = document.querySelector('.tnav-links [aria-current]'), n = a && a.parentNode; if (n && a.offsetLeft + a.offsetWidth > n.clientWidth - 24) n.scrollLeft = a.offsetLeft - 12; }</script>
+<!-- /topnav -->
+<header class="wrap top">
+  <div>
+    <div class="eyebrow">About this map</div>
+    <h1>Every underwater search for MH370, as open layers you can check</h1>
+    <p class="lead">An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc. Every shape carries its source, its method and how far to trust it. Click any shape on the map to see where it came from.</p>
+    <div class="cta">
+      <a class="btn primary" href="../#tour"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Start the guided tour</a>
+      <a class="btn" href="../"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Open the map</a>
+      <a class="btn" id="dlTop" href="../web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a>
+    </div>
+    <div class="stats">
+      <div><b>120,604</b><span>km² sonar coverage, 2014–17</span></div>
+      <div><b>~112,000</b><span>km² Ocean Infinity, 2018 (reported)</span></div>
+      <div><b>7,428</b><span>km² left in the 2025–27 contract</span></div>
+    </div>
+  </div>
+</header>
+<main>
+<div class="wrap cols">
+  <div class="main">
+    <section aria-labelledby="trH">
+      <h2 id="trH">How far to trust each layer</h2>
+      <p class="sub">Every layer has one of these labels. Every shape also carries its own source, method and caveats: click it on the map.</p>
+      <div class="trust">
+        <div><span class="lb obs">Observed</span>Measured or reported by the agency or source that holds it (sonar coverage, AIS, debris finds)</div>
+        <div><span class="lb tr">Traced</span>Drawn by me from a published map or figure: the shape is approximate</div>
+        <div><span class="lb mod">Model</span>Calculated, by me or by others, from published numbers: only as good as its assumptions</div>
+        <div><span class="lb ours">Mine</span>My own assessment, not an official one</div>
+        <div><span class="lb live">Live</span>Updated every day from ship AIS, a few days behind</div>
+      </div>
+    </section>
+    <section aria-labelledby="tkH">
+      <h2 id="tkH">Tracking events: what saw the aircraft</h2>
+      <ul class="track">
+        <li><i style="background:#3b82f6"></i>Air traffic control (radio, secondary radar)</li>
+        <li><i style="background:#06b6d4"></i>ACARS data link</li>
+        <li><i style="background:#ef4444"></i>A system goes silent (transponder, data link)</li>
+        <li><i style="background:#f59e0b"></i>Primary (military) radar</li>
+        <li><i style="background:#22c55e"></i>Mobile phone network</li>
+        <li><i style="background:#a855f7"></i>Inmarsat satellite (distance only)</li>
+      </ul>
+      <p>Times are UTC (Malaysia time is UTC+8). The path is solid between the published ACARS positions (16:46 to 17:06) and dotted elsewhere: no radar positions were ever published as numbers, so the rest of the line is approximate. It starts on KLIA runway 32R; the first ACARS sample (16:41) is printed about 9 km south of the runway, so it is not drawn.</p>
+    </section>
+    <section aria-labelledby="wlH">
+      <h2 id="wlH">What's left (model)</h2>
+      <p>The published estimates (satellite analysis, drift, independent studies) are put on one grid with one vote per published estimate (they share some data, so they are not fully independent), and every cell is reduced by how well it was searched (95% detection for 2014-17, as the ATSB states; 80% assumed for the 2018 boxes). The contours hold 50, 80 and 95% of what remains. It is a model, only as good as these choices, which are listed in <code>sources/residual-config.json</code> and can be changed and rerun. WSPR claims get no weight.</p>
+    </section>
+    <section aria-labelledby="dgH">
+      <h2 id="dgH">Why the routes and the remaining probability disagree</h2>
+      <p>The layer "Likely routes through arcs 2-6" asks where a steady autopilot flight would have ended: about 37.5-38.5°S. "Remaining probability" asks where the aircraft could still be after the searches: that stretch was searched in 2014-17, so most of its weight is gone and what is left lies about 3° further north.</p>
+      <p>Either the aircraft is in the searched stretch and was missed (95% detection, lower on steep seabed), or it did not fly steadily after the turn: a late turn, slow-down or height change before 19:41 moves the end north, towards 33-35°S, where the drift studies, the French satellite objects and the 2025-26 search point. The data cannot yet tell these apart.</p>
+    </section>
+  </div>
+  <aside class="aside" aria-label="Updates and contact">
+    <div class="box"><h2>What's new</h2><ol class="news" id="news"><li><p>Loading the latest changes…</p></li></ol><a class="more" href="../#updates">See all updates →</a></div>
+    <div class="box"><h2>Questions and corrections</h2><p>Questions, corrections or data are welcome on <a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener">the map's Discord server ↗</a>, or as issues on <a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">GitHub ↗</a>.</p></div>
+  </aside>
+</div>
+<section class="wrap" aria-labelledby="glH" id="glossary">
+  <div class="gloss-h"><div><h2 id="glH">Glossary</h2><p class="sub" style="margin:0">Plain explanations of the terms the map uses, from BTO to the 7th arc.</p></div>
+    <label class="gsearch"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the glossary</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="gq" placeholder="Search the glossary" autocomplete="off"></label></div>
+  <dl class="gloss" id="gloss"></dl>
+  <p class="none" id="gnone" hidden>No term matches.</p>
+</section>
+<section class="wrap" aria-labelledby="dcH">
+  <h2 id="dcH">Data and code</h2>
+  <div class="data">
+    <div>
+      <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China). Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT. Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC).</p>
+      <p>Globe view: <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener">CesiumJS</a> (Apache 2.0). Its 3D seabed is built from ETOPO 2022 (NOAA NCEI, public domain) and, in the 2014-17 search area, Geoscience Australia's 150 m MH370 bathymetry (CC BY 4.0), with depths exaggerated so the shape shows (the label says by how much).</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>: sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
+      <p><a class="btn" id="dlAll" href="../web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a><span class="dlnote" id="dlNote">Every layer as GeoJSON, with SOURCES.md, the data licence and the method notes.</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Made by <a href="https://frederik.lilani.dk" target="_blank" rel="noopener">Frederik Lilani</a>. © 2026 Frederik Lilani. Code under the MIT licence, map layers under CC BY 4.0: free to reuse with credit.</div></footer>
+<script src="../web/glossary.js"></script>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// the glossary, all of it, with a search; #g-<id> links to one term
+$('#gloss').innerHTML = GLOSS.map(g => `<div id="g-${g.id}"><dt>${esc(g.term)}</dt><dd>${esc(g.text)}</dd></div>`).join('');
+$('#gq').addEventListener('input', e => { const w = e.target.value.trim().toLowerCase(); let n = 0;
+  for (const d of $('#gloss').children) { const hit = !w || d.textContent.toLowerCase().includes(w); d.hidden = !hit; if (hit) n++; }
+  $('#gnone').hidden = n > 0; });
+// what's new: the latest four from the changelog
+(async () => { const TAG = { layer: 'New layer', analysis: 'Analysis', update: 'Data update', feature: 'Feature', fix: 'Fix' };
+  const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  try { const C = await (await fetch('../web/changelog.json', { cache: 'no-cache' })).json();
+    $('#news').innerHTML = (C.entries || []).slice(0, 4).map(e => `<li><a href="../#updates"><span class="nm"><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></span><span class="nt">${esc(e.title)}</span></a></li>`).join('');
+  } catch { $('#news').innerHTML = '<li><p>See every change on <a href="https://github.com/lilani-dk/mh370-open-search-map/commits/main" target="_blank" rel="noopener">GitHub ↗</a>.</p></li>'; } })();
+// the data download: its size and file count
+(async () => { try { const B = await (await fetch('../web/data-bundle.json', { cache: 'no-cache' })).json(), mb = (B.bytes / 1048576).toFixed(1);
+  $('#dlAll span').textContent = `Download all data (ZIP, ${mb} MB)`; $('#dlTop span').textContent = `Download all data (ZIP, ${mb} MB)`;
+  $('#dlNote').textContent = `All ${B.files} files: every layer as GeoJSON, with SOURCES.md, the data licence and the method notes. Built ${B.built}.`; } catch {} })();
+</script>
+</body>
+</html>

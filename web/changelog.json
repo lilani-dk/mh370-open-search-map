@@ -4,6 +4,16 @@
     {
       "date": "2026-12-04",
       "type": "feature",
+      "title": "New navigation, and two new pages: The last minutes and About",
+      "text": "Every page now has the same bar at the top: Map, Timeline, Arcs, Airplane, The last minutes and About. The last minutes, from the end of the fuel to the sea, is now a page of its own with a larger 3D view, the player, the five phases, what the last two satellite messages say and what the view does not show. About is a page too, with how far to trust each layer, the full glossary with a search, the latest updates and all the data to download.",
+      "link": {
+        "url": "https://lilani-dk.github.io/mh370-open-search-map/last-minutes/",
+        "label": "Open The last minutes"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "type": "feature",
       "title": "The airplane: 9M-MRO in 3D",
       "text": "A new page with the Boeing 777-200ER that flew MH370. Turn it, or glide to a side or top view. Click a seat, a crew member or a cargo container to see who or what was there: 227 passengers by class and nationality (no names), the 12 crew by role, and the 10,806 kg of cargo with the full list. Notes point out the Rolls-Royce Trent 892 engines, the satellite antenna, the flight recorders and the equipment bay, and each piece of found debris is shown where it sat on the aircraft. Every number has its source.",
       "link": {

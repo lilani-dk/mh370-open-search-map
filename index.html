@@ -43,13 +43,13 @@
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body { font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
-#map { position: fixed; inset: 0; background: var(--bg); }
+#map { position: fixed; inset: var(--navh, 0px) 0 0 0; background: var(--bg); }
 #map.neardot, #map.neardot .leaflet-interactive { cursor: pointer !important; }   /* near a dot: a click opens it */
 
 /* floating glass cards */
 .card { background: var(--panel); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
   border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
-#panel { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); bottom: 16px;
+#panel { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); left: max(16px, env(safe-area-inset-left)); bottom: 16px;
   width: 360px; display: flex; flex-direction: column; overflow: hidden; transition: transform .25s ease, opacity .25s ease; }
 #panel.closed { transform: translateX(calc(-100% - 24px)); opacity: 0; pointer-events: none; }
 .head { padding: 18px 18px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; }
@@ -69,6 +69,10 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .head .logo { grid-column: 1; grid-row: 1 / 3; align-self: center; display: block; width: 36px; height: 36px; }
 .head h1 { font-size: 19px; white-space: nowrap; }
 .head .eyebrow, .head h1 { grid-column: 2; }
+/* the top bar carries the name and the page links (owner 2026-12-04): the head is one slim row */
+#panel .head { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 10px 6px 18px; align-items: center; }
+#panel .head .eyebrow { grid-column: 1; } #panel .head .iconbtn { grid-column: 2; grid-row: 1; }
+.sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stat { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
@@ -124,20 +128,20 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .legend.lkeys div { grid-template-columns: 78px 1fr; } .legend.lkeys .lb { margin: 0; justify-self: start; }
 
 /* map controls */
-#openPanel { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); display: none;
+#openPanel { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); left: max(16px, env(safe-area-inset-left)); display: none;
   align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 13.5px; }
 #openPanel svg { width: 18px; height: 18px; }
 #panel.closed ~ #openPanel { display: flex; }
-.ctl { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); display: flex; flex-direction: column; gap: 8px; }
+.ctl { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right)); top: calc(var(--navh, 0px) + 16px); display: flex; flex-direction: column; gap: 8px; }
 .ctl .card { display: flex; flex-direction: column; padding: 4px; border-radius: 14px; }
 .ctl .iconbtn { width: 38px; height: 38px; color: var(--fg); }
 /* bottom right: scale bar and coordinates side by side */
 #br { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right)); bottom: 30px; display: flex; gap: 8px; align-items: stretch; }
 #readout { display: flex; align-items: center; padding: 6px 10px; border-radius: 10px; font: 500 12px/1.3 var(--mono); color: var(--fg); font-variant-numeric: tabular-nums; }
-#busy { position: fixed; z-index: 1001; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 7px 14px 7px 12px;
+#busy { position: fixed; z-index: 1001; top: calc(var(--navh, 0px) + 16px); left: 50%; transform: translateX(-50%); padding: 7px 14px 7px 12px;
   border-radius: 999px; font-size: 12.5px; font-weight: 500; display: flex; gap: 8px; align-items: center; }
 #busy[hidden] { display: none; }
-#toast { position: fixed; z-index: 1001; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); padding: 8px 14px;
+#toast { position: fixed; z-index: 1001; top: calc(var(--navh, 0px) + 16px); right: calc(max(16px, env(safe-area-inset-right)) + 58px); padding: 8px 14px;
   border-radius: 10px; font-size: 13px; font-weight: 500; }
 #busy::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--track); border-top-color: var(--accent); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -177,7 +181,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp .cap { font-size: 10.5px; line-height: 1.35; color: var(--faint); margin: 0 0 10px; }
 /* Discord card (owner 2026-12-04): top right, left of the map buttons like the measuring card; a plain link in Discord's
    blurple that loads nothing from Discord until clicked; × hides it for good on this browser (localStorage via store) */
-#dc { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 330px;
+#dc { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 330px;
   display: flex; align-items: center; border-radius: 12px; background: #5865f2; color: #fff; box-shadow: var(--shadow); }
 #dc > a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 4px 9px 12px; color: inherit; text-decoration: none; border-radius: 12px 0 0 12px; }
 #dc > a > svg { width: 24px; height: 24px; flex: none; }
@@ -189,7 +193,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .dcx { flex: none; align-self: flex-start; width: 26px; height: 26px; margin: 5px 5px 0 2px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #fff; opacity: .8; cursor: pointer; }
 .dcx svg { width: 14px; height: 14px; } .dcx:hover { opacity: 1; background: rgba(255,255,255,.18); }
 body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has(#ecard:not([hidden])) #dc, body.asking #dc, body.touring #dc, .embed #dc { display: none; }
-@media (max-width: 720px) { #dc { left: max(12px, env(safe-area-inset-left)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: auto; }
+@media (max-width: 720px) { #dc { top: calc(var(--navh, 0px) + 70px); left: max(12px, env(safe-area-inset-left)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: auto; }
   #dc > a > div > span { display: none; } }
 /* Support box and dialog (owner 2026-12-01): yellow on both themes, dark text for contrast */
 :root { --sup-bg: #fde68a; --sup-fg: #3b2a00; --sup-btn: #1f2937; --sup-btn-fg: #fff; --sup-line: rgba(59,42,0,.18); }
@@ -283,9 +287,9 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .gpick { grid-column: 1 / -1; display: none; gap: 6px; flex-wrap: wrap; padding: 4px 0 2px 40px; cursor: default; }
 .lrow.on .gpick { display: flex; }
 .lact { grid-column: 1 / -1; padding: 2px 0 2px 40px; cursor: default; }
-.lact button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel-solid); color: var(--fg); font: 600 12px/1 Inter, system-ui, sans-serif; padding: 6px 10px 6px 8px; border-radius: 8px; cursor: pointer; }
-.lact button svg { width: 12px; height: 12px; color: var(--accent); } .lact button:hover { border-color: var(--accent); }
-.lact button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lact a { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel-solid); color: var(--fg); font: 600 12px/1 Inter, system-ui, sans-serif; padding: 6px 10px 6px 8px; text-decoration: none; border-radius: 8px; cursor: pointer; }
+.lact a svg { width: 12px; height: 12px; color: var(--accent); } .lact a:hover { border-color: var(--accent); }
+.lact a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .gpick .lab { width: 100%; font-size: 11.5px; color: var(--muted); }
 .gpick button { border: 1px solid var(--line); background: var(--panel-solid); font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 8px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .gpick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
@@ -396,7 +400,7 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .tbpill:focus-visible, .tball:focus-visible, .tbrow input:focus-visible, .mbtns button:focus-visible, .ctl .iconbtn:focus-visible, .newsmore:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* measuring tool */
 .ctl .iconbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
-#mcard { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 280px; padding: 10px 12px 12px 14px; }
+#mcard { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 280px; padding: 10px 12px 12px 14px; }
 .mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .mhead b { font-size: 14px; }
 .mhead .iconbtn { width: 30px; height: 30px; }
 .mhint { margin: 0 0 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
@@ -406,7 +410,7 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .mtotal b { font: 600 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
 .mbtns { display: flex; gap: 6px; margin-top: 10px; }
 /* drawing tool (owner 2026-12-02) */
-#dcard { position: fixed; z-index: 1000; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 292px; padding: 10px 12px 12px 14px; }
+#dcard { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 292px; padding: 10px 12px 12px 14px; }
 .dtools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border-radius: 11px; background: var(--hover); margin: 4px 0 10px; }
 .dtools button { display: grid; justify-items: center; gap: 2px; border: 0; background: none; color: var(--muted); padding: 6px 2px 5px; border-radius: 8px; font: 600 12px/1.1 Inter, system-ui, sans-serif; cursor: pointer; }
 .dtools button svg { width: 18px; height: 18px; } .dtools button[aria-checked="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
@@ -446,82 +450,10 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .tip[data-side="left"]::after { right: -4px; top: calc(50% - 4px); } .tip[data-side="right"]::after { left: -4px; top: calc(50% - 4px); }
 .tip[data-side="top"]::after { bottom: -4px; left: calc(var(--ax, 50%) - 4px); } .tip[data-side="bottom"]::after { top: -4px; left: calc(var(--ax, 50%) - 4px); }
 @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
-/* About dialog (owner 2026-12-04): About moved from a panel tab into a wide dialog like Updates, for reading room */
-.aboutdlg { width: min(760px, calc(100% - 32px)); }
-.aboutdlg .about { padding: 10px 2px 4px; font-size: 14px; line-height: 1.55; gap: 12px; }
-.aboutdlg .about h3 { margin-top: 10px; font-size: 15px; } .aboutdlg .about .lead { font-size: 14.5px; }
-.tabs button.tablink { flex: 1; background: transparent; }
-.tabs button:not([aria-selected="true"]):hover { color: var(--fg); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); }
-.tabs button { transition: background .15s, color .15s; } .tabs [role=tab]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.abhero { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 16px; align-items: stretch; }
-.abintro { display: grid; gap: 8px; align-content: start; }
-.ablead { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; color: var(--fg); text-wrap: balance; letter-spacing: -.01em; }
-.abtour { display: grid; align-content: center; justify-items: start; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px;
-  background: var(--accent-soft); color: var(--fg); text-align: left; cursor: pointer; font: inherit; }
-.abtour > svg { width: 34px; height: 34px; padding: 9px; margin-bottom: 6px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); }
-.abtour b { font-size: 15px; } .abtour span { font-size: 13px; color: var(--muted); line-height: 1.35; }
-.abtour:hover { border-color: var(--accent); } .abtour:focus-visible, .newscard:focus-visible, .ablink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.abstats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 14px; }
-.abstats > div { display: grid; gap: 2px; padding: 12px 14px; } .abstats > div + div { border-left: 1px solid var(--line); }
-.abstats b { font-size: 24px; font-weight: 650; color: var(--fg); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.abstats span { font-size: 12px; color: var(--muted); line-height: 1.3; }
-.absec { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 4px; } .absec h3 { margin: 0; }
-.ablink { border: 0; background: none; padding: 2px 0; color: var(--accent); font: 600 13px/1.2 inherit; font-family: inherit; cursor: pointer; } .ablink:hover { text-decoration: underline; }
-.aboutdlg .news ol { list-style: none; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.newscard { width: 100%; height: 100%; display: grid; align-content: start; gap: 6px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: none;
-  color: var(--fg); text-align: left; cursor: pointer; font: inherit; }
-.newscard:hover { border-color: var(--accent); background: var(--hover); }
-.newsmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.newscard .updtag { font-size: 12px; text-transform: none; letter-spacing: 0; padding: 1px 6px; }
-.newscard time { font: 500 12px var(--mono); color: var(--muted); }
-.newstitle { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
-@media (max-width: 620px) { .abhero { grid-template-columns: 1fr; } .ablead { font-size: 17px; }
-  .abtour { grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; } .abtour > svg { grid-row: span 2; margin: 0; }
-  .abstats b { font-size: 18px; } .abstats > div { padding: 10px; } .aboutdlg .news ol { grid-template-columns: 1fr; } }
 /* Updates dialog (owner 2026-12-02): the full changelog (web/changelog.json), map dimmed and blurred behind it */
 .upddlg { width: min(640px, calc(100% - 32px)); max-height: min(82vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); overflow: hidden; }
 .upddlg[open] { display: flex; flex-direction: column; }
 .upddlg::backdrop { background: rgba(5,8,14,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.descdlg { width: min(720px, calc(100% - 32px)); }
-.dsctl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; margin-top: 4px; }
-.dsctl .dslab { font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
-.dsctl .dsseg { display: inline-flex; flex-wrap: wrap; justify-self: start; gap: 2px; padding: 3px; border-radius: 11px; background: var(--hover); }
-.dsctl .dsseg button { font: 600 12.5px/1 Inter, system-ui, sans-serif; white-space: nowrap; color: var(--muted); background: none; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; transition: background .15s, color .15s; }
-.dsctl .dsseg button:hover { color: var(--fg); }
-.dsctl .dsseg button[aria-checked="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
-.dsctl .dsseg button:focus-visible, .dsplay:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.dsctl .dsplay { grid-column: 1 / -1; justify-self: start; }
-@media (max-width: 520px) { .dsctl { grid-template-columns: 1fr; gap: 4px; } .dsctl .dsseg { margin-bottom: 6px; } }
-.dsplay { display: inline-flex; gap: 7px; align-items: center; font: 600 13px/1 Inter, system-ui, sans-serif; color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 10px; padding: 9px 16px 9px 13px; cursor: pointer; }
-.dsplay:hover { filter: brightness(1.08); }
-.dsctl .dsbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
-.dsplay .i-pause { display: none; } .dsplay.on .i-pause { display: inline; } .dsplay.on .i-play { display: none; }
-.dsscrub { flex: 1 1 200px; min-width: 0; accent-color: var(--accent); height: 22px; margin: 0; cursor: pointer; }
-.dsclock { font: 600 13px/1 var(--mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; color: var(--fg); min-width: 8ch; }
-.dsctl .dsspeed button { padding: 7px 10px; }
-.dschart .plane .b { fill: var(--fg); } .dschart .plane .w { fill: var(--panel-solid); } .dschart .plane { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
-.dsplay svg { width: 14px; height: 14px; }
-.dsread { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 4px; font: 600 13px/1.3 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-.dsread span { color: var(--muted); font-weight: 500; margin-right: 4px; }
-.dschart { display: block; width: 100%; height: auto; }
-.dschart text { font: 500 11px Inter, system-ui, sans-serif; fill: var(--muted); font-variant-numeric: tabular-nums; }
-.dschart .area { fill: var(--accent); opacity: .14; } .dschart .prof { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
-.dschart .ph { font: italic 600 15px Georgia, 'Times New Roman', serif; fill: var(--fg); }
-.dskey { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; line-height: 1.4; }
-.dskey li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; } .dskey b { font: italic 600 15px Georgia, 'Times New Roman', serif; }
-.dskey em { font: 600 10.5px/1 Inter, system-ui, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; margin-left: 4px; background: var(--hover); color: var(--muted); }
-.dskey em.measured { color: var(--accent); }
-.ds3d { position: relative; aspect-ratio: 640 / 330; max-width: 100%; border-radius: 12px; overflow: hidden; cursor: grab; touch-action: pan-y;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--panel-solid)), var(--panel-solid) 60%); border: 1px solid var(--line); }
-.ds3d:active { cursor: grabbing; } .ds3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ds3l { position: absolute; inset: 0; pointer-events: none; }
-.ds3l span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 11px/1.2 Inter, system-ui, sans-serif; color: var(--fg); padding: 3px 7px; border-radius: 7px; background: color-mix(in srgb, var(--panel-solid) 80%, transparent); border: 1px solid var(--line); }
-.ds3l span.ph { font: italic 600 15px Georgia, 'Times New Roman', serif; background: none; border: 0; padding: 0; }
-.ds3l span.arc { color: #f08c00; border-color: color-mix(in srgb, #f08c00 45%, transparent); }
-.ds3n { position: absolute; left: 10px; right: 10px; bottom: 6px; margin: 0; font-size: 11px; color: var(--muted); pointer-events: none; }
-@media (max-width: 600px) { .ds3d { aspect-ratio: 1 / 1.1; } .ds3l span { white-space: normal; max-width: 140px; text-align: center; } }   /* phones: a taller 3D view, the profile framed to fit it */
-.dschart .grid { stroke: var(--line); } .dschart .sea { fill: #1c7ed6; opacity: .25; }
-.dschart .mk { stroke: var(--fg); stroke-dasharray: 3 4; opacity: .5; } .dschart .mkt { fill: var(--fg); font-weight: 600; }
 .updhead { display: grid; gap: 10px; padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
 .updhead .suphead h2 { font-size: 19px; } .updhead p { margin: 0; font-size: 13px; color: var(--muted); }
 .updchips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -565,7 +497,7 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .mbtns .primary:hover:not(:disabled) { filter: brightness(1.08); }
 .tourbtn:focus-visible, .gq:focus-visible, .gall:focus-visible, .tourdots button:focus-visible, #fullLink:focus-visible, #eCode:focus-visible, .dlall:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* the first-visit offer and the tour card: top centre of the free map area */
-#tourAsk, #tour { position: fixed; z-index: 1002; top: max(16px, env(safe-area-inset-top)); left: calc(392px + (100vw - 392px - 70px) / 2); transform: translateX(-50%); }
+#tourAsk, #tour { position: fixed; z-index: 1002; top: calc(var(--navh, 0px) + 16px); left: calc(392px + (100vw - 392px - 70px) / 2); transform: translateX(-50%); }
 body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw - 16px - 70px) / 2); }
 #tourAsk { width: min(340px, calc(100vw - 32px)); padding: 12px 14px; }
 #tourAsk p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); } #tourAsk p b { color: var(--fg); }
@@ -598,7 +530,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
 .dlall { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; } .dlall svg { width: 16px; height: 16px; }
 .dlnote { font-size: 12px; }
 /* embed code card, under the map buttons like the measuring card */
-#ecard { position: fixed; z-index: 1001; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 320px; padding: 10px 12px 12px 14px; }
+#ecard { position: fixed; z-index: 1001; top: calc(var(--navh, 0px) + 16px); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 320px; padding: 10px 12px 12px 14px; }
 #eCode { width: 100%; resize: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--hover); color: var(--fg); font: 500 12px/1.4 var(--mono); }
 /* embed mode (?embed): no panel, no time bar, no share; a link to the full map instead */
 #fullLink { display: none; }
@@ -612,7 +544,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
   #tbar.open, body.panel-closed #tbar.open, #gbar.open { width: min(440px, calc(100vw - 424px)); }
 }
 @media (max-width: 720px) {
-  #tbar, body.panel-closed #tbar, #gbar { top: max(16px, env(safe-area-inset-top)); bottom: auto; left: max(16px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 86px); }
+  #tbar, body.panel-closed #tbar, #gbar { top: calc(var(--navh, 0px) + 16px); bottom: auto; left: max(16px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 86px); }
   #tbar.open, body.panel-closed #tbar.open, #gbar.open { width: calc(100vw - 86px); min-width: 0; }
   .tbrow { flex-wrap: wrap; } .tbrow input[type="range"] { order: -1; flex-basis: 100%; margin: 0 6px; }
   .tbrow .tball { margin-left: auto; }
@@ -642,7 +574,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(16px + (100vw -
   body:not(.panel-closed) #globe .cesium-widget-credits { display: none; }
 }
 /* ---- Globe view (CesiumJS, globe.js; owner chose it 2026-12-01): the same layers on a 3D globe with the seabed in 3D ---- */
-#globe { position: fixed; inset: 0; background: #02030a; display: none; }
+#globe { position: fixed; inset: var(--navh, 0px) 0 0 0; background: #02030a; display: none; }
 body.globe #globe { display: block; }
 body.globe #map { visibility: hidden; }
 body.globe #tbar, body.globe .mtool, body.globe #mcard, body.globe #dcard, body.globe #br .leaflet-control-scale { display: none !important; }
@@ -665,24 +597,26 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 @media (max-width: 720px) { .gpp { max-width: calc(100vw - 86px); } }
 </style>
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+<link rel="stylesheet" href="web/topnav.css">
 </head>
 <body>
+<!-- topnav -->
+<header class="tnav fixed"><div class="tnav-in"><a class="tnav-brand" href="./"><img src="images/logo.svg" alt="" width="28" height="28"><span>MH370 Open Search Map</span></a><nav class="tnav-links" aria-label="Pages"><a href="./" aria-current="page">Map</a><a href="timeline/">Timeline</a><a href="arcs/">Arcs</a><a href="airplane/">Airplane</a><span class="tnav-sep" aria-hidden="true"></span><a href="last-minutes/">The last minutes</a><a href="about/">About</a></nav></div></header>
+<script>{ const a = document.querySelector('.tnav-links [aria-current]'), n = a && a.parentNode; if (n && a.offsetLeft + a.offsetWidth > n.clientWidth - 24) n.scrollLeft = a.offsetLeft - 12; }</script>
+<!-- /topnav -->
 <div id="map" aria-label="Map"></div>
 <div id="globe" aria-label="3D globe"></div>
 
 <aside id="panel" class="card" aria-label="Map layers">
   <div class="head">
-    <img class="logo" src="images/logo.svg" alt="" width="36" height="36">
+    <h1 class="sr">MH370 Open Search Map</h1>
     <div class="eyebrow">Open data · CC BY 4.0</div>
-    <h1>MH370 Open Search Map</h1>
     <button class="iconbtn" id="closePanel" data-tip="Hide panel" data-tip-side="bottom" aria-label="Hide panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
   </div>
-  <nav class="pnav" aria-label="Pages"><a href="./" aria-current="page">Map</a><a href="timeline/">Timeline</a><a href="arcs/">Arcs</a><a href="airplane/">Airplane</a></nav>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="layers">Layers</button>
     <button role="tab" aria-selected="false" data-tab="evidence">Evidence<span class="new" aria-label="new"></span></button>
     <button role="tab" aria-selected="false" data-tab="style">Map style</button>
-    <button type="button" class="tablink" id="aboutBtn" aria-haspopup="dialog">About</button>
   </div>
   <div class="scroll">
     <div data-pane="layers">
@@ -749,83 +683,6 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   </div>
   <div class="updbody"><dl class="gloss" id="glossList" aria-labelledby="glossH"></dl><p class="updfoot" id="glossNone" hidden>No term matches.</p></div>
 </dialog>
-<dialog id="aboutDlg" class="upddlg aboutdlg" aria-labelledby="aboutT">
-  <div class="updhead"><div class="suphead"><h2 id="aboutT">About this map</h2><button type="button" class="iconbtn" id="aboutX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
-  <div class="updbody"><div class="about">
-    <div class="abhero">
-      <div class="abintro">
-        <p class="ablead">Every underwater search for MH370, as open layers you can check.</p>
-        <p>An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc.
-          Every shape carries its source, its method and how far to trust it. Click any shape to see where it came from.</p>
-      </div>
-      <button type="button" class="abtour" data-tour><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><b>Start here</b><span>A short guided tour of the map</span></button>
-    </div>
-    <div class="abstats">
-      <div><b>120,604</b><span>km² sonar coverage, 2014–17</span></div>
-      <div><b>~112,000</b><span>km² Ocean Infinity, 2018 (reported)</span></div>
-      <div><b>7,428</b><span>km² left in the 2025–27 contract</span></div>
-    </div>
-    <div class="absec"><h3>What's new</h3><button type="button" class="ablink" data-upd>See all updates <span aria-hidden="true">→</span></button></div>
-    <div class="news" id="news"><p>Loading the latest changes…</p></div>
-    <h3>How far to trust each layer</h3>
-    <div class="legend lkeys">
-      <div><span class="lb obs">Observed</span><span>Measured or reported by the agency or source that holds it (sonar coverage, AIS, debris finds)</span></div>
-      <div><span class="lb tr">Traced</span><span>Drawn by me from a published map or figure: the shape is approximate</span></div>
-      <div><span class="lb mod">Model</span><span>Calculated, by me or by others, from published numbers: only as good as its assumptions</span></div>
-      <div><span class="lb ours">Mine</span><span>My own assessment, not an official one</span></div>
-      <div><span class="lb live">Live</span><span>Updated every day from ship AIS, a few days behind</span></div>
-    </div>
-    <p>Every shape on the map also carries its own source, method and caveats: click it.</p>
-    <h3>Tracking events: what saw the aircraft</h3>
-    <div class="legend">
-      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#3b82f6"></span><span>Air traffic control (radio, secondary radar)</span></div>
-      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#06b6d4"></span><span>ACARS data link</span></div>
-      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#ef4444"></span><span>A system goes silent (transponder, data link)</span></div>
-      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#f59e0b"></span><span>Primary (military) radar</span></div>
-      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#22c55e"></span><span>Mobile phone network</span></div>
-      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#a855f7"></span><span>Inmarsat satellite (distance only)</span></div>
-    </div>
-    <p>Times are UTC (Malaysia time is UTC+8). The path is solid between the published ACARS positions (16:46 to 17:06) and dotted elsewhere: no radar positions were ever published as numbers, so the rest of the line is approximate. It starts on KLIA runway 32R; the first ACARS sample (16:41) is printed about 9 km south of the runway, so it is not drawn.</p>
-    <h3>What's left (model)</h3>
-    <p>The published estimates (satellite analysis, drift, independent studies) are put on one grid with one vote per published estimate (they share some data, so they are not fully independent), and every
-      cell is reduced by how well it was searched (95% detection for 2014-17, as the ATSB states; 80% assumed for the 2018 boxes).
-      The contours hold 50, 80 and 95% of what remains. It is a model, only as good as these choices, which are listed in
-      <code>sources/residual-config.json</code> and can be changed and rerun. WSPR claims get no weight.</p>
-    <h3>Why the routes and the remaining probability disagree</h3>
-    <p>The layer "Likely routes through arcs 2-6" asks where a steady autopilot flight would have ended: about 37.5-38.5°S. "Remaining probability" asks where the aircraft could still be after the searches: that stretch was searched in 2014-17, so most of its weight is gone and what is left lies about 3° further north. Either the aircraft is in the searched stretch and was missed (95% detection, lower on steep seabed), or it did not fly steadily after the turn: a late turn, slow-down or height change before 19:41 moves the end north, towards 33-35°S, where the drift studies, the French satellite objects and the 2025-26 search point. The data cannot yet tell these apart.</p>
-    <h3>Data and code</h3>
-    <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China).
-      Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT. Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC).</p>
-    <p>Globe view: <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener">CesiumJS</a> (Apache 2.0). Its 3D seabed is built from
-      ETOPO 2022 (NOAA NCEI, public domain) and, in the 2014-17 search area, Geoscience Australia's 150 m MH370 bathymetry (CC BY 4.0), with depths
-      exaggerated so the shape shows (the label says by how much).</p>
-    <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>:
-      sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
-    <div class="contact"><span>Questions, corrections or data:</span> <a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener" id="discordLink">the map's Discord server ↗</a></div>
-    <p><a class="dlall" id="dlAll" href="web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a><br>
-      <span class="dlnote" id="dlNote">Every layer as GeoJSON, with SOURCES.md, the data licence and the method notes.</span></p>
-    <h3>Glossary</h3>
-    <p>Plain explanations of the terms the map uses, from BTO to the 7th arc.</p>
-    <button type="button" class="newsmore" data-gloss>Open the glossary</button>
-    <p class="abmade">Made by <a href="https://frederik.lilani.dk" target="_blank" rel="noopener">Frederik Lilani</a>. © 2026 Frederik Lilani. Code under the MIT licence, map layers under CC BY 4.0: free to reuse with credit.</p>
-  </div></div>
-</dialog>
-<dialog id="descDlg" class="upddlg descdlg" aria-labelledby="descT">
-  <div class="updhead">
-    <div class="suphead"><h2 id="descT">The last minutes, from the side</h2><button type="button" class="iconbtn" id="descX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <p>Height over time, from the end of the fuel to the sea. Only phase c comes from the data (the last two satellite messages); the height at 00:19:29 is not known: choose one.</p>
-    <div class="dsctl">
-      <span class="dslab" id="dsLabH">Height at 00:19:29</span><div class="dsseg" role="radiogroup" aria-labelledby="dsLabH"><button type="button" role="radio" data-h="35000">35,000 ft</button><button type="button" role="radio" data-h="30000" aria-checked="true">30,000 ft</button><button type="button" role="radio" data-h="25000">25,000 ft</button></div>
-      <span class="dslab" id="dsLabK">After 00:19:37</span><div class="dsseg" role="radiogroup" aria-labelledby="dsLabK"><button type="button" role="radio" data-k="fast" aria-checked="true">Keeps speeding up</button><button type="button" role="radio" data-k="slow">Holds its rate</button><button type="button" role="radio" data-k="turn">Turns, no pilot</button></div>
-      <div class="dsbar"><button type="button" class="dsplay" id="dsPlay" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="i-play" d="M7 4v16l13-8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Play</span></button>
-        <input type="range" class="dsscrub" id="dsScrub" min="0" max="1000" step="1" value="0" aria-label="Time">
-        <span class="dsclock" id="dsClock">00:16:29</span>
-        <div class="dsseg dsspeed" role="radiogroup" aria-label="Speed"><button type="button" role="radio" data-sp="1">1×</button><button type="button" role="radio" data-sp="5">5×</button><button type="button" role="radio" data-sp="20" aria-checked="true">20×</button><button type="button" role="radio" data-sp="50">50×</button></div></div>
-    </div>
-  </div>
-  <div class="updbody"><div class="dsread" id="dsRead" aria-live="polite"></div><div class="ds3d" id="ds3d"><canvas aria-hidden="true"></canvas><div class="ds3l" aria-hidden="true"></div><p class="ds3n">Drag to turn. Heights drawn 4 times taller than they are; over the ground a steady 450 knots is assumed.</p></div><ol class="dskey" id="dsKey"></ol>
-    <p class="updfoot">A dive that goes on like this; a pilot pulling out of it could glide much further (the layer "If it was glided"). Method and caveats: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/descent.md" target="_blank" rel="noopener">sources/descent.md</a>.</p></div>
-</dialog>
 <dialog id="updDlg" class="upddlg" aria-labelledby="updT">
   <div class="updhead">
     <div class="suphead"><h2 id="updT">Updates</h2><button type="button" class="iconbtn" id="updX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
@@ -857,9 +714,6 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <button class="iconbtn" id="share" data-tip="Copy a link to this view" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
     <button class="iconbtn" id="embed" data-tip="Embed this map" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button>
     <button class="iconbtn" id="updBtn" aria-label="Updates: what changed on the map" data-tip="Updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="dot" hidden></span></button>
-    <a class="iconbtn" id="tlBtn" href="timeline/" aria-label="Timeline: everything from the first data to today" data-tip="Timeline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/><path d="M17 13h-6"/><path d="M13 17H7"/><path d="M7 13h.01"/><path d="M17 17h.01"/></svg></a>
-    <button class="iconbtn" id="dsBtn" type="button" data-descent-open aria-haspopup="dialog" aria-label="The last minutes, from the side" data-tip="The last minutes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20"/><path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z"/></svg></button>
-    <button class="iconbtn" id="aboutBar" aria-label="About this map" aria-haspopup="dialog" data-tip="About"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>
   </div>
 </div>
 <!-- measuring tool (owner-approved 2026-12-01): great-circle distances in km and NM -->
@@ -949,6 +803,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 <div id="toast" class="card" role="status" hidden></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="web/glossary.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -1477,7 +1332,7 @@ function rowFor(l) {
   input.addEventListener('change', () => setLayer(l, input.checked));
   r.querySelector('.linfo').addEventListener('click', e => { e.stopPropagation(); openInfo(l); });
   if (l.key === 'ds') { const a = document.createElement('div'); a.className = 'lact';
-    a.innerHTML = '<button type="button" data-descent-open><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>The last minutes, from the side</button>'; r.append(a); }
+    a.innerHTML = '<a href="last-minutes/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>The last minutes, from the side</a>'; r.append(a); }
   r.addEventListener('click', e => { if (e.target.closest('.sw, .linfo, .gpick, .gq, .lact')) return; input.checked = !input.checked; setLayer(l, input.checked); });
   return r;
 }
@@ -1933,8 +1788,7 @@ $('#measure').addEventListener('click', () => { if (dr.on) drawEnd(true); }, tru
   const draw = () => { let last = '', html = '';
     list.forEach((e, i) => { if (filter && e.type !== filter) return; if (e.date !== last) { html += `<h3 class="updday"><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></h3>`; last = e.date; } html += item(e, i); });
     body.innerHTML = (html || '<p>Nothing of this kind yet.</p>') + `<p class="updfoot">Small fixes and daily data refreshes are not listed: see ${HIST}.</p>`; };
-  // About keeps the latest three
-  box.innerHTML = `<ol aria-label="Latest updates, newest first">${list.slice(0, 3).map(e => `<li><button type="button" class="newscard" data-upd><span class="newsmeta"><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></span><span class="newstitle">${esc(e.title)}</span></button></li>`).join('')}</ol>`;
+  if (box) box.innerHTML = `<ol aria-label="Latest updates, newest first">${list.slice(0, 3).map(e => `<li><button type="button" class="newscard" data-upd><span class="newsmeta"><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></span><span class="newstitle">${esc(e.title)}</span></button></li>`).join('')}</ol>`;
   const open = () => { filter = ''; dlg.querySelectorAll('.updchips button').forEach(b => b.setAttribute('aria-pressed', String(!b.dataset.uf))); draw(); dlg.showModal(); body.scrollTop = 0;
     if (newest) store.set('updseen', newest); dot.hidden = true; };
   btn.addEventListener('click', open);
@@ -1953,29 +1807,7 @@ $('#measure').addEventListener('click', () => { if (dr.on) drawEnd(true); }, tru
 // ---- Glossary (owner-approved 2026-12-01): plain explanations of the map's terms. In popups, layer notes and the layer
 // drawer, the first use of a term gets a small "?" that opens the explanation in our own popover (at most one per term
 // in each popup or note); the whole list is in About. Facts as in the layers and sources/*.md.
-const GLOSS = [
-  ['bto', 'BTO (burst timing offset)', /\bBTO\b/, 'A timing value Inmarsat logged for each signal from the aircraft. With the known delays taken out, it gives the distance between the aircraft and the satellite: each handshake arc is drawn from it.'],
-  ['bfo', 'BFO (burst frequency offset)', /\bBFO\b/, 'The small shift in the radio frequency of each signal, also logged by Inmarsat. It depends mostly on how the aircraft moved relative to the satellite: it showed the aircraft heading north-west at 18:25 UTC and south by 18:40.'],
-  ['arc7', '7th arc', /\b7th arc\b/i, 'The ring of possible positions at the distance of the aircraft\'s last satellite signal, at 00:19 UTC on 8 March 2014. The aircraft probably ran out of fuel and came down close to it, so every search follows it.'],
-  ['handshake', 'Handshake', /\bhandshakes?\b/i, 'A short automatic exchange between the aircraft\'s satellite unit and the Inmarsat ground station: a log-on, or an hourly check when nothing else had been sent. The seven from 18:25 UTC on give the seven arcs.'],
-  ['inmarsat', 'Inmarsat', /\bInmarsat\b(?!-)/, 'The satellite operator whose satellite over the Indian Ocean relayed the aircraft\'s satellite link. Its logs of those signals are the only data on the flight after the last radar contact.'],
-  ['acars', 'ACARS', /\bACARS\b/, 'Aircraft Communications Addressing and Reporting System: a data link that sends short messages and position reports from the aircraft. MH370\'s last ACARS report was at 17:07 UTC.'],
-  ['primary', 'Primary radar', /\bprimary(?: \(military\))? radar\b/i, 'Radar that sees an aircraft by the echo of its own signal, without any help from the aircraft. Military primary radar followed MH370 after its transponder fell silent; the last position is from 18:22 UTC.'],
-  ['secondary', 'Secondary radar', /\bsecondary radar\b/i, 'Radar that relies on the aircraft\'s transponder to reply with its identity and height. It lost MH370 near IGARI at about 17:21 UTC, when the transponder stopped replying.'],
-  ['transponder', 'Transponder', /\btransponder\b/i, 'The aircraft\'s radio that answers secondary radar with its identity and height. MH370\'s went silent near IGARI at about 17:21 UTC.'],
-  ['igari', 'IGARI', /\bIGARI\b/, 'A waypoint over the South China Sea, near the boundary between Malaysian and Vietnamese air traffic control. MH370 passed it at 17:20 UTC; its transponder signal was lost moments later.'],
-  ['deeptow', 'Deep-tow side-scan sonar', /\bdeep-tow\b|\btowed sonar\b/i, 'A sonar towed on a long cable close to the seabed. It sends sound out to both sides and records the echoes, mapping a wide strip on each pass: one of the sonar types of the 2014-17 search.'],
-  ['auv', 'AUV', /\bAUVs?\b|\bunderwater drone\b/i, 'Autonomous underwater vehicle: an uncrewed underwater drone that follows a set course near the seabed with its own sonar. In 2014-17 it filled gaps in steep terrain.'],
-  ['sas', 'SAS (synthetic aperture sonar)', /\bSAS\b|\bsynthetic aperture sonar\b/i, 'A sonar that combines many pings as it moves, to build a sharper picture than ordinary side-scan. In the 2014-17 search it was used from Dong Hai Jiu 101 and Go Phoenix.'],
-  ['contact', 'Sonar contact classes', /\bClass [123]\b/, 'How the 2014-17 search graded sonar echoes: Class 1 of high interest, Class 2 only possibly related, Class 3 unlikely. There were 2 Class 1 (a shipwreck and a rock field), 41 Class 2 and 618 Class 3; the Class 3 list is not public.'],
-  ['drift', 'Drift model', /\bdrift (?:model|fit)\b/i, 'A computer model that moves virtual floating particles with the ocean currents and the wind, to test where debris from each point on the 7th arc could wash up, and when. Ours is open: the method is in sources/drift.md.'],
-  ['windage', 'Windage', /\bwindage\b/i, 'How much the wind pushes a floating object on top of the current, given as a share of the wind speed (for example 1.5% of the wind). Pieces that ride higher in the water have more.'],
-  ['modis', 'MODIS', /\bMODIS\b/, 'Cameras on NASA\'s Terra and Aqua satellites that picture the whole Earth every day, at up to 250 m per pixel: far too coarse to see debris, but they show the cloud and the sea on each day.'],
-  ['ais', 'AIS', /\bAIS\b/, 'Automatic Identification System: ships broadcast their position, speed and identity by radio. Global Fishing Watch collects these signals; the map uses them to show where ships were.'],
-  ['hpd', 'Remaining probability (HPD)', /\bremaining probability\b|\bHPD\b/i, 'The published estimates of where the aircraft lies, minus what each search covered (allowing for what it could have missed). The contours are the smallest areas holding 50, 80 and 95% of what is left (HPD: highest probability density).'],
-  ['traced', 'Traced', /\btraced\b/i, 'Drawn by me from a published map or figure, so the shape is approximate.'],
-  ['model', 'Model', /\bmodel(?:led)?\b/i, 'Calculated, by me or by others, from published numbers: only as good as its assumptions. Click a shape for its method.'],
-].map(([id, term, re, text]) => ({ id, term, re, text }));
+// GLOSS: web/glossary.js
 const GBY = Object.fromEntries(GLOSS.map(g => [g.id, g]));
 // common words that get no inline "?" (owner 2026-12-01: too many marks); they stay in the About glossary and the badges explain them
 const INLINE_OFF = new Set(['traced', 'model']);
@@ -2116,146 +1948,9 @@ document.addEventListener('globemove', () => { history.replaceState(null, '', ha
 }
 if (LINK.globe) setMode('globe', LINK.globe);
 
-// ---- the last minutes from the side (owner 2026-12-04, drawn like a flight profile with lettered phases): opened from the
-// descent layer's popup. a level at FL350; b both engines out, down to the chosen height at 00:19:29 (shape not known: a
-// straight line); c the two satellite messages (vertical speed and acceleration from the feature's BFO numbers); d the dive
-// on, either still speeding up (capped at 30,000 ft/min) or holding the 00:19:37 rate; e the sea. A plane rides the line on Play.
-{ const dlg = $('#descDlg'), read = $('#dsRead'), key = $('#dsKey'), FTM = 3.28084;
-  const VMAX = -30000 / FTM / 60, OUT = -150, START = -180;   // m/s; seconds from 00:19:29: engines out about 00:17, view from 00:16:30
-  let vs = -22.4, acc = -6.7, h0 = 30000, kind = 'fast', raf = 0, S3 = null, lastT = START;
-  const vAfter = t => { const v = kind !== 'slow' || t <= 8 ? vs + acc * t : vs + acc * 8; return Math.max(VMAX, v); };   // m/s at t >= 0
-  const hAt = t => { if (t <= OUT) return 35000; if (t <= 0) return 35000 + (h0 - 35000) * (t - OUT) / -OUT;   // ft
-    let m = h0 / FTM; for (let s = 0; s < t; s += 0.25) m += vAfter(s + 0.125) * Math.min(0.25, t - s); return Math.max(0, m * FTM); };
-  const vAt = t => t <= OUT ? 0 : t <= 0 ? (h0 - 35000) / (-OUT / 60) : vAfter(t) * FTM * 60;   // ft/min
-  const tSea = () => { let t = 0; while (hAt(t) > 0 && t < 900) t += 0.5; return t; };
-  const clock = t => { const s = 19 * 60 + 29 + Math.round(t); return '00:' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(((s % 60) + 60) % 60).padStart(2, '0'); };
-  const fmt = n => Math.round(n).toLocaleString('en');
-  const PH = [['a', 'Level at 35,000 ft on autopilot, the last engine still running', 'assumed'], ['b', 'Both engines out (about 00:17), the autopilot drops out and it starts down. When and how fast is not known', 'assumed'],
-    ['c', 'The two satellite messages, 8 s apart: the descent rate from their frequencies', 'from the data'], ['d', 'The dive goes on', 'assumed'], ['e', 'The sea', '']];
-  function draw(t) {
-    lastT = t;
-    const end = tSea(), tt = Math.min(t, end); if (S3) S3.at(tt);
-    read.innerHTML = `<div><span>Time</span>${clock(tt)} UTC</div><div><span>Height</span>${fmt(hAt(tt))} ft</div><div><span>Going down</span>${fmt(Math.max(0, -vAt(tt)))} ft/min</div><div><span>Sea at</span>${clock(end)}</div>`;
-  }
-  key.innerHTML = PH.map(([l, txt, how]) => `<li><b>${l}</b><span>${txt}${how ? ` <em class="${how === 'assumed' ? 'assumed' : 'measured'}">${how}</em>` : ''}</span></li>`).join('');
-  // the player (owner 2026-12-04): play/pause, a time slider that works while playing or paused, and the speed (1× is real time)
-  let cur = START, rate = 20, last = 0;
-  const btn = $('#dsPlay'), scrub = $('#dsScrub'), clk = $('#dsClock');
-  const setBtn = on => { btn.classList.toggle('on', on); btn.querySelector('span').textContent = on ? 'Pause' : (cur >= tSea() - .01 ? 'Replay' : 'Play'); btn.setAttribute('aria-label', btn.querySelector('span').textContent); };
-  const show = t => { const end = tSea(); cur = Math.max(START, Math.min(end, t)); draw(cur); scrub.value = Math.round((cur - START) / (end - START) * 1000); clk.textContent = clock(cur); scrub.setAttribute('aria-valuetext', clock(cur) + ' UTC'); };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; setBtn(false); };
-  function play() {
-    const end = tSea(); if (cur >= end - .01) cur = START;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show(end); setBtn(false); return; }
-    cancelAnimationFrame(raf); last = performance.now(); setBtn(true);
-    const step = now => { const dt = Math.min(.1, (now - last) / 1000); last = now; show(cur + dt * rate); if (cur < tSea() - .01) raf = requestAnimationFrame(step); else stop(); };
-    raf = requestAnimationFrame(step);
-  }
-  btn.addEventListener('click', () => { if (raf) stop(); else play(); });
-  scrub.addEventListener('input', () => { const end = tSea(); show(START + scrub.value / 1000 * (end - START)); if (raf) last = performance.now(); else setBtn(false); });
-  for (const b of dlg.querySelectorAll('[data-sp]')) b.addEventListener('click', () => { rate = +b.dataset.sp; for (const o of b.parentNode.children) o.setAttribute('aria-checked', String(o === b)); });
-  for (const b of dlg.querySelectorAll('.dsseg button:not([data-sp])')) b.addEventListener('click', () => {
-    for (const o of b.parentNode.children) o.setAttribute('aria-checked', o === b ? 'true' : 'false');
-    if (b.dataset.h) h0 = +b.dataset.h; else kind = b.dataset.k; stop(); if (S3) S3.path(); show(START); setBtn(false); });
-  // the 3D view (owner 2026-12-04, the only view since then): flown over the sea past the 7th arc; three.js loads on first open
-  let S3wait = null;
-  async function ensure3d() {
-    const box = $('#ds3d');
-    if (!S3) { S3wait ||= make3d(box).catch(e => { console.warn(e); box.innerHTML = '<p class="ds3n" style="position:static;padding:12px">The 3D view could not start in this browser.</p>'; return null; }); S3 = await S3wait; }
-    if (S3) { S3.size(); S3.path(); }
-  }
-  async function make3d(box) {
-    const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
-    const cv = box.querySelector('canvas'), lab = box.querySelector('.ds3l'), css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#888';
-    const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 640 / 330, .1, 500);
-    const KT = 450, EX = 4, NM = 6076.12;                    // knots over the ground (assumed); heights drawn EX times taller
-    const X = t => (t - START) * KT / 3600, Y = ft => ft / NM * EX;   // scene units: nautical miles
-    const accent = new THREE.Color(css('--accent')), fg = new THREE.Color(css('--fg'));
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-10, 20, 15); scene.add(sun);
-    // the sea, with a 2 NM grid, and the 7th arc on it, passing under the 00:19:29 point
-    const sea = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: '#1c7ed6', transparent: true, opacity: .28, roughness: .9 })); sea.rotation.x = -Math.PI / 2; sea.position.x = 15; scene.add(sea);
-    const grid = new THREE.GridHelper(90, 45, css('--line'), css('--line')); grid.position.set(15, .01, 0); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
-    const x0 = X(0), RA = 60, arcPts = []; for (let a = -.36; a <= .36; a += .01) arcPts.push(new THREE.Vector3(x0 - RA + RA * Math.cos(a), .03, RA * Math.sin(a)));
-    const arc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts), 80, .09, 6), new THREE.MeshBasicMaterial({ color: '#f08c00' })); scene.add(arc);
-    const world = new THREE.Group(); scene.add(world);
-    const pathMat = new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: .35, roughness: .4 }), curMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: .35 });
-    const mkMat = new THREE.LineDashedMaterial({ color: fg, dashSize: .25, gapSize: .2, transparent: true, opacity: .55 });
-    let pathObj = null, splash = null, end = 0, labels = [], GT = [];
-    // the ground track: straight on, or (kind 'turn', owner 2026-12-04) a left turn that tightens from the second flame-out
-    // (00:16:59 here) and ends inside the area of the ATSB's no-pilot simulations, "10 NM forward and 10 NM left" of the
-    // flame-out (ATSB 2015 p.13). The simulated paths were not published as numbers: the shape is a sketch.
-    const track = th => { const out = []; let x = X(START), z = 0; for (let t = START; t <= end + .01; t += .5) { out.push([x, z]);
-      const u = t < OUT ? 0 : (t - OUT) / (end - OUT), hd = th * Math.pow(u, 1.6), d = KT / 3600 * .5; x += Math.cos(hd) * d; z -= Math.sin(hd) * d; } return out; };
-    const G = t => { const i = Math.max(0, Math.min(GT.length - 1, (t - START) / .5)), i0 = Math.floor(i), i1 = Math.min(GT.length - 1, i0 + 1), f = i - i0;
-      return [GT[i0][0] + (GT[i1][0] - GT[i0][0]) * f, GT[i0][1] + (GT[i1][1] - GT[i0][1]) * f]; };
-    const V = (t, ft) => { const [x, z] = G(t); return new THREE.Vector3(x, ft == null ? Y(hAt(t)) : Y(ft), z); };
-    const plane = new THREE.Group(); { const m = new THREE.MeshStandardMaterial({ color: fg, roughness: .5 }), b = new THREE.Mesh(new THREE.CapsuleGeometry(.12, 1.1, 4, 12), m); b.rotation.z = Math.PI / 2; plane.add(b);
-      const w = new THREE.Shape([[-.1, 0], [.22, 0], [-.25, .8], [-.42, .8]].map(([x, y]) => new THREE.Vector2(x, y))), wg = new THREE.ExtrudeGeometry(w, { depth: .03, bevelEnabled: false });
-      const w1 = new THREE.Mesh(wg, m); w1.rotation.x = -Math.PI / 2; const w2 = w1.clone(); w2.rotation.x = Math.PI / 2; w2.scale.z = -1; plane.add(w1, w2);
-      const tf = new THREE.Mesh(new THREE.BoxGeometry(.24, .32, .03), m); tf.position.set(-.58, .16, 0); plane.add(tf); }
-    scene.add(plane);
-    const label = (v, cls, html) => { const e = document.createElement('span'); if (cls) e.className = cls; e.innerHTML = html; lab.append(e); labels.push({ v, e }); return e; };
-    function path() {
-      while (world.children.length) world.remove(world.children[0]); lab.innerHTML = ''; labels = [];
-      end = tSea(); GT = track(0);
-      if (kind === 'turn') { const f0 = G(OUT); let best = null;
-        for (let th = .5; th <= 9; th += .05) { const tr = track(th), [ex, ez] = tr[tr.length - 1], dx = ex - f0[0], dz = -(ez - f0[1]), e = Math.hypot(dx - 6, dz - 6); if (!best || e < best.e) best = { e, tr }; }
-        GT = best.tr; }
-      const P = []; for (let t = START; t <= end; t += 1) P.push(V(t)); P.push(V(end, 0));
-      world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 400, .07, 8), pathMat));
-      const cur = []; for (let t = START; t <= end; t += 6) cur.push(V(t), V(t, 0)); world.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cur), curMat));
-      const cuts = [START, OUT, 0, 8, end];
-      [OUT, 0, 8].forEach(t => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(t, 0), V(t, 38000)]), mkMat); l.computeLineDistances(); world.add(l); });
-      label(V(4, 38000).add(new THREE.Vector3(0, 1.2, 0)), '', '00:19:29 and 00:19:37');
-      PH.slice(0, 4).forEach(([l], k) => label(V((cuts[k] + cuts[k + 1]) / 2, 0).add(new THREE.Vector3(0, -.6, 1.2)), 'ph', l));
-      label(V(end, kind === 'turn' ? 9000 : 5000).add(new THREE.Vector3(3.2, 0, 0)), '', clock(end) + ', the sea');
-      // the 7th arc passes under the aircraft at 00:19:29
-      const g0 = G(0); arc.position.set(g0[0] - x0, 0, g0[1]); label(new THREE.Vector3(x0 - RA + RA * Math.cos(.14) + arc.position.x, .2, RA * Math.sin(.14) + g0[1]), 'arc', '7th arc');
-      if (kind === 'turn') { const f0 = G(OUT), q = [[0, 0], [10, 0], [10, -10], [0, -10], [0, 0]].map(([a, b]) => new THREE.Vector3(f0[0] + a, .04, f0[1] + b));
-        const bx = new THREE.Line(new THREE.BufferGeometry().setFromPoints(q), new THREE.LineDashedMaterial({ color: fg, dashSize: .4, gapSize: .3, transparent: true, opacity: .8 })); bx.computeLineDistances(); world.add(bx);
-        label(new THREE.Vector3(f0[0] + 5, .2, f0[1] + 1.6), '', 'No-pilot simulations ended in here (ATSB 2015)'); }
-      splash = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.8, 48), new THREE.MeshBasicMaterial({ color: fg, transparent: true, opacity: .8, side: THREE.DoubleSide })); splash.rotation.x = -Math.PI / 2; splash.position.copy(V(end, 0)).setY(.05); splash.renderOrder = 3; splash.material.depthTest = false; splash.visible = false; world.add(splash);
-      // frame the whole profile: a sphere around it, seen from the front, a little from the left and above
-      frame();
-    }
-    // frame the whole profile (again on every resize, until the reader turns the view)
-    function frame() {
-      const zs = GT.map(p => p[1]), xs = GT.map(p => p[0]), lo = new THREE.Vector3(Math.min(...xs), 0, Math.min(-2, ...zs)), hi = new THREE.Vector3(Math.max(...xs) + 2, Y(38000), 2), c = lo.clone().add(hi).multiplyScalar(.5), rad = lo.distanceTo(hi) / 2;
-      const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect), dist = rad / Math.sin(Math.min(vf, hf)) * (cam.aspect < 1 ? 1.08 : .92);
-      plane.scale.setScalar(rad * .15);   // the plane is a symbol, not to scale: sized to the framed scene so it reads the same in every option
-      ctl.target.copy(c); if (!moved) cam.position.copy(c).add((kind === 'turn' ? new THREE.Vector3(-.55, .8, .75) : new THREE.Vector3(-.28, .45, 1)).normalize().multiplyScalar(dist)); ctl.update(); render();
-    }
-    const tmp = new THREE.Vector3();
-    function render() { r.render(scene, cam); const w = box.clientWidth, h = box.clientHeight;
-      for (const l of labels) { tmp.copy(l.v).project(cam); l.e.style.left = (tmp.x + 1) / 2 * w + 'px'; l.e.style.top = (1 - tmp.y) / 2 * h + 'px'; l.e.style.visibility = tmp.z < 1 ? '' : 'hidden'; } }
-    function at(t) { const tt = Math.min(t, end), a = V(tt), b = V(Math.min(tt + 2, end)), d = b.clone().sub(a);
-      plane.position.copy(a); if (d.lengthSq() > 1e-9) plane.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), d.normalize()); plane.visible = tt < end - .5;
-      if (splash) { splash.visible = tt >= end - .5; } render(); }
-    const ctl = new OrbitControls(cam, cv); ctl.enableZoom = false; ctl.enablePan = false; ctl.minPolarAngle = .35; ctl.maxPolarAngle = 1.5; let moved = false;
-    ctl.addEventListener('change', () => { render(); }); ctl.addEventListener('start', () => { moved = true; });
-    function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (GT.length && !moved) frame(); else render(); }
-    new ResizeObserver(size).observe(box);
-    return { path, at, size };
-  }
-  $('#descX').addEventListener('click', () => { stop(); dlg.close(); });
-  dlg.addEventListener('close', stop);
-  // from the layer row (owner 2026-12-04): opens with the red route's numbers (the defaults above), no map click needed
-  document.addEventListener('click', async e => { if (!e.target.closest('[data-descent-open]')) return; e.preventDefault(); dlg.showModal(); show(START); await ensure3d(); show(START); play(); });
-  document.addEventListener('click', e => { const b = e.target.closest('[data-descent]'); if (!b) return; e.preventDefault();
-    [vs, acc] = b.dataset.descent.split(',').map(Number); dlg.showModal(); show(START); ensure3d().then(() => { show(START); play(); }); });
-}
-// ---- About dialog (owner 2026-12-04): the button in the tab row, any [data-about] link, or #about opens it
-{ const dlg = $('#aboutDlg'), open = () => { if (!dlg.open) { dlg.showModal(); dlg.querySelector('.updbody').scrollTop = 0; } };
-  $('#aboutBtn').addEventListener('click', open); $('#aboutBar').addEventListener('click', open);
-  document.addEventListener('click', e => { if (e.target.closest('[data-about]')) { e.preventDefault(); open(); } });
-  $('#aboutX').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
-  if (location.hash === '#about') open(); }
-// ---- The data download (About)
-(async () => { try { const B = await (await fetch('web/data-bundle.json', FRESH)).json();
-  $('#dlAll span').textContent = `Download all data (ZIP, ${(B.bytes / 1048576).toFixed(1)} MB)`;
-  $('#dlNote').textContent = `All ${B.files} files: every layer as GeoJSON, with SOURCES.md, the data licence and the method notes. Built ${B.built}.`; } catch {} })();
+// The last minutes and About are pages of their own since 2026-12-04 (last-minutes/, about/): old links lead there
+if (location.hash === '#about') location.replace('about/');
+if (location.hash === '#last-minutes' || location.hash === '#descent') location.replace('last-minutes/');
 
 // ---- Guided tour "Start here" (owner-approved 2026-12-01): 8 short steps that move the map and set the layers. Offered once
 // on a first visit (a small card, not a modal); "Start here" in the panel and in About. Closing it (×, Esc, Done) puts back
@@ -2308,7 +2003,6 @@ const TOUR = [
   }
   function start(from) {
     if (EMBED || !layersReady) return;
-    if ($('#aboutDlg').open) { $('#aboutDlg').close(); if (from && from.closest('#aboutDlg')) from = $('#aboutBtn'); }   // the tour runs on the map
     try { store.set('tour', 'seen'); } catch {}
     ask.hidden = true; document.body.classList.remove('asking');
     if (MODE === 'globe') setMode('flat');   // the tour runs on the flat map
@@ -2332,6 +2026,8 @@ const TOUR = [
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && step >= 0 && !$('#lb') && !document.querySelector('dialog[open]') && $('#gpop').hidden) end(); });
   // the offer: once, on a first visit (not in an embed, not when a shared link set the layers)
   $('#tourGo').onclick = () => start($('[data-tour]'));
+  if (location.hash === '#tour') { history.replaceState(null, '', location.pathname + location.search); const go = () => start($('[data-tour]'));
+    if (layersReady) go(); else document.addEventListener('layersready', () => setTimeout(go, 50), { once: true }); }
   // Discord card (owner 2026-12-04): shown until its × is pressed, then hidden for good on this browser
   if (!EMBED && store.get('discord') !== 'hidden') $('#dc').hidden = false;
   $('#dcX').onclick = () => { store.set('discord', 'hidden'); $('#dc').hidden = true; };

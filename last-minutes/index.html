@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Last Minutes · MH370 Open Search Map</title>
+<meta name="description" content="The last minutes of MH370 from the side, in 3D: from the end of the fuel to the sea, with the descent rate from the last two satellite messages and the choices that are not known.">
+<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/last-minutes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MH370 Open Search Map">
+<meta property="og:title" content="The last minutes of MH370, from the side">
+<meta property="og:description" content="From the end of the fuel to the sea, in 3D: what the last two satellite messages say, and what is not known.">
+<meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/last-minutes/">
+<meta property="og:image" content="https://lilani-dk.github.io/mh370-open-search-map/images/preview-last-minutes.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The last minutes of MH370 drawn from the side in 3D: the height profile over the sea, the 7th arc and the aircraft">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* the map's tokens (index.html), so the pages look and switch alike */
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
+  --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+  --ring: #e8890c; --sat: #7c3aed; --ges: #0ca678; --earth: #dbe4ee; --earth-line: #9fb2c6;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --ring: #fab005; --sat: #b197fc; --ges: #38d9a9; --earth: #13202f; --earth-line: #33475d; } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --ring: #fab005; --sat: #b197fc; --ges: #38d9a9; --earth: #13202f; --earth-line: #33475d; }
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+html::-webkit-scrollbar { width: 10px; } html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--bg); } html::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+html::-webkit-scrollbar-button { display: none; }
+.slim { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.slim::-webkit-scrollbar { height: 8px; width: 8px; } .slim::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; } .slim::-webkit-scrollbar-button { display: none; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 10px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.top p { margin: 0; max-width: 64ch; color: var(--muted); }
+.eyebrow { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+section { padding-block: 22px; }
+.sub { margin: 0 0 16px; color: var(--muted); max-width: 68ch; }
+/* the descent view (moved from the map's dialog, owner 2026-12-04) */
+.dsctl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; margin-top: 4px; }
+.dsctl .dslab { font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.dsctl .dsseg { display: inline-flex; flex-wrap: wrap; justify-self: start; gap: 2px; padding: 3px; border-radius: 11px; background: var(--hover); }
+.dsctl .dsseg button { font: 600 12.5px/1 Inter, system-ui, sans-serif; white-space: nowrap; color: var(--muted); background: none; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; transition: background .15s, color .15s; }
+.dsctl .dsseg button:hover { color: var(--fg); }
+.dsctl .dsseg button[aria-checked="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+.dsctl .dsseg button:focus-visible, .dsplay:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dsctl .dsplay { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 520px) { .dsctl { grid-template-columns: 1fr; gap: 4px; } .dsctl .dsseg { margin-bottom: 6px; } }
+.dsplay { display: inline-flex; gap: 7px; align-items: center; font: 600 13px/1 Inter, system-ui, sans-serif; color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 10px; padding: 9px 16px 9px 13px; cursor: pointer; }
+.dsplay:hover { filter: brightness(1.08); }
+.dsctl .dsbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.dsplay .i-pause { display: none; } .dsplay.on .i-pause { display: inline; } .dsplay.on .i-play { display: none; }
+.dsscrub { flex: 1 1 200px; min-width: 0; accent-color: var(--accent); height: 22px; margin: 0; cursor: pointer; }
+.dsclock { font: 600 13px/1 var(--mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; color: var(--fg); min-width: 8ch; }
+.dsctl .dsspeed button { padding: 7px 10px; }
+.dsplay svg { width: 14px; height: 14px; }
+.dsread { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 4px; font: 600 13px/1.3 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.dsread span { color: var(--muted); font-weight: 500; margin-right: 4px; }
+.dskey { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; line-height: 1.4; }
+.dskey li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; } .dskey b { font: italic 600 15px Georgia, 'Times New Roman', serif; }
+.dskey em { font: 600 10.5px/1 Inter, system-ui, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; margin-left: 4px; background: var(--hover); color: var(--muted); }
+.dskey em.measured { color: var(--accent); }
+.ds3d { position: relative; aspect-ratio: 640 / 330; max-width: 100%; border-radius: 12px; overflow: hidden; cursor: grab; touch-action: pan-y;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--panel-solid)), var(--panel-solid) 60%); border: 1px solid var(--line); }
+.ds3d:active { cursor: grabbing; } .ds3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ds3l { position: absolute; inset: 0; pointer-events: none; }
+.ds3l span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 11px/1.2 Inter, system-ui, sans-serif; color: var(--fg); padding: 3px 7px; border-radius: 7px; background: color-mix(in srgb, var(--panel-solid) 80%, transparent); border: 1px solid var(--line); }
+.ds3l span.ph { font: italic 600 15px Georgia, 'Times New Roman', serif; background: none; border: 0; padding: 0; }
+.ds3l span.arc { color: #f08c00; border-color: color-mix(in srgb, #f08c00 45%, transparent); }
+.ds3n { position: absolute; left: 10px; right: 10px; bottom: 6px; margin: 0; font-size: 11px; color: var(--muted); pointer-events: none; }
+
+.lm { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+.panel { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; }
+.stage { padding: 10px; display: grid; gap: 10px; min-width: 0; }
+.lm .ds3d { aspect-ratio: 16 / 10; }
+.player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 2px 6px 4px; }
+.side { display: grid; gap: 14px; position: sticky; top: calc(var(--navh, 0px) + 16px); }
+.side .panel { padding: 16px; display: grid; gap: 14px; }
+.side h2 { font-size: 15px; margin: 0; }
+.ctl { display: grid; gap: 7px; }
+.ctl .dslab { font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dsseg { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: var(--hover); border: 1px solid var(--line); }
+.dsseg button { flex: 1 1 auto; font: 600 13px/1 Inter, system-ui, sans-serif; white-space: nowrap; color: var(--muted); background: none; border: 0; border-radius: 9px; padding: 9px 10px; cursor: pointer; }
+.dsseg button:hover { color: var(--fg); }
+.dsseg button[aria-checked="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+.dsseg button:focus-visible, .dsplay:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dsseg.col { flex-direction: column; } .dsseg.col button { text-align: left; }
+.dsspeed button { padding: 7px 10px; flex: none; }
+.dsread { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; font: inherit; }
+.dsread div { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font: 600 17px/1.2 var(--mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+.dsread span { font: 600 10.5px/1.2 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.hintline { margin: 0; font-size: 12.5px; color: var(--muted); }
+/* the phases a-e, side by side */
+.dskey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; font-size: 13.5px; line-height: 1.45; }
+.dskey li { display: grid; align-content: start; gap: 6px; grid-template-columns: none; padding: 14px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; }
+.dskey b { font: italic 600 26px/1 Georgia, 'Times New Roman', serif; color: var(--fg); }
+.dskey em { display: inline-block; margin-left: 4px; }
+/* the numbers */
+.nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.nums div { display: grid; gap: 4px; align-content: start; padding: 14px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; }
+.nums b { font: 600 22px/1.15 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.nums span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.src { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.cav { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cav li { padding: 14px 16px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; font-size: 14px; line-height: 1.5; }
+.cav li b { display: block; margin-bottom: 4px; }
+code { font: 13px var(--mono); }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; margin-top: 18px; }
+@media (max-width: 980px) { .lm { grid-template-columns: minmax(0, 1fr); } .side { position: static; grid-template-columns: 1fr 1fr; align-items: start; }
+  .dskey, .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .side { grid-template-columns: minmax(0, 1fr); } .lm .ds3d { aspect-ratio: 1 / 1.1; }
+  .ds3l span { white-space: normal; max-width: 140px; text-align: center; }
+  .dskey, .nums, .cav { grid-template-columns: minmax(0, 1fr); } .dskey li { grid-template-columns: 30px 1fr; } .dskey b { grid-row: span 2; } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+<link rel="stylesheet" href="../web/topnav.css">
+</head>
+<body>
+<!-- topnav -->
+<header class="tnav"><div class="tnav-in"><a class="tnav-brand" href="../"><img src="../images/logo.svg" alt="" width="28" height="28"><span>MH370 Open Search Map</span></a><nav class="tnav-links" aria-label="Pages"><a href=".././">Map</a><a href="../timeline/">Timeline</a><a href="../arcs/">Arcs</a><a href="../airplane/">Airplane</a><span class="tnav-sep" aria-hidden="true"></span><a href="../last-minutes/" aria-current="page">The last minutes</a><a href="../about/">About</a></nav></div></header>
+<script>{ const a = document.querySelector('.tnav-links [aria-current]'), n = a && a.parentNode; if (n && a.offsetLeft + a.offsetWidth > n.clientWidth - 24) n.scrollLeft = a.offsetLeft - 12; }</script>
+<!-- /topnav -->
+<header class="wrap top">
+  <div>
+    <div class="eyebrow">8 March 2014 · 00:16 to 00:21 UTC</div>
+    <h1>The last minutes, from the side</h1>
+    <p>At 00:19:29 and 00:19:37 UTC the aircraft's satellite unit logged on again, most likely because power came back after both engines had run out of fuel. These are the last two messages. Their frequencies say it was going down, faster and faster. Here is that descent over the sea, from the end of the fuel to the sea. Only phase c comes from the data; the height at 00:19:29 and what happened after it are not known, so you choose them.</p>
+  </div>
+</header>
+<main>
+<section class="wrap" aria-label="The descent in 3D">
+  <div class="lm" id="lm">
+    <div class="panel stage">
+      <div class="ds3d" id="ds3d"><canvas aria-hidden="true"></canvas><div class="ds3l" aria-hidden="true"></div><p class="ds3n">Drag to turn. Heights drawn 4 times taller than they are; over the ground a steady 450 knots is assumed.</p></div>
+      <div class="player"><button type="button" class="dsplay" id="dsPlay" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="i-play" d="M7 4v16l13-8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Play</span></button>
+        <input type="range" class="dsscrub" id="dsScrub" min="0" max="1000" step="1" value="0" aria-label="Time">
+        <span class="dsclock" id="dsClock">00:16:29</span>
+        <div class="dsseg dsspeed" role="radiogroup" aria-label="Speed"><button type="button" role="radio" data-sp="1">1×</button><button type="button" role="radio" data-sp="5">5×</button><button type="button" role="radio" data-sp="20" aria-checked="true">20×</button><button type="button" role="radio" data-sp="50">50×</button></div></div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h2>Choose what is not known</h2>
+        <div class="ctl"><span class="dslab" id="dsLabH">Height at 00:19:29</span><div class="dsseg" role="radiogroup" aria-labelledby="dsLabH"><button type="button" role="radio" data-h="35000">35,000 ft</button><button type="button" role="radio" data-h="30000" aria-checked="true">30,000 ft</button><button type="button" role="radio" data-h="25000">25,000 ft</button></div></div>
+        <div class="ctl"><span class="dslab" id="dsLabK">After 00:19:37</span><div class="dsseg col" role="radiogroup" aria-labelledby="dsLabK"><button type="button" role="radio" data-k="fast" aria-checked="true">Keeps speeding up</button><button type="button" role="radio" data-k="slow">Holds its rate</button><button type="button" role="radio" data-k="turn">Turns, no pilot</button></div></div>
+        <p class="hintline">1× is real time. The slider works while it plays.</p>
+      </div>
+      <div class="panel"><h2>At this moment</h2><div class="dsread" id="dsRead" aria-live="polite"></div></div>
+    </div>
+  </div>
+</section>
+<section class="wrap" aria-labelledby="phH">
+  <h2 id="phH">The five phases</h2>
+  <p class="sub">The letters are drawn under the profile in the 3D view. Only c is measured; the rest is assumed.</p>
+  <ol class="dskey" id="dsKey"></ol>
+</section>
+<section class="wrap" aria-labelledby="nuH">
+  <h2 id="nuH">What the two messages say</h2>
+  <p class="sub">On the map's main route (the red, constant-true-track route), from the two frequencies (BFO 182 Hz, then -2 Hz).</p>
+  <div class="nums">
+    <div><b>4,418</b><span>ft/min down at 00:19:29</span></div>
+    <div><b>14,941</b><span>ft/min down 8 seconds later</span></div>
+    <div><b>0.68 g</b><span>speeding up downwards</span></div>
+    <div><b>48-144 s</b><span>from 00:19:29 to the sea, from 20,000 to 35,000 ft</span></div>
+    <div><b>4-20 NM</b><span>further on if it kept its heading; closer if it turned</span></div>
+  </div>
+  <p class="src">The ATSB gives wider ranges (2,900-15,200 ft/min, then 13,800-25,300 ft/min; ATSB 2017 p.101), because the track and speed at that moment are not known. Its no-pilot simulations ended within 15 NM of the 7th arc.</p>
+</section>
+<section class="wrap" aria-labelledby="caH">
+  <h2 id="caH">What it does not show</h2>
+  <ul class="cav">
+    <li><b>A pilot pulling out of the dive</b>A dive that goes on like this ends close to the arc. A pilot who pulled out of it could glide much further (Ulich et al. 2020; Blelly and Marchand 2023): that is the map's layer "If it was glided".</li>
+    <li><b>The real turn</b>"Turns, no pilot" ends inside the area of the ATSB's no-pilot simulations, "10 NM forward and 10 NM left" of the flame-out (ATSB 2015, p.13). The simulated paths were not published as numbers, so the shape is a sketch.</li>
+    <li><b>Which engine stopped last</b>The ATSB's fuel analysis has the right engine stopping first. The autopilot keeps the aircraft straight on one engine, so a turn can only start when the second engine stops, about 00:17.</li>
+    <li><b>A warming-up radio</b>The two frequencies may be affected by the satellite unit warming up after the power came back. The ATSB judged them usable.</li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap">Method, numbers and caveats: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/descent.md" target="_blank" rel="noopener">sources/descent.md</a>. On the map: the layer "The descent after 00:19" (What if).</div></footer>
+<script type="module">
+const $ = s => document.querySelector(s);
+// ---- the last minutes from the side (owner 2026-12-04: its own page since 2026-12-04, before a dialog on the map). a level at FL350; b both engines out, down to the chosen height at 00:19:29 (shape not known: a
+// straight line); c the two satellite messages (vertical speed and acceleration from the feature's BFO numbers); d the dive
+// on, either still speeding up (capped at 30,000 ft/min) or holding the 00:19:37 rate; e the sea. A plane rides the line on Play.
+{ const dlg = $('#lm'), read = $('#dsRead'), key = $('#dsKey'), FTM = 3.28084;
+  const VMAX = -30000 / FTM / 60, OUT = -150, START = -180;   // m/s; seconds from 00:19:29: engines out about 00:17, view from 00:16:30
+  let vs = -22.4, acc = -6.7, h0 = 30000, kind = 'fast', raf = 0, S3 = null, lastT = START;
+  const vAfter = t => { const v = kind !== 'slow' || t <= 8 ? vs + acc * t : vs + acc * 8; return Math.max(VMAX, v); };   // m/s at t >= 0
+  const hAt = t => { if (t <= OUT) return 35000; if (t <= 0) return 35000 + (h0 - 35000) * (t - OUT) / -OUT;   // ft
+    let m = h0 / FTM; for (let s = 0; s < t; s += 0.25) m += vAfter(s + 0.125) * Math.min(0.25, t - s); return Math.max(0, m * FTM); };
+  const vAt = t => t <= OUT ? 0 : t <= 0 ? (h0 - 35000) / (-OUT / 60) : vAfter(t) * FTM * 60;   // ft/min
+  const tSea = () => { let t = 0; while (hAt(t) > 0 && t < 900) t += 0.5; return t; };
+  const clock = t => { const s = 19 * 60 + 29 + Math.round(t); return '00:' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(((s % 60) + 60) % 60).padStart(2, '0'); };
+  const fmt = n => Math.round(n).toLocaleString('en');
+  const PH = [['a', 'Level at 35,000 ft on autopilot, the last engine still running', 'assumed'], ['b', 'Both engines out (about 00:17), the autopilot drops out and it starts down. When and how fast is not known', 'assumed'],
+    ['c', 'The two satellite messages, 8 s apart: the descent rate from their frequencies', 'from the data'], ['d', 'The dive goes on', 'assumed'], ['e', 'The sea', '']];
+  function draw(t) {
+    lastT = t;
+    const end = tSea(), tt = Math.min(t, end); if (S3) S3.at(tt);
+    read.innerHTML = `<div><span>Time, UTC</span>${clock(tt)}</div><div><span>Height, ft</span>${fmt(hAt(tt))}</div><div><span>Going down, ft/min</span>${fmt(Math.max(0, -vAt(tt)))}</div><div><span>Sea at, UTC</span>${clock(end)}</div>`;
+  }
+  key.innerHTML = PH.map(([l, txt, how]) => `<li><b>${l}</b><span>${txt}${how ? ` <em class="${how === 'assumed' ? 'assumed' : 'measured'}">${how}</em>` : ''}</span></li>`).join('');
+  // the player (owner 2026-12-04): play/pause, a time slider that works while playing or paused, and the speed (1× is real time)
+  let cur = START, rate = 20, last = 0;
+  const btn = $('#dsPlay'), scrub = $('#dsScrub'), clk = $('#dsClock');
+  const setBtn = on => { btn.classList.toggle('on', on); btn.querySelector('span').textContent = on ? 'Pause' : (cur >= tSea() - .01 ? 'Replay' : 'Play'); btn.setAttribute('aria-label', btn.querySelector('span').textContent); };
+  const show = t => { const end = tSea(); cur = Math.max(START, Math.min(end, t)); draw(cur); scrub.value = Math.round((cur - START) / (end - START) * 1000); clk.textContent = clock(cur); scrub.setAttribute('aria-valuetext', clock(cur) + ' UTC'); };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; setBtn(false); };
+  function play() {
+    const end = tSea(); if (cur >= end - .01) cur = START;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show(end); setBtn(false); return; }
+    cancelAnimationFrame(raf); last = performance.now(); setBtn(true);
+    const step = now => { const dt = Math.min(.1, (now - last) / 1000); last = now; show(cur + dt * rate); if (cur < tSea() - .01) raf = requestAnimationFrame(step); else stop(); };
+    raf = requestAnimationFrame(step);
+  }
+  btn.addEventListener('click', () => { if (raf) stop(); else play(); });
+  scrub.addEventListener('input', () => { const end = tSea(); show(START + scrub.value / 1000 * (end - START)); if (raf) last = performance.now(); else setBtn(false); });
+  for (const b of dlg.querySelectorAll('[data-sp]')) b.addEventListener('click', () => { rate = +b.dataset.sp; for (const o of b.parentNode.children) o.setAttribute('aria-checked', String(o === b)); });
+  for (const b of dlg.querySelectorAll('.dsseg button:not([data-sp])')) b.addEventListener('click', () => {
+    for (const o of b.parentNode.children) o.setAttribute('aria-checked', o === b ? 'true' : 'false');
+    if (b.dataset.h) h0 = +b.dataset.h; else kind = b.dataset.k; stop(); if (S3) S3.path(); show(START); setBtn(false); });
+  // the 3D view (owner 2026-12-04, the only view since then): flown over the sea past the 7th arc; three.js loads on first open
+  let S3wait = null;
+  async function ensure3d() {
+    const box = $('#ds3d');
+    if (!S3) { S3wait ||= make3d(box).catch(e => { console.warn(e); box.innerHTML = '<p class="ds3n" style="position:static;padding:12px">The 3D view could not start in this browser.</p>'; return null; }); S3 = await S3wait; }
+    if (S3) { S3.size(); S3.path(); }
+  }
+  async function make3d(box) {
+    const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+    const cv = box.querySelector('canvas'), lab = box.querySelector('.ds3l'), css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#888';
+    const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 640 / 330, .1, 500);
+    const KT = 450, EX = 4, NM = 6076.12;                    // knots over the ground (assumed); heights drawn EX times taller
+    const X = t => (t - START) * KT / 3600, Y = ft => ft / NM * EX;   // scene units: nautical miles
+    const accent = new THREE.Color(css('--accent')), fg = new THREE.Color(css('--fg'));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-10, 20, 15); scene.add(sun);
+    // the sea, with a 2 NM grid, and the 7th arc on it, passing under the 00:19:29 point
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: '#1c7ed6', transparent: true, opacity: .28, roughness: .9 })); sea.rotation.x = -Math.PI / 2; sea.position.x = 15; scene.add(sea);
+    const grid = new THREE.GridHelper(90, 45, css('--line'), css('--line')); grid.position.set(15, .01, 0); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+    const x0 = X(0), RA = 60, arcPts = []; for (let a = -.36; a <= .36; a += .01) arcPts.push(new THREE.Vector3(x0 - RA + RA * Math.cos(a), .03, RA * Math.sin(a)));
+    const arc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts), 80, .09, 6), new THREE.MeshBasicMaterial({ color: '#f08c00' })); scene.add(arc);
+    const world = new THREE.Group(); scene.add(world);
+    const pathMat = new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: .35, roughness: .4 }), curMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: .35 });
+    const mkMat = new THREE.LineDashedMaterial({ color: fg, dashSize: .25, gapSize: .2, transparent: true, opacity: .55 });
+    let pathObj = null, splash = null, end = 0, labels = [], GT = [];
+    // the ground track: straight on, or (kind 'turn', owner 2026-12-04) a left turn that tightens from the second flame-out
+    // (00:16:59 here) and ends inside the area of the ATSB's no-pilot simulations, "10 NM forward and 10 NM left" of the
+    // flame-out (ATSB 2015 p.13). The simulated paths were not published as numbers: the shape is a sketch.
+    const track = th => { const out = []; let x = X(START), z = 0; for (let t = START; t <= end + .01; t += .5) { out.push([x, z]);
+      const u = t < OUT ? 0 : (t - OUT) / (end - OUT), hd = th * Math.pow(u, 1.6), d = KT / 3600 * .5; x += Math.cos(hd) * d; z -= Math.sin(hd) * d; } return out; };
+    const G = t => { const i = Math.max(0, Math.min(GT.length - 1, (t - START) / .5)), i0 = Math.floor(i), i1 = Math.min(GT.length - 1, i0 + 1), f = i - i0;
+      return [GT[i0][0] + (GT[i1][0] - GT[i0][0]) * f, GT[i0][1] + (GT[i1][1] - GT[i0][1]) * f]; };
+    const V = (t, ft) => { const [x, z] = G(t); return new THREE.Vector3(x, ft == null ? Y(hAt(t)) : Y(ft), z); };
+    const plane = new THREE.Group(); { const m = new THREE.MeshStandardMaterial({ color: fg, roughness: .5 }), b = new THREE.Mesh(new THREE.CapsuleGeometry(.12, 1.1, 4, 12), m); b.rotation.z = Math.PI / 2; plane.add(b);
+      const w = new THREE.Shape([[-.1, 0], [.22, 0], [-.25, .8], [-.42, .8]].map(([x, y]) => new THREE.Vector2(x, y))), wg = new THREE.ExtrudeGeometry(w, { depth: .03, bevelEnabled: false });
+      const w1 = new THREE.Mesh(wg, m); w1.rotation.x = -Math.PI / 2; const w2 = w1.clone(); w2.rotation.x = Math.PI / 2; w2.scale.z = -1; plane.add(w1, w2);
+      const tf = new THREE.Mesh(new THREE.BoxGeometry(.24, .32, .03), m); tf.position.set(-.58, .16, 0); plane.add(tf); }
+    scene.add(plane);
+    const label = (v, cls, html) => { const e = document.createElement('span'); if (cls) e.className = cls; e.innerHTML = html; lab.append(e); labels.push({ v, e }); return e; };
+    function path() {
+      while (world.children.length) world.remove(world.children[0]); lab.innerHTML = ''; labels = [];
+      end = tSea(); GT = track(0);
+      if (kind === 'turn') { const f0 = G(OUT); let best = null;
+        for (let th = .5; th <= 9; th += .05) { const tr = track(th), [ex, ez] = tr[tr.length - 1], dx = ex - f0[0], dz = -(ez - f0[1]), e = Math.hypot(dx - 6, dz - 6); if (!best || e < best.e) best = { e, tr }; }
+        GT = best.tr; }
+      const P = []; for (let t = START; t <= end; t += 1) P.push(V(t)); P.push(V(end, 0));
+      world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 400, .07, 8), pathMat));
+      const cur = []; for (let t = START; t <= end; t += 6) cur.push(V(t), V(t, 0)); world.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cur), curMat));
+      const cuts = [START, OUT, 0, 8, end];
+      [OUT, 0, 8].forEach(t => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(t, 0), V(t, 38000)]), mkMat); l.computeLineDistances(); world.add(l); });
+      label(V(4, 38000).add(new THREE.Vector3(0, 1.2, 0)), '', '00:19:29 and 00:19:37');
+      PH.slice(0, 4).forEach(([l], k) => label(V((cuts[k] + cuts[k + 1]) / 2, 0).add(new THREE.Vector3(0, -.6, 1.2)), 'ph', l));
+      label(V(end, kind === 'turn' ? 9000 : 5000).add(new THREE.Vector3(3.2, 0, 0)), '', clock(end) + ', the sea');
+      // the 7th arc passes under the aircraft at 00:19:29
+      const g0 = G(0); arc.position.set(g0[0] - x0, 0, g0[1]); label(new THREE.Vector3(x0 - RA + RA * Math.cos(.14) + arc.position.x, .2, RA * Math.sin(.14) + g0[1]), 'arc', '7th arc');
+      if (kind === 'turn') { const f0 = G(OUT), q = [[0, 0], [10, 0], [10, -10], [0, -10], [0, 0]].map(([a, b]) => new THREE.Vector3(f0[0] + a, .04, f0[1] + b));
+        const bx = new THREE.Line(new THREE.BufferGeometry().setFromPoints(q), new THREE.LineDashedMaterial({ color: fg, dashSize: .4, gapSize: .3, transparent: true, opacity: .8 })); bx.computeLineDistances(); world.add(bx);
+        label(new THREE.Vector3(f0[0] + 5, .2, f0[1] + 1.6), '', 'No-pilot simulations ended in here (ATSB 2015)'); }
+      splash = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.8, 48), new THREE.MeshBasicMaterial({ color: fg, transparent: true, opacity: .8, side: THREE.DoubleSide })); splash.rotation.x = -Math.PI / 2; splash.position.copy(V(end, 0)).setY(.05); splash.renderOrder = 3; splash.material.depthTest = false; splash.visible = false; world.add(splash);
+      // frame the whole profile: a sphere around it, seen from the front, a little from the left and above
+      frame();
+    }
+    // frame the whole profile (again on every resize, until the reader turns the view)
+    function frame() {
+      const zs = GT.map(p => p[1]), xs = GT.map(p => p[0]), lo = new THREE.Vector3(Math.min(...xs), 0, Math.min(-2, ...zs)), hi = new THREE.Vector3(Math.max(...xs) + 2, Y(38000), 2), c = lo.clone().add(hi).multiplyScalar(.5), rad = lo.distanceTo(hi) / 2;
+      const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect), dist = rad / Math.sin(Math.min(vf, hf)) * (cam.aspect < 1 ? 1.08 : .92);
+      plane.scale.setScalar(rad * .15);   // the plane is a symbol, not to scale: sized to the framed scene so it reads the same in every option
+      ctl.target.copy(c); if (!moved) cam.position.copy(c).add((kind === 'turn' ? new THREE.Vector3(-.55, .8, .75) : new THREE.Vector3(-.28, .45, 1)).normalize().multiplyScalar(dist)); ctl.update(); render();
+    }
+    const tmp = new THREE.Vector3();
+    function render() { r.render(scene, cam); const w = box.clientWidth, h = box.clientHeight;
+      for (const l of labels) { tmp.copy(l.v).project(cam); l.e.style.left = (tmp.x + 1) / 2 * w + 'px'; l.e.style.top = (1 - tmp.y) / 2 * h + 'px'; l.e.style.visibility = tmp.z < 1 ? '' : 'hidden'; } }
+    function at(t) { const tt = Math.min(t, end), a = V(tt), b = V(Math.min(tt + 2, end)), d = b.clone().sub(a);
+      plane.position.copy(a); if (d.lengthSq() > 1e-9) plane.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), d.normalize()); plane.visible = tt < end - .5;
+      if (splash) { splash.visible = tt >= end - .5; } render(); }
+    const ctl = new OrbitControls(cam, cv); ctl.enableZoom = false; ctl.enablePan = false; ctl.minPolarAngle = .35; ctl.maxPolarAngle = 1.5; let moved = false;
+    ctl.addEventListener('change', () => { render(); }); ctl.addEventListener('start', () => { moved = true; });
+    function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (GT.length && !moved) frame(); else render(); }
+    new ResizeObserver(size).observe(box);
+    return { path, at, size };
+  }
+  // the page opens on the red route's numbers (the defaults above) and plays once
+  show(START); ensure3d().then(() => { show(START); play(); });
+}
+
+</script>
+</body>
+</html>
