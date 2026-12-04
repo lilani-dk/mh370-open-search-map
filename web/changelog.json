@@ -423,7 +423,7 @@
     {
       "date": "2026-12-02",
       "type": "feature",
-      "title": "Pilot-ATC radio recordings",
+      "title": "Pilot-ATC radio recordings", "timeline": true,
       "text": "Twelve short clips of the official recordings released on 1 May 2014, from the start-up clearance to \"Good night Malaysian three seven zero\", in the take-off and 17:19 boxes. Press Listen.",
       "layers": [
         "fl"

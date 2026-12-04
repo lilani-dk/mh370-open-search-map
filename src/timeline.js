@@ -40,8 +40,10 @@ for (const [k, list] of Object.entries(pubs)) {
   out.push({ ...d, cat: 'report', title: `${tier === 'official' ? 'Official' : tier === 'disputed' ? 'Disputed' : 'Independent'} estimate: ${list.length > 1 ? list.map(x => x.name).join('; ') : e.name}`,
     text: `${e.by}. ${e.basis}`, source: k, map: `4/-33/95/l=a7.${TIERS[tier]}`, tier });
 }
-// the map's own changes
-for (const c of CL) out.push({ date: c.date, precision: 'day', cat: 'map', title: c.title, text: c.text, source: 'This map (Updates)', map: (c.layers || []).length ? `4/-25/95/l=${c.layers.join('.')}` : '',
+// the map's own research (owner 2026-12-04): analyses, layers and data updates only; site changes (features, fixes, navigation...)
+// stay on the Updates page. An entry can opt in or out with "timeline": true / false
+const ON_TIMELINE = new Set(['analysis', 'layer', 'update']);
+for (const c of CL.filter(c => c.timeline ?? ON_TIMELINE.has(c.type))) out.push({ date: c.date, precision: 'day', cat: 'map', title: c.title, text: c.text, source: 'This map (Updates)', map: (c.layers || []).length ? `4/-25/95/l=${c.layers.join('.')}` : '',
   link: c.link && String(c.link.url).startsWith('https://') ? { url: c.link.url, label: c.link.label || 'Open' } : undefined });
 
 // newest first; on the same day: map changes last, so MH370 events lead
