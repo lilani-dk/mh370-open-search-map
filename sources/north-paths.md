@@ -57,8 +57,48 @@ data scatter about 7 Hz, *not fitted*):
 3. **Debris.** 19 pieces confirmed or likely from MH370 washed up in the western Indian Ocean (Réunion, Mozambique,
    Madagascar, Mauritius, Tanzania, South Africa) from July 2015. They cannot have come from Central Asia.
 
+## Airports on the way
+
+`src/north-airports.js` (layer "If it went north: airports on the way", off by default). From **OurAirports** (public
+domain, https://ourairports.com/data/): open airports and strips whose longest runway is at least 1,830 m (6,000 ft; a
+777-200ER can just about land on that, lightly loaded), within 100 km of any of the northern fits after the turn, or within
+185 km (about 100 NM, a glide from FL350 without engines) of where the best fit runs out of fuel at 00:19 UTC. "Passed"
+is read off the best fit, linear between its handshake positions; the distance is to the best fit.
+
+| Passed (UTC) | Airport | Runway | Height | km from route | Glide range |
+|---|---|---|---|---|---|
+| 19:41 | Car Nicobar Air Force Base (VOCX / CBD) | 2,717 m | 2 m | 47 |  |
+| 19:41 | Veer Savarkar International Airport / INS Utkrosh (VOPB / IXZ) | 3,290 m | 4 m | 49 |  |
+| 20:53 | Kharagpur Airport / Kalaikunda Air Force Station (VEDX) | 2,743 m | 61 m | 20 |  |
+| 20:52 | Netaji Subhash Chandra Bose International Airport (VECC / CCU) | 3,633 m | 5 m | 110 |  |
+| 20:53 | Barrackpore Air Force Station (VEPI) | 1,864 m | 5 m | 107 |  |
+| 21:01 | Panagarh Air Force Station (VEPH) | 2,743 m | 73 m | 51 |  |
+| 21:03 | Kazi Nazrul Islam Airport (VEDG / RDP) | 2,800 m | 91 m | 41 |  |
+| 21:25 | Jay Prakash Narayan Airport (VEPT / PAT) | 1,954 m | 52 m | 67 |  |
+| 21:19 | Purnea Airport (VEPU) | 2,652 m | 39 m | 153 |  |
+| 21:27 | Darbhanga Airport (VEDH / DBR) | 2,743 m | 48 m | 37 |  |
+| 21:40 | Tribhuvan International Airport (VNKT / KTM) | 3,350 m | 1,338 m | 56 |  |
+| 21:48 | Pokhara International Airport (VNPR / PHH) | 2,500 m | 791 m | 40 |  |
+| 23:00 | Yutian Wanfang Airport (ZWYT / YTW) | 3,200 m | 1,442 m | 193 |  |
+| 23:07 | Hotan Airport (ZWTN / HTN) | 3,200 m | 1,424 m | 53 |  |
+| 23:25 | Shache Airport (ZWSC / QSZ) | 3,000 m | 1,290 m | 100 |  |
+| 23:31 | Tumxuk Tangwangcheng Airport (ZWTS / TWC) | 2,600 m | 1,087 m | 153 |  |
+| 23:29 | Aral Tarim Airport (ZWAL / ACF) | 2,800 m |  | 334 |  |
+| 23:37 | Aksu Hongqipo Airport (ZWAK / AKU) | 2,400 m | 1,163 m | 303 |  |
+| 23:51 | Naryn Airport (UCFN) | 2,145 m | 2,133 m | 8 |  |
+| 23:52 | Karakol International Airport (UCFK / IKG) | 2,500 m | 1,704 m | 230 |  |
+| 23:58 | Issyk-Kul International Airport (UCFL / IKU) | 3,800 m | 1,654 m | 112 |  |
+| 00:05 | Kant Air Base (UAFW) | 2,700 m | 777 m | 3 | 184 km |
+| 00:13 | Lugovoy Airport (UA36) | 3,000 m | 649 m | 143 | 165 km |
+| 00:08 | Manas International Airport (UCFM / BSZ) | 4,200 m | 627 m | 17 | 149 km |
+| 00:02 | Almaty International Airport (UAAA / ALA) | 4,500 m | 681 m | 179 |  |
+
+There are no qualifying runways in western Tibet between about 22:00 and 23:00 UTC. At the end the best route passes
+within 20 km of Bishkek (Manas International, 4,200 m runway, and Kant Air Base). No airport on the way reported an
+unknown aircraft, and nothing has ever been found in Central Asia.
+
 ## Files
 
 - `src/north-paths.js` (the fit), `sources/north-paths.json` (all fits with positions and residuals at every handshake,
   and `south_reference`), `layers/north-paths.geojson` (the layer: every northern fit as a dashed line, the best one bolder,
-  and the best fit's position at handshakes 2-7).
+  and the best fit's position at handshakes 2-7), `src/north-airports.js` -> `layers/north-airports.geojson`.
