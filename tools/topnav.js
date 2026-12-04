@@ -1,4 +1,4 @@
-// Writes the site's navigation (web/topnav.css: a rail down the left edge, a tab bar on phones) into every page, between
+// Writes the site's navigation (web/topnav.css: floating icon cards down the left edge, a tab bar on phones) into every page, between
 // <!-- topnav --> and <!-- /topnav -->, with the right relative links and the current page marked.
 // Run after adding a page or changing the links:  node tools/topnav.js
 const fs = require('fs'), path = require('path');
@@ -12,14 +12,16 @@ const LINKS = [
   ['last-minutes/', 'Last minutes', 'The last minutes, from the side', '<path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/>'],
   ['about/', 'About', 'About this map', '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'],
 ];
-const SEP_BEFORE = 'last-minutes/';   // a thin line between the explainers and the flight's end and About
+const SPLIT = 'last-minutes/';   // two cards, like the map's toolbar groups: the explainers, then the flight's end and About
 for (const [dir] of LINKS) {
   const file = path.join(ROOT, dir, 'index.html'); if (!fs.existsSync(file)) { console.warn('missing', file); continue; }
   const up = dir ? '../' : '';
-  const links = LINKS.map(([d, label, title, icon]) => (d === SEP_BEFORE ? '<span class="tnav-sep" aria-hidden="true"></span>' : '') +
-    `<a href="${up}${d || './'}" title="${title}"${d === dir ? ' aria-current="page"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${icon}</svg>${label}</a>`).join('');
-  const bar = `<!-- topnav -->\n<header class="tnav"><div class="tnav-in"><a class="tnav-brand" href="${up || './'}" title="MH370 Open Search Map"><img src="${up}images/logo.svg" alt="" width="34" height="34"><span>MH370 Open Search Map</span></a>` +
-    `<nav class="tnav-links" aria-label="Pages">${links}</nav></div></header>\n<!-- /topnav -->`;
+  const link = ([d, label, title, icon]) => `<a href="${up}${d || './'}" aria-label="${title}"${d === dir ? ' aria-current="page"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${icon}</svg><span class="tl" aria-hidden="true">${label}</span></a>`;
+  const k = LINKS.findIndex(l => l[0] === SPLIT);
+  const bar = `<!-- topnav -->
+<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="${up || './'}" aria-label="MH370 Open Search Map"><img src="${up}images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div>` +
+    `<nav class="tnav-links" aria-label="Pages"><div class="tnav-card">${LINKS.slice(0, k).map(link).join('')}</div><div class="tnav-card">${LINKS.slice(k).map(link).join('')}</div></nav></div></header>
+<!-- /topnav -->`;
   let s = fs.readFileSync(file, 'utf8');
   const css = `<link rel="stylesheet" href="${up}web/topnav.css">`;
   if (!s.includes(css)) s = s.replace('</head>', css + '\n</head>');
