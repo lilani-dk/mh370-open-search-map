@@ -1,0 +1,57 @@
+{
+ "about": "What if someone pulled out of the dive and ditched? Glide reach, sea and light, and landing direction at the main routes' 00:19:29 points. A thought experiment for the owner (2026-12-04).",
+ "glide": {
+  "nm_per_1000ft": 2.8,
+  "source": "ATSB, The Operational Search for MH370, 3 Oct 2017"
+ },
+ "routes": [
+  {
+   "mode": "CTT",
+   "route": "red route (constant true track)",
+   "at_001929": {
+    "lat": -37.7501,
+    "lon": 88.8898
+   },
+   "sea_from": {
+    "lat_on_arc": 37.7,
+    "km_away": 4
+   },
+   "hs_m": 3.7,
+   "swell_m": 3.6,
+   "swell_from_deg": 220,
+   "wind_kt": 17,
+   "wind_from_deg": 237,
+   "land_heading_deg": 310,
+   "sun_001929_deg": 3.9,
+   "sun_003429_deg": 6.8,
+   "reach_nm": [
+    56,
+    28
+   ]
+  },
+  {
+   "mode": "LNAV",
+   "route": "cyan route (great circle)",
+   "at_001929": {
+    "lat": -38.1906,
+    "lon": 88.0878
+   },
+   "sea_from": {
+    "lat_on_arc": 38.2,
+    "km_away": 11
+   },
+   "hs_m": 3.6,
+   "swell_m": 3.5,
+   "swell_from_deg": 221,
+   "wind_kt": 17,
+   "wind_from_deg": 241,
+   "land_heading_deg": 311,
+   "sun_001929_deg": 3.3,
+   "sun_003429_deg": 6.2,
+   "reach_nm": [
+    56,
+    28
+   ]
+  }
+ ]
+}

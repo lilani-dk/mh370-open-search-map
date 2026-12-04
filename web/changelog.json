@@ -4,6 +4,15 @@
     {
       "date": "2026-12-04",
       "type": "analysis",
+      "title": "What if it was ditched?",
+      "text": "If someone pulled out of the final dive and landed on the sea: from where the main routes meet the 7th arc, a glide reaches about 56 NM from 20,000 ft or 28 NM from 10,000 ft. The sea there was rough, about 3.7 m waves, nearly all swell from the south-west, with a 17-knot wind, and the sun had just risen. A ditching would land along the swell, heading about 310°. The layer also shows the published ditching point of Blelly and Marchand (2023), and the popups give the reasons the ATSB thought a ditching unlikely. New layer in What if, off by default; write-up: sources/ditching.md",
+      "layers": [
+        "dt"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "type": "analysis",
       "title": "The descent after 00:19",
       "text": "The last two satellite messages, 8 seconds apart, say the aircraft was diving: on the map's main routes about 4,418 ft/min down at 00:19:29 and 14,941 ft/min at 00:19:37, speeding up at about 0.68 g. A dive that goes on like that reaches the sea within 48-144 seconds, 4-20 NM further on even straight ahead, which agrees with the no-pilot simulations ending within 15 NM of the 7th arc. Only a recovered dive and a glide could take it further. New layer in What if, off by default; write-up: sources/descent.md",
       "layers": [
