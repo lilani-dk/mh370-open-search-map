@@ -22,7 +22,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
 /* the map's tokens (index.html), so the pages look and switch alike */
@@ -68,7 +67,8 @@ section { padding-block: 26px; }
 section + section { border-top: 1px solid var(--line); }
 .lead { max-width: 68ch; color: var(--muted); margin: 0 0 18px; }
 /* the interactive block */
-.lab { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.lab { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.lab > div:last-child { display: flex; flex-direction: column; min-width: 0; }
 @media (max-width: 860px) { .lab { grid-template-columns: minmax(0, 1fr); } }
 .card { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
 .pings { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; padding: 12px; border-bottom: 1px solid var(--line); }
@@ -91,12 +91,19 @@ section + section { border-top: 1px solid var(--line); }
 .play { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 600 13.5px Inter, system-ui, sans-serif; cursor: pointer; }
 .play:hover { background: var(--hover); } .play svg { width: 14px; height: 14px; }
 .hint { font-size: 12.5px; color: var(--faint); }
-#map { height: min(620px, 72vh); min-height: 380px; border-radius: 16px; overflow: hidden; }
-.leaflet-container { background: var(--bg); font: 12.5px Inter, system-ui, sans-serif; }
-.leaflet-control-attribution { background: var(--panel) !important; color: var(--muted) !important; border-radius: 8px 0 0 0; font-size: 10.5px; padding: 2px 8px !important; }
-.leaflet-control-attribution a { color: var(--muted) !important; }
-.leaflet-bar a { background: var(--panel-solid) !important; color: var(--fg) !important; border-color: var(--line) !important; }
-.mlabel { background: var(--panel-solid); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow); }
+#map { position: relative; flex: 1; min-height: 440px; border-radius: 16px; overflow: hidden; cursor: grab; touch-action: pan-y;
+  background: radial-gradient(80% 70% at 40% 45%, color-mix(in srgb, var(--sat) 10%, transparent), transparent 70%), var(--panel-solid); }
+#map:active { cursor: grabbing; } #map canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.glab { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.glab span { position: absolute; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; font: 600 12px/1.25 Inter, system-ui, sans-serif; color: var(--fg); padding: 4px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--panel-solid) 85%, transparent); border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.glab span small { display: block; font: 500 10.5px var(--mono); color: var(--muted); margin-top: 1px; }
+.glab span.s { border-color: color-mix(in srgb, var(--sat) 50%, transparent); } .glab span.g { border-color: color-mix(in srgb, var(--ges) 55%, transparent); } .glab span.r { border-color: var(--ring); }
+.gviews { position: absolute; left: 12px; top: 12px; display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: color-mix(in srgb, var(--panel-solid) 85%, transparent); border: 1px solid var(--line); }
+.gviews button { font: 600 12.5px/1 Inter, system-ui, sans-serif; color: var(--muted); background: none; border: 0; border-radius: 8px; padding: 8px 11px; cursor: pointer; }
+.gviews button[aria-pressed="true"] { background: var(--hover, rgba(127,127,127,.15)); color: var(--fg); }
+.gviews button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gnote { position: absolute; right: 12px; bottom: 8px; margin: 0; font-size: 11.5px; color: var(--muted); pointer-events: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
 .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
 /* explainer blocks */
@@ -147,7 +154,9 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
       <div class="bar2"><button class="play" id="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Play the night</span></button><span class="hint">Arrow keys step through</span></div>
     </div>
     <div>
-      <div id="map" class="card" role="img" aria-label="Map of the seven rings around the point under the satellite"></div>
+      <div id="map" class="card" role="img" aria-label="3D globe: the seven rings around the point under the satellite, the satellite at its real height, the ground station at Perth and the known path"><canvas aria-hidden="true"></canvas><div class="glab" aria-hidden="true"></div>
+        <div class="gviews" id="gviews" role="group" aria-label="View"><button type="button" data-view="sat" aria-pressed="true">From the satellite</button><button type="button" data-view="side" aria-pressed="false">From the side, to scale</button></div>
+        <p class="gnote">Drag to turn, scroll to zoom. The satellite is drawn larger than it is. Land: Natural Earth.</p></div>
       <div class="legend">
         <span><i style="background:var(--ring)"></i>Selected ring</span>
         <span><i style="background:var(--faint)"></i>The other rings</span>
@@ -211,48 +220,124 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
   <span><a href="../">Back to the map</a> · <a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">GitHub ↗</a></span>
 </div></footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-(async () => {
-  const $ = s => document.querySelector(s), fmt = n => Math.round(n).toLocaleString('en-GB').replace(/-/g, '−');
-  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const D = await (await fetch('../web/arcs-explainer.json', { cache: 'no-cache' })).json();
-  let path = null; try { path = await (await fetch('../layers/flight-path.geojson', { cache: 'no-cache' })).json(); } catch {}
-  // map
-  const dark = () => css('--bg').toLowerCase() === '#070d16';
-  const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-  const map = L.map('map', { worldCopyJump: false, zoomSnap: .25, minZoom: 2, maxZoom: 8, attributionControl: true });
-  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-  let base = null;
-  const setBase = () => { if (base) map.removeLayer(base); base = L.tileLayer(ESRI + (dark() ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, attribution: 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }).addTo(map); };
-  setBase();
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { setBase(); draw(); });
-  const g = L.layerGroup().addTo(map);
-  let cur = 0, timer = null;
-  function draw() {
-    g.clearLayers();
-    const ring = css('--ring'), faint = css('--faint'), sat = css('--sat'), ges = css('--ges'), acc = css('--accent');
-    D.pings.forEach((p, i) => { if (i !== cur) L.polyline(p.ring, { color: faint, weight: 1.2, opacity: .7, interactive: false }).addTo(g); });
-    if (path) L.geoJSON(path, { filter: f => f.properties.kind === 'path', style: { color: acc, weight: 2.2, opacity: .9 }, interactive: false }).addTo(g);
-    const p = D.pings[cur];
-    L.polyline(p.ring, { color: ring, weight: 3.5, interactive: false }).addTo(g);
-    L.polyline(D.satellite_track, { color: sat, weight: 3, interactive: false }).addTo(g);
-    L.circleMarker(p.subsat, { radius: 6, color: sat, fillColor: sat, fillOpacity: 1, weight: 2 }).addTo(g)
-      .bindTooltip(`Under the satellite: ${p.subsat[0].toFixed(2)}°N ${p.subsat[1].toFixed(2)}°E`, { permanent: true, direction: 'top', offset: [0, -8], className: 'mlabel' });
-    L.circleMarker([D.ges.lat, D.ges.lon], { radius: 6, color: ges, fillColor: ges, fillOpacity: 1, weight: 2 }).addTo(g)
-      .bindTooltip('Ground station, Perth', { permanent: true, direction: 'right', offset: [8, 0], className: 'mlabel' });
-    const south = p.ring.reduce((a, q) => q[0] < a[0] ? q : a, p.ring[0]);
-    L.marker(south, { icon: L.divIcon({ className: '', html: `<div class="mlabel" style="border-color:${ring}">Arc ${p.n} · ${p.time_utc.slice(11, 16)} UTC</div>`, iconSize: null, iconAnchor: [60, -6] }), interactive: false }).addTo(g);
+<script type="module">
+// Seven pings, seven rings (owner 2026-12-04: the Leaflet map became a 3D globe). The panel does the arithmetic; the globe
+// shows the Earth (Natural Earth 1:110m land, web/land-110m.json), the satellite at its real height (35,786 km), the rings,
+// the cone of equal distance to the selected ring, the ground station and the known path. Two views: from behind the
+// satellite (the rings face you) and from the side (Earth and satellite to scale).
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $ = s => document.querySelector(s), fmt = n => Math.round(n).toLocaleString('en-GB').replace(/-/g, '−');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const D = await (await fetch('../web/arcs-explainer.json', { cache: 'no-cache' })).json();
+let path = null, land = null;
+try { path = await (await fetch('../layers/flight-path.geojson', { cache: 'no-cache' })).json(); } catch {}
+try { land = await (await fetch('../web/land-110m.json')).json(); } catch {}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box = $('#map'), cv = box.querySelector('canvas'), lab = box.querySelector('.glab');
+const RE = 6371, GEO = 42164 / RE;                       // Earth radius 1; the geostationary orbit at 6.62 Earth radii
+const V = (lat, lon, r = 1) => { const p = lat * Math.PI / 180, l = lon * Math.PI / 180; return new THREE.Vector3(r * Math.cos(p) * Math.cos(l), r * Math.sin(p), -r * Math.cos(p) * Math.sin(l)); };
+let cur = 6, timer = null, g3 = null;
+try { g3 = globe(); } catch (e) { console.warn(e); box.insertAdjacentHTML('beforeend', '<p class="gnote">The 3D view could not start in this browser.</p>'); }
+
+function globe() {
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .01, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.4)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(4, 6, 8); scene.add(sun);
+  // the Earth: an equirectangular canvas with the land and a 15-degree grid, painted from the page's tokens
+  const tc = document.createElement('canvas'); tc.width = 4096; tc.height = 2048; const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.MeshStandardMaterial({ map: tex, roughness: .9, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .55 })); scene.add(earth);
+  const paintEarth = () => { const c = tc.getContext('2d'), W = tc.width, H = tc.height, X = lon => (lon + 180) / 360 * W, Y = lat => (90 - lat) / 180 * H, dark = css('--bg').toLowerCase() === '#070d16';
+    c.fillStyle = dark ? '#0d1a2a' : '#c9d9ea'; c.fillRect(0, 0, W, H);
+    c.strokeStyle = dark ? 'rgba(120,150,190,.18)' : 'rgba(60,90,130,.18)'; c.lineWidth = 2;
+    for (let lo = -180; lo <= 180; lo += 15) { c.beginPath(); c.moveTo(X(lo), 0); c.lineTo(X(lo), H); c.stroke(); }
+    for (let la = -75; la <= 75; la += 15) { c.beginPath(); c.moveTo(0, Y(la)); c.lineTo(W, Y(la)); c.stroke(); }
+    if (land) { c.fillStyle = dark ? '#273a52' : '#f4f1ea'; c.strokeStyle = dark ? '#4a6383' : '#9fb2c6'; c.lineWidth = 2.5;
+      for (const poly of land.polygons) { c.beginPath(); for (const ring of poly) ring.forEach(([lo, la], i) => i ? c.lineTo(X(lo), Y(la)) : c.moveTo(X(lo), Y(la))); c.fill('evenodd'); c.stroke(); } }
+    tex.needsUpdate = true; };
+  // the satellite: a gold-foil body, two long solar wings with their cells, the L-band dish and the C-band horns
+  const sat = new THREE.Group(), S = 1;
+  { const foil = new THREE.MeshStandardMaterial({ color: '#d4a63a', metalness: .5, roughness: .35, emissive: '#6b4f12', emissiveIntensity: .6 }), white = new THREE.MeshStandardMaterial({ color: '#e8ecf1', roughness: .5 }),
+      cell = new THREE.MeshStandardMaterial({ color: '#1d3a78', metalness: .5, roughness: .3, emissive: '#0b1a3a', emissiveIntensity: .4 }), frame = new THREE.MeshStandardMaterial({ color: '#9aa4b2', metalness: .6, roughness: .4 });
+    sat.add(new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .6), foil));
+    [-1, 1].forEach(sd => { const arm = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .35, 8), frame); arm.rotation.z = Math.PI / 2; arm.position.x = sd * .42; sat.add(arm);
+      for (let k = 0; k < 3; k++) { const p = new THREE.Mesh(new THREE.BoxGeometry(.62, .5, .02), cell); p.position.x = sd * (.92 + k * .66); sat.add(p);
+        const f = new THREE.Mesh(new THREE.BoxGeometry(.64, .03, .024), frame); f.position.set(sd * (.92 + k * .66), 0, 0); sat.add(f); } });
+    const dish = new THREE.Mesh(new THREE.SphereGeometry(.34, 28, 12, 0, Math.PI * 2, 0, Math.PI / 3.2), white); dish.material.side = THREE.DoubleSide; dish.rotation.x = Math.PI / 2; dish.position.z = .62; sat.add(dish);
+    const feed = new THREE.Mesh(new THREE.CylinderGeometry(.03, .05, .3, 10), frame); feed.rotation.x = Math.PI / 2; feed.position.z = .5; sat.add(feed);
+    [-.16, .16].forEach(x => { const h = new THREE.Mesh(new THREE.ConeGeometry(.07, .18, 4), white); h.rotation.x = -Math.PI / 2; h.position.set(x, .18, .38); sat.add(h); }); }
+  sat.scale.setScalar(.1); scene.add(sat);
+  const world = new THREE.Group(); scene.add(world);
+  const tube = (pts, rad, mat) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(8, pts.length * 2), rad, 6), mat);
+  const labels = []; const label = (v, cls, html, surf) => { const e = document.createElement('span'); if (cls) e.className = cls; e.innerHTML = html; lab.append(e); labels.push({ v, e, surf }); return e; };
+  const ctl = new OrbitControls(cam, cv); ctl.enablePan = false; ctl.minDistance = 2.2; ctl.maxDistance = 30; ctl.enableDamping = true;
+  function build() {
+    while (world.children.length) world.remove(world.children[0]); lab.innerHTML = ''; labels.length = 0;
+    const p = D.pings[cur], ring = css('--ring'), faint = css('--faint'), sc = css('--sat'), ges = css('--ges'), acc = css('--accent');
+    const mFaint = new THREE.LineBasicMaterial({ color: faint, transparent: true, opacity: .8 });
+    D.pings.forEach((q, i) => { if (i !== cur) world.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(q.ring.map(([a, b]) => V(a, b, 1.002))), mFaint)); });
+    const mRing = new THREE.MeshBasicMaterial({ color: ring }); world.add(tube(p.ring.map(([a, b]) => V(a, b, 1.004)).concat([V(...p.ring[0], 1.004)]), .006, mRing));
+    if (path) for (const f of path.features) if (f.properties.kind === 'path' && f.geometry.type === 'LineString') world.add(tube(f.geometry.coordinates.map(([lo, la]) => V(la, lo, 1.004)), .004, new THREE.MeshBasicMaterial({ color: acc })));
+    world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(D.satellite_track.map(([a, b]) => V(a, b, 1.003))), new THREE.LineBasicMaterial({ color: sc })));
+    const sp = V(p.subsat[0], p.subsat[1], GEO), sub = V(p.subsat[0], p.subsat[1], 1.004), gp = V(D.ges.lat, D.ges.lon, 1.004);
+    sat.position.copy(sp); sat.lookAt(0, 0, 0);
+    // the cone of equal distance: rays from the satellite to the ring, the line down to the point under it, and the ground station's link
+    const rays = []; p.ring.forEach(([a, b], i) => { if (i % 6 === 0) rays.push(sp, V(a, b, 1.004)); });
+    world.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(rays), new THREE.LineBasicMaterial({ color: ring, transparent: true, opacity: .32 })));
+    const cone = []; const n = p.ring.length; for (let i = 0; i < n; i++) cone.push(sp, V(...p.ring[i], 1.004), V(...p.ring[(i + 1) % n], 1.004));
+    world.add(new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(cone), new THREE.MeshBasicMaterial({ color: ring, transparent: true, opacity: .07, side: THREE.DoubleSide, depthWrite: false })));
+    const south = p.ring.reduce((a, q) => q[0] < a[0] ? q : a, p.ring[0]), sv = V(south[0], south[1], 1.004);
+    world.add(tube([sp, sv], .006, mRing));
+    const dl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([sp, sub]), new THREE.LineDashedMaterial({ color: sc, dashSize: .08, gapSize: .06 })); dl.computeLineDistances(); world.add(dl);
+    world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([sp, gp]), new THREE.LineBasicMaterial({ color: ges, transparent: true, opacity: .8 })));
+    const dot = (v, c, s = .018) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 16, 12), new THREE.MeshBasicMaterial({ color: c })); m.position.copy(v); world.add(m); };
+    dot(sub, sc); dot(gp, ges); dot(sv, ring, .016);
+    label(sp.clone().add(new THREE.Vector3(0, -.16, 0)), 's', 'Inmarsat-3F1<small>35,786 km up</small>');
+    label(sub, 's', `Under the satellite<small>${p.subsat[0].toFixed(2)}°N ${p.subsat[1].toFixed(2)}°E</small>`, true);
+    label(gp, 'g', 'Ground station, Perth', true);
+    label(sv, 'r', `Arc ${p.n} · ${p.time_utc.slice(11, 16)} UTC<small>${fmt(p.aircraft_leg_km)} km from the satellite</small>`, true);
+    render();
   }
-  // panel
-  const pings = $('#pings');
-  pings.innerHTML = D.pings.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${p.n}</b><span>${p.time_utc.slice(11, 16)}</span></button>`).join('');
-  function show(i, fromUser) {
-    cur = i; if (fromUser) stop();
-    pings.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
-    const p = D.pings[i], day = p.time_utc.slice(8, 10) === '08' ? '8 March 2014' : '7 March 2014';
-    const oneWay = p.round_trip_km / 2;
-    $('#calc').innerHTML = `<h3>Ping ${p.n}${p.n === 7 ? ': the 7th arc' : p.n === 1 ? ': the first after radar was lost' : ''}</h3>
+  // the two views; the camera glides between them
+  const sv0 = () => V(D.pings[cur].subsat[0], D.pings[cur].subsat[1], 1);
+  const POSE = { sat: () => { const s = sv0(), up = new THREE.Vector3(0, 1, 0), side = up.clone().cross(s).normalize();
+                   return { pos: s.clone().multiplyScalar(GEO + 2.4).add(up.multiplyScalar(.42)).add(side.multiplyScalar(-.38)), tgt: V(-8, 66, 0) }; },
+                 side: () => { const s = sv0(), side = new THREE.Vector3(0, 1, 0).cross(s).normalize(), c = s.clone().multiplyScalar(GEO / 2 - .2); return { pos: c.clone().add(side.multiplyScalar(-17)).add(new THREE.Vector3(0, 3.5, 0)), tgt: c }; } };
+  let anim = 0;
+  function go(k, instant) { const to = POSE[k](), p0 = cam.position.clone(), t0 = ctl.target.clone(), T0 = performance.now(), dur = instant || reduce ? 0 : 1300;
+    cancelAnimationFrame(anim); const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const step = now => { const u = dur ? Math.min(1, (now - T0) / dur) : 1, e = ease(u); cam.position.lerpVectors(p0, to.pos, e); ctl.target.lerpVectors(t0, to.tgt, e); ctl.update(); render(); if (u < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step); }
+  const tmp = new THREE.Vector3(), toCam = new THREE.Vector3();
+  function render() { r.render(scene, cam); const w = box.clientWidth, h = box.clientHeight;
+    for (const l of labels) { tmp.copy(l.v).project(cam); let vis = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1;
+      if (vis && l.surf) { toCam.copy(cam.position).sub(l.v); vis = toCam.dot(l.v) > 0; }
+      l.e.style.left = (tmp.x + 1) / 2 * w + 'px'; l.e.style.top = (1 - tmp.y) / 2 * h + 'px'; l.e.style.visibility = vis ? '' : 'hidden'; } }
+  function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); render(); }
+  new ResizeObserver(size).observe(box);
+  let loopOn = false; const loop = () => { if (!loopOn) return; ctl.update(); render(); requestAnimationFrame(loop); };
+  ctl.addEventListener('start', () => { cancelAnimationFrame(anim); loopOn = true; loop(); }); ctl.addEventListener('end', () => { setTimeout(() => { loopOn = false; }, 600); });
+  const repaint = () => { paintEarth(); build(); };
+  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+  paintEarth(); size(); go('sat', true);
+  return { build, go };
+}
+// the view buttons
+for (const b of document.querySelectorAll('#gviews button')) b.addEventListener('click', () => { for (const o of b.parentNode.children) o.setAttribute('aria-pressed', String(o === b)); if (g3) g3.go(b.dataset.view); });
+
+// panel
+const pings = $('#pings');
+pings.innerHTML = D.pings.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${p.n}</b><span>${p.time_utc.slice(11, 16)}</span></button>`).join('');
+function show(i, fromUser) {
+  cur = i; if (fromUser) stop();
+  pings.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+  const p = D.pings[i], day = p.time_utc.slice(8, 10) === '08' ? '8 March 2014' : '7 March 2014';
+  const oneWay = p.round_trip_km / 2;
+  $('#calc').innerHTML = CALC(p, day, oneWay);
+  if (g3) g3.build();
+}
+const CALC = (p, day, oneWay) => `<h3>Ping ${p.n}${p.n === 7 ? ': the 7th arc' : p.n === 1 ? ': the first after radar was lost' : ''}</h3>
       <div class="when">${p.time_utc.slice(11)} UTC, ${day}</div>
       <ol class="steps">
         <li><span class="op"></span><span class="lbl">Timing in the log (BTO)${p.bto_logged_us !== p.bto_used_us ? `<small>logged ${fmt(p.bto_logged_us)} µs; ${p.note}</small>` : '<small>as recorded by the ground station</small>'}</span><span class="val">${fmt(p.bto_used_us)} µs</span></li>
@@ -263,17 +348,13 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
         <li class="res"><span class="op">=</span><span class="lbl">Satellite to aircraft</span><span class="val">${fmt(p.aircraft_leg_km)} km</span></li>
       </ol>
       <p class="note">Every point at ${fmt(p.aircraft_leg_km)} km from the satellite lies on a ring about <b>${fmt(p.ring_radius_km)} km</b> from the point under it. From the ring, the satellite stood ${Math.round(p.elevation_deg)}° above the horizon.</p>`;
-    draw();
-  }
-  pings.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i, true); });
-  document.addEventListener('keydown', e => { if (e.target.closest('input, textarea')) return; if (e.key === 'ArrowRight') show(Math.min(D.pings.length - 1, cur + 1), true); if (e.key === 'ArrowLeft') show(Math.max(0, cur - 1), true); });
-  const playBtn = $('#play');
-  function stop() { if (timer) { clearInterval(timer); timer = null; playBtn.querySelector('span').textContent = 'Play the night'; } }
-  playBtn.addEventListener('click', () => { if (timer) return stop(); show(0); playBtn.querySelector('span').textContent = 'Stop';
-    timer = setInterval(() => { if (cur >= D.pings.length - 1) return stop(); show(cur + 1); }, 2200); });
-  map.fitBounds(L.latLngBounds(D.pings.at(-1).ring.concat([[D.ges.lat, D.ges.lon]])), { padding: [10, 10] });
-  show(6);
-})();
+pings.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i, true); });
+document.addEventListener('keydown', e => { if (e.target.closest('input, textarea')) return; if (e.key === 'ArrowRight') show(Math.min(D.pings.length - 1, cur + 1), true); if (e.key === 'ArrowLeft') show(Math.max(0, cur - 1), true); });
+const playBtn = $('#play');
+function stop() { if (timer) { clearInterval(timer); timer = null; playBtn.querySelector('span').textContent = 'Play the night'; } }
+playBtn.addEventListener('click', () => { if (timer) return stop(); show(0); playBtn.querySelector('span').textContent = 'Stop';
+  timer = setInterval(() => { if (cur >= D.pings.length - 1) return stop(); show(cur + 1); }, 2200); });
+show(6);
 </script>
 <script type="module">
 // "Why a ring": a 3D sketch in the style of the airplane page (owner 2026-12-04). Not to scale: the Earth, the satellite on
