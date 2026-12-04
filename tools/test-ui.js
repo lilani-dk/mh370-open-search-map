@@ -445,7 +445,7 @@ async function shot(p, name) {
   let gs = await gstats(g);
   console.log('  entities per layer:', JSON.stringify(gs.layers));
   check(JSON.stringify(Object.keys(gs.layers).sort()) === JSON.stringify(flat0.a) && Object.values(gs.layers).every(n => n > 0), `the default layers are drawn (${flat0.a.length} layers, ${Object.values(gs.layers).reduce((a, b) => a + b, 0)} entities)`);
-  check(gs.layers['arc7.geojson'] === 5 && gs.layers['flight-path.geojson'] >= 10 && gs.layers['oi-ship-live.geojson'] >= 1, 'entity counts: 3 arcs (+ the satellite and its track), the flight path with its event dots, the ship');
+  check(gs.layers['arc7.geojson'] >= 34 && gs.layers['arc7.geojson'] <= 38 && gs.layers['flight-path.geojson'] >= 10 && gs.layers['oi-ship-live.geojson'] >= 1, 'entity counts: 3 arcs (+ the satellite: its track, dot, line down in 28 pieces, icon and 4 lines to the arc), the flight path with its event dots, the ship');
   const gv0 = JSON.parse(await g.eval(`JSON.stringify(G.view())`));
   check(near(gv0.center.lat, flat0.c.lat, .02) && near(gv0.center.lng, flat0.c.lng, .02) && near(gv0.zoom, flat0.z, .05), `switching keeps the view (centre ${gv0.center.lat.toFixed(2)}, ${gv0.center.lng.toFixed(2)}, zoom ${gv0.zoom.toFixed(2)})`);
   check(await g.eval(`/\\/b=relief\\/g=1$/.test(location.hash) && document.getElementById('globeBtn').getAttribute('aria-pressed') === 'true' && document.querySelector('#viewMode [data-v=globe]').getAttribute('aria-pressed') === 'true'`), 'the link records the mode (/g=1); the buttons show Globe', await g.eval('location.hash'));

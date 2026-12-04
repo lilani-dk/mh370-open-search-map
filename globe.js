@@ -107,6 +107,29 @@ window.G = (() => {
   const fillMat = (c, a) => mats['f' + c + a] ||= new C.ColorMaterialProperty(col(c, a));
   const xy = ring => C.Cartesian3.fromDegreesArray(ring.flatMap(p => [p[0], p[1]]));
   const SHIP = (h, old) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2 L17 9 L17 21 L7 21 L7 9 Z" fill="${old ? '#adb5bd' : '#fab005'}" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.2" fill="#111"/></svg>`);
+  // the satellite of the arcs (owner 2026-12-04): drawn lower than its true 35,794 km so it is in view (owner's choice; at
+  // the true height it is mostly behind the camera), and labelled so; a dashed line down to the point under it, and lines
+  // to points on the 7th arc (the reference), as on the arcs page
+  const SAT_DRAWN_KM = 7000;
+  const SAT = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64"><g stroke="#111" stroke-width="1.2" stroke-linejoin="round"><rect x="1.5" y="12" width="9" height="8" rx="1" fill="#7c3aed"/><rect x="21.5" y="12" width="9" height="8" rx="1" fill="#7c3aed"/><path d="M10.5 16h2M19.5 16h2" fill="none"/><rect x="12.5" y="11.5" width="7" height="9" rx="1.2" fill="#e9d5ff"/><path d="M16 11.5V8" fill="none"/><ellipse cx="16" cy="7" rx="3.2" ry="1.6" fill="#fff"/></g><path d="M6 12v8M26 12v8" stroke="#c4b5fd" stroke-width=".8"/></svg>');
+  function satellite(ground, base, p, add, [lon, lat]) {
+    const up = C.Cartesian3.fromDegrees(lon, lat, SAT_DRAWN_KM * 1000);
+    add({ position: ground, point: { ...base, pixelSize: 8, color: col('#a855f7'), outlineColor: C.Color.WHITE, outlineWidth: 2 } }, p);
+    // the line down as short solid pieces: Cesium's dash material is translucent and can vanish against the space background
+    for (let i = 0, n = 28; i < n; i++) add({ polyline: { positions: [C.Cartesian3.lerp(ground, up, i / n, new C.Cartesian3()), C.Cartesian3.lerp(ground, up, (i + .55) / n, new C.Cartesian3())],
+      width: 1.5, arcType: C.ArcType.NONE, material: lineMat({ color: '#c4b5fd' }) } }, p);
+    const e = add({ position: up, billboard: { ...base, image: SAT, width: 34, height: 34 },
+      label: { ...base, text: `${p.name}\n${p.height_km.toLocaleString('en')} km up (drawn lower)`, font: '500 12px Inter, system-ui, sans-serif', fillColor: C.Color.WHITE, showBackground: true,
+        backgroundColor: col('#0f141e', .8), backgroundPadding: new C.Cartesian2(6, 3), horizontalOrigin: C.HorizontalOrigin.LEFT, pixelOffset: new C.Cartesian2(21, 0) } }, p);
+    fetchGJ('arc7.geojson', 'lo').then(gj => {
+      const f = gj.features.find(x => x.properties.layer === 'arc7-atsb-reference'); if (!f) return;
+      const c = f.geometry.coordinates, ray = { color: '#a3365f' };
+      for (const i of [0, Math.round((c.length - 1) / 3), Math.round(2 * (c.length - 1) / 3), c.length - 1])
+        add({ polyline: { positions: [up, C.Cartesian3.fromDegrees(c[i][0], c[i][1], 0)], width: 1.5, arcType: C.ArcType.NONE, material: lineMat(ray) } }, p);
+      scene && scene.requestRender();
+    }).catch(() => {});
+    return e;
+  }
   function make(gj, file, l) {
     const ds = new C.CustomDataSource(file), E = ds.entities, seabed = SEABED.test(file), colour = l.colour;
     const props = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
@@ -133,6 +156,7 @@ window.G = (() => {
         return add({ position, billboard: { ...base, image: SHIP(p.heading_deg, old), width: 26, height: 26, rotation: -(p.heading_deg || 0) * D2R },
           label: { ...base, text: p.ship || '', font: '500 12px Inter, system-ui, sans-serif', fillColor: col(old ? '#ced4da' : '#ffffff'), showBackground: true,
             backgroundColor: col('#0f141e', .8), backgroundPadding: new C.Cartesian2(6, 3), horizontalOrigin: C.HorizontalOrigin.LEFT, pixelOffset: new C.Cartesian2(17, 0) } }, p); }
+      if (p.kind === 'satellite') return satellite(position, base, p, add, f.geometry.coordinates);
       const r = s.radius ?? 6;
       return add({ position, point: { ...base, pixelSize: 2 * r, color: col(s.fillColor || s.color, s.fillOpacity ?? .2), outlineColor: col(s.color || '#3388ff', s.opacity ?? 1), outlineWidth: s.weight ?? 3 } }, p);
     };
