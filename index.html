@@ -311,6 +311,10 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .gh .gt { flex: 1; min-width: 0; } .gh .gt b { display: block; font-size: 14px; } .gh .gt span { font-size: 12px; color: var(--muted); }
 .gh .gc { font: 500 11.5px var(--mono); color: var(--muted); }
 .gh .chev { width: 14px; height: 14px; color: var(--faint); transition: transform .2s; }
+.gh { margin: 0 -6px; width: calc(100% + 12px); padding: 10px 6px; border-radius: 10px; transition: background .15s; }
+.gh .gi { transition: background .15s, color .15s; } .gh .chev { transition: transform .2s, color .15s; }
+.gh:hover { background: var(--hover); } .gh:hover .gi { background: var(--accent-soft); } .gh:hover .chev { color: var(--fg); }
+.gh:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .grp.shut .gh .chev { transform: rotate(-90deg); } .grp.shut .grows { display: none; }
 .lrow { display: grid; grid-template-columns: 30px 1fr auto auto; align-items: center; gap: 10px; padding: 7px 4px; border-radius: 10px; cursor: pointer; }
 .lrow:hover { background: var(--hover); }
@@ -436,6 +440,38 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .tip[data-side="left"]::after { right: -4px; top: calc(50% - 4px); } .tip[data-side="right"]::after { left: -4px; top: calc(50% - 4px); }
 .tip[data-side="top"]::after { bottom: -4px; left: calc(var(--ax, 50%) - 4px); } .tip[data-side="bottom"]::after { top: -4px; left: calc(var(--ax, 50%) - 4px); }
 @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+/* About dialog (owner 2026-12-04): About moved from a panel tab into a wide dialog like Updates, for reading room */
+.aboutdlg { width: min(760px, calc(100% - 32px)); }
+.aboutdlg .about { padding: 10px 2px 4px; font-size: 14px; line-height: 1.55; gap: 12px; }
+.aboutdlg .about h3 { margin-top: 10px; font-size: 15px; } .aboutdlg .about .lead { font-size: 14.5px; }
+.tabs button.tablink { flex: 1; background: transparent; }
+.tabs button:not([aria-selected="true"]):hover { color: var(--fg); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); }
+.tabs button { transition: background .15s, color .15s; } .tabs [role=tab]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.abhero { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 16px; align-items: stretch; }
+.abintro { display: grid; gap: 8px; align-content: start; }
+.ablead { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; color: var(--fg); text-wrap: balance; letter-spacing: -.01em; }
+.abtour { display: grid; align-content: center; justify-items: start; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--accent-soft); color: var(--fg); text-align: left; cursor: pointer; font: inherit; }
+.abtour > svg { width: 34px; height: 34px; padding: 9px; margin-bottom: 6px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); }
+.abtour b { font-size: 15px; } .abtour span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.abtour:hover { border-color: var(--accent); } .abtour:focus-visible, .newscard:focus-visible, .ablink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.abstats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 14px; }
+.abstats > div { display: grid; gap: 2px; padding: 12px 14px; } .abstats > div + div { border-left: 1px solid var(--line); }
+.abstats b { font-size: 24px; font-weight: 650; color: var(--fg); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.abstats span { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.absec { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 4px; } .absec h3 { margin: 0; }
+.ablink { border: 0; background: none; padding: 2px 0; color: var(--accent); font: 600 13px/1.2 inherit; font-family: inherit; cursor: pointer; } .ablink:hover { text-decoration: underline; }
+.aboutdlg .news ol { list-style: none; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.newscard { width: 100%; height: 100%; display: grid; align-content: start; gap: 6px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: none;
+  color: var(--fg); text-align: left; cursor: pointer; font: inherit; }
+.newscard:hover { border-color: var(--accent); background: var(--hover); }
+.newsmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.newscard .updtag { font-size: 12px; text-transform: none; letter-spacing: 0; padding: 1px 6px; }
+.newscard time { font: 500 12px var(--mono); color: var(--muted); }
+.newstitle { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+@media (max-width: 620px) { .abhero { grid-template-columns: 1fr; } .ablead { font-size: 17px; }
+  .abtour { grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; } .abtour > svg { grid-row: span 2; margin: 0; }
+  .abstats b { font-size: 18px; } .abstats > div { padding: 10px; } .aboutdlg .news ol { grid-template-columns: 1fr; } }
 /* Updates dialog (owner 2026-12-02): the full changelog (web/changelog.json), map dimmed and blurred behind it */
 .upddlg { width: min(640px, calc(100% - 32px)); max-height: min(82vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); overflow: hidden; }
 .upddlg[open] { display: flex; flex-direction: column; }
@@ -599,7 +635,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <button role="tab" aria-selected="true" data-tab="layers">Layers</button>
     <button role="tab" aria-selected="false" data-tab="evidence">Evidence<span class="new" aria-label="new"></span></button>
     <button role="tab" aria-selected="false" data-tab="style">Map style</button>
-    <button role="tab" aria-selected="false" data-tab="about">About</button>
+    <button type="button" class="tablink" id="aboutBtn" aria-haspopup="dialog">About</button>
   </div>
   <div class="scroll">
     <div data-pane="layers">
@@ -641,59 +677,6 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
       <button class="reset" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset to defaults</span></button>
       <p class="hint">Layers, background, theme and view go back to how the map opens the first time.</p>
     </div>
-    <div data-pane="about" class="about" hidden>
-      <p class="lead">Every underwater search for MH370 as open layers. Click any shape to see where it came from.</p>
-      <div class="stats">
-        <div class="stat"><b>120,604</b><span>km² sonar coverage 2014–17</span></div>
-        <div class="stat"><b>~112,000</b><span>km² Ocean Infinity 2018 (reported)</span></div>
-        <div class="stat"><b>7,428</b><span>km² left in the 2025–27 contract</span></div>
-      </div>
-      <p>An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc.
-        Every shape carries its source, its method and how far to trust it.</p>
-      <button type="button" class="tourbtn" data-tour><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span><b>Start here</b><span>A short guided tour of the map</span></span></button>
-      <h3>What's new</h3>
-      <div class="news" id="news"><p>Loading the latest changes…</p></div>
-      <h3>How far to trust each layer</h3>
-      <div class="legend lkeys">
-        <div><span class="lb obs">Observed</span><span>Measured or reported by the agency or source that holds it (sonar coverage, AIS, debris finds)</span></div>
-        <div><span class="lb tr">Traced</span><span>Drawn by me from a published map or figure: the shape is approximate</span></div>
-        <div><span class="lb mod">Model</span><span>Calculated, by me or by others, from published numbers: only as good as its assumptions</span></div>
-        <div><span class="lb ours">Mine</span><span>My own assessment, not an official one</span></div>
-        <div><span class="lb live">Live</span><span>Updated every day from ship AIS, a few days behind</span></div>
-      </div>
-      <p>Every shape on the map also carries its own source, method and caveats: click it.</p>
-      <h3>Tracking events: what saw the aircraft</h3>
-      <div class="legend">
-        <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#3b82f6"></span><span>Air traffic control (radio, secondary radar)</span></div>
-        <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#06b6d4"></span><span>ACARS data link</span></div>
-        <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#ef4444"></span><span>A system goes silent (transponder, data link)</span></div>
-        <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#f59e0b"></span><span>Primary (military) radar</span></div>
-        <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#22c55e"></span><span>Mobile phone network</span></div>
-        <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#a855f7"></span><span>Inmarsat satellite (distance only)</span></div>
-      </div>
-      <p>Times are UTC (Malaysia time is UTC+8). The path is solid between the published ACARS positions (16:46 to 17:06) and dotted elsewhere: no radar positions were ever published as numbers, so the rest of the line is approximate. It starts on KLIA runway 32R; the first ACARS sample (16:41) is printed about 9 km south of the runway, so it is not drawn.</p>
-      <h3>What's left (model)</h3>
-      <p>The published estimates (satellite analysis, drift, independent studies) are put on one grid with one vote per published estimate (they share some data, so they are not fully independent), and every
-        cell is reduced by how well it was searched (95% detection for 2014-17, as the ATSB states; 80% assumed for the 2018 boxes).
-        The contours hold 50, 80 and 95% of what remains. It is a model, only as good as these choices, which are listed in
-        <code>sources/residual-config.json</code> and can be changed and rerun. WSPR claims get no weight.</p>
-      <h3>Why the routes and the remaining probability disagree</h3>
-      <p>The layer "Likely routes through arcs 2-6" asks where a steady autopilot flight would have ended: about 37.5-38.5°S. "Remaining probability" asks where the aircraft could still be after the searches: that stretch was searched in 2014-17, so most of its weight is gone and what is left lies about 3° further north. Either the aircraft is in the searched stretch and was missed (95% detection, lower on steep seabed), or it did not fly steadily after the turn: a late turn, slow-down or height change before 19:41 moves the end north, towards 33-35°S, where the drift studies, the French satellite objects and the 2025-26 search point. The data cannot yet tell these apart.</p>
-      <h3>Data and code</h3>
-      <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China).
-        Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT. Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC).</p>
-      <p>Globe view: <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener">CesiumJS</a> (Apache 2.0). Its 3D seabed is built from
-        ETOPO 2022 (NOAA NCEI, public domain) and, in the 2014-17 search area, Geoscience Australia's 150 m MH370 bathymetry (CC BY 4.0), with depths
-        exaggerated so the shape shows (the label says by how much).</p>
-      <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>:
-        sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
-      <div class="contact"><span>Questions, corrections or data:</span> <a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener" id="discordLink">the map's Discord server ↗</a></div>
-      <p><a class="dlall" id="dlAll" href="web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a><br>
-        <span class="dlnote" id="dlNote">Every layer as GeoJSON, with SOURCES.md, the data licence and the method notes.</span></p>
-      <h3>Glossary</h3>
-      <p>Plain explanations of the terms the map uses, from BTO to the 7th arc.</p>
-      <button type="button" class="newsmore" data-gloss>Open the glossary</button>
-    </div>
   </div>
   <div class="support" id="support">
     <div><strong>Keep this map open and free</strong><span>No ads, no tracking. Support the work if it helped you.</span></div>
@@ -718,6 +701,66 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <input type="search" class="glossq" id="glossQ" placeholder="Find a term: BTO, arc, sonar..." aria-label="Find a term" autocomplete="off">
   </div>
   <div class="updbody"><dl class="gloss" id="glossList" aria-labelledby="glossH"></dl><p class="updfoot" id="glossNone" hidden>No term matches.</p></div>
+</dialog>
+<dialog id="aboutDlg" class="upddlg aboutdlg" aria-labelledby="aboutT">
+  <div class="updhead"><div class="suphead"><h2 id="aboutT">About this map</h2><button type="button" class="iconbtn" id="aboutX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
+  <div class="updbody"><div class="about">
+    <div class="abhero">
+      <div class="abintro">
+        <p class="ablead">Every underwater search for MH370, as open layers you can check.</p>
+        <p>An open, reproducible map of the underwater searches for Malaysia Airlines flight MH370, set against the 7th arc.
+          Every shape carries its source, its method and how far to trust it. Click any shape to see where it came from.</p>
+      </div>
+      <button type="button" class="abtour" data-tour><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><b>Start here</b><span>A short guided tour of the map</span></button>
+    </div>
+    <div class="abstats">
+      <div><b>120,604</b><span>km² sonar coverage, 2014–17</span></div>
+      <div><b>~112,000</b><span>km² Ocean Infinity, 2018 (reported)</span></div>
+      <div><b>7,428</b><span>km² left in the 2025–27 contract</span></div>
+    </div>
+    <div class="absec"><h3>What's new</h3><button type="button" class="ablink" data-upd>See all updates <span aria-hidden="true">→</span></button></div>
+    <div class="news" id="news"><p>Loading the latest changes…</p></div>
+    <h3>How far to trust each layer</h3>
+    <div class="legend lkeys">
+      <div><span class="lb obs">Observed</span><span>Measured or reported by the agency or source that holds it (sonar coverage, AIS, debris finds)</span></div>
+      <div><span class="lb tr">Traced</span><span>Drawn by me from a published map or figure: the shape is approximate</span></div>
+      <div><span class="lb mod">Model</span><span>Calculated, by me or by others, from published numbers: only as good as its assumptions</span></div>
+      <div><span class="lb ours">Mine</span><span>My own assessment, not an official one</span></div>
+      <div><span class="lb live">Live</span><span>Updated every day from ship AIS, a few days behind</span></div>
+    </div>
+    <p>Every shape on the map also carries its own source, method and caveats: click it.</p>
+    <h3>Tracking events: what saw the aircraft</h3>
+    <div class="legend">
+      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#3b82f6"></span><span>Air traffic control (radio, secondary radar)</span></div>
+      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#06b6d4"></span><span>ACARS data link</span></div>
+      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#ef4444"></span><span>A system goes silent (transponder, data link)</span></div>
+      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#f59e0b"></span><span>Primary (military) radar</span></div>
+      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#22c55e"></span><span>Mobile phone network</span></div>
+      <div><span class="chip" style="border-radius:50%;border-color:#fff;background:#a855f7"></span><span>Inmarsat satellite (distance only)</span></div>
+    </div>
+    <p>Times are UTC (Malaysia time is UTC+8). The path is solid between the published ACARS positions (16:46 to 17:06) and dotted elsewhere: no radar positions were ever published as numbers, so the rest of the line is approximate. It starts on KLIA runway 32R; the first ACARS sample (16:41) is printed about 9 km south of the runway, so it is not drawn.</p>
+    <h3>What's left (model)</h3>
+    <p>The published estimates (satellite analysis, drift, independent studies) are put on one grid with one vote per published estimate (they share some data, so they are not fully independent), and every
+      cell is reduced by how well it was searched (95% detection for 2014-17, as the ATSB states; 80% assumed for the 2018 boxes).
+      The contours hold 50, 80 and 95% of what remains. It is a model, only as good as these choices, which are listed in
+      <code>sources/residual-config.json</code> and can be changed and rerun. WSPR claims get no weight.</p>
+    <h3>Why the routes and the remaining probability disagree</h3>
+    <p>The layer "Likely routes through arcs 2-6" asks where a steady autopilot flight would have ended: about 37.5-38.5°S. "Remaining probability" asks where the aircraft could still be after the searches: that stretch was searched in 2014-17, so most of its weight is gone and what is left lies about 3° further north. Either the aircraft is in the searched stretch and was missed (95% detection, lower on steep seabed), or it did not fly steadily after the turn: a late turn, slow-down or height change before 19:41 moves the end north, towards 33-35°S, where the drift studies, the French satellite objects and the 2025-26 search point. The data cannot yet tell these apart.</p>
+    <h3>Data and code</h3>
+    <p>Search data: Geoscience Australia (CC BY 4.0, Governments of Australia, Malaysia and the People's Republic of China).
+      Traced and derived layers: CC BY 4.0. Bathymetry: GEBCO 2026 Grid. Code: MIT. Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC).</p>
+    <p>Globe view: <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener">CesiumJS</a> (Apache 2.0). Its 3D seabed is built from
+      ETOPO 2022 (NOAA NCEI, public domain) and, in the 2014-17 search area, Geoscience Australia's 150 m MH370 bathymetry (CC BY 4.0), with depths
+      exaggerated so the shape shows (the label says by how much).</p>
+    <p><a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">github.com/lilani-dk/mh370-open-search-map</a>:
+      sources, method and how to rebuild every layer. Corrections are welcome as issues.</p>
+    <div class="contact"><span>Questions, corrections or data:</span> <a href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener" id="discordLink">the map's Discord server ↗</a></div>
+    <p><a class="dlall" id="dlAll" href="web/mh370-open-search-map-data.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download all data (ZIP)</span></a><br>
+      <span class="dlnote" id="dlNote">Every layer as GeoJSON, with SOURCES.md, the data licence and the method notes.</span></p>
+    <h3>Glossary</h3>
+    <p>Plain explanations of the terms the map uses, from BTO to the 7th arc.</p>
+    <button type="button" class="newsmore" data-gloss>Open the glossary</button>
+  </div></div>
 </dialog>
 <dialog id="updDlg" class="upddlg" aria-labelledby="updT">
   <div class="updhead">
@@ -747,6 +790,7 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <button class="iconbtn" id="embed" data-tip="Embed this map" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button>
     <button class="iconbtn" id="updBtn" aria-label="Updates: what changed on the map" data-tip="Updates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="dot" hidden></span></button>
     <a class="iconbtn" id="tlBtn" href="timeline/" aria-label="Timeline: everything from the first data to today" data-tip="Timeline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/><path d="M17 13h-6"/><path d="M13 17H7"/><path d="M7 13h.01"/><path d="M17 17h.01"/></svg></a>
+    <button class="iconbtn" id="aboutBar" aria-label="About this map" aria-haspopup="dialog" data-tip="About"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>
   </div>
   <div class="card mtool">
     <button class="iconbtn" id="measure" data-tip="Measure distance" aria-label="Measure distance" aria-pressed="false" aria-controls="mcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></button>
@@ -1000,8 +1044,8 @@ $('#reset').onclick = e => {
 const openP = open => { $('#panel').classList.toggle('closed', !open); document.body.classList.toggle('panel-closed', !open); };
 $('#closePanel').onclick = () => openP(false); $('#openPanel').onclick = () => openP(true);
 if (matchMedia('(max-width: 720px)').matches) openP(false);
-$$('.tabs button').forEach(t => t.onclick = () => {
-  $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === t));
+$$('.tabs [role=tab]').forEach(t => t.onclick = () => {
+  $$('.tabs [role=tab]').forEach(x => x.setAttribute('aria-selected', x === t));
   $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab); store.set('tab', t.dataset.tab);
 });
 { const t = $('.tabs button[data-tab="' + store.get('tab') + '"]'); if (t) t.click(); }
@@ -1795,7 +1839,7 @@ $('#measure').addEventListener('click', () => { if (dr.on) drawEnd(true); }, tru
     list.forEach((e, i) => { if (filter && e.type !== filter) return; if (e.date !== last) { html += `<h3 class="updday"><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></h3>`; last = e.date; } html += item(e, i); });
     body.innerHTML = (html || '<p>Nothing of this kind yet.</p>') + `<p class="updfoot">Small fixes and daily data refreshes are not listed: see ${HIST}.</p>`; };
   // About keeps the latest three
-  box.innerHTML = `<ol aria-label="Latest updates, newest first">${list.slice(0, 3).map(e => `<li><time datetime="${esc(e.date)}">${esc(day(e.date))}</time><span>${esc(e.title)}</span></li>`).join('')}</ol><button type="button" class="newsmore" data-upd>See all updates</button>`;
+  box.innerHTML = `<ol aria-label="Latest updates, newest first">${list.slice(0, 3).map(e => `<li><button type="button" class="newscard" data-upd><span class="newsmeta"><span class="updtag ${esc(e.type)}">${esc(TAG[e.type] || e.type)}</span><time datetime="${esc(e.date)}">${esc(day(e.date))}</time></span><span class="newstitle">${esc(e.title)}</span></button></li>`).join('')}</ol>`;
   const open = () => { filter = ''; dlg.querySelectorAll('.updchips button').forEach(b => b.setAttribute('aria-pressed', String(!b.dataset.uf))); draw(); dlg.showModal(); body.scrollTop = 0;
     if (newest) store.set('updseen', newest); dot.hidden = true; };
   btn.addEventListener('click', open);
@@ -1977,6 +2021,13 @@ document.addEventListener('globemove', () => { history.replaceState(null, '', ha
 }
 if (LINK.globe) setMode('globe', LINK.globe);
 
+// ---- About dialog (owner 2026-12-04): the button in the tab row, any [data-about] link, or #about opens it
+{ const dlg = $('#aboutDlg'), open = () => { if (!dlg.open) { dlg.showModal(); dlg.querySelector('.updbody').scrollTop = 0; } };
+  $('#aboutBtn').addEventListener('click', open); $('#aboutBar').addEventListener('click', open);
+  document.addEventListener('click', e => { if (e.target.closest('[data-about]')) { e.preventDefault(); open(); } });
+  $('#aboutX').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
+  if (location.hash === '#about') open(); }
 // ---- The data download (About)
 (async () => { try { const B = await (await fetch('web/data-bundle.json', FRESH)).json();
   $('#dlAll span').textContent = `Download all data (ZIP, ${(B.bytes / 1048576).toFixed(1)} MB)`;
@@ -2033,6 +2084,7 @@ const TOUR = [
   }
   function start(from) {
     if (EMBED || !layersReady) return;
+    if ($('#aboutDlg').open) { $('#aboutDlg').close(); if (from && from.closest('#aboutDlg')) from = $('#aboutBtn'); }   // the tour runs on the map
     try { store.set('tour', 'seen'); } catch {}
     ask.hidden = true; document.body.classList.remove('asking');
     if (MODE === 'globe') setMode('flat');   // the tour runs on the flat map

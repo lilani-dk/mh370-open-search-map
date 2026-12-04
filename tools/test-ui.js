@@ -210,9 +210,9 @@ async function shot(p, name) {
 
   console.log('updates and glossary dialogs');
   const C = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'web', 'changelog.json'), 'utf8')), E = C.entries;
-  await p.eval(`document.querySelector('[data-tab=about]').click(); 0`); await sleep(300);
+  await p.eval(`document.getElementById('aboutBtn').click(); 0`); await sleep(300);
   check(await p.eval('document.querySelectorAll("#news ol li").length') === Math.min(3, E.length), 'About shows the latest 3 updates');
-  check(await p.eval('document.querySelector("#news li span").textContent') === E[0].title, 'newest update first, its title');
+  check(await p.eval('document.querySelector("#news li .newstitle").textContent') === E[0].title, 'newest update first, its title');
   check(/\d{1,2} [A-Z][a-z]+ \d{4}/.test(await p.eval('document.querySelector("#news time").textContent')), 'dates in plain words');
   await p.eval('document.querySelector("#news [data-upd]").click(); 0'); await sleep(300);
   check(await p.eval('document.getElementById("updDlg").open'), '"See all updates" opens the Updates dialog');
@@ -263,7 +263,7 @@ async function shot(p, name) {
   check(mb[0] >= 16 && mb[1] <= 374 && mb[2] < mb[3], 'measuring card fits on a phone', JSON.stringify(mb));
   check(await m.eval(`meas.pts.length`) === 3, 'taps add points on a phone');
   await m.eval(`setTheme('light'); 0`); await sleep(400); await shot(m, 'phone-light'); await m.eval(`setTheme('dark'); 0`); await sleep(400); await shot(m, 'phone-dark');
-  await m.eval(`document.getElementById('mX').click(); document.getElementById('openPanel').click(); document.querySelector('[data-tab=about]').click(); 0`); await sleep(500);
+  await m.eval(`document.getElementById('mX').click(); document.getElementById('openPanel').click(); document.getElementById('aboutBtn').click(); 0`); await sleep(500);
   await m.eval(`document.getElementById('news').scrollIntoView(); 0`); await sleep(300);
   await shot(m, 'phone-about-dark'); await m.eval(`setTheme('light'); 0`); await sleep(300); await shot(m, 'phone-about-light');
   const merrs = await m.eval('__errs'); check(!merrs.length, 'no script errors (phone)', JSON.stringify(merrs));
@@ -350,7 +350,7 @@ async function shot(p, name) {
   if (SHOTS) { await shot(d, 'glossary-popup-light'); await d.eval(`setTheme('dark'); 0`); await sleep(300); await shot(d, 'glossary-popup-dark'); await d.eval(`setTheme('light'); 0`); }
   await click(d, 1000, 850); await d.eval(`map.closePopup(); 0`);
   check(await d.eval(`document.getElementById('gpop').hidden`), 'a click outside closes it');
-  await d.eval(`document.querySelector('.tabs [data-tab=about]').click(); 0`); await sleep(200);
+  await d.eval(`document.getElementById('aboutBtn').click(); 0`); await sleep(200);
   check(await d.eval(`document.querySelectorAll('#glossList dt').length`) >= 15, 'the glossary dialog lists every term');
 
   console.log('contact and data download');
@@ -415,7 +415,7 @@ async function shot(p, name) {
   check(tb[0] >= 16 && tb[1] <= 374 && tb[2] < tb[3] * .6 && tb[4] <= 390, 'phone: the tour card fits at the top', JSON.stringify(tb));
   check(await inView(ph, ARC39, 0, 90), 'phone: step 3 shows the 7th arc end');
   if (SHOTS) { await shot(ph, 'tour-phone-light'); await ph.eval(`setTheme('dark'); 0`); await sleep(400); await shot(ph, 'tour-phone-dark'); }
-  await ph.eval(`document.getElementById('tourX').click(); document.getElementById('openPanel').click(); document.querySelector('.tabs [data-tab=about]').click(); 0`); await sleep(600);
+  await ph.eval(`document.getElementById('tourX').click(); document.getElementById('openPanel').click(); document.getElementById('aboutBtn').click(); 0`); await sleep(600);
   await ph.eval(`document.querySelector('.about [data-gloss]').scrollIntoView({ block: 'start' }); 0`); await sleep(300);
   if (SHOTS) { await shot(ph, 'about-glossary-phone-dark'); await ph.eval(`setTheme('light'); 0`); await sleep(300); await shot(ph, 'about-glossary-phone-light'); }
   await ph.eval(`document.querySelector('.contact').scrollIntoView({ block: 'center' }); 0`); await sleep(300);
