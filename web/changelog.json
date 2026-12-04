@@ -5,7 +5,7 @@
       "date": "2026-12-04",
       "type": "analysis",
       "title": "The descent after 00:19",
-      "text": "The last two satellite messages, 8 seconds apart, say the aircraft was diving: on the map's main routes about 4,418 ft/min down at 00:19:29 and 14,941 ft/min at 00:19:37, speeding up at about 0.68 g. A dive that goes on like that reaches the sea within 39-144 seconds, 3.3-20 NM further on even straight ahead, which agrees with the no-pilot simulations ending within 15 NM of the 7th arc. Only a recovered dive and a glide could take it further. New layer in What if, off by default; write-up: sources/descent.md",
+      "text": "The last two satellite messages, 8 seconds apart, say the aircraft was diving: on the map's main routes about 4,418 ft/min down at 00:19:29 and 14,941 ft/min at 00:19:37, speeding up at about 0.68 g. A dive that goes on like that reaches the sea within 48-144 seconds, 4-20 NM further on even straight ahead, which agrees with the no-pilot simulations ending within 15 NM of the 7th arc. Only a recovered dive and a glide could take it further. New layer in What if, off by default; write-up: sources/descent.md",
       "layers": [
         "ds",
         "rt"

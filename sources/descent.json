@@ -14,7 +14,7 @@
    300,
    500
   ],
-  "fast": "the downward acceleration goes on to the sea",
+  "fast": "the downward acceleration goes on to the sea, capped at 30,000 ft/min",
   "slow": "the vertical speed of 00:19:37 is held to the sea"
  },
  "routes": [
@@ -30,15 +30,15 @@
    "vs_001937_ftmin": -14941,
    "accel_g": -0.68,
    "to_sea_s": [
-    39,
+    48,
     144
    ],
    "to_sea_km": [
-    6.1,
+    7.4,
     37.1
    ],
    "to_sea_nm": [
-    3.3,
+    4,
     20
    ]
   },
@@ -54,15 +54,15 @@
    "vs_001937_ftmin": -14969,
    "accel_g": -0.68,
    "to_sea_s": [
-    39,
+    48,
     144
    ],
    "to_sea_km": [
-    6.1,
+    7.4,
     37
    ],
    "to_sea_nm": [
-    3.3,
+    4,
     20
    ]
   }

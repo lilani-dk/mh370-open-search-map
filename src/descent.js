@@ -19,16 +19,17 @@ const fp = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'flight-paths.j
 // vertical speed (m/s, negative down) that makes the predicted BFO match, at a given height and ground speed
 function vsFor(t, meas, e, ft, gsKt) { let lo = -200, hi = 50; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; (F.bfoParts(t, e.lat, e.lon, ft * FT / 1000, e.track_deg, gsKt * KT, m).sum + BIAS > meas) ? (hi = m) : (lo = m); } return (lo + hi) / 2; }
 // seconds from 00:19:29 to the sea: v0 for 8 s with acceleration a, then either a kept (fast) or vertical speed held (slow)
+// (the fast dive is capped at 30,000 ft/min, about 300 knots straight down: an airliner does not go on speeding up for ever)
+const VMAX = -30000 * FT / 60;
 function toSea(h0ft, v1, a, keepAccel) {
-  const h0 = h0ft * FT, h8 = h0 + v1 * 8 + 0.5 * a * 64, v8 = v1 + a * 8;
-  if (h8 <= 0) { const t = (-v1 - Math.sqrt(v1 * v1 - 2 * a * h0)) / a; return t; }
-  if (!keepAccel) return 8 + h8 / -v8;
-  return 8 + (-v8 - Math.sqrt(v8 * v8 - 2 * a * h8)) / a;
+  let h = h0ft * FT, t = 0;
+  while (h > 0 && t < 900) { const v = Math.max(VMAX, t <= 8 || keepAccel ? v1 + a * (t + 0.05) : v1 + a * 8); h += v * 0.1; t += 0.1; }
+  return t;
 }
 const circle = (lon, lat, km, n = 72) => { const ring = []; for (let i = 0; i <= n; i++) { const [x, y] = F.step(lon, lat, i * 360 / n, km); ring.push([+x.toFixed(4), +y.toFixed(4)]); } return ring; };
 
 const out = { about: 'The descent after 00:19 from the last two BFOs, on the main routes. A thought experiment for the owner (2026-12-04), not a search area.', bfo: { '00:19:29': BFO1, '00:19:37': BFO2, bias_hz: BIAS },
-  assumptions: { height_at_001929_ft: H0, dive_ground_speed_kt: GS, fast: 'the downward acceleration goes on to the sea', slow: 'the vertical speed of 00:19:37 is held to the sea' }, routes: [] };
+  assumptions: { height_at_001929_ft: H0, dive_ground_speed_kt: GS, fast: 'the downward acceleration goes on to the sea, capped at 30,000 ft/min', slow: 'the vertical speed of 00:19:37 is held to the sea' }, routes: [] };
 const feats = [];
 for (const [mode, col, name] of ROUTES) {
   const e = fp.main[mode].end_00_19_29, mid = { ft: 30000, gs: e.ground_speed_kt };
@@ -44,7 +45,7 @@ for (const [mode, col, name] of ROUTES) {
   out.routes.push(r);
   console.log(`${mode}: ${r.vs_001929_ftmin} -> ${r.vs_001937_ftmin} ft/min (${r.accel_g} g); sea after ${r.to_sea_s.join('-')} s, ${r.to_sea_nm.join('-')} NM on`);
   const SRC = 'My calculation (src/descent.js) from the last two BFOs (Inmarsat, as published in the SIR and by Ashton et al. 2015) on my main routes; the 15 NM: ATSB First Principles Review, December 2016';
-  const base = { layer: 'descent', colour: col, route: name, method: 'derived', source: SRC, licence: 'CC BY 4.0' };
+  const base = { layer: 'descent', colour: col, route: name, method: 'derived', source: SRC, licence: 'CC BY 4.0', dive_vs_ms: +v1.toFixed(2), dive_accel_ms2: +a.toFixed(3) };   // for the side view in the popup
   const p0 = [e.lon, e.lat], pA = F.step(e.lon, e.lat, e.track_deg, dMin), pB = F.step(e.lon, e.lat, e.track_deg, dMax);
   const rate = `The last two frequencies say it was going down at about ${Math.abs(r.vs_001929_ftmin).toLocaleString('en')} ft/min at 00:19:29 and ${Math.abs(r.vs_001937_ftmin).toLocaleString('en')} ft/min 8 seconds later, speeding up downwards at about ${Math.abs(r.accel_g)} g (ATSB: 2,900-15,200, then 13,800-25,300 ft/min).`;
   feats.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [circle(e.lon, e.lat, 15 * NM)] }, properties: { ...base, kind: 'ds-15',

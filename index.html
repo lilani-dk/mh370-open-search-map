@@ -478,6 +478,26 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .upddlg { width: min(640px, calc(100% - 32px)); max-height: min(82vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); overflow: hidden; }
 .upddlg[open] { display: flex; flex-direction: column; }
 .upddlg::backdrop { background: rgba(5,8,14,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.descdlg { width: min(720px, calc(100% - 32px)); }
+.dsctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dsctl .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.dsctl .seg button { font: 600 12.5px/1 Inter, system-ui, sans-serif; color: var(--muted); background: none; border: 0; padding: 8px 10px; cursor: pointer; }
+.dsctl .seg button + button { border-left: 1px solid var(--line); }
+.dsctl .seg button[aria-checked="true"] { background: var(--hover); color: var(--fg); }
+.dsplay { display: inline-flex; gap: 6px; align-items: center; font: 600 12.5px/1 Inter, system-ui, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.dsplay svg { width: 14px; height: 14px; }
+.dsread { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 4px; font: 600 13px/1.3 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.dsread span { color: var(--muted); font-weight: 500; margin-right: 4px; }
+.dschart { display: block; width: 100%; height: auto; }
+.dschart text { font: 500 11px Inter, system-ui, sans-serif; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.dschart .area { fill: var(--accent); opacity: .14; } .dschart .prof { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.dschart .ph { font: italic 600 15px Georgia, 'Times New Roman', serif; fill: var(--fg); }
+.dskey { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; line-height: 1.4; }
+.dskey li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; } .dskey b { font: italic 600 15px Georgia, 'Times New Roman', serif; }
+.dskey em { font: 600 10.5px/1 Inter, system-ui, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; margin-left: 4px; background: var(--hover); color: var(--muted); }
+.dskey em.measured { color: var(--accent); }
+.dschart .grid { stroke: var(--line); } .dschart .sea { fill: #1c7ed6; opacity: .25; }
+.dschart .mk { stroke: var(--fg); stroke-dasharray: 3 4; opacity: .5; } .dschart .mkt { fill: var(--fg); font-weight: 600; }
 .updhead { display: grid; gap: 10px; padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
 .updhead .suphead h2 { font-size: 19px; } .updhead p { margin: 0; font-size: 13px; color: var(--muted); }
 .updchips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -764,6 +784,19 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <button type="button" class="newsmore" data-gloss>Open the glossary</button>
     <p class="abmade">Made by <a href="https://frederik.lilani.dk" target="_blank" rel="noopener">Frederik Lilani</a>. © 2026 Frederik Lilani. Code under the MIT licence, map layers under CC BY 4.0: free to reuse with credit.</p>
   </div></div>
+</dialog>
+<dialog id="descDlg" class="upddlg descdlg" aria-labelledby="descT">
+  <div class="updhead">
+    <div class="suphead"><h2 id="descT">The last minutes, from the side</h2><button type="button" class="iconbtn" id="descX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <p>Height over time, from the end of the fuel to the sea. Only phase c comes from the data (the last two satellite messages); the height at 00:19:29 is not known: choose one.</p>
+    <div class="dsctl">
+      <div class="seg" role="radiogroup" aria-label="Height at 00:19:29"><button type="button" role="radio" data-h="35000">35,000 ft</button><button type="button" role="radio" data-h="30000" aria-checked="true">30,000 ft</button><button type="button" role="radio" data-h="25000">25,000 ft</button></div>
+      <div class="seg" role="radiogroup" aria-label="The dive after 00:19:37"><button type="button" role="radio" data-k="fast" aria-checked="true">Keeps speeding up (to 30,000 ft/min)</button><button type="button" role="radio" data-k="slow">Holds 15,000 ft/min</button></div>
+      <button type="button" class="dsplay" id="dsPlay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>Play</span></button>
+    </div>
+  </div>
+  <div class="updbody"><div class="dsread" id="dsRead" aria-live="polite"></div><svg class="dschart" id="dsChart" viewBox="0 0 640 300" role="img" aria-labelledby="descT"></svg><ol class="dskey" id="dsKey"></ol>
+    <p class="updfoot">A dive that goes on like this; a pilot pulling out of it could glide much further (the layer "If it was glided"). Method and caveats: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/descent.md" target="_blank" rel="noopener">sources/descent.md</a>.</p></div>
 </dialog>
 <dialog id="updDlg" class="upddlg" aria-labelledby="updT">
   <div class="updhead">
@@ -1070,7 +1103,7 @@ function popup(p, file) {
   const html = `<div class="pp">${pic}<h4>${esc(p.what || p.layer || '')}</h4><div class="tags">${tags}</div><dl>` +
     SHOW.filter(k => p[k] !== undefined).map(k => `<dt>${LABEL[k] || cap(k)}</dt><dd>${esc(val(k))}</dd>`).join('') +
     // a published picture we link to instead of hosting (owner 2026-12-01: third-party copyright): first button
-    `</dl>${p.picture_link ? `<a class="dl" href="${esc(p.picture_link)}" target="_blank" rel="noopener">${esc(p.picture_label || 'See the published picture')} ↗</a>${p.picture_credit ? `<div class="cap">${esc(p.picture_credit)}</div>` : ''}<br>` : ''}${p.layer === 'our-suggestion' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/suggestion.md" target="_blank" rel="noopener">Read the reasoning and caveats ↗</a><br>' : ''}${p.live_link ? `<a class="dl" href="${esc(p.live_link)}" target="_blank" rel="noopener">See the live position on MarineTraffic ↗</a><br>` : ''}${p.layer === 'drift-arc' || p.layer === 'drift-paths' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/drift.md" target="_blank" rel="noopener">Method and comparison with CSIRO ↗</a><br>' : ''}${p.layer === 'sightings-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/sightings.md" target="_blank" rel="noopener">Method and limits ↗</a><br>' : ''}${p.layer === 'hydro-perth-canyon' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/hydro.md" target="_blank" rel="noopener">Method, findings and limits ↗</a><br>' : ''}${p.layer === 'ships-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/ships-2014.md" target="_blank" rel="noopener">What this shows and its limits ↗</a><br>' : ''}${p.layer === 'vbd-search-ships' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/satellite-tests.md" target="_blank" rel="noopener">How this was tested ↗</a><br>' : ''}<a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download full-detail GeoJSON ↗</a></div>`;
+    `</dl>${p.picture_link ? `<a class="dl" href="${esc(p.picture_link)}" target="_blank" rel="noopener">${esc(p.picture_label || 'See the published picture')} ↗</a>${p.picture_credit ? `<div class="cap">${esc(p.picture_credit)}</div>` : ''}<br>` : ''}${p.layer === 'descent' && p.dive_vs_ms ? `<a class="dl" href="#descent" data-descent="${esc(p.dive_vs_ms)},${esc(p.dive_accel_ms2)}">Show the descent from the side</a><br>` : ''}${p.layer === 'our-suggestion' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/suggestion.md" target="_blank" rel="noopener">Read the reasoning and caveats ↗</a><br>' : ''}${p.live_link ? `<a class="dl" href="${esc(p.live_link)}" target="_blank" rel="noopener">See the live position on MarineTraffic ↗</a><br>` : ''}${p.layer === 'drift-arc' || p.layer === 'drift-paths' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/drift.md" target="_blank" rel="noopener">Method and comparison with CSIRO ↗</a><br>' : ''}${p.layer === 'sightings-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/sightings.md" target="_blank" rel="noopener">Method and limits ↗</a><br>' : ''}${p.layer === 'hydro-perth-canyon' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/hydro.md" target="_blank" rel="noopener">Method, findings and limits ↗</a><br>' : ''}${p.layer === 'ships-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/ships-2014.md" target="_blank" rel="noopener">What this shows and its limits ↗</a><br>' : ''}${p.layer === 'vbd-search-ships' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/satellite-tests.md" target="_blank" rel="noopener">How this was tested ↗</a><br>' : ''}<a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download full-detail GeoJSON ↗</a></div>`;
   // the links after the list become one row of buttons
   return html.replace(/<\/dl>([\s\S]*)<\/div>$/, (m, l) => `</dl><div class="pf">${l.replace(/<br>/g, '')}</div></div>`);
 }
@@ -2048,6 +2081,58 @@ document.addEventListener('globemove', () => { history.replaceState(null, '', ha
 }
 if (LINK.globe) setMode('globe', LINK.globe);
 
+// ---- the last minutes from the side (owner 2026-12-04, drawn like a flight profile with lettered phases): opened from the
+// descent layer's popup. a level at FL350; b both engines out, down to the chosen height at 00:19:29 (shape not known: a
+// straight line); c the two satellite messages (vertical speed and acceleration from the feature's BFO numbers); d the dive
+// on, either still speeding up (capped at 30,000 ft/min) or holding the 00:19:37 rate; e the sea. A plane rides the line on Play.
+{ const dlg = $('#descDlg'), svg = $('#dsChart'), read = $('#dsRead'), key = $('#dsKey'), FTM = 3.28084, W = 640, H = 300, L = 62, Rt = 18, T = 30, B = 46;
+  const VMAX = -30000 / FTM / 60, OUT = -150, START = -180;   // m/s; seconds from 00:19:29: engines out about 00:17, view from 00:16:30
+  let vs = -22.4, acc = -6.7, h0 = 30000, kind = 'fast', raf = 0;
+  const vAfter = t => { const v = kind === 'fast' || t <= 8 ? vs + acc * t : vs + acc * 8; return Math.max(VMAX, v); };   // m/s at t >= 0
+  const hAt = t => { if (t <= OUT) return 35000; if (t <= 0) return 35000 + (h0 - 35000) * (t - OUT) / -OUT;   // ft
+    let m = h0 / FTM; for (let s = 0; s < t; s += 0.25) m += vAfter(s + 0.125) * Math.min(0.25, t - s); return Math.max(0, m * FTM); };
+  const vAt = t => t <= OUT ? 0 : t <= 0 ? (h0 - 35000) / (-OUT / 60) : vAfter(t) * FTM * 60;   // ft/min
+  const tSea = () => { let t = 0; while (hAt(t) > 0 && t < 900) t += 0.5; return t; };
+  const clock = t => { const s = 19 * 60 + 29 + Math.round(t); return '00:' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(((s % 60) + 60) % 60).padStart(2, '0'); };
+  const fmt = n => Math.round(n).toLocaleString('en');
+  const PH = [['a', 'Level at 35,000 ft on autopilot, the last engine still running', 'assumed'], ['b', 'Both engines out (about 00:17), the autopilot drops out and it starts down. When and how fast is not known', 'assumed'],
+    ['c', 'The two satellite messages, 8 s apart: the descent rate from their frequencies', 'from the data'], ['d', 'The dive goes on', 'assumed'], ['e', 'The sea', '']];
+  function draw(t) {
+    const end = tSea(), t1 = Math.max(60, Math.ceil(end / 30) * 30), span = t1 - START, hMax = 38000;
+    const x = s => L + (W - L - Rt) * (s - START) / span, y = f => T + (H - T - B) * (1 - f / hMax);
+    let g = '';
+    for (const f of [0, 10000, 20000, 30000]) g += `<line class="grid" x1="${L}" x2="${W - Rt}" y1="${y(f)}" y2="${y(f)}"/><text x="${L - 8}" y="${y(f) + 4}" text-anchor="end">${f ? fmt(f) + ' ft' : 'Sea'}</text>`;
+    g += `<rect class="sea" x="${L}" y="${y(0)}" width="${W - L - Rt}" height="${B - 22}"/>`;
+    const pts = []; for (let s = START; s <= end; s += 1) pts.push([x(s), y(hAt(s))]); pts.push([x(end), y(0)]);
+    g += `<path class="area" d="M${x(START)} ${y(0)} L${pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L')} Z"/><path class="prof" d="M${pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L')}"/>`;
+    // the phases: dashed dividers and letters in the band under the axis
+    const cuts = [START, OUT, 0, 8, end, t1];
+    for (let k = 1; k < cuts.length - 1; k++) g += `<line class="mk" x1="${x(cuts[k])}" x2="${x(cuts[k])}" y1="${T}" y2="${H - 4}"/>`;
+    PH.forEach(([l], k) => { const m = (Math.max(cuts[k], START) + cuts[k + 1]) / 2; g += `<text class="ph" x="${x(m)}" y="${H - 10}" text-anchor="middle">${l}</text>`; });
+    g += `<text class="mkt" x="${x(0) - 4}" y="${T - 10}" text-anchor="end">00:19:29</text><text class="mkt" x="${x(8) + 4}" y="${T - 10}">00:19:37</text><text class="mkt" x="${x(end) + 4}" y="${y(0) - 6}">${clock(end)}</text>`;
+    const tt = Math.min(t, end), px = x(tt), py = y(hAt(tt)), dx = x(tt + 2) - x(tt), dy = y(hAt(Math.min(tt + 2, end))) - py, ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    g += `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M-16 -2 L10 -2 Q16 -2 17 0 Q16 2 10 2 L-16 2 Z M-4 -2 L2 -10 L5 -10 L3 -2 Z M-4 2 L2 9 L5 9 L3 2 Z M-16 -2 L-19 -8 L-15 -8 L-11 -2 Z" fill="#d62728" stroke="#fff" stroke-width="1"/></g>`;
+    svg.innerHTML = g;
+    read.innerHTML = `<div><span>Time</span>${clock(tt)} UTC</div><div><span>Height</span>${fmt(hAt(tt))} ft</div><div><span>Going down</span>${fmt(Math.max(0, -vAt(tt)))} ft/min</div><div><span>Sea at</span>${clock(end)}</div>`;
+  }
+  key.innerHTML = PH.map(([l, txt, how]) => `<li><b>${l}</b><span>${txt}${how ? ` <em class="${how === 'assumed' ? 'assumed' : 'measured'}">${how}</em>` : ''}</span></li>`).join('');
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  function play() {
+    stop(); const end = tSea();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(end); return; }
+    const t0 = performance.now(), speed = (end - START) / 9;   // the last minutes in about 9 s
+    const step = now => { const t = Math.min(end, START + (now - t0) / 1000 * speed); draw(t); if (t < end) raf = requestAnimationFrame(step); else raf = 0; };
+    raf = requestAnimationFrame(step);
+  }
+  for (const b of dlg.querySelectorAll('.seg button')) b.addEventListener('click', () => {
+    for (const o of b.parentNode.children) o.setAttribute('aria-checked', o === b ? 'true' : 'false');
+    if (b.dataset.h) h0 = +b.dataset.h; else kind = b.dataset.k; stop(); draw(START); });
+  $('#dsPlay').addEventListener('click', play);
+  $('#descX').addEventListener('click', () => { stop(); dlg.close(); });
+  dlg.addEventListener('close', stop);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-descent]'); if (!b) return; e.preventDefault();
+    [vs, acc] = b.dataset.descent.split(',').map(Number); dlg.showModal(); draw(START); play(); });
+}
 // ---- About dialog (owner 2026-12-04): the button in the tab row, any [data-about] link, or #about opens it
 { const dlg = $('#aboutDlg'), open = () => { if (!dlg.open) { dlg.showModal(); dlg.querySelector('.updbody').scrollTop = 0; } };
   $('#aboutBtn').addEventListener('click', open); $('#aboutBar').addEventListener('click', open);
