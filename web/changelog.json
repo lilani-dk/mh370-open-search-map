@@ -4,6 +4,15 @@
     {
       "date": "2026-12-04",
       "type": "analysis",
+      "title": "What if it circled after 19:41?",
+      "text": "The aircraft turns south as on the main routes, then circles over one spot for a while after the 19:41 handshake. Holds of 15 to 45 minutes fit the satellite data; 60 minutes or more do not. The holds that fit come between about 19:42 and 20:51 UTC, just south of the equator west of Sumatra, and they end the flight further north on the 7th arc: 31.8-35.5°S instead of 38.18°S. The satellite data does not need a hold, and cannot rule a short one out. New layer in What if, off by default; write-up: sources/hold-after.md",
+      "layers": [
+        "ha"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "type": "analysis",
       "title": "What if it circled before turning south?",
       "text": "A late turn alone does not fit the satellite data, but a hold does. If the aircraft circled over one spot just west of where radar lost it, from about 18:40, and then turned south, a turn as late as 19:40 still fits. The longer the hold, the further north it ends on the 7th arc: from 36.65°S after 11 minutes to 28.51°S after 52 minutes. A hold of 40-50 minutes ends around 29-30°S, where the debris drift points. The satellite data cannot tell a hold from no hold, so this shows what a hold would change, not that there was one. New layer in What if, off by default; write-up: sources/loiter-turn.md",
       "layers": [

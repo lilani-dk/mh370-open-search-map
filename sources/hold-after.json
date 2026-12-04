@@ -1,0 +1,598 @@
+{
+ "about": "What if the aircraft held (circled) for a while after 19:41? Turn south as in the main fit, steady mode, a hold of a held length at a fitted time, then the same mode again (track fitted). Same model and settings as src/flight-paths.js. hold_min 0 is the reference with no hold. A thought experiment for the owner (2026-12-04).",
+ "settings": {
+  "wind": true,
+  "ft": 35000,
+  "bias": 150,
+  "bfoSd": 7
+ },
+ "fits": [
+  {
+   "hold_min": 0,
+   "mode": "LNAV",
+   "turn_utc": "18:38:48",
+   "track_deg": 187.1,
+   "mach": 0.834,
+   "chi2": 6.96,
+   "chi2_bto": 3.85,
+   "chi2_bfo": 3.11,
+   "n": 15,
+   "end_0019": {
+    "lat": -38.18,
+    "lon": 88.1
+   },
+   "at_arcs": [
+    {
+     "t": "18:25:27",
+     "lat": 6.74,
+     "lon": 96.01,
+     "bto_res_us": 39,
+     "bfo_res_hz": -3
+    },
+    {
+     "t": "18:28:06",
+     "lat": 6.87,
+     "lon": 95.74,
+     "bto_res_us": -49,
+     "bfo_res_hz": -4
+    },
+    {
+     "t": "18:28:15",
+     "lat": 6.88,
+     "lon": 95.72,
+     "bto_res_us": -35,
+     "bfo_res_hz": -3
+    },
+    {
+     "t": "18:39:58",
+     "lat": 7.25,
+     "lon": 94.61,
+     "bfo_res_hz": -3
+    },
+    {
+     "t": "19:41:03",
+     "lat": -1.05,
+     "lon": 93.58,
+     "bto_res_us": -23,
+     "bfo_res_hz": -8
+    },
+    {
+     "t": "20:41:05",
+     "lat": -9.24,
+     "lon": 92.55,
+     "bto_res_us": 22,
+     "bfo_res_hz": 0
+    },
+    {
+     "t": "21:41:27",
+     "lat": -17.43,
+     "lon": 91.47,
+     "bto_res_us": 23,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "22:41:22",
+     "lat": -25.46,
+     "lon": 90.32,
+     "bto_res_us": -35,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "23:14:03",
+     "lat": -29.76,
+     "lon": 89.63,
+     "bfo_res_hz": 8
+    },
+    {
+     "t": "00:11:00",
+     "lat": -37.13,
+     "lon": 88.31,
+     "bto_res_us": 5,
+     "bfo_res_hz": 3
+    },
+    {
+     "t": "00:19:29",
+     "lat": -38.18,
+     "lon": 88.1,
+     "bto_res_us": 21,
+     "bfo_res_hz": 78
+    }
+   ]
+  },
+  {
+   "hold_min": 15,
+   "mode": "LNAV",
+   "turn_utc": "18:37:45",
+   "track_deg": 184,
+   "mach": 0.745,
+   "hold_from_utc": "20:36:26",
+   "hold_to_utc": "20:51:26",
+   "hold_at": {
+    "lat": -6.9,
+    "lon": 93.24
+   },
+   "track_after_deg": 173.9,
+   "chi2": 1.11,
+   "chi2_bto": 0.1,
+   "chi2_bfo": 1.02,
+   "n": 14,
+   "end_0019": {
+    "lat": -32.08,
+    "lon": 96.32
+   },
+   "at_arcs": [
+    {
+     "t": "18:25:27",
+     "lat": 6.79,
+     "lon": 95.9,
+     "bto_res_us": -4,
+     "bfo_res_hz": 2
+    },
+    {
+     "t": "18:28:06",
+     "lat": 6.97,
+     "lon": 95.55,
+     "bto_res_us": -125,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "18:28:15",
+     "lat": 6.98,
+     "lon": 95.53,
+     "bto_res_us": -113,
+     "bfo_res_hz": 2
+    },
+    {
+     "t": "18:39:58",
+     "lat": 7.33,
+     "lon": 94.22,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "19:41:03",
+     "lat": -0.11,
+     "lon": 93.71,
+     "bto_res_us": 2,
+     "bfo_res_hz": -3
+    },
+    {
+     "t": "20:41:05",
+     "lat": -6.9,
+     "lon": 93.24,
+     "bto_res_us": -1,
+     "in_hold": true
+    },
+    {
+     "t": "21:41:27",
+     "lat": -12.95,
+     "lon": 93.9,
+     "bto_res_us": 3,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "22:41:22",
+     "lat": -20.21,
+     "lon": 94.74,
+     "bto_res_us": -5,
+     "bfo_res_hz": -3
+    },
+    {
+     "t": "23:14:03",
+     "lat": -24.17,
+     "lon": 95.23,
+     "bfo_res_hz": 2
+    },
+    {
+     "t": "00:11:00",
+     "lat": -31.07,
+     "lon": 96.17,
+     "bto_res_us": -1,
+     "bfo_res_hz": -4
+    },
+    {
+     "t": "00:19:29",
+     "lat": -32.08,
+     "lon": 96.32,
+     "bto_res_us": 13,
+     "bfo_res_hz": 70
+    }
+   ]
+  },
+  {
+   "hold_min": 30,
+   "mode": "LNAV",
+   "turn_utc": "18:25:37",
+   "track_deg": 194.5,
+   "mach": 0.808,
+   "hold_from_utc": "19:44:22",
+   "hold_to_utc": "20:14:22",
+   "hold_at": {
+    "lat": -3.41,
+    "lon": 93.29
+   },
+   "track_after_deg": 181.5,
+   "chi2": 3.33,
+   "chi2_bto": 1.95,
+   "chi2_bfo": 1.38,
+   "n": 15,
+   "end_0019": {
+    "lat": -35.49,
+    "lon": 92.32
+   },
+   "at_arcs": [
+    {
+     "t": "18:25:27",
+     "lat": 6.77,
+     "lon": 95.94,
+     "bto_res_us": 11,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "18:28:06",
+     "lat": 6.47,
+     "lon": 95.84,
+     "bto_res_us": -30,
+     "bfo_res_hz": -61
+    },
+    {
+     "t": "18:28:15",
+     "lat": 6.45,
+     "lon": 95.83,
+     "bto_res_us": -13,
+     "bfo_res_hz": -60
+    },
+    {
+     "t": "18:39:58",
+     "lat": 4.94,
+     "lon": 95.44,
+     "bfo_res_hz": -3
+    },
+    {
+     "t": "19:41:03",
+     "lat": -2.98,
+     "lon": 93.4,
+     "bto_res_us": 0,
+     "bfo_res_hz": -6
+    },
+    {
+     "t": "20:41:05",
+     "lat": -6.97,
+     "lon": 93.19,
+     "bto_res_us": -11,
+     "bfo_res_hz": 0
+    },
+    {
+     "t": "21:41:27",
+     "lat": -14.95,
+     "lon": 92.98,
+     "bto_res_us": 30,
+     "bfo_res_hz": 0
+    },
+    {
+     "t": "22:41:22",
+     "lat": -22.84,
+     "lon": 92.75,
+     "bto_res_us": -23,
+     "bfo_res_hz": -2
+    },
+    {
+     "t": "23:14:03",
+     "lat": -27.12,
+     "lon": 92.61,
+     "bfo_res_hz": 5
+    },
+    {
+     "t": "00:11:00",
+     "lat": -34.42,
+     "lon": 92.36,
+     "bto_res_us": 0,
+     "bfo_res_hz": 0
+    },
+    {
+     "t": "00:19:29",
+     "lat": -35.49,
+     "lon": 92.32,
+     "bto_res_us": 19,
+     "bfo_res_hz": 74
+    }
+   ]
+  },
+  {
+   "hold_min": 45,
+   "mode": "LNAV",
+   "turn_utc": "18:26:35",
+   "track_deg": 193.5,
+   "mach": 0.774,
+   "hold_from_utc": "19:42:03",
+   "hold_to_utc": "20:27:03",
+   "hold_at": {
+    "lat": -2.54,
+    "lon": 93.54
+   },
+   "track_after_deg": 174.8,
+   "chi2": 8.7,
+   "chi2_bto": 7.18,
+   "chi2_bfo": 1.52,
+   "n": 15,
+   "end_0019": {
+    "lat": -31.84,
+    "lon": 96.57
+   },
+   "at_arcs": [
+    {
+     "t": "18:25:27",
+     "lat": 6.78,
+     "lon": 95.93,
+     "bto_res_us": 7,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "18:28:06",
+     "lat": 6.66,
+     "lon": 95.74,
+     "bto_res_us": -60,
+     "bfo_res_hz": -59
+    },
+    {
+     "t": "18:28:15",
+     "lat": 6.64,
+     "lon": 95.74,
+     "bto_res_us": -43,
+     "bfo_res_hz": -58
+    },
+    {
+     "t": "18:39:58",
+     "lat": 5.19,
+     "lon": 95.39,
+     "bfo_res_hz": -1
+    },
+    {
+     "t": "19:41:03",
+     "lat": -2.42,
+     "lon": 93.57,
+     "bto_res_us": 37,
+     "bfo_res_hz": -4
+    },
+    {
+     "t": "20:41:05",
+     "lat": -4.32,
+     "lon": 93.7,
+     "bto_res_us": -56,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "21:41:27",
+     "lat": -11.94,
+     "lon": 94.42,
+     "bto_res_us": 34,
+     "bfo_res_hz": -2
+    },
+    {
+     "t": "22:41:22",
+     "lat": -19.51,
+     "lon": 95.17,
+     "bto_res_us": -17,
+     "bfo_res_hz": -5
+    },
+    {
+     "t": "23:14:03",
+     "lat": -23.63,
+     "lon": 95.6,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "00:11:00",
+     "lat": -30.8,
+     "lon": 96.43,
+     "bto_res_us": -2,
+     "bfo_res_hz": -5
+    },
+    {
+     "t": "00:19:29",
+     "lat": -31.84,
+     "lon": 96.57,
+     "bto_res_us": 19,
+     "bfo_res_hz": 69
+    }
+   ]
+  },
+  {
+   "hold_min": 60,
+   "mode": "CMT",
+   "turn_utc": "18:39:53",
+   "track_deg": 180.2,
+   "mach": 0.715,
+   "hold_from_utc": "19:53:00",
+   "hold_to_utc": "20:53:00",
+   "hold_at": {
+    "lat": -0.78,
+    "lon": 94.1
+   },
+   "track_after_deg": 160.6,
+   "chi2": 41.24,
+   "chi2_bto": 33.48,
+   "chi2_bfo": 7.76,
+   "n": 14,
+   "end_0019": {
+    "lat": -23.13,
+    "lon": 103.07
+   },
+   "at_arcs": [
+    {
+     "t": "18:25:27",
+     "lat": 6.79,
+     "lon": 95.9,
+     "bto_res_us": -5,
+     "bfo_res_hz": 2
+    },
+    {
+     "t": "18:28:06",
+     "lat": 6.97,
+     "lon": 95.54,
+     "bto_res_us": -127,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "18:28:15",
+     "lat": 6.98,
+     "lon": 95.52,
+     "bto_res_us": -115,
+     "bfo_res_hz": 2
+    },
+    {
+     "t": "18:39:58",
+     "lat": 7.74,
+     "lon": 93.94,
+     "bfo_res_hz": 3
+    },
+    {
+     "t": "19:41:03",
+     "lat": 0.61,
+     "lon": 94.07,
+     "bto_res_us": 139,
+     "bfo_res_hz": -1
+    },
+    {
+     "t": "20:41:05",
+     "lat": -0.78,
+     "lon": 94.1,
+     "bto_res_us": -87,
+     "in_hold": true
+    },
+    {
+     "t": "21:41:27",
+     "lat": -6.02,
+     "lon": 96.1,
+     "bto_res_us": -34,
+     "bfo_res_hz": -2
+    },
+    {
+     "t": "22:41:22",
+     "lat": -12.49,
+     "lon": 98.61,
+     "bto_res_us": -1,
+     "bfo_res_hz": -10
+    },
+    {
+     "t": "23:14:03",
+     "lat": -16.04,
+     "lon": 100.03,
+     "bfo_res_hz": -6
+    },
+    {
+     "t": "00:11:00",
+     "lat": -22.21,
+     "lon": 102.66,
+     "bto_res_us": 3,
+     "bfo_res_hz": -15
+    },
+    {
+     "t": "00:19:29",
+     "lat": -23.13,
+     "lon": 103.07,
+     "bto_res_us": 24,
+     "bfo_res_hz": 59
+    }
+   ]
+  },
+  {
+   "hold_min": 90,
+   "mode": "LNAV",
+   "turn_utc": "18:29:16",
+   "track_deg": 189,
+   "mach": 0.6,
+   "hold_from_utc": "19:42:03",
+   "hold_to_utc": "21:12:03",
+   "hold_at": {
+    "lat": -0.07,
+    "lon": 94.26
+   },
+   "track_after_deg": 132.9,
+   "chi2": 157.24,
+   "chi2_bto": 139.31,
+   "chi2_bfo": 17.93,
+   "n": 14,
+   "end_0019": {
+    "lat": -11.92,
+    "lon": 107.31
+   },
+   "at_arcs": [
+    {
+     "t": "18:25:27",
+     "lat": 6.79,
+     "lon": 95.9,
+     "bto_res_us": -4,
+     "bfo_res_hz": 2
+    },
+    {
+     "t": "18:28:06",
+     "lat": 6.97,
+     "lon": 95.54,
+     "bto_res_us": -126,
+     "bfo_res_hz": 1
+    },
+    {
+     "t": "18:28:15",
+     "lat": 6.98,
+     "lon": 95.52,
+     "bto_res_us": -114,
+     "bfo_res_hz": 2
+    },
+    {
+     "t": "18:39:58",
+     "lat": 6.01,
+     "lon": 95.22,
+     "bfo_res_hz": 8
+    },
+    {
+     "t": "19:41:03",
+     "lat": 0.03,
+     "lon": 94.28,
+     "bto_res_us": 237,
+     "bfo_res_hz": 5
+    },
+    {
+     "t": "20:41:05",
+     "lat": -0.07,
+     "lon": 94.26,
+     "bto_res_us": -40,
+     "in_hold": true
+    },
+    {
+     "t": "21:41:27",
+     "lat": -1.94,
+     "lon": 96.28,
+     "bto_res_us": -241,
+     "bfo_res_hz": 7
+    },
+    {
+     "t": "22:41:22",
+     "lat": -5.77,
+     "lon": 100.43,
+     "bto_res_us": 26,
+     "bfo_res_hz": -7
+    },
+    {
+     "t": "23:14:03",
+     "lat": -7.87,
+     "lon": 102.74,
+     "bfo_res_hz": -8
+    },
+    {
+     "t": "00:11:00",
+     "lat": -11.4,
+     "lon": 106.71,
+     "bto_res_us": 19,
+     "bfo_res_hz": -25
+    },
+    {
+     "t": "00:19:29",
+     "lat": -11.92,
+     "lon": 107.31,
+     "bto_res_us": 16,
+     "bfo_res_hz": 48
+    }
+   ]
+  }
+ ]
+}
