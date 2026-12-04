@@ -519,6 +519,7 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .ds3l span.ph { font: italic 600 15px Georgia, 'Times New Roman', serif; background: none; border: 0; padding: 0; }
 .ds3l span.arc { color: #f08c00; border-color: color-mix(in srgb, #f08c00 45%, transparent); }
 .ds3n { position: absolute; left: 10px; right: 10px; bottom: 6px; margin: 0; font-size: 11px; color: var(--muted); pointer-events: none; }
+@media (max-width: 600px) { .ds3d { aspect-ratio: 1 / 1.1; } .ds3l span { white-space: normal; max-width: 140px; text-align: center; } }   /* phones: a taller 3D view, the profile framed to fit it */
 .dschart .grid { stroke: var(--line); } .dschart .sea { fill: #1c7ed6; opacity: .25; }
 .dschart .mk { stroke: var(--fg); stroke-dasharray: 3 4; opacity: .5; } .dschart .mkt { fill: var(--fg); font-weight: 600; }
 .updhead { display: grid; gap: 10px; padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
@@ -2216,9 +2217,13 @@ if (LINK.globe) setMode('globe', LINK.globe);
         label(new THREE.Vector3(f0[0] + 5, .2, f0[1] + 1.6), '', 'No-pilot simulations ended in here (ATSB 2015)'); }
       splash = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.8, 48), new THREE.MeshBasicMaterial({ color: fg, transparent: true, opacity: .8, side: THREE.DoubleSide })); splash.rotation.x = -Math.PI / 2; splash.position.copy(V(end, 0)).setY(.05); splash.renderOrder = 3; splash.material.depthTest = false; splash.visible = false; world.add(splash);
       // frame the whole profile: a sphere around it, seen from the front, a little from the left and above
+      frame();
+    }
+    // frame the whole profile (again on every resize, until the reader turns the view)
+    function frame() {
       const zs = GT.map(p => p[1]), xs = GT.map(p => p[0]), lo = new THREE.Vector3(Math.min(...xs), 0, Math.min(-2, ...zs)), hi = new THREE.Vector3(Math.max(...xs) + 2, Y(38000), 2), c = lo.clone().add(hi).multiplyScalar(.5), rad = lo.distanceTo(hi) / 2;
-      const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect), dist = rad / Math.sin(Math.min(vf, hf)) * .92;
-      plane.scale.setScalar(rad * .24);   // the plane is a symbol, not to scale: sized to the framed scene so it reads the same in every option
+      const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect), dist = rad / Math.sin(Math.min(vf, hf)) * (cam.aspect < 1 ? 1.08 : .92);
+      plane.scale.setScalar(rad * .15);   // the plane is a symbol, not to scale: sized to the framed scene so it reads the same in every option
       ctl.target.copy(c); if (!moved) cam.position.copy(c).add((kind === 'turn' ? new THREE.Vector3(-.55, .8, .75) : new THREE.Vector3(-.28, .45, 1)).normalize().multiplyScalar(dist)); ctl.update(); render();
     }
     const tmp = new THREE.Vector3();
@@ -2229,7 +2234,7 @@ if (LINK.globe) setMode('globe', LINK.globe);
       if (splash) { splash.visible = tt >= end - .5; } render(); }
     const ctl = new OrbitControls(cam, cv); ctl.enableZoom = false; ctl.enablePan = false; ctl.minPolarAngle = .35; ctl.maxPolarAngle = 1.5; let moved = false;
     ctl.addEventListener('change', () => { render(); }); ctl.addEventListener('start', () => { moved = true; });
-    function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); render(); }
+    function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (GT.length && !moved) frame(); else render(); }
     new ResizeObserver(size).observe(box);
     return { path, at, size };
   }
