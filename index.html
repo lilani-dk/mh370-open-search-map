@@ -163,6 +163,8 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 .pp .dl:hover { text-decoration: underline; }
 .leaflet-marker-icon.ship { background: none; border: 0; display: flex; align-items: center; gap: 4px; width: auto !important; white-space: nowrap; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
 .leaflet-marker-icon.ship.old svg path { fill: #adb5bd; }
+/* the ship and its label come above every other marker and callout box while hovered or focused (owner 2026-12-04) */
+.leaflet-marker-icon.ship:hover, .leaflet-marker-icon.ship:focus, .leaflet-marker-icon.ship:focus-within { z-index: 100001 !important; }
 .leaflet-marker-icon.ship.old span { color: #ced4da; }
 .leaflet-marker-icon.sat { background: none; border: 0; display: flex; align-items: center; gap: 5px; width: auto !important; white-space: nowrap; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
 .leaflet-marker-icon.sat span { font: 500 11.5px/1.35 system-ui, sans-serif; color: #fff; background: rgba(15,20,30,.8); padding: 3px 6px; border-radius: 6px; }
@@ -1074,8 +1076,10 @@ function popup(p, file) {
 // the search ship: an SVG ship icon pointing along its last heading, with its name
 function shipIcon(p, ll) {
   const svg = `<svg viewBox="0 0 24 24" width="26" height="26" style="transform:rotate(${p.heading_deg || 0}deg)"><path d="M12 2 L17 9 L17 21 L7 21 L7 9 Z" fill="#fab005" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.2" fill="#111"/></svg>`;
-  const old = p.age_days > 7 || p.method === 'read by hand', label = p.method === 'read by hand' ? 'last reported position' : 'last known position', day = p.seen_utc ? new Date(p.seen_utc.replace(' ', 'T') + 'Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  return L.marker(ll, { icon: L.divIcon({ className: 'ship' + (old ? ' old' : ''), html: `${svg}<span><b>${esc(p.ship)}</b>${old ? `<br>${label}<br>${esc(day)}` : ''}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: true, title: '' });
+  // hourly positions read from MH370-CAPTION (src/caption-track.js) are current: yellow, with the hour in the label
+  const auto = p.method === 'read automatically every hour', old = !auto && (p.age_days > 7 || p.method === 'read by hand'), label = old || auto ? (p.method === 'read by hand' || auto ? 'last reported position' : 'last known position') : '';
+  const t = p.seen_utc ? new Date(p.seen_utc.replace(' ', 'T') + 'Z') : null, day = t ? t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + (auto ? ', ' + p.seen_utc.slice(11, 16) + ' UTC' : '') : '';
+  return L.marker(ll, { icon: L.divIcon({ className: 'ship' + (old ? ' old' : ''), html: `${svg}<span><b>${esc(p.ship)}</b>${label ? `<br>${label}<br>${esc(day)}` : ''}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: true, title: '', riseOnHover: true, riseOffset: 100001 });
 }
 // the satellite of the arcs (src/satellite.js): an SVG satellite with its name. Both arc layers bring it along, so when
 // both are on only the first copy is shown

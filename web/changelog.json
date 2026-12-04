@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-04",
+      "type": "update",
+      "title": "The search ship, updated every hour",
+      "text": "ARMADA 86 05's position now comes every hour from MH370-CAPTION's public Armada tracking map (hourly AIS, about 90 minutes behind real time), while Global Fishing Watch has nothing newer. The route shows every hourly position since the ship left Singapore, and the ship's popup says where each position comes from. Hovering the ship brings it above the other labels.",
+      "layers": [
+        "sl"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "analysis",
       "title": "The flaperon, drifting the way it was measured to drift",
       "text": "Two more checks of the drift test. First, every Indian Ocean coast weighed by how likely a piece there would be found and reported (people living within 10 km of 882 stretches of coast): the answer stays at 30-31.5°S with at most 3% at 33-40°S, so the empty Western Australian beaches were never what decided. Second, each piece drifting the way its kind would. Only the flaperon has a measured leeway: in tank tests it sailed at 3.29% of the wind, 18° to the left. With that, the flaperon on its own points to 30-38°S, half or more of it inside the searched 33-40°S, and its best start with satellite winds is 37.75°S. With the other published flaperon settings it points north again. The other 18 pieces have no measured leeway, and every choice keeps them north of 33°S. The drift layer on the map is unchanged. Write-ups: sources/drift-reporting.md and sources/drift-leeway.md",

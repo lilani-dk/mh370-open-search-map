@@ -16,6 +16,10 @@ const PHOTO = { 'ARMADA 86 05': { image: 'images/ship/armada-86-05.webp', image_
   image_credit: 'Photo: © Simon Oates, via MarineTraffic (marinetraffic.com/en/ais/details/ships/shipid:9754405). Not covered by this map\'s CC BY licence.' } };
 const { seaLine } = require('./sea-route');
 const MANUAL =JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'manual-positions.json'), 'utf8')).positions;
+// Hourly positions read automatically from MH370-CAPTION's Armada tracking map (src/caption-track.js, run every hour)
+const CAPTION = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'caption-positions.json'), 'utf8')); } catch { return { positions: [] }; } })();
+const CAPTION_AUTO = { read_from: "MH370-CAPTION's Armada tracking map (read automatically every hour)", source: CAPTION.source, uncertainty_km: 1, auto: true,
+  position_basis: "Coordinates as published in MH370-CAPTION's tracking data (hourly AIS, about 90 minutes behind real time; CAPTION does not name its AIS feed)." };
 const iso = d => d.toISOString().slice(0, 10);
 const VOYAGES = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'ship-voyage.json'), 'utf8')).voyages;
 // the 2025-26 search zone: its outer ring and the centre of its points (the assumed end of the en-route line)
@@ -51,9 +55,14 @@ async function events(id, from, to) {
     else { pts = await events(id, from, to); source = 'GFW AIS events only (port visits and slow movement)'; note = `GFW's hourly position service was unavailable${p.error ? ' (' + p.error.split(':')[0] + ')' : ''}, so the route only joins the ship's recorded events and can be days old. It switches to hourly positions automatically when GFW restores them.`; }
     // Positions read by hand (sources/manual-positions.json), only while newer than GFW's last: GFW takes over again by itself
     const lastGfw = pts.length ? pts[pts.length - 1].t : '';
-    const manual = MANUAL.filter(m => m.ship === name).map(m => ({ ...m, t: m.utc.replace(' ', 'T') + ':00Z' })).filter(m => !lastGfw || Date.parse(m.t) > Date.parse(lastGfw));
-    for (const m of manual) pts.push({ t: m.t, x: m.lon, y: m.lat, what: 'reported position (read by hand)', manual: m });
-    if (manual.length) note = (note ? note + ' ' : '') + 'The newest point was read by hand from a public source because GFW has nothing newer yet; see its own popup for how exact it is.';
+    // CAPTION's hourly positions replace the hand-read ones in the hours they cover (the same public source, read by a script)
+    const auto = CAPTION.positions.filter(m => m.ship === name).map(m => ({ ...CAPTION_AUTO, ...m, status: m.speed_kn == null ? undefined : m.speed_kn < 0.5 ? 'Not moving' : 'Underway', t: m.utc.replace(' ', 'T') + ':00Z' }));
+    const autoFrom = auto.length ? Date.parse(auto[0].t) : Infinity;
+    const manual = [...MANUAL.filter(m => m.ship === name).map(m => ({ ...m, t: m.utc.replace(' ', 'T') + ':00Z' })).filter(m => Date.parse(m.t) < autoFrom), ...auto]
+      .filter(m => !lastGfw || Date.parse(m.t) > Date.parse(lastGfw));
+    for (const m of manual) pts.push({ t: m.t, x: m.lon, y: m.lat, what: m.auto ? 'reported position (MH370-CAPTION, hourly AIS)' : 'reported position (read by hand)', manual: m });
+    pts.sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
+    if (manual.length) note = (note ? note + ' ' : '') + (manual.some(m => m.auto) ? "The points after GFW's last are hourly AIS positions from MH370-CAPTION's public tracking map, read automatically every hour; see the ship's popup." : 'The newest point was read by hand from a public source because GFW has nothing newer yet; see its own popup for how exact it is.');
     if (!pts.length) { console.log(name, 'no data in the last', DAYS, 'days'); continue; }
     const last = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null;
     const common = { layer: 'oi-ship-live', ship: name, source, note, method: 'observed', fetched: iso(now), licence };
@@ -75,8 +84,9 @@ async function events(id, from, to) {
       // The ship's photo: © Simon Oates via MarineTraffic, used with credit (owner 2026-12-01); NOT under this repo's CC BY
       // licence, see LICENSE-DATA.md. No freely licensed photo of the ship exists.
       ...(PHOTO[name] || {}),
-      ...(last.manual ? { what: `${name}: last reported position`, last_event: 'position read by hand from a public AIS page', source: last.manual.source, method: 'read by hand',
-        note: `Global Fishing Watch has nothing newer than ${lastGfw ? lastGfw.slice(0, 10) : 'this'} (its hourly position service is down), so this position was read by hand from ${last.manual.read_from || "MarineTraffic's public page"}. It could be off by up to ${last.manual.uncertainty_km} km. GFW takes over again as soon as it has a newer position.`, heading_deg: last.manual.course_deg, speed_kn: last.manual.speed_kn, status: last.manual.status,
+      ...(last.manual ? { what: `${name}: last reported position`, last_event: last.manual.auto ? 'hourly AIS position from MH370-CAPTION' : 'position read by hand from a public AIS page', source: last.manual.source, method: last.manual.auto ? 'read automatically every hour' : 'read by hand',
+        note: last.manual.auto ? `Global Fishing Watch has nothing newer than ${lastGfw ? lastGfw.slice(0, 10) : 'this'}, so this is the newest position on MH370-CAPTION's public Armada tracking map, which this map reads every hour. CAPTION updates hourly, about 90 minutes behind real time, and does not name its AIS feed. GFW takes over again as soon as it has a newer position.`
+          : `Global Fishing Watch has nothing newer than ${lastGfw ? lastGfw.slice(0, 10) : 'this'} (its hourly position service is down), so this position was read by hand from ${last.manual.read_from || "MarineTraffic's public page"}. It could be off by up to ${last.manual.uncertainty_km} km. GFW takes over again as soon as it has a newer position.`, heading_deg: last.manual.course_deg, speed_kn: last.manual.speed_kn, status: last.manual.status,
         departed: last.manual.departed, destination: last.manual.destination, eta_utc: last.manual.eta_utc, uncertainty_km: last.manual.uncertainty_km, position_basis: last.manual.position_basis } : {}) } });
     console.log(`${name}: ${pts.length} points from ${source.split(' (')[0]}; last ${last.t.slice(0, 16)} at ${last.y.toFixed(2)}, ${last.x.toFixed(2)}`);
     // En route (owner 2026-12-01): where the ship says it is going (sources/ship-voyage.json). The destination is not a
