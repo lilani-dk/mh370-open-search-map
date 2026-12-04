@@ -919,6 +919,11 @@ const fitDefault = opts => MODE === 'globe' ? G.fit(DEFAULT_BOUNDS) : map.fitBou
 // never zooms out so far that the region is smaller than the screen
 const REGION = L.latLngBounds([-70, -20], [45, 190]);
 const map = L.map('map', { preferCanvas: true, zoomControl: false, maxBounds: REGION, maxBoundsViscosity: 1, maxZoom: 14 });
+// Dots always on top of lines and areas (owner 2026-12-04): lines and dots share one canvas, drawn in the order they were
+// added, so a layer switched on later covered earlier dots. After anything is added, every dot is moved back to the top,
+// in its own order (the measuring and drawing tools have their own panes).
+{ let t = 0; map.on('layeradd', () => { if (t) return; t = requestAnimationFrame(() => { t = 0;
+  map.eachLayer(l => { if (l instanceof L.CircleMarker && l.options.pane === 'overlayPane' && l._map) l.bringToFront(); }); }); }); }
 // Dots are small and often sit under filled areas, which would take the click (owner 2026-12-01: hard to hit). A click or
 // tap within NEAR px of a dot opens that dot's popup first, whatever lies on top; the cursor shows it when near. Caught in
 // the capture phase on the map container, before the canvas hands the click to the topmost shape.
