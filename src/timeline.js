@@ -43,11 +43,11 @@ for (const [k, list] of Object.entries(pubs)) {
 // the map's own research (owner 2026-12-04): analyses, layers and data updates only; site changes (features, fixes, navigation...)
 // stay on the Updates page. An entry can opt in or out with "timeline": true / false
 const ON_TIMELINE = new Set(['analysis', 'layer', 'update']);
-for (const c of CL.filter(c => c.timeline ?? ON_TIMELINE.has(c.type))) out.push({ date: c.date, precision: 'day', cat: 'map', title: c.title, text: c.text, source: 'This map (Updates)', map: (c.layers || []).length ? `4/-25/95/l=${c.layers.join('.')}` : '',
+for (const c of CL.filter(c => c.timeline ?? ON_TIMELINE.has(c.type))) out.push({ date: c.date, precision: 'day', cat: c.type === 'analysis' ? 'analysis' : 'map', title: c.title, text: c.text, source: c.type === 'analysis' ? 'My analysis (Updates)' : 'This map (Updates)', map: (c.layers || []).length ? `4/-25/95/l=${c.layers.join('.')}` : '',
   link: c.link && String(c.link.url).startsWith('https://') ? { url: c.link.url, label: c.link.label || 'Open' } : undefined });
 
 // newest first; on the same day: map changes last, so MH370 events lead
-const rank = { map: 1 };
+const rank = { analysis: 1, map: 1 };   // the owner's analyses (owner 2026-12-04) under their own label, not "This map"
 out.sort((a, b) => (b.date + (b.end || '')).localeCompare(a.date + (a.end || '')) || (rank[a.cat] || 0) - (rank[b.cat] || 0));
 fs.writeFileSync(path.join(ROOT, 'web', 'timeline.json'), JSON.stringify({ generated: new Date().toISOString().slice(0, 10), entries: out }) + '\n');
 const by = out.reduce((a, e) => (a[e.cat] = (a[e.cat] || 0) + 1, a), {});

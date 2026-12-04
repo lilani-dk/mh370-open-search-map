@@ -30,18 +30,18 @@
   --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
   --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
-  --c-flight: #e8890c; --c-search: #1c7ed6; --c-debris: #d6336c; --c-report: #7c3aed; --c-map: #0ca678;
+  --c-flight: #e8890c; --c-search: #1c7ed6; --c-debris: #d6336c; --c-report: #7c3aed; --c-map: #0ca678; --c-analysis: #1098ad;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
   --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
   --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
-  --c-flight: #fab005; --c-search: #4dabf7; --c-debris: #f06595; --c-report: #b197fc; --c-map: #38d9a9; } }
+  --c-flight: #fab005; --c-search: #4dabf7; --c-debris: #f06595; --c-report: #b197fc; --c-map: #38d9a9; --c-analysis: #66d9e8; } }
 :root[data-theme="dark"] {
   --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
   --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
   --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
-  --c-flight: #fab005; --c-search: #4dabf7; --c-debris: #f06595; --c-report: #b197fc; --c-map: #38d9a9; }
+  --c-flight: #fab005; --c-search: #4dabf7; --c-debris: #f06595; --c-report: #b197fc; --c-map: #38d9a9; --c-analysis: #66d9e8; }
 * { box-sizing: border-box; }
 /* the map's slim scrollbar (index.html) for the page */
 html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
@@ -160,7 +160,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
 <header class="wrap top">
   <div>
     <h1>Timeline</h1>
-    <p>Everything from the first recorded data to today, newest first: the flight, the searches, the debris, the reports and estimates, and this map's own analyses and layers (changes to the site are under <a href="../updates/">Updates</a>). Each entry carries its source.</p>
+    <p>Everything from the first recorded data to today, newest first: the flight, the searches, the debris, the reports and estimates, my own analyses, and the map's layers and data updates (changes to the site are under <a href="../updates/">Updates</a>). Each entry carries its source.</p>
   </div>
 </header>
 <div class="bar"><div class="wrap">
@@ -178,8 +178,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
 <script>
 (async () => {
   const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const CAT = { flight: ['The flight', 'var(--c-flight)'], search: ['Searches', 'var(--c-search)'], debris: ['Debris', 'var(--c-debris)'], report: ['Reports and estimates', 'var(--c-report)'], map: ['This map', 'var(--c-map)'] };
-  const TAG = { flight: 'The flight', search: 'Search', debris: 'Debris', report: 'Report', map: 'This map' };
+  const CAT = { flight: ['The flight', 'var(--c-flight)'], search: ['Searches', 'var(--c-search)'], debris: ['Debris', 'var(--c-debris)'], report: ['Reports and estimates', 'var(--c-report)'], analysis: ['Analysis', 'var(--c-analysis)'], map: ['This map', 'var(--c-map)'] };
+  const TAG = { flight: 'The flight', search: 'Search', debris: 'Debris', report: 'Report', analysis: 'Analysis', map: 'This map' };
   const day = (d, p) => { const o = p === 'year' ? { year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' }; return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }); };
   const MAPI = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>';
   let T; try { T = await (await fetch('../web/timeline.json', { cache: 'no-cache' })).json(); } catch { $('#tl').innerHTML = '<p class="empty">Could not load the timeline.</p>'; return; }
