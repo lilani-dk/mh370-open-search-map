@@ -14,7 +14,7 @@ const LINKS = [
   ['updates/', 'Updates', 'Updates: what changed on the map', '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>'],
   ['about/', 'About', 'About this map', '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'],
 ];
-const SPLIT = 'last-minutes/';   // two cards, like the map's toolbar groups: the explainers, then the flight's end and About
+const SPLIT = 'updates/';   // two cards, like the map's toolbar groups: the explainers (owner 2026-12-05: The last minutes and The search joined them), then Updates and About
 for (const [dir] of LINKS) {
   const file = path.join(ROOT, dir, 'index.html'); if (!fs.existsSync(file)) { console.warn('missing', file); continue; }
   const up = dir ? '../' : '';

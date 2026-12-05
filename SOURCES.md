@@ -190,6 +190,11 @@
   Kongsberg's news stories of January 2018 (MH370) and December 2018 (HUGIN Superior).
 - **Malay Mail, 24 January 2026** (Malaysia's progress report: three Hugin AUVs on Armada 86 05) and **AP via PBS NewsHour,
   31 December 2025 and 8 March 2026** (two AUVs reported at the start; no find, no fee, 70 million US dollars).
+- **Images of shipwreck #1 (IOS-001) in the "How much detail" tiles.** ATSB Figures 67, 68 and 69 (pp.92-93 of the 2017
+  report, marked "Source: ATSB"), used under CC BY 3.0 AU (https://creativecommons.org/licenses/by/3.0/au/), credit
+  "Source: Australian Transport Safety Bureau"; taken from the PDF unchanged and saved as WebP in `images/search/`. The 5 m
+  crop is the existing `images/sonar/wreck-ios-001.webp` from Geoscience Australia's mosaic (CC BY 4.0, see above). No
+  public synthetic aperture sonar image exists; that tile is a marked drawing. Details in `sources/search-tech.md`.
 
 ## Background
 

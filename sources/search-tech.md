@@ -1,7 +1,9 @@
 # How the search works: the numbers and their sources
 
 *Frederik Lilani and Claude, 5 December 2026. Page: `search-tech/index.html`. Every number on the page is listed here
-with its source. The 3D scenes, diagrams and detail tiles are drawings to explain the idea, not to scale and not real data.*
+with its source. The 3D scenes (including the two sonar figures: the cross-section and the lawnmower pattern) are
+drawings to explain the idea, not real data; the lawnmower's swath and line spacing are to scale, the vehicle is not. Five
+of the six "How much detail" tiles are real images of one wreck, credited below; the sixth is a marked drawing.*
 
 ## Sources
 
@@ -96,7 +98,34 @@ settings used in 2025-26 are not published, so this is not a claim about them.
 | Re-imaging altitude for shipwreck #2 | about 35 m | Fugro p.29 of 52 |
 | "probably outcropping rocks" | first note on FE0019 (IOS-001) | GA contacts layer, `sources/sonar-contacts.md` |
 | AF447 | debris field about 600 m × 200 m at 3,980 m; searched 2009-2011 | ATSB p.53 |
-| Detail tiles | 5 m public mosaic; about 0.7 m deep tow (approximate); 10 cm ProSAS; 5 cm HISAS 1032 | `SOURCES.md` (data availability); ATSB p.59; K6000 |
+| Shipwreck #1 = IOS-001 = FE0019 (Class 1); a 19th-century wooden sailing ship, first noted as "probably outcropping rocks" | | ATSB p.90; `sources/sonar-contacts.md` |
+| Deep-tow line over shipwreck #1: 2,200 m swath; debris field about 300 m × 250 m | | ATSB Figure 67, p.92 (labels in the figure) |
+| AUV mosaic: several passes, 410 kHz side-scan at 100 m range scale | | ATSB p.91 (text), Figure 68 p.92 |
+| Anchor in AUV high-frequency sonar and in a black-and-white AUV photo | | ATSB p.92 (text), Figure 69 p.93 |
+| SAS tile resolution | 10 cm ProSAS (2014-16); 5 cm HISAS 1032 | ATSB p.59; K6000 |
+
+## Images in the "How much detail" tiles
+
+All five real images show the same place, shipwreck #1 (IOS-001, contact FE0019). Files are WebP, kept small.
+
+| File | What | Source and licence |
+|---|---|---|
+| `images/sonar/wreck-ios-001.webp` (400 px, 2 km) and `-full.webp` (800 px, 1 km) | 5 m deep-tow side-scan mosaic, crop and ring added | Geoscience Australia, MH370 Phase 2 5 m sonar images, CC BY 4.0, © Governments of Australia, Malaysia and the People's Republic of China, 2018. Made by `src/sonar-images.js` (see `SOURCES.md`, sonar section) |
+| `images/search/atsb-fig67-deeptow.webp` (760 × 466, 26 KB) | Figure 67, initial deep-tow sonar line, shipwreck #1 | ATSB, *The Operational Search for MH370*, p.92, marked "Source: ATSB" |
+| `images/search/atsb-fig68-auv-sss.webp` (760 × 434, 12 KB) | Figure 68, AUV side-scan mosaic of the site | ATSB p.92, "Source: ATSB" |
+| `images/search/atsb-fig69-anchor-sonar.webp` (560 × 584, 57 KB) | Figure 69 left, the anchor in high-frequency AUV sonar | ATSB p.93, "Source: ATSB" |
+| `images/search/atsb-fig69-anchor-photo.webp` (560 × 611, 14 KB) | Figure 69 right, the same anchor in an AUV camera image | ATSB p.93, "Source: ATSB" |
+
+**ATSB licence.** The report is published under Creative Commons Attribution 3.0 Australia (CC BY 3.0 AU), except the
+Commonwealth Coat of Arms, the ATSB logo and material owned by third parties. Figures 67-69 are marked "Source: ATSB", so
+they fall under CC BY 3.0 AU. Credited under each tile as "Source: Australian Transport Safety Bureau", with a licence link.
+The images were taken from the PDF (SHA-256 bb6ccea27d83d42caeaea2dfaad9c8b0b8e9e12c7e75c103fbf0e09628509bf3, PDF pages
+101-102) with pdf.js, which reads the embedded pictures unchanged, and converted to WebP with sharp; nothing else changed.
+
+**Not used.** No public synthetic aperture sonar image of this wreck (or of any MH370 contact) was found: the 2014-16
+ProSAS data and the 2018 and 2025-26 HISAS data are not published as pictures. That tile is a drawing, labelled "Drawing".
+No open licence was found for Kongsberg's or Ocean Infinity's own HISAS sample pictures, so they are not copied. ATSB Figure 70
+(AUV photo mosaic) was left out to keep the page light.
 
 ## The seabed
 
