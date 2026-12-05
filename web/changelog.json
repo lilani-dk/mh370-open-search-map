@@ -4,11 +4,11 @@
     {
       "date": "2026-12-05",
       "type": "feature",
-      "title": "Three new pages: The debris, Theories tested, and Media and credit",
-      "text": "The debris: every examined piece in one gallery, filterable by how sure the investigation is, country and year, each with its photo where it may be shown, where and when it was found, and a link to it on the map. Theories, tested: six explanations held up against the same evidence (satellite data, radar, debris and drift), with a scorecard for each and links to this map's own tests. Media and credit: how to use the map in a video, article or talk, with credit lines to copy, embedding, and pictures ready to use. Also on How the search works: the AUVs now take turns, so some are always working while the ship picks one up.",
+      "title": "Two new pages: The debris, and Media and credit",
+      "text": "The debris: every examined piece in one gallery, filterable by how sure the investigation is, country and year, each with its photo where it may be shown, where and when it was found, and a link to it on the map. Media and credit: how to use the map in a video, article or talk, with credit lines to copy, embedding, and pictures ready to use. Also on How the search works: the AUVs now take turns, so some are always working while the ship picks one up.",
       "link": {
-        "url": "https://lilani-dk.github.io/mh370-open-search-map/theories/",
-        "label": "Open Theories, tested"
+        "url": "https://lilani-dk.github.io/mh370-open-search-map/debris/",
+        "label": "Open The debris"
       }
     },
     {
