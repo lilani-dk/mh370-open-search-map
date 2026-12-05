@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theories, Tested · MH370 Open Search Map</title>
+<meta name="description" content="The main explanations for MH370's disappearance side by side, each scored against the same evidence: radar, satellite data, debris and the searches. With links to the tests on this map.">
+<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/theories/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MH370 Open Search Map">
+<meta property="og:title" content="MH370: the theories, tested against the evidence">
+<meta property="og:description" content="Diversion, hijacking, ghost flight, north, shoot-down and the claims of where it is: each scored against the same evidence.">
+<meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/theories/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* the map's tokens (index.html), so the pages look and switch alike; plus the four verdict colours */
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
+  --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+  --fit: #0b8a5a; --fit-bg: rgba(11, 138, 90, .11); --str: #b35c00; --str-bg: rgba(232, 137, 12, .14);
+  --con: #c92a2a; --con-bg: rgba(201, 42, 42, .10); --sil: #5b6b7e; --sil-bg: rgba(15, 27, 42, .06);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --fit: #38d9a9; --fit-bg: rgba(56, 217, 169, .12); --str: #fab005; --str-bg: rgba(250, 176, 5, .12);
+  --con: #ff8787; --con-bg: rgba(255, 135, 135, .12); --sil: #93a3b8; --sil-bg: rgba(230, 237, 246, .07); } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --fit: #38d9a9; --fit-bg: rgba(56, 217, 169, .12); --str: #fab005; --str-bg: rgba(250, 176, 5, .12);
+  --con: #ff8787; --con-bg: rgba(255, 135, 135, .12); --sil: #93a3b8; --sil-bg: rgba(230, 237, 246, .07); }
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+html::-webkit-scrollbar { width: 10px; } html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--bg); } html::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+html::-webkit-scrollbar-button { display: none; }
+.slim { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.slim::-webkit-scrollbar { height: 8px; width: 8px; } .slim::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; } .slim::-webkit-scrollbar-button { display: none; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 10px; }
+.top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.top p { margin: 0 0 8px; max-width: 70ch; color: var(--muted); }
+.eyebrow { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+section { padding-block: 22px; }
+.sub { margin: 0 0 16px; color: var(--muted); max-width: 70ch; }
+.panel { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; }
+
+/* the verdict marks: always a word, the colour only helps */
+.mk { display: inline-flex; align-items: center; gap: 6px; font: 600 11.5px/1 Inter, system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase; padding: 5px 8px 5px 7px; border-radius: 7px; white-space: nowrap; }
+.mk::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.mk.fit { color: var(--fit); background: var(--fit-bg); } .mk.str { color: var(--str); background: var(--str-bg); }
+.mk.con { color: var(--con); background: var(--con-bg); } .mk.sil { color: var(--sil); background: var(--sil-bg); }
+.mk.sil::before { background: none; border: 1.5px solid currentColor; width: 5px; height: 5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+
+/* the overview grid */
+.gridwrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--panel-solid); }
+table.grid { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 13.5px; }
+.grid th, .grid td { padding: 10px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.grid thead th { font: 600 12px/1.3 Inter, system-ui, sans-serif; color: var(--muted); vertical-align: bottom; }
+.grid thead th a { color: var(--fg); text-decoration: none; } .grid thead th a:hover { text-decoration: underline; }
+.grid tbody th { font-weight: 600; width: 220px; }
+.grid tbody th span { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.grid tbody tr:last-child th, .grid tbody tr:last-child td { border-bottom: 0; }
+.scrollhint { display: none; margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 880px) { .scrollhint { display: block; } }
+
+/* one hypothesis */
+.hyp { padding: 20px; display: grid; gap: 14px; scroll-margin-top: 20px; }
+.hyp header { display: grid; gap: 6px; }
+.hyp .num { font: 600 12px/1 var(--mono); color: var(--accent); letter-spacing: .04em; }
+.hyp h2 { margin: 0; }
+.verdict { margin: 0; font-weight: 600; max-width: 75ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 18px; align-items: start; }
+.must h3, .ev h3, .onmap h3 { font: 600 11.5px/1.2 Inter, system-ui, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.must ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; }
+.ev ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ev li { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.ev li:first-child { border-top: 0; padding-top: 0; }
+.ev li .mk { justify-self: start; align-self: start; margin-top: 1px; }
+.ev li b { font-weight: 600; }
+.prose { margin: 0; max-width: 75ch; font-size: 14.5px; }
+.onmap { padding: 12px 14px; border-radius: 12px; background: var(--hover); }
+.onmap ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.onmap a { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 10px; border-radius: 9px; background: var(--panel-solid); border: 1px solid var(--line); color: var(--fg); }
+.onmap a:hover { border-color: var(--accent); color: var(--accent); }
+.onmap a span { font-weight: 500; color: var(--muted); }
+.onmap a:focus-visible, .grid a:focus-visible, .toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.src { margin: 0; font-size: 12.5px; color: var(--muted); }
+.stack { display: grid; gap: 16px; }
+
+/* contents */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--fg); padding: 7px 11px; border-radius: 10px; background: var(--panel-solid); border: 1px solid var(--line); }
+.toc a b { font: 600 11.5px var(--mono); color: var(--accent); }
+.toc a:hover { border-color: var(--accent); }
+
+/* the claims table (section 6) */
+.claims { display: grid; gap: 0; }
+.claims li { grid-template-columns: 140px minmax(0, 1fr); }
+
+.settle { padding: 20px; display: grid; gap: 10px; }
+.settle ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 80ch; }
+.refs { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); max-width: 90ch; }
+.note { font-size: 13.5px; color: var(--muted); max-width: 75ch; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; margin-top: 18px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .hyp, .settle { padding: 16px; } .ev li, .claims li { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+</style>
+<link rel="stylesheet" href="../web/topnav.css">
+</head>
+<body>
+<!-- topnav -->
+<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="../" aria-label="MH370 Open Search Map"><img src="../images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div><nav class="tnav-links" aria-label="Pages"><div class="tnav-card"><a href=".././" aria-label="The map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="tl" aria-hidden="true">Map</span></a><a href="../timeline/" aria-label="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="tl" aria-hidden="true">Timeline</span></a><a href="../arcs/" aria-label="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg><span class="tl" aria-hidden="true">Arcs</span></a><a href="../airplane/" aria-label="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span class="tl" aria-hidden="true">Airplane</span></a><a href="../last-minutes/" aria-label="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="tl" aria-hidden="true">Last minutes</span></a><a href="../search-tech/" aria-label="How the deep-sea search works"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><path d="M12 12h.01"/><path d="m13.41 10.59 5.66-5.66"/></svg><span class="tl" aria-hidden="true">The search</span></a><a href="../debris/" aria-label="Every examined piece of debris"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span class="tl" aria-hidden="true">Debris</span></a><a href="../theories/" aria-label="Theories, tested against the evidence" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg><span class="tl" aria-hidden="true">Theories</span></a></div><div class="tnav-card"><a href="../media/" aria-label="Media and credit: how to use and credit the map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span class="tl" aria-hidden="true">Media</span></a><a href="../updates/" aria-label="Updates: what changed on the map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="tl" aria-hidden="true">Updates</span><span class="ndot" data-updot hidden></span></a><a href="../about/" aria-label="About this map"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="tl" aria-hidden="true">About</span></a></div></nav></div></header>
+<script>addEventListener('load', () => { const n = document.querySelector('.tnav-links'), c = n && n.querySelector('[aria-current]'); if (n && c && n.scrollWidth > n.clientWidth) n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; });
+(async () => { try { const k = 'mh370map.updseen', seen = localStorage.getItem(k); if (/[?]embed/.test(location.search) || /\/updates\/$/.test(location.pathname)) return;
+  const n = ((await (await fetch('../web/changelog.json', { cache: 'no-cache' })).json()).entries || [])[0]?.date; if (!n) return;
+  if (!seen) localStorage.setItem(k, n); else if (n > seen) document.querySelectorAll('.tnav [data-updot]').forEach(d => d.hidden = false); } catch {} })();</script>
+<!-- /topnav -->
+<header class="wrap top">
+  <div class="eyebrow">8 March 2014 · six explanations, one set of evidence</div>
+  <h1>Theories, tested</h1>
+  <p>Nobody knows why MH370 disappeared. The official reports say the cause cannot be established until the aircraft is found. What can be done is to hold every explanation up against the same evidence and see where it fits and where it has to strain. That is what this page does, with links to the tests on this map.</p>
+  <p>Each theory is set out as a hypothesis, not an accusation. 239 people were on board, and their families still do not know what happened.</p>
+  <ul class="legend" aria-label="How to read the marks">
+    <li><span class="mk fit">Fits</span> the evidence is what the theory expects</li>
+    <li><span class="mk str">Strains</span> it needs an extra assumption or a coincidence</li>
+    <li><span class="mk con">Contradicts</span> the evidence says otherwise</li>
+    <li><span class="mk sil">Silent</span> the evidence does not tell either way</li>
+  </ul>
+  <ol class="toc" aria-label="On this page">
+    <li><a href="#h1"><b>1</b>Diversion from the cockpit</a></li>
+    <li><a href="#h2"><b>2</b>Hijacking by others</a></li>
+    <li><a href="#h3"><b>3</b>Ghost flight</a></li>
+    <li><a href="#h4"><b>4</b>Flight north</a></li>
+    <li><a href="#h5"><b>5</b>Shot down or landed</a></li>
+    <li><a href="#h6"><b>6</b>Claims of where it is</a></li>
+    <li><a href="#settle">What would settle it</a></li>
+  </ol>
+</header>
+<main>
+<section class="wrap" aria-labelledby="ovH">
+  <h2 id="ovH">At a glance</h2>
+  <p class="sub">The same nine rows for each of the first five theories. Section 6 is different: it tests claims about where the aircraft is, not why it went.</p>
+  <div class="gridwrap slim" tabindex="0" role="region" aria-label="Overview table, scrolls sideways">
+  <table class="grid">
+    <thead><tr><th scope="col">Evidence</th><th scope="col"><a href="#h1">1 · Diversion from the cockpit</a></th><th scope="col"><a href="#h2">2 · Hijacking by others</a></th><th scope="col"><a href="#h3">3 · Ghost flight</a></th><th scope="col"><a href="#h4">4 · Flight north</a></th><th scope="col"><a href="#h5">5 · Shot down or landed</a></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Military radar<span>turn back and route to 18:22</span></th><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk str">Strains</span></td><td><span class="mk str">Strains</span></td><td><span class="mk con">Contradicts</span></td></tr>
+      <tr><th scope="row">Satellite timing<span>the seven arcs (BTO)</span></th><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk str">Strains</span></td><td><span class="mk con">Contradicts</span></td></tr>
+      <tr><th scope="row">Satellite frequency<span>flying south (BFO)</span></th><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk con">Contradicts</span></td><td><span class="mk con">Contradicts</span></td></tr>
+      <tr><th scope="row">The 18:25 log-on<span>power back to the satellite unit</span></th><td><span class="mk sil">Silent</span></td><td><span class="mk sil">Silent</span></td><td><span class="mk str">Strains</span></td><td><span class="mk sil">Silent</span></td><td><span class="mk sil">Silent</span></td></tr>
+      <tr><th scope="row">The 00:19 log-on<span>fuel gone, going down fast</span></th><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk sil">Silent</span></td><td><span class="mk con">Contradicts</span></td></tr>
+      <tr><th scope="row">Debris<span>western Indian Ocean, from 2015</span></th><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk con">Contradicts</span></td><td><span class="mk con">Contradicts</span></td></tr>
+      <tr><th scope="row">Flap and flaperon<span>retracted, broken off</span></th><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk fit">Fits</span></td><td><span class="mk sil">Silent</span></td><td><span class="mk sil">Silent</span></td></tr>
+      <tr><th scope="row">The searches<span>nothing found, 2014-2026</span></th><td><span class="mk str">Strains</span></td><td><span class="mk str">Strains</span></td><td><span class="mk str">Strains</span></td><td><span class="mk sil">Silent</span></td><td><span class="mk sil">Silent</span></td></tr>
+      <tr><th scope="row">The people<span>what the investigations found</span></th><td><span class="mk str">Strains</span></td><td><span class="mk str">Strains</span></td><td><span class="mk sil">Silent</span></td><td><span class="mk str">Strains</span></td><td><span class="mk sil">Silent</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="scrollhint">The table scrolls sideways.</p>
+  <p class="note">Nine rows: the eight pieces of physical evidence, and what the investigations found about the people. "Fits" is a necessary condition only. Several theories fit most rows, which is exactly why the question is still open.</p>
+</section>
+
+<section class="wrap stack" aria-label="The theories one by one">
+
+<article class="panel hyp" id="h1" aria-labelledby="h1H">
+  <header><span class="num">1</span><h2 id="h1H">A deliberate diversion from the cockpit</h2>
+  <p class="verdict">Fits every piece of physical evidence. What it lacks is a reason: the investigations found no motive, plan or message.</p></header>
+  <div class="cols">
+    <div class="must"><h3>What it must explain</h3><ul>
+      <li>Communications ending at the handover from Malaysian to Vietnamese air traffic control, 17:19-17:21 UTC.</li>
+      <li>A turn back across Malaysia and a route along air-traffic boundaries and airways that the military radar followed to 18:22.</li>
+      <li>The satellite unit losing power and coming back at 18:25.</li>
+      <li>About six more hours on a steady course to the southern Indian Ocean, until the fuel ran out.</li>
+      <li>No distress call, no demand and no message, at any point.</li>
+    </ul></div>
+    <div class="ev"><h3>Against the evidence</h3><ol>
+      <li><span class="mk fit">Fits</span><span><b>Radar.</b> The 2018 Malaysian report found the turn back was most likely flown by hand, not by the autopilot.</span></li>
+      <li><span class="mk fit">Fits</span><span><b>Satellite data.</b> A turn south by about 18:40 and one steady autopilot mode afterwards fits the timing and the frequency.</span></li>
+      <li><span class="mk sil">Silent</span><span><b>18:25.</b> Someone could have restored power, but nothing says why it was off.</span></li>
+      <li><span class="mk fit">Fits</span><span><b>00:19 and the debris.</b> Fuel exhaustion and a fast descent, ending in the southern Indian Ocean.</span></li>
+      <li><span class="mk str">Strains</span><span><b>The searches.</b> They fit only if the aircraft was glided beyond the searched strip (see the glide and ditching layers), or if the searches missed it.</span></li>
+      <li><span class="mk str">Strains</span><span><b>The people.</b> The police inquiry and the 2018 report found nothing in the crew's background, health or finances that explained it. The captain's home simulator held a few points of a southern route, but the police called the files game-related and the ATSB found the route did not match MH370's.</span></li>
+    </ol></div>
+  </div>
+  <p class="prose">The ATSB defined its search area assuming nobody controlled the aircraft at the end. That was a choice about where to search, not a finding about who flew it. The Malaysian report could not determine the cause and did not exclude intervention by a third party.</p>
+  <div class="onmap"><h3>On this map</h3><ul>
+    <li><a href="../#show=fl.rd.as">Flight, radars, airspace <span>layers</span></a></li>
+    <li><a href="../#show=fs">The home simulator points <span>layer</span></a></li>
+    <li><a href="../#show=gl.di">Glide and ditching <span>layers</span></a></li>
+    <li><a href="../last-minutes/">The last minutes <span>page</span></a></li>
+    <li><a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/simulator.md">Simulator write-up <span>sources</span></a></li>
+  </ul></div>
+  <p class="src">Safety Investigation Report MH370/01/2018 (Malaysia, 2018); ATSB, <i>The Operational Search for MH370</i> (2017), simulator pp.98-100.</p>
+</article>
+
+<article class="panel hyp" id="h2" aria-labelledby="h2H">
+  <header><span class="num">2</span><h2 id="h2H">A hijacking by others, or a takeover from outside</h2>
+  <p class="verdict">The flight data fit as well as for theory 1. Everything else is missing: no claim, no demand, no suspect, and no known way in.</p></header>
+  <div class="cols">
+    <div class="must"><h3>What it must explain</h3><ul>
+      <li>Getting through a locked, reinforced cockpit door in the minutes before 17:21, with no call from the crew.</li>
+      <li>Flying a 777 back across Malaysia by hand, along the boundaries and airways, at night.</li>
+      <li>Then six hours south to the end of the fuel, with no claim and no demand, ever.</li>
+      <li>For a takeover from outside: a way to fly the aircraft remotely, which nobody has shown exists on a 777.</li>
+    </ul></div>
+    <div class="ev"><h3>Against the evidence</h3><ol>
+      <li><span class="mk fit">Fits</span><span><b>Radar and satellite data.</b> The route is the same as in theory 1; the data cannot tell who flew it.</span></li>
+      <li><span class="mk fit">Fits</span><span><b>00:19, debris, flap.</b> The same end as theory 1.</span></li>
+      <li><span class="mk str">Strains</span><span><b>The people.</b> The police checked every passenger and found nothing. Two passengers on stolen passports were found to be migrants, not hijackers. No credible group claimed it.</span></li>
+      <li><span class="mk str">Strains</span><span><b>The purpose.</b> Hijackings have a goal: a destination, a demand, a message. A flight into the empty southern ocean serves none of them.</span></li>
+      <li><span class="mk str">Strains</span><span><b>The searches.</b> As for theory 1.</span></li>
+    </ol></div>
+  </div>
+  <p class="prose">The 2018 report did not exclude a third party. It found no evidence of one either. A remote takeover is sometimes proposed, but no investigation found a system on the aircraft that would allow it, and it would still need an explanation for the route and the silence.</p>
+  <div class="onmap"><h3>On this map</h3><ul>
+    <li><a href="../#show=fl.rd">Flight and radars <span>layers</span></a></li>
+    <li><a href="../airplane/">The airplane: seats, crew and cargo <span>page</span></a></li>
+    <li><a href="../timeline/">Timeline <span>page</span></a></li>
+  </ul></div>
+  <p class="src">Safety Investigation Report MH370/01/2018; Royal Malaysia Police findings as summarised in that report.</p>
+</article>
+
+<article class="panel hyp" id="h3" aria-labelledby="h3H">
+  <header><span class="num">3</span><h2 id="h3H">Fire, decompression or hypoxia, then a ghost flight</h2>
+  <p class="verdict">Fits the long flight south and the end. Strains on the first hour: the radar shows a flight that was steered, more than once, after the emergency would have begun.</p></header>
+  <div class="cols">
+    <div class="must"><h3>What it must explain</h3><ul>
+      <li>An emergency that ends all communications, transponder included, with no call.</li>
+      <li>The turn back towards Malaysia, which suits a diversion to an airport.</li>
+      <li>Then not landing at Penang or Kuala Lumpur, flying on north-west along an airway, and turning south about an hour after the emergency.</li>
+      <li>An aircraft that flew on by itself for six hours with everyone on board unconscious.</li>
+    </ul></div>
+    <div class="ev"><h3>Against the evidence</h3><ol>
+      <li><span class="mk str">Strains</span><span><b>Radar.</b> The turn back fits an emergency. The later turns along the Malacca Strait and the turn south after 18:22 each need an input from someone, or a chain of autopilot settings nobody has shown.</span></li>
+      <li><span class="mk fit">Fits</span><span><b>Satellite data.</b> A steady autopilot mode to the end is exactly what an unflown aircraft does.</span></li>
+      <li><span class="mk str">Strains</span><span><b>18:25.</b> An electrical fault could cut the satellite unit's power. It coming back an hour later, then working for six hours, needs a further explanation.</span></li>
+      <li><span class="mk fit">Fits</span><span><b>00:19 and the flap.</b> A fast, speeding-up descent with the flaps up: what the ATSB's no-pilot simulations show.</span></li>
+      <li><span class="mk fit">Fits</span><span><b>Debris.</b> Southern Indian Ocean, broken up.</span></li>
+      <li><span class="mk str">Strains</span><span><b>The searches.</b> A no-pilot end lies within about 20 NM of the 7th arc, the strip that was searched along much of its length. A ghost flight therefore needs the latitude to be outside the searches, or a miss.</span></li>
+    </ol></div>
+  </div>
+  <p class="prose">This is the end-of-flight the ATSB and DSTG used to define the search area, because it was the most likely reading of the last satellite messages. It does not have to explain the first hour to be right about the last one: a diversion followed by an unresponsive crew gives the same end.</p>
+  <div class="onmap"><h3>On this map</h3><ul>
+    <li><a href="../#show=rt.a7">Routes and the 7th arc <span>layers</span></a></li>
+    <li><a href="../#show=ds">The descent after 00:19 <span>layer</span></a></li>
+    <li><a href="../#show=lt">If it turned south later <span>layer</span></a></li>
+    <li><a href="../last-minutes/">The last minutes <span>page</span></a></li>
+    <li><a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/end-of-flight.md">End-of-flight weighing <span>sources</span></a></li>
+  </ul></div>
+  <p class="src">ATSB, <i>The Operational Search for MH370</i> (2017); Davey et al., <i>Bayesian Methods in the Search for MH370</i> (DSTG, 2016); ATSB debris examination of the outboard flap (2 November 2016).</p>
+</article>
+
+<article class="panel hyp" id="h4" aria-labelledby="h4H">
+  <header><span class="num">4</span><h2 id="h4H">A flight north, towards Central Asia</h2>
+  <p class="verdict">The arcs alone allow a northern route, though less well than the southern one. The satellite frequency rules it out, and so does the debris.</p></header>
+  <div class="cols">
+    <div class="must"><h3>What it must explain</h3><ul>
+      <li>Six hours over the Bay of Bengal, India or Bangladesh, the Himalaya, western China and Kazakhstan, with nobody reporting it.</li>
+      <li>Satellite frequencies that match a flight south.</li>
+      <li>Nineteen pieces of the aircraft washing up in Africa and the Indian Ocean islands.</li>
+    </ul></div>
+    <div class="ev"><h3>Against the evidence</h3><ol>
+      <li><span class="mk str">Strains</span><span><b>Satellite timing.</b> A northern route fitted to the timing only ends in southern Kazakhstan at 00:19. It fits, but less well than the south.</span></li>
+      <li><span class="mk con">Contradicts</span><span><b>Satellite frequency.</b> With the timing fixed, the northern route misses the measured frequency by 31-73 Hz; the southern route stays within 7 Hz. This is the evidence Inmarsat and the ATSB used in March 2014.</span></li>
+      <li><span class="mk str">Strains</span><span><b>Radar.</b> The route crosses several countries with military radar. None reported an unidentified aircraft.</span></li>
+      <li><span class="mk con">Contradicts</span><span><b>Debris.</b> The pieces were found in the western Indian Ocean from July 2015. They cannot have come from Central Asia.</span></li>
+    </ol></div>
+  </div>
+  <p class="prose">One published version of this theory holds that the frequency data was tampered with in the satellite unit to make a northern flight look southern. That idea cannot be tested with the data, because it says the data is false. It would also need the debris to be explained some other way.</p>
+  <div class="onmap"><h3>On this map</h3><ul>
+    <li><a href="../#show=np.na">If it went north, and airports on the way <span>layers</span></a></li>
+    <li><a href="../arcs/">How the arcs are made <span>page</span></a></li>
+    <li><a href="https://github.com/lilani-dk/mh370-inmarsat-recheck">Inmarsat log re-check <span>repo</span></a></li>
+    <li><a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/north-paths.md">North paths write-up <span>sources</span></a></li>
+  </ul></div>
+  <p class="src">Ashton et al., "The search for MH370", <i>The Journal of Navigation</i> 68 (2015); this map's re-check of the Inmarsat log; Malaysian debris examination summary (2018).</p>
+</article>
+
+<article class="panel hyp" id="h5" aria-labelledby="h5H">
+  <header><span class="num">5</span><h2 id="h5H">Shot down, or landed somewhere</h2>
+  <p class="verdict">Contradicted by almost every piece of data that exists: the radar, all seven satellite arcs, the last two messages and the debris.</p></header>
+  <div class="cols">
+    <div class="must"><h3>What it must explain</h3><ul>
+      <li>For a shoot-down near Vietnam or in the South China Sea: an aircraft that the military radar saw fly back west across Malaysia, and that kept answering the satellite for seven hours.</li>
+      <li>For a landing (Diego Garcia and others): an airfield that lies on the 7th arc, and a last message that shows a fast descent with no fuel.</li>
+      <li>In both cases: debris that floated to Africa and the Indian Ocean islands from the southern Indian Ocean.</li>
+    </ul></div>
+    <div class="ev"><h3>Against the evidence</h3><ol>
+      <li><span class="mk con">Contradicts</span><span><b>Radar.</b> The aircraft was followed back across the Malay Peninsula to 18:22, well away from the South China Sea.</span></li>
+      <li><span class="mk con">Contradicts</span><span><b>Satellite timing.</b> Diego Garcia is about 3,700 km inside the 7th arc. At 00:19 the aircraft was nowhere near it.</span></li>
+      <li><span class="mk con">Contradicts</span><span><b>00:19.</b> Both engines had stopped and the aircraft was going down at about 15,000 ft a minute: not an approach to a runway.</span></li>
+      <li><span class="mk con">Contradicts</span><span><b>Debris.</b> Confirmed pieces of 9M-MRO, with drift that points to the southern Indian Ocean.</span></li>
+    </ol></div>
+  </div>
+  <p class="prose">These theories usually start from distrust of the official data. That is fair to ask about, which is why this map re-checked the raw Inmarsat log and got the same arcs. But a theory that rejects the radar, the satellite log and the debris together has to explain three independent sources being wrong in the same direction.</p>
+  <div class="onmap"><h3>On this map</h3><ul>
+    <li><a href="../#show=hs.a7">Handshake arcs and the 7th arc <span>layers</span></a></li>
+    <li><a href="../#show=db.dp">Debris and drift paths <span>layers</span></a></li>
+    <li><a href="https://github.com/lilani-dk/mh370-inmarsat-recheck">Inmarsat log re-check <span>repo</span></a></li>
+  </ul></div>
+  <p class="src">Safety Investigation Report MH370/01/2018; Ashton et al. (2015); distance to the 7th arc computed with this map's arc model (satellite at about 1.6°N 64.5°E at 00:19).</p>
+</article>
+
+<article class="panel hyp" id="h6" aria-labelledby="h6H">
+  <header><span class="num">6</span><h2 id="h6H">Claims of where it is: WSPR, contrails, eyewitnesses</h2>
+  <p class="verdict">Each claim was tested here, most of them blind or against controls. None of them locates the aircraft.</p></header>
+  <div class="ev"><h3>Tested on this map</h3><ol class="claims">
+    <li><span class="mk con">Not supported</span><span><b>WSPR radio "trip wires".</b> A pre-registered blind test of the claim that aircraft disturb amateur radio links: 2,062,597 crossings, AUC 0.5011, where 0.5 is chance. A follow-up with 2014 stations gave 0.4915. <a href="https://github.com/lilani-dk/wspr-aircraft-blind-test">wspr-aircraft-blind-test</a></span></li>
+    <li><span class="mk con">Ruled out</span><span><b>WSPR showcase flight (QTR901).</b> The published case study claimed 0.58. Against 351 decoy tracks, the real flight scored 0.4925. <a href="https://github.com/lilani-dk/wspr-aircraft-blind-test">same repo, RESULTS-QTR901</a></span></li>
+    <li><span class="mk sil">Nothing found</span><span><b>Contrail and lights on 7-8 March 2014.</b> A matched-filter search of the VIIRS and MODIS images around the turn found no contrail, and 14 control nights gave no false alarms. Absence here does not rule anything out: the conditions may not have made one. <a href="https://github.com/lilani-dk/mh370-contrail-test">mh370-contrail-test</a></span></li>
+    <li><span class="mk fit">Possible</span><span><b>Kate Tee's sighting from a yacht</b> in the Andaman Sea, and two witnesses in Kelantan. The radar track or the arcs allow the aircraft near them at the time. Possible is not proof that they saw it. <a href="../#show=ws">layer</a></span></li>
+    <li><span class="mk con">Ruled out</span><span><b>Five other sightings</b> (the Maldives, an oil rig off Vietnam, Setiu, Marang, Aceh): too far from the radar track or the arcs, or after the fuel ran out. <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/witness-sightings.md">write-up</a></span></li>
+    <li><span class="mk str">Mixed</span><span><b>Floating objects seen by satellite in March 2014.</b> Drifted back, the Australian and Chinese objects cannot have come from the arc. The French radar and Pléiades objects can, from about 34.5-36.5°S. <a href="../#show=si">layer</a></span></li>
+  </ol></div>
+  <div class="onmap"><h3>More on this map</h3><ul>
+    <li><a href="../#show=eo.ei.ed">Official, independent and disputed estimates <span>layers</span></a></li>
+    <li><a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/candidates.md">Proposed crash sites, scored <span>sources</span></a></li>
+    <li><a href="https://github.com/lilani-dk/mh370-search-areas">Where I would look next <span>repo</span></a></li>
+  </ul></div>
+</article>
+
+</section>
+
+<section class="wrap" id="settle" aria-labelledby="stH">
+  <div class="panel settle">
+    <h2 id="stH">What would settle it</h2>
+    <p class="prose">Finding the wreck. The flight data recorder holds the whole flight: every control input, the autopilot modes, the switches, the power to the satellite unit at 18:25, and the fuel. The cockpit voice recorder holds only the last two hours, the flight over the southern ocean. Even the wreck itself would speak: the flap position, the engines, how the aircraft hit the water.</p>
+    <ul>
+      <li>A diversion from the cockpit or by others would show in the inputs and in the cockpit switches.</li>
+      <li>A fire or decompression would leave marks in the wreck and in the recorded system faults.</li>
+      <li>A piloted glide or ditching would show in the wreck's state and in where it lies, compared with the 7th arc.</li>
+    </ul>
+    <p class="prose">The recorders were built to survive the sea; recorders recovered after two years at 3,900 m (Air France 447) were read in full. What would and would not survive after twelve years is set out in the study <a href="https://github.com/lilani-dk/mh370-if-found">If MH370 were found</a>.</p>
+    <div class="onmap"><h3>The search now</h3><ul>
+      <li><a href="../search-tech/">How the search works <span>page</span></a></li>
+      <li><a href="../#show=sl.sh25.z25">The search ship and its zone <span>layers</span></a></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="refH">
+  <h2 id="refH">Main sources</h2>
+  <ol class="refs">
+    <li>Malaysian ICAO Annex 13 Safety Investigation Team, <i>Safety Investigation Report MH370/01/2018</i>, published 30 July 2018.</li>
+    <li>Australian Transport Safety Bureau, <i>The Operational Search for MH370</i>, 3 October 2017.</li>
+    <li>Davey, Gordon, Holland, Rutten and Williams, <i>Bayesian Methods in the Search for MH370</i>, Defence Science and Technology Group, Springer, 2016.</li>
+    <li>Ashton, Shuster Bruce, Colledge and Dickinson, "The search for MH370", <i>The Journal of Navigation</i> 68(1), 2015.</li>
+    <li>ATSB, <i>MH370 search and debris examination update</i>, 2 November 2016 (the outboard flap).</li>
+    <li>This map's own tests, linked in each section. Every result is in the repository with its code and data.</li>
+  </ol>
+</section>
+</main>
+<footer><div class="wrap">Method: each mark is a judgment on the published evidence and on this map's tests, set out so it can be argued with. If you think one is wrong, say so on the map's Discord or GitHub. On the map: the Evidence and What if groups.</div></footer>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Debris · MH370 Open Search Map</title>
+<meta name="description" content="Every piece of MH370 debris the investigation examined: where and when it was found, how sure the investigators are, the photos that may be shown, and the sources. Also the pieces that were ruled out or only claimed.">
+<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/debris/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MH370 Open Search Map">
+<meta property="og:title" content="The MH370 debris, every examined piece">
+<meta property="og:description" content="Where and when each piece was found, how sure the investigators are, and the sources. Also the pieces that were ruled out or only claimed.">
+<meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/debris/">
+<meta property="og:image" content="https://lilani-dk.github.io/mh370-open-search-map/images/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* the map's tokens (index.html), so the pages look and switch alike */
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
+  --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+  /* the debris layer's orange, and a scale for how sure the investigation is */
+  --db: #e8590c; --db-soft: rgba(232, 89, 12, .12); --db-fg: #ffffff; --claim: #9c6500; --claim-soft: rgba(245, 159, 0, .14); --out: #8796a8;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --db: #ff922b; --db-soft: rgba(255, 146, 43, .14); --db-fg: #1a0d02; --claim: #fcc419; --claim-soft: rgba(252, 196, 25, .12); --out: #66768b; } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --db: #ff922b; --db-soft: rgba(255, 146, 43, .14); --db-fg: #1a0d02; --claim: #fcc419; --claim-soft: rgba(252, 196, 25, .12); --out: #66768b; }
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+html::-webkit-scrollbar { width: 10px; } html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--bg); } html::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+html::-webkit-scrollbar-button { display: none; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 10px; }
+.top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.top p { margin: 0; max-width: 68ch; color: var(--muted); }
+.eyebrow { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+h3 { font-size: 16px; margin: 0 0 6px; text-wrap: balance; }
+section { padding-block: 26px; scroll-margin-top: 12px; } section + section { border-top: 1px solid var(--line); }
+.sub { margin: 0 0 16px; color: var(--muted); max-width: 72ch; }
+.prose p { margin: 0 0 12px; max-width: 72ch; }
+.panel { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; }
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.nums div { display: grid; gap: 4px; align-content: start; padding: 14px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.nums b { font: 600 22px/1.15 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.nums span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.nums small { font-size: 11.5px; color: var(--faint); line-height: 1.35; }
+.src { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--faint); } .src a { color: var(--muted); }
+.note { font-size: 13.5px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--fg); margin: 16px 0 0; max-width: 80ch; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.maplink { vertical-align: middle; min-height: 32px; box-sizing: border-box; display: inline-flex; gap: 6px; align-items: center; font: 600 12.5px/1 Inter, system-ui, sans-serif; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; background: var(--panel-solid); }
+.maplink:hover { border-color: var(--accent); } .maplink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.maplink svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+code { font: 13px var(--mono); }
+/* the ranks: the investigation's own words, as a ladder */
+.ranks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ranks li { padding: 12px 14px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); min-width: 0; }
+.ranks li .badge { margin-bottom: 6px; }
+.ranks li b { color: var(--fg); font: 600 15px var(--mono); margin-right: 4px; }
+/* badges: the words carry the meaning, the colour only helps */
+.badge { display: inline-flex; align-items: center; gap: 6px; font: 700 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 5px 9px 4px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.b-confirmed { background: var(--db); color: var(--db-fg); } .b-confirmed i { background: var(--db-fg); }
+.b-almost-certain { background: var(--db-soft); color: var(--db); border-color: color-mix(in srgb, var(--db) 55%, transparent); } .b-almost-certain i { background: var(--db); }
+.b-highly-likely { background: var(--db-soft); color: var(--db); } .b-highly-likely i { background: color-mix(in srgb, var(--db) 65%, transparent); }
+.b-likely { background: transparent; color: var(--db); border: 1px dashed color-mix(in srgb, var(--db) 70%, transparent); } .b-likely i { border: 1.5px dashed var(--db); }
+.b-not-identifiable { background: var(--hover); color: var(--muted); border-color: var(--line); } .b-not-identifiable i { border: 1.5px solid var(--muted); }
+.b-claimed { background: var(--claim-soft); color: var(--claim); } .b-claimed i { border: 1.5px solid var(--claim); }
+.b-ruled-out { background: transparent; color: var(--out); border: 1px dashed var(--out); } .b-ruled-out i { border: 1.5px dashed var(--out); }
+/* finds by year */
+.years { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 10px; align-items: end; margin-top: 16px; padding: 16px; }
+.years .yc { display: grid; gap: 6px; justify-items: center; min-width: 0; }
+.years .bar { width: min(56px, 100%); display: flex; flex-direction: column-reverse; border-radius: 6px; overflow: hidden; background: var(--hover); }
+.years .bar span { display: block; }
+.years .yn { font: 600 13px var(--mono); } .years .yl { font: 500 12px var(--mono); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
+.legend li { display: inline-flex; gap: 6px; align-items: center; } .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+/* filters */
+.filters { display: grid; gap: 10px; margin: 6px 0 16px; padding: 14px; }
+.frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.frow > span { font: 600 11.5px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); width: 74px; flex: none; }
+.chip { font: 600 12.5px/1 Inter, system-ui, sans-serif; color: var(--fg); background: var(--panel-solid); border: 1px solid var(--line); border-radius: 999px; padding: 8px 11px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.chip:hover { border-color: var(--faint); } .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.chip small { font: 500 11.5px var(--mono); opacity: .75; }
+.count { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+/* the cards */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; min-width: 0; }
+.card.k-claimed, .card.k-ruled-out, .card.k-not-identifiable { background: color-mix(in srgb, var(--panel-solid) 70%, var(--bg)); }
+.ph { position: relative; aspect-ratio: 16 / 10; background: #0b1320; display: block; width: 100%; border: 0; padding: 0; cursor: zoom-in; }
+.ph img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ph:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.noph { aspect-ratio: 16 / 10; display: grid; place-items: center; align-content: center; gap: 8px; padding: 14px; text-align: center; background: repeating-linear-gradient(135deg, var(--hover) 0 10px, transparent 10px 20px); border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.noph svg { width: 26px; height: 26px; stroke: var(--faint); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.noph a { font-weight: 600; }
+.cb { padding: 14px 16px 16px; display: grid; gap: 10px; flex: 1 1 auto; align-content: start; }
+.ch { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.no { font: 600 12px/1 var(--mono); color: var(--muted); }
+.card h3 { margin: 0; font-size: 15.5px; line-height: 1.35; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 13.5px; line-height: 1.45; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.facts .mono { font-family: var(--mono); font-size: 13px; }
+.cnote { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+details.more { font-size: 13px; line-height: 1.5; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+details.more summary { cursor: pointer; font-weight: 600; color: var(--fg); list-style: none; display: inline-flex; gap: 6px; align-items: center; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+details.more[open] summary::before { transform: rotate(45deg); }
+details.more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details.more p { margin: 8px 0 0; overflow-wrap: anywhere; } details.more b { color: var(--fg); font-weight: 600; }
+details.more ul { margin: 4px 0 0; padding-left: 18px; } details.more a { color: var(--muted); overflow-wrap: anywhere; }
+.cf { margin-top: auto; padding: 0 16px 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+/* lightbox, as on How the search works */
+.lb { width: min(1200px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); overflow: hidden; }
+.lb::backdrop { background: rgba(4, 8, 14, .82); }
+.lb[open] { display: flex; flex-direction: column; }
+.lb .lbimg { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; background: #0b1320; }
+.lb .lbimg img { display: block; max-width: 100%; max-height: calc(100dvh - 200px); object-fit: contain; }
+.lb .lbcap { flex: 0 0 auto; padding: 12px 16px 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 90ch; }
+.lb .lbcap b { display: block; font: 600 16px/1.2 var(--mono); color: var(--fg); margin-bottom: 2px; }
+.lb .lbcap .cr { display: block; margin-top: 6px; font-size: 12px; color: var(--faint); } .lb .lbcap .cr a { color: var(--muted); }
+.lb button { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--fg); cursor: pointer; padding: 0; }
+.lb button:hover { background: var(--panel-solid); border-color: var(--faint); }
+.lb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lb button svg { width: 20px; height: 20px; }
+.lb .lbx { top: 10px; right: 10px; } .lb .lbp { left: 10px; top: 50%; transform: translateY(-50%); } .lb .lbn { right: 10px; top: 50%; transform: translateY(-50%); }
+.lb .lbc { position: absolute; left: 12px; top: 12px; font: 600 12px/1 var(--mono); color: #e6edf6; background: rgba(4, 8, 14, .6); padding: 6px 8px; border-radius: 8px; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+@media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nums, .ranks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid, .ranks { grid-template-columns: minmax(0, 1fr); } .nums b { font-size: 19px; } .frow > span { width: 100%; } .years { gap: 4px; padding: 12px 10px; } .years .yl { font-size: 11px; } }
+</style>
+<link rel="stylesheet" href="../web/topnav.css">
+</head>
+<body>
+<!-- topnav -->
+<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="../" aria-label="MH370 Open Search Map"><img src="../images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div><nav class="tnav-links" aria-label="Pages"><div class="tnav-card"><a href=".././" aria-label="The map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="tl" aria-hidden="true">Map</span></a><a href="../timeline/" aria-label="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="tl" aria-hidden="true">Timeline</span></a><a href="../arcs/" aria-label="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg><span class="tl" aria-hidden="true">Arcs</span></a><a href="../airplane/" aria-label="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span class="tl" aria-hidden="true">Airplane</span></a><a href="../last-minutes/" aria-label="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="tl" aria-hidden="true">Last minutes</span></a><a href="../search-tech/" aria-label="How the deep-sea search works"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><path d="M12 12h.01"/><path d="m13.41 10.59 5.66-5.66"/></svg><span class="tl" aria-hidden="true">The search</span></a><a href="../debris/" aria-label="Every examined piece of debris" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span class="tl" aria-hidden="true">Debris</span></a><a href="../theories/" aria-label="Theories, tested against the evidence"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg><span class="tl" aria-hidden="true">Theories</span></a></div><div class="tnav-card"><a href="../media/" aria-label="Media and credit: how to use and credit the map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span class="tl" aria-hidden="true">Media</span></a><a href="../updates/" aria-label="Updates: what changed on the map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="tl" aria-hidden="true">Updates</span><span class="ndot" data-updot hidden></span></a><a href="../about/" aria-label="About this map"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="tl" aria-hidden="true">About</span></a></div></nav></div></header>
+<script>addEventListener('load', () => { const n = document.querySelector('.tnav-links'), c = n && n.querySelector('[aria-current]'); if (n && c && n.scrollWidth > n.clientWidth) n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; });
+(async () => { try { const k = 'mh370map.updseen', seen = localStorage.getItem(k); if (/[?]embed/.test(location.search) || /\/updates\/$/.test(location.pathname)) return;
+  const n = ((await (await fetch('../web/changelog.json', { cache: 'no-cache' })).json()).entries || [])[0]?.date; if (!n) return;
+  if (!seen) localStorage.setItem(k, n); else if (n > seen) document.querySelectorAll('.tnav [data-updot]').forEach(d => d.hidden = false); } catch {} })();</script>
+<!-- /topnav -->
+<header class="wrap top">
+  <div class="eyebrow">Western Indian Ocean · 2015 to today</div>
+  <h1>The debris</h1>
+  <p>No wreck has been found, but pieces of MH370 have. From July 2015 they washed up on the beaches of Réunion, Mauritius, Madagascar, Mozambique, South Africa and Tanzania, thousands of kilometres west of where the aircraft is thought to have ended. Each one was examined, and the investigation said how sure it was that it came from MH370. This page shows every examined piece, the ones that were ruled out, and the ones that were only claimed.</p>
+  <div class="nums" id="nums"></div>
+</header>
+<main>
+<section class="wrap" id="ranks" aria-labelledby="ranksH">
+  <h2 id="ranksH">How sure the investigation is</h2>
+  <p class="sub">The pieces were sent to the Australian Transport Safety Bureau (ATSB) in Canberra, to the French authorities (the flaperon) and to the Malaysian investigation team, who compared them with Boeing's drawings and Malaysia Airlines' parts records. The Malaysian team's summary of 30 December 2018 ranks each piece. The ranks below are theirs; the badges on this page use the same words.</p>
+  <ul class="ranks" id="rankList"></ul>
+  <p class="note"><b>The first piece:</b> the right flaperon, a moving part of the wing's trailing edge, washed up on Réunion on 29 July 2015, 16 months after the flight. Its internal part numbers were traced to the manufacturer's records, and it remains the best-studied piece: barnacles on it, tank tests of how it drifts, and its damage. Every rated find is also used by the map's drift test, which runs them back to the 7th arc to see where they could have started.</p>
+  <div class="links">
+    <a class="maplink" href="../#4/-25/68/l=db.df.dp.a7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></svg>The finds and the drift test on the map</a>
+    <a class="maplink" href="../updates/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg>The drift studies, in Updates</a>
+  </div>
+</section>
+<section class="wrap" id="years" aria-labelledby="yearsH">
+  <h2 id="yearsH">Found by year</h2>
+  <p class="sub">Most pieces came ashore in 2016, when people began searching the beaches on purpose. Each bar is split by rank; pieces with only a rough date are counted in their first possible year.</p>
+  <div class="panel years" id="yearBars"></div>
+  <ul class="legend" id="yearLegend"></ul>
+</section>
+<section class="wrap" id="pieces" aria-labelledby="piecesH">
+  <h2 id="piecesH">Every piece</h2>
+  <p class="sub">Photos are shown here only when they are free to share (the ATSB's own photos, CC BY 3.0 AU). For the rest, the card links to the photo in the official report. Positions are approximate: the reports give a beach or a town, not coordinates.</p>
+  <div class="panel filters" role="group" aria-label="Filter the pieces">
+    <div class="frow" id="fStatus"><span>Rank</span></div>
+    <div class="frow" id="fCountry"><span>Where</span></div>
+    <div class="frow" id="fYear"><span>Year</span></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</section>
+</main>
+<footer><div class="wrap"><span>MH370 Open Search Map. Built from the same files as the map's debris layer (<a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/debris-catalogue.md">sources/debris-catalogue.md</a>, <code>tools/debris-page.js</code>); every piece links to its report and page.</span><a href="../">Back to the map</a></div></footer>
+<dialog class="lb" id="lb" aria-label="Image viewer">
+  <div class="lbimg"><img id="lbImg" alt=""><span class="lbc" id="lbCount"></span>
+    <button type="button" class="lbx" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="lbp" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lbn" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="lbcap" id="lbCap"></div>
+</dialog>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  let data;
+  try { data = await (await fetch('debris.json', { cache: 'no-cache' })).json(); }
+  catch { $('#grid').innerHTML = '<p class="empty">The list could not be loaded. The same pieces are in the map\'s debris layer.</p>'; return; }
+  const items = data.items;
+  // the ranks, most certain first; the words are the investigation's (and, for the last three, the map's own grouping)
+  const RANKS = [
+    { k: 'confirmed', l: 'Confirmed', d: 'Traced to this aircraft, for example by part numbers in the manufacturer\'s records.', c: 'var(--db)' },
+    { k: 'almost certain', l: 'Almost certain', d: 'A part of a Boeing 777 that matches this aircraft, without a number that proves it.', c: 'color-mix(in srgb, var(--db) 75%, transparent)' },
+    { k: 'highly likely', l: 'Highly likely', d: 'Consistent with a part of this aircraft in shape, material and markings.', c: 'color-mix(in srgb, var(--db) 50%, transparent)' },
+    { k: 'likely', l: 'Likely', d: 'Probably from MH370, with less to go on.', c: 'color-mix(in srgb, var(--db) 28%, transparent)' },
+    { k: 'not identifiable', l: 'Not identifiable', d: 'Examined, but could not be matched to a Boeing 777 part.', c: 'color-mix(in srgb, var(--muted) 45%, transparent)' },
+    { k: 'claimed', l: 'Claimed, not assessed', d: 'Said by others to be from MH370; no official assessment published.', c: 'color-mix(in srgb, var(--claim) 55%, transparent)' },
+    { k: 'ruled out', l: 'Ruled out', d: 'Examined and found not to be from MH370.', c: 'color-mix(in srgb, var(--out) 70%, transparent)' },
+  ];
+  const R = Object.fromEntries(RANKS.map(r => [r.k, r]));
+  const cls = k => k.replace(/[^a-z]+/g, '-');
+  const badge = k => `<span class="badge b-${cls(k)}"><i aria-hidden="true"></i>${esc(R[k].l)}</span>`;
+  const n = k => items.filter(i => i.status === k).length;
+  const rated = items.filter(i => ['confirmed', 'almost certain', 'highly likely', 'likely'].includes(i.status));
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fdate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (m) return `${+m[3]} ${MON[m[2] - 1]} ${m[1]}`; const y = /^(\d{4})-(\d{2})$/.exec(s || ''); return y ? `${MON[y[2] - 1]} ${y[1]}` : (s || 'not given'); };
+  const countries = [...new Set(rated.map(i => i.country))];
+  const last = rated.map(i => i.found).sort().at(-1);
+  $('#nums').innerHTML = [
+    [rated.length, 'pieces rated from MH370', `${n('confirmed')} confirmed, ${n('almost certain')} almost certain, ${n('highly likely')} highly likely, ${n('likely')} likely`],
+    [countries.length, 'countries and islands', countries.join(', ')],
+    ['29 Jul 2015', 'the first: the right flaperon, Réunion', '16 months after the flight'],
+    [items.length - rated.length, 'more examined or reported', `${n('not identifiable')} not identifiable, ${n('ruled out')} ruled out, ${n('claimed')} only claimed`],
+  ].map(([b, s, sm]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span><small>${esc(sm)}</small></div>`).join('');
+  $('#rankList').innerHTML = RANKS.slice(0, 4).map(r => `<li>${badge(r.k)}<div><b>${n(r.k)}</b>${esc(r.d)}</div></li>`).join('')
+    + `<li style="grid-column: 1 / -1">${badge('not identifiable')} ${badge('claimed')} ${badge('ruled out')}<div style="margin-top:6px">${n('not identifiable')} pieces were examined but could not be identified, ${n('ruled out')} finds were ruled out, and ${n('claimed')} were claimed by independent searchers or reported without an official assessment. They are listed too, so nothing is left out, but none of them is used by the map's drift test.</div></li>`;
+  // finds by year, split by rank
+  const years = [...new Set(items.map(i => i.year).filter(Boolean))].sort();
+  const max = Math.max(...years.map(y => items.filter(i => i.year === y).length));
+  const yb = $('#yearBars'); yb.style.setProperty('--n', years.length);
+  yb.innerHTML = years.map(y => { const of = items.filter(i => i.year === y);
+    return `<div class="yc"><span class="yn">${of.length}</span><div class="bar" style="height:${Math.round(150 * of.length / max)}px" role="img" aria-label="${y}: ${RANKS.map(r => [r, of.filter(i => i.status === r.k).length]).filter(([, c]) => c).map(([r, c]) => `${c} ${r.l.toLowerCase()}`).join(', ')}">`
+      + RANKS.map(r => { const c = of.filter(i => i.status === r.k).length; return c ? `<span style="flex:${c};background:${r.c}"></span>` : ''; }).join('') + `</div><span class="yl">${y}</span></div>`; }).join('');
+  $('#yearLegend').innerHTML = RANKS.map(r => `<li><i style="background:${r.c}"></i>${esc(r.l)}</li>`).join('');
+  // filters: one choice per row; "All" clears it
+  const state = { status: 'rated', country: null, year: null };
+  const chips = (row, opts, key) => { const el = $(row);
+    el.insertAdjacentHTML('beforeend', opts.map(([v, l, c]) => `<button type="button" class="chip" data-k="${key}" data-v="${esc(v ?? '')}" aria-pressed="false">${esc(l)}${c != null ? ` <small>${c}</small>` : ''}</button>`).join('')); };
+  chips('#fStatus', [['rated', 'Rated from MH370', rated.length], ['all', 'All', items.length], ...RANKS.map(r => [r.k, r.l, n(r.k)])], 'status');
+  const allC = [...new Set(items.map(i => i.country))].sort((a, b) => items.filter(i => i.country === b).length - items.filter(i => i.country === a).length);
+  chips('#fCountry', [[null, 'All'], ...allC.map(c => [c, c, items.filter(i => i.country === c).length])], 'country');
+  chips('#fYear', [[null, 'All'], ...years.map(y => [y, y, items.filter(i => i.year === y).length])], 'year');
+  const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
+  const PHOTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+  const SIDE = { R: 'right', L: 'left' };
+  const card = it => {
+    const title = it.no ? `Item ${it.no}` : (it.status === 'claimed' ? 'Independent report' : 'Not numbered');
+    const name = it.item.replace(/^Unidentified part \((.*)\)$/, 'Unidentified part: $1');
+    const pic = it.image
+      ? `<button type="button" class="ph" data-full="../${esc(it.image_full)}" aria-label="Enlarge the photo of ${esc(name)}"><img src="../${esc(it.image)}" alt="${esc(it.image_caption || name)}" loading="lazy"></button>`
+      : `<div class="noph">${PHOTO}${it.picture_link ? `<span>The photo is not free to share here.</span><a href="${esc(it.picture_link)}" target="_blank" rel="noopener">${esc((it.picture_label || 'See the photo in the report').replace(/^See the photos?: /, 'Photo: '))}</a>` : '<span>No photo published</span>'}</div>`;
+    const where = esc(it.place) + ', ' + esc(it.country) + (it.uncertainty_km ? ` <span class="mono">(±${it.uncertainty_km} km)</span>` : '');
+    const found = `<span class="mono">${esc(fdate(it.found))}</span>` + (it.earliest_seen ? `<br><span class="mono">${esc(fdate(it.earliest_seen))}</span> first photographed` : '');
+    const map = it.lat != null ? `<a class="maplink" href="../#9/${it.lat}/${it.lon}/l=db"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Show on map</a>` : '';
+    const refs = (it.refs || []).filter(r => r.url);
+    const more = [
+      `<p><b>Assessment:</b> ${esc(it.classification)}</p>`,
+      it.failure ? `<p><b>Damage:</b> ${esc(it.failure)}</p>` : '',
+      it.fouling ? `<p><b>Marine life on it:</b> ${esc(it.fouling)}${it.afloat_min_days ? ` (afloat at least ${it.afloat_min_days} days)` : ''}</p>` : '',
+      it.earliest_seen_src ? `<p><b>First photographed:</b> ${esc(it.earliest_seen_src)}</p>` : '',
+      `<p><b>Position:</b> ${esc(it.position_basis)}</p>`,
+      `<p><b>Source:</b> ${esc(it.source)}</p>`,
+      refs.length ? `<ul>${refs.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></li>`).join('')}</ul>` : '',
+      it.image_credit ? `<p><b>Photo:</b> ${esc(it.image_credit.replace(/^Photo: /, ''))}</p>` : it.picture_credit ? `<p><b>Photo:</b> ${esc(it.picture_credit)}</p>` : '',
+    ].join('');
+    return `<article class="card k-${cls(it.status)}">${pic}<div class="cb"><div class="ch"><span class="no">${esc(title)}</span>${badge(it.status)}</div>
+      <h3>${esc(name)}</h3>
+      <dl class="facts"><dt>Found</dt><dd>${found}</dd><dt>Where</dt><dd>${where}</dd>${SIDE[it.side] ? `<dt>Side</dt><dd>${SIDE[it.side]} side of the aircraft</dd>` : it.side === 'cabin' ? `<dt>From</dt><dd>the cabin</dd>` : ''}</dl>
+      ${it.notes ? `<p class="cnote">${esc(it.notes)}</p>` : ''}
+      <details class="more"><summary>Sources and details</summary>${more}</details></div>
+      ${map ? `<div class="cf">${map}</div>` : ''}</article>`;
+  };
+  const order = it => [RANKS.findIndex(r => r.k === it.status), it.no ?? 999, it.found || ''];
+  const sorted = [...items].sort((a, b) => { const x = order(a), y = order(b); return x[0] - y[0] || x[1] - y[1] || String(x[2]).localeCompare(String(y[2])); });
+  function render() {
+    for (const b of document.querySelectorAll('.chip')) { const k = b.dataset.k, v = b.dataset.v; b.setAttribute('aria-pressed', String((state[k] ?? '') + '' === v)); }
+    const shown = sorted.filter(i => (state.status === 'all' || (state.status === 'rated' ? rated.includes(i) : i.status === state.status))
+      && (!state.country || i.country === state.country) && (!state.year || i.year === +state.year));
+    $('#count').textContent = shown.length === 1 ? '1 piece' : `${shown.length} pieces`;
+    $('#grid').innerHTML = shown.length ? shown.map(card).join('') : '<p class="empty panel" style="grid-column:1/-1">No piece matches these filters.</p>';
+    wireLightbox();
+  }
+  document.querySelector('.filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
+    state[b.dataset.k] = b.dataset.v === '' ? null : b.dataset.v; render(); });
+  // the lightbox walks through the photos currently shown
+  const lb = $('#lb'), img = $('#lbImg'), cap = $('#lbCap'), cnt = $('#lbCount'); let pics = [], at = 0;
+  const show = k => { at = (k + pics.length) % pics.length; const b = pics[at], c = b.closest('.card');
+    img.src = b.dataset.full; img.alt = b.querySelector('img').alt;
+    const credit = [...c.querySelectorAll('details.more p')].find(p => /^Photo:/.test(p.textContent));
+    cap.innerHTML = `<b>${esc(c.querySelector('.no').textContent)}: ${esc(c.querySelector('h3').textContent)}</b>${esc(b.querySelector('img').alt)}${credit ? `<span class="cr">${esc(credit.textContent)}</span>` : ''}`;
+    cnt.textContent = `${at + 1} / ${pics.length}`; };
+  function wireLightbox() { pics = [...document.querySelectorAll('#grid .ph')];
+    pics.forEach((b, k) => b.addEventListener('click', () => { if (!lb.showModal) { window.open(b.dataset.full); return; } show(k); lb.showModal(); $('#lbClose').focus(); })); }
+  $('#lbClose').onclick = () => lb.close(); $('#lbPrev').onclick = () => show(at - 1); $('#lbNext').onclick = () => show(at + 1);
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lbimg')) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1); });
+  lb.addEventListener('close', () => { pics[at]?.focus({ preventScroll: true }); img.removeAttribute('src'); });
+  render();
+})();
+</script>
+</body>
+</html>

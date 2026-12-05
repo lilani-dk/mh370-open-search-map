@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Media and Credit · MH370 Open Search Map</title>
+<meta name="description" content="How to use the MH370 Open Search Map in videos, articles and talks: what you may show, how to credit it, how to embed or link a view, and ready-made pictures.">
+<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/media/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MH370 Open Search Map">
+<meta property="og:title" content="Using the MH370 Open Search Map: media and credit">
+<meta property="og:description" content="Screenshots, recordings and embeds are welcome with credit. The credit line, the embed code and ready-made pictures.">
+<meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/media/">
+<meta property="og:image" content="https://lilani-dk.github.io/mh370-open-search-map/images/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The MH370 Open Search Map: the flight path, the satellite arcs and fitted routes down to the 7th arc in the southern Indian Ocean">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* the map's tokens (index.html), so the pages look and switch alike */
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
+  --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+  --obs: #0b7a55; --obs-bg: rgba(11, 122, 85, .10); --tr: #8a5a00; --tr-bg: rgba(200, 140, 0, .12); --mod: #6d3fd6; --mod-bg: rgba(109, 63, 214, .10); --mine: #c2410c; --mine-bg: rgba(194, 65, 12, .10);
+  --ok: #0b7a55; --no: #b42318;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --obs: #38d9a9; --obs-bg: rgba(56, 217, 169, .12); --tr: #fcc419; --tr-bg: rgba(252, 196, 25, .12); --mod: #b197fc; --mod-bg: rgba(177, 151, 252, .14); --mine: #ff922b; --mine-bg: rgba(255, 146, 43, .14);
+  --ok: #38d9a9; --no: #ff8787; } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --obs: #38d9a9; --obs-bg: rgba(56, 217, 169, .12); --tr: #fcc419; --tr-bg: rgba(252, 196, 25, .12); --mod: #b197fc; --mod-bg: rgba(177, 151, 252, .14); --mine: #ff922b; --mine-bg: rgba(255, 146, 43, .14);
+  --ok: #38d9a9; --no: #ff8787; }
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+html::-webkit-scrollbar { width: 10px; } html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--bg); } html::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+html::-webkit-scrollbar-button { display: none; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 10px; }
+.top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.top p { margin: 0; max-width: 66ch; color: var(--muted); }
+.eyebrow { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+h3 { font-size: 15px; margin: 0 0 6px; }
+section { padding-block: 22px; }
+.sub { margin: 0 0 16px; color: var(--muted); max-width: 68ch; }
+.panel { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+/* yes / no lists */
+.yn { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; }
+.yn li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; }
+.yn svg { width: 18px; height: 18px; margin-top: 2px; }
+.yn.ok svg { color: var(--ok); } .yn.no svg { color: var(--no); }
+.fine { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+/* credit lines */
+.credit { display: grid; gap: 12px; }
+.cl { display: grid; gap: 8px; }
+.cl .lab { font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cl .row { display: flex; gap: 10px; align-items: stretch; }
+.cl .txt { flex: 1 1 auto; min-width: 0; margin: 0; padding: 11px 13px; border-radius: 12px; background: var(--hover); border: 1px solid var(--line); font: 13.5px/1.5 var(--mono); color: var(--fg); overflow-wrap: anywhere; user-select: all; white-space: pre-wrap; }
+.copy { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 600 13px/1 Inter, system-ui, sans-serif; color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; align-self: flex-start; min-height: 40px; }
+.copy:hover { filter: brightness(1.08); }
+.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.copy svg { width: 15px; height: 15px; }
+@media (max-width: 560px) { .cl .row { flex-direction: column; } }
+/* the four labels */
+.tags { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tags li { padding: 12px 14px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.tags b { display: inline-block; font: 600 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: 6px; margin-bottom: 6px; }
+.tags .obs { color: var(--obs); background: var(--obs-bg); } .tags .tr { color: var(--tr); background: var(--tr-bg); }
+.tags .mod { color: var(--mod); background: var(--mod-bg); } .tags .mine { color: var(--mine); background: var(--mine-bg); }
+.tags span { display: block; }
+/* steps with the map's buttons */
+.how { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
+.how li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+.how .ib { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--hover); color: var(--fg); }
+.how .ib svg { width: 17px; height: 17px; }
+pre.code { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--hover); border: 1px solid var(--line); font: 12.5px/1.55 var(--mono); overflow-x: auto; white-space: pre; }
+code { font: 13px var(--mono); }
+/* pictures */
+.pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pics figure { margin: 0; display: grid; gap: 8px; align-content: start; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; padding: 10px; min-width: 0; }
+.pics a.im { display: block; border-radius: 10px; overflow: hidden; background: #0b1320; cursor: zoom-in; aspect-ratio: 16 / 9; }
+.pics a.im img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.pics a.im:hover img { transform: scale(1.02); }
+.pics a.im.logo { background: var(--hover); display: grid; place-items: center; }
+.pics a.im.logo img { width: 42%; height: auto; object-fit: contain; }
+.pics figcaption { padding: 0 4px 2px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.pics figcaption b { display: block; color: var(--fg); font-size: 14px; }
+.pics .dl { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12.5px; font-weight: 600; text-decoration: none; }
+.pics .dl svg { width: 14px; height: 14px; }
+.pics .dl:hover { text-decoration: underline; }
+/* contact */
+.contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 13.5px/1 Inter, system-ui, sans-serif; text-decoration: none; color: var(--fg); background: var(--panel-solid); border: 1px solid var(--line); border-radius: 12px; padding: 11px 15px; }
+.btn:hover { border-color: var(--faint); }
+.btn svg { width: 17px; height: 17px; }
+/* lightbox (as on the search page) */
+.lb { width: min(1200px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); overflow: hidden; }
+.lb::backdrop { background: rgba(4, 8, 14, .82); }
+.lb[open] { display: flex; flex-direction: column; }
+.lb .lbimg { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; background: #0b1320; }
+.lb .lbimg img { display: block; max-width: 100%; max-height: calc(100dvh - 200px); object-fit: contain; }
+.lb .lbcap { flex: 0 0 auto; padding: 12px 16px 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 90ch; }
+.lb .lbcap b { display: block; color: var(--fg); margin-bottom: 2px; }
+.lb .lbcap .dl { display: none; }
+.lb button { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--fg); cursor: pointer; padding: 0; }
+.lb button:hover { background: var(--panel-solid); border-color: var(--faint); }
+.lb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lb button svg { width: 20px; height: 20px; }
+.lb .lbx { top: 10px; right: 10px; } .lb .lbp { left: 10px; top: 50%; transform: translateY(-50%); } .lb .lbn { right: 10px; top: 50%; transform: translateY(-50%); }
+.lb .lbc { position: absolute; left: 12px; top: 12px; font: 600 12px/1 var(--mono); color: #e6edf6; background: rgba(4, 8, 14, .6); padding: 6px 8px; border-radius: 8px; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+@media (max-width: 900px) { .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .grid2, .pics, .tags { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<link rel="stylesheet" href="../web/topnav.css">
+</head>
+<body>
+<!-- topnav -->
+<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="../" aria-label="MH370 Open Search Map"><img src="../images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div><nav class="tnav-links" aria-label="Pages"><div class="tnav-card"><a href=".././" aria-label="The map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="tl" aria-hidden="true">Map</span></a><a href="../timeline/" aria-label="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="tl" aria-hidden="true">Timeline</span></a><a href="../arcs/" aria-label="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg><span class="tl" aria-hidden="true">Arcs</span></a><a href="../airplane/" aria-label="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span class="tl" aria-hidden="true">Airplane</span></a><a href="../last-minutes/" aria-label="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="tl" aria-hidden="true">Last minutes</span></a><a href="../search-tech/" aria-label="How the deep-sea search works"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><path d="M12 12h.01"/><path d="m13.41 10.59 5.66-5.66"/></svg><span class="tl" aria-hidden="true">The search</span></a><a href="../debris/" aria-label="Every examined piece of debris"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span class="tl" aria-hidden="true">Debris</span></a><a href="../theories/" aria-label="Theories, tested against the evidence"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg><span class="tl" aria-hidden="true">Theories</span></a></div><div class="tnav-card"><a href="../media/" aria-label="Media and credit: how to use and credit the map" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span class="tl" aria-hidden="true">Media</span></a><a href="../updates/" aria-label="Updates: what changed on the map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="tl" aria-hidden="true">Updates</span><span class="ndot" data-updot hidden></span></a><a href="../about/" aria-label="About this map"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="tl" aria-hidden="true">About</span></a></div></nav></div></header>
+<script>addEventListener('load', () => { const n = document.querySelector('.tnav-links'), c = n && n.querySelector('[aria-current]'); if (n && c && n.scrollWidth > n.clientWidth) n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; });
+(async () => { try { const k = 'mh370map.updseen', seen = localStorage.getItem(k); if (/[?]embed/.test(location.search) || /\/updates\/$/.test(location.pathname)) return;
+  const n = ((await (await fetch('../web/changelog.json', { cache: 'no-cache' })).json()).entries || [])[0]?.date; if (!n) return;
+  if (!seen) localStorage.setItem(k, n); else if (n > seen) document.querySelectorAll('.tnav [data-updot]').forEach(d => d.hidden = false); } catch {} })();</script>
+<!-- /topnav -->
+<header class="wrap top">
+  <div class="eyebrow">Media and credit</div>
+  <h1>Using the map in a video, article or talk</h1>
+  <p>You are welcome to show this map. Screenshots, screen recordings and clips are fine, in videos, articles, papers, lectures and posts, as long as you credit it. Below: what is covered, the credit line to copy, how to embed or link a view, and pictures ready to use.</p>
+</header>
+<main>
+<section class="wrap" aria-labelledby="mayH">
+  <h2 id="mayH">What you may use</h2>
+  <p class="sub">The map layers are under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> and the code under the MIT licence. In short: use, share and adapt, also commercially, with credit. This is a summary; the exact terms are in <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">LICENSE-DATA.md</a>.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Free to use with credit</h3>
+      <ul class="yn ok">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Screenshots and screen recordings of the map and of every page here, in any medium.</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>The 3D scenes and diagrams (the airplane, the last minutes, the search), including cropped or slowed down.</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>The layers themselves as GeoJSON, in your own maps and analyses (<a href="../about/">download them on About</a>).</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Embedding the live map on a website, and the pictures and logo on this page.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Not covered, they keep their own rights</h3>
+      <ul class="yn no">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>The photo of the search ship ARMADA 86 05 (© Simon Oates, via MarineTraffic). Leave it out, or ask the photographer.</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>The air traffic control radio clips, released by the Government of Malaysia in 2014.</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>The debris photos: most are the ATSB's (CC BY 3.0 AU), so credit the ATSB as each picture's caption says.</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Other pictures in pop-ups that carry their own credit line.</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine">The base maps keep their own credit, shown in the map's bottom-right corner: keep it in view, or name it with your credit. The default is the GEBCO 2026 Grid; the satellite and ocean base maps are Esri's (Esri, Maxar, Earthstar Geographics; Esri, GEBCO, NOAA and others) and the MODIS pictures are NASA GIBS. The search data is Geoscience Australia's, for the Governments of Australia, Malaysia and the People's Republic of China (CC BY 4.0).</p>
+</section>
+
+<section class="wrap" aria-labelledby="crH">
+  <h2 id="crH">How to credit it</h2>
+  <p class="sub">On screen, in the description or in the notes, whichever suits what you make. A link is welcome but not required in spoken or printed form.</p>
+  <div class="panel credit">
+    <div class="cl"><span class="lab" id="c1L">Short, for a video or a caption</span>
+      <div class="row"><p class="txt" id="c1" aria-labelledby="c1L">Map: MH370 Open Search Map (lilani-dk.github.io/mh370-open-search-map), CC BY 4.0</p>
+        <button type="button" class="copy" data-copy="c1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div></div>
+    <div class="cl"><span class="lab" id="c2L">Full, for an article or a description</span>
+      <div class="row"><p class="txt" id="c2" aria-labelledby="c2L">Map: MH370 Open Search Map, https://lilani-dk.github.io/mh370-open-search-map/ (CC BY 4.0). Search data: Geoscience Australia, Governments of Australia, Malaysia and the People's Republic of China (CC BY 4.0). Bathymetry: GEBCO 2026 Grid.</p>
+        <button type="button" class="copy" data-copy="c2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div></div>
+    <p class="fine" style="margin:0">For a paper: the repository has a citation file, so GitHub's "Cite this repository" button on <a href="https://github.com/lilani-dk/mh370-open-search-map" target="_blank" rel="noopener">the repository page</a> gives APA and BibTeX.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="tagH">
+  <h2 id="tagH">Please keep models as models</h2>
+  <p class="sub">Every layer is labelled for what it is. When you show one, describe it the same way, so a calculated route is not presented as a known track.</p>
+  <ul class="tags">
+    <li><b class="obs">Observed</b><span>Measured or reported by the agency or source that holds it: radar, satellite messages, debris finds.</span></li>
+    <li><b class="tr">Traced</b><span>Drawn from a published map or figure. The shapes are approximate.</span></li>
+    <li><b class="mod">Model</b><span>Calculated, by an agency, a researcher or this map: arcs, routes, drift.</span></li>
+    <li><b class="mine">Mine</b><span>The map's own assessment or suggestion. An opinion with its working shown, not a finding.</span></li>
+  </ul>
+</section>
+
+<section class="wrap" aria-labelledby="emH">
+  <h2 id="emH">Embed it, or link to a view</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Embed the live map</h3>
+      <ol class="how">
+        <li><span class="ib" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></svg></span><span>On the <a href="../">map</a>, turn on the layers you want and move to the view you want.</span></li>
+        <li><span class="ib" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><span>Press <b>Embed this map</b> on the right. It gives an <code>&lt;iframe&gt;</code> of exactly that view and those layers; copy it into your page.</span></li>
+      </ol>
+      <p class="fine">The embedded map has no side panel or time bar, does not read or save the visitor's own settings, and has a link to the full map in the corner.</p>
+      <pre class="code" tabindex="0">&lt;iframe src="https://lilani-dk.github.io/mh370-open-search-map/?embed"
+  width="100%" height="480" style="border:0;border-radius:12px"
+  title="MH370 Open Search Map" loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</pre>
+    </div>
+    <div class="panel">
+      <h3>Link to exactly what you showed</h3>
+      <ol class="how">
+        <li><span class="ib" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span>Press <b>Copy a link to this view</b>. The link holds the place, the zoom, the layers that are on and the base map, so viewers open the same picture you used.</span></li>
+        <li><span class="ib" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span>It works in the globe view too, with the camera's tilt and direction.</span></li>
+      </ol>
+      <p class="fine">Each page also has its own address to link to: <a href="../timeline/">Timeline</a>, <a href="../arcs/">Arcs</a>, <a href="../airplane/">Airplane</a>, <a href="../last-minutes/">Last minutes</a>, <a href="../search-tech/">The search</a>. The layers and the map keep changing as new data comes in; <a href="../updates/">Updates</a> lists what changed and when, so you can say which version you showed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="picH">
+  <h2 id="picH">Pictures ready to use</h2>
+  <p class="sub">Click a picture to see it large. To save one, use the download link, or right-click (long-press on a phone) and save. They are under CC BY 4.0 like the map: use the credit line above.</p>
+  <div class="pics" id="pics">
+    <figure><a class="im" href="img/map-overview.webp"><img src="img/map-overview.webp" alt="The map in dark mode with the layer panel: the flight path, the satellite arcs and the fitted routes to the 7th arc" width="1600" height="900" loading="lazy"></a>
+      <figcaption><b>The map, dark</b>The default view with the layer panel. 1600 × 900.<br><a class="dl" href="img/map-overview.webp" download="mh370-open-search-map-dark.webp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></figcaption></figure>
+    <figure><a class="im" href="img/map-light.webp"><img src="img/map-light.webp" alt="The map in light mode with the panel closed, from Africa to Australia, with the arcs and routes" width="1600" height="900" loading="lazy"></a>
+      <figcaption><b>The map, light</b>The same view, panel closed. 1600 × 900.<br><a class="dl" href="img/map-light.webp" download="mh370-open-search-map-light.webp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></figcaption></figure>
+    <figure><a class="im" href="../images/social-preview.jpg"><img src="../images/social-preview.jpg" alt="The map's share picture: the flight path, the satellite arcs and the routes down to the 7th arc" width="1280" height="640" loading="lazy"></a>
+      <figcaption><b>The share picture</b>The picture links to the map show. 1280 × 640.<br><a class="dl" href="../images/social-preview.jpg" download="mh370-open-search-map-share.jpg"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></figcaption></figure>
+    <figure><a class="im" href="img/search-auvs.webp"><img src="img/search-auvs.webp" alt="A 3D drawing of the search: a ship, three AUVs flying lawnmower lines over the seabed and the sonar strips they have covered" width="1436" height="898" loading="lazy"></a>
+      <figcaption><b>How the search works</b>The AUV scene from The search. A drawing, not to scale. 1436 × 898.<br><a class="dl" href="img/search-auvs.webp" download="mh370-search-auvs.webp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></figcaption></figure>
+    <figure><a class="im" href="img/airplane-3d.webp"><img src="img/airplane-3d.webp" alt="A 3D model of 9M-MRO with the cabin and holds, and the found debris marked where each piece came from" width="1704" height="1332" loading="lazy"></a>
+      <figcaption><b>The airplane, 9M-MRO</b>With the debris finds marked. Positions in the cabin show the layout only. 1704 × 1332.<br><a class="dl" href="img/airplane-3d.webp" download="mh370-airplane-3d.webp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></figcaption></figure>
+    <figure><a class="im" href="img/last-minutes.webp"><img src="img/last-minutes.webp" alt="The last minutes of MH370 from the side in 3D: level flight, the descent at the two last satellite messages and the 7th arc" width="1436" height="898" loading="lazy"></a>
+      <figcaption><b>The last minutes</b>One possible descent; only the part at the two last messages is measured. 1436 × 898.<br><a class="dl" href="img/last-minutes.webp" download="mh370-last-minutes.webp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></figcaption></figure>
+    <figure><a class="im logo" href="../images/logo.svg"><img src="../images/logo.svg" alt="The MH370 Open Search Map logo" width="512" height="512" loading="lazy"></a>
+      <figcaption><b>The logo</b>SVG, scales to any size. Use it to point to the map, not as your own.<br><a class="dl" href="../images/logo.svg" download="mh370-open-search-map-logo.svg"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></figcaption></figure>
+  </div>
+  <p class="fine">Need a different view or a bigger size? Take your own: set the view on the map, close the panel with the arrow at its top, and use full screen. A recording at 1920 × 1080 looks best with the browser zoom at 100% or 125%.</p>
+</section>
+
+<section class="wrap" aria-labelledby="coH">
+  <h2 id="coH">Questions, or made something with it?</h2>
+  <p class="sub">Ask in the Discord before you publish if you want a fact checked, a layer explained or a view set up. And if you made something with the map, post it there: it is good to see where it goes. Corrections to the data are welcome as GitHub issues.</p>
+  <div class="contact">
+    <a class="btn" href="https://discord.gg/q5pMdAAwxy" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>Discord: MH370 Open Search Map</a>
+    <a class="btn" href="https://github.com/lilani-dk/mh370-open-search-map/issues" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>GitHub issues</a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>MH370 Open Search Map. Map layers CC BY 4.0, code MIT; the exact terms and the exceptions: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/LICENSE-DATA.md">LICENSE-DATA.md</a>.</span><a href="../">Back to the map</a></div></footer>
+<dialog class="lb" id="lb" aria-label="Image viewer">
+  <div class="lbimg"><img id="lbImg" alt=""><span class="lbc" id="lbCount"></span>
+    <button type="button" class="lbx" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="lbp" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lbn" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="lbcap" id="lbCap"></div>
+</dialog>
+<script>
+// copy buttons: the clipboard, or select the text when the browser refuses
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const el = document.getElementById(b.dataset.copy), lab = b.querySelector('span'); let ok = true;
+  try { await navigator.clipboard.writeText(el.textContent.trim()); } catch { ok = false; const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  lab.textContent = ok ? 'Copied' : 'Selected: press Ctrl+C'; setTimeout(() => { lab.textContent = 'Copy'; }, 2000);
+}));
+// the pictures open in a lightbox (the link still works without script, or with Ctrl/Cmd-click for a new tab)
+(() => {
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), count = document.getElementById('lbCount');
+  const links = [...document.querySelectorAll('#pics a.im')];
+  if (!lb || !lb.showModal || !links.length) return;
+  let i = 0;
+  const show = n => {
+    i = (n + links.length) % links.length;
+    const a = links[i], t = a.querySelector('img'), fc = a.closest('figure').querySelector('figcaption');
+    img.src = a.href; img.alt = t ? t.alt : '';
+    cap.innerHTML = fc ? fc.innerHTML : '';
+    count.textContent = (i + 1) + ' / ' + links.length;
+  };
+  links.forEach((a, n) => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); show(n); lb.showModal(); document.getElementById('lbClose').focus();
+  }));
+  document.getElementById('lbClose').onclick = () => lb.close();
+  document.getElementById('lbPrev').onclick = () => show(i - 1);
+  document.getElementById('lbNext').onclick = () => show(i + 1);
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lbimg')) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'ArrowRight') show(i + 1); });
+  lb.addEventListener('close', () => { links[i].focus({ preventScroll: true }); img.removeAttribute('src'); });
+})();
+</script>
+</body>
+</html>

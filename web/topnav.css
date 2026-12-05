@@ -31,9 +31,9 @@ body { padding-left: var(--navw); }
     background: var(--panel-solid); border-top: 1px solid var(--line); }
   .tnav-in, .tnav-links { flex-direction: row; gap: 0; height: 60px; }
   .tnav-in > .tnav-bcard { display: none; }
-  .tnav-links { flex: 1; padding: 4px; gap: 2px; }
+  .tnav-links { flex: 1; padding: 4px; gap: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; } .tnav-links::-webkit-scrollbar { display: none; }
   .tnav-card { display: contents; }
-  .tnav-links a { flex: 1 1 0; min-width: 0; width: auto; height: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; padding: 4px 1px; }
+  .tnav-links a { flex: 1 0 58px; min-width: 58px; width: auto; height: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; padding: 4px 1px; }
   .tnav-links a[aria-current="page"] { background: var(--accent-soft, var(--hover)); color: var(--fg); } .tnav-links a[aria-current="page"] svg { color: var(--accent); }
   .tnav-links svg { width: 21px; height: 21px; stroke-width: 1.9; }
   .tnav .tl { position: static; transform: none; opacity: 1; padding: 0; background: none; color: inherit; box-shadow: none; font: 600 10.5px/1.15 Inter, system-ui, sans-serif; white-space: normal; text-align: center; }

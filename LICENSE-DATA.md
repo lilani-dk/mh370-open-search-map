@@ -12,6 +12,14 @@ https://creativecommons.org/licenses/by/4.0/.
 
 Each feature's `source`, `traced_from` or `derived_from` property says what it was built from.
 
+## Screenshots, recordings and pictures of the pages
+
+Screenshots, screen recordings and clips of the map and of the site's pages (including the 3D scenes and diagrams), and the
+ready-made pictures in `media/img/`, are also under CC BY 4.0: credit "MH370 Open Search Map,
+lilani-dk.github.io/mh370-open-search-map (CC BY 4.0)". The pictures, photos and recordings listed below keep their own
+rights, and the base maps (GEBCO, Esri, NASA GIBS) keep their own credits, which should stay visible. The Media page
+(`media/`) has the credit lines and how to embed the map.
+
 ## Pictures not under CC BY
 
 Popup pictures carry their own credit in the feature's `image_credit` property and keep their own rights. The debris photos
