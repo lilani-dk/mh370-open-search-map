@@ -1,10 +1,11 @@
-# Hourly: the search ship's newest AIS position from MH370-CAPTION's public Armada tracking map (src/caption-track.js),
+# Every 15 minutes (GitHub skips many scheduled runs: an hourly cron started 3 times in 27 hours): the search ship's
+# newest AIS position from MH370-CAPTION's public Armada tracking map (src/caption-track.js),
 # merged into the ship layer by src/gfw-live.js (used only while newer than Global Fishing Watch's last position), then
 # published. Only the ship layers and sources/caption-positions.json change; nothing is committed when no position changed.
 name: Ship position (hourly)
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
 permissions:
   contents: write

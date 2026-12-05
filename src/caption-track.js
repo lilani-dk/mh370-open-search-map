@@ -1,7 +1,7 @@
 // The search ship's hourly AIS positions from MH370-CAPTION's public Armada tracking map
 // (https://www.mh370-caption.net/index.php/armada-tracking/). That page draws its ship from a public data file,
 // https://trise5631.github.io/tracking.js (JSONP: parse({...})), updated every hour and about 90 minutes behind real time;
-// CAPTION does not name its AIS feed. Run every hour by .github/workflows/ship-hourly.yml, before src/gfw-live.js, which
+// CAPTION does not name its AIS feed. Run every 15 minutes by .github/workflows/ship-hourly.yml, before src/gfw-live.js, which
 // uses a position only while it is newer than Global Fishing Watch's last (GFW takes over again by itself).
 //   node src/caption-track.js   -> sources/caption-positions.json (only rewritten when a position changed)
 'use strict';
