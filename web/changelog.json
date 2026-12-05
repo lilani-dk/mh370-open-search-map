@@ -4,6 +4,16 @@
     {
       "date": "2026-12-05",
       "type": "feature",
+      "title": "WSPR, tested: the claim and the blind test, step by step",
+      "text": "A new page on the claim that amateur radio (WSPR) logs can track aircraft and place MH370. How the method is supposed to work, how it was tested blind on over two million real crossings, one moment of the authors' own showcase flight (QTR901) in full detail with where the links point and where the aircraft really was, and every result in one chart. In every test the crossings looked like chance.",
+      "link": {
+        "url": "https://lilani-dk.github.io/mh370-open-search-map/wspr/",
+        "label": "Open WSPR, tested"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "type": "feature",
       "title": "Two new pages: The debris, and Media and credit",
       "text": "The debris: every examined piece in one gallery, filterable by how sure the investigation is, country and year, each with its photo where it may be shown, where and when it was found, and a link to it on the map. Media and credit: how to use the map in a video, article or talk, with credit lines to copy, embedding, and pictures ready to use. Also on How the search works: the AUVs now take turns, so some are always working while the ship picks one up.",
       "link": {
