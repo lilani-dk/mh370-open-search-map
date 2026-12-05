@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Search Works · MH370 Open Search Map</title>
+<meta name="description" content="How the deep-sea search for MH370 is done: free-swimming robots with sonar today, a towed sonar on a cable in 2014-17, what sonar sees, why the seabed makes it hard, and what is public. Every number with its source.">
+<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="canonical" href="https://lilani-dk.github.io/mh370-open-search-map/search-tech/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MH370 Open Search Map">
+<meta property="og:title" content="How the deep-sea search for MH370 works">
+<meta property="og:description" content="Robots that fly over the seabed with sonar, the towed sonar of 2014-17, what sonar sees and what is public. Every number with its source.">
+<meta property="og:url" content="https://lilani-dk.github.io/mh370-open-search-map/search-tech/">
+<meta property="og:image" content="https://lilani-dk.github.io/mh370-open-search-map/images/preview-search-tech.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A 3D cutaway of the ocean: a search ship at the surface and underwater robots scanning the seabed with sonar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('mh370map.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* the map's tokens (index.html), so the pages look and switch alike */
+:root {
+  --bg: #eef2f6; --panel: rgba(255, 255, 255, .86); --panel-solid: #ffffff; --fg: #0f1b2a; --muted: #5b6b7e; --faint: #8796a8;
+  --line: rgba(15, 27, 42, .10); --hover: rgba(15, 27, 42, .05); --accent: #0a84ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 132, 255, .10);
+  --shadow: 0 8px 32px rgba(10, 30, 60, .12), 0 1px 3px rgba(10, 30, 60, .08);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; color-scheme: light;
+  /* the scenes' colours (read by the script) */
+  --s-sea: #1c7ed6; --s-bed: #b9c6d4; --s-bed-side: #8a9bb0; --s-hull: #33475d; --s-deck: #f1f3f5; --s-auv: #f59f00; --s-fish: #f59f00;
+  --s-sonar: #0a84ff; --s-mbes: #e8590c; --s-cable: #0f1b2a; --s-cover: #0a84ff; --s-shadow: #0f1b2a;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --s-sea: #339af0; --s-bed: #3a4d63; --s-bed-side: #26374a; --s-hull: #6f93bf; --s-deck: #d0d8e2; --s-auv: #fab005; --s-fish: #fab005;
+  --s-sonar: #4da3ff; --s-mbes: #ff922b; --s-cable: #e6edf6; --s-cover: #4da3ff; --s-shadow: #000000; } }
+:root[data-theme="dark"] {
+  --bg: #070d16; --panel: rgba(14, 22, 34, .84); --panel-solid: #0e1622; --fg: #e6edf6; --muted: #93a3b8; --faint: #66768b;
+  --line: rgba(230, 237, 246, .10); --hover: rgba(230, 237, 246, .06); --accent: #4da3ff; --accent-fg: #04101e; --accent-soft: rgba(77, 163, 255, .12);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --s-sea: #339af0; --s-bed: #3a4d63; --s-bed-side: #26374a; --s-hull: #6f93bf; --s-deck: #d0d8e2; --s-auv: #fab005; --s-fish: #fab005;
+  --s-sonar: #4da3ff; --s-mbes: #ff922b; --s-cable: #e6edf6; --s-cover: #4da3ff; --s-shadow: #000000; }
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+html::-webkit-scrollbar { width: 10px; } html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--bg); } html::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+html::-webkit-scrollbar-button { display: none; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 10px; }
+.top h1 { margin: 4px 0 6px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.top p { margin: 0; max-width: 68ch; color: var(--muted); }
+.eyebrow { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-block; font: 600 12.5px/1 Inter, system-ui, sans-serif; color: var(--fg); text-decoration: none; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-solid); }
+.toc a:hover { border-color: var(--accent); } .toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+h3 { font-size: 16px; margin: 0 0 6px; text-wrap: balance; }
+section { padding-block: 26px; scroll-margin-top: 12px; } section + section { border-top: 1px solid var(--line); }
+.sub { margin: 0 0 16px; color: var(--muted); max-width: 72ch; }
+.prose p { margin: 0 0 12px; max-width: 72ch; }
+.tag { display: inline-block; font: 700 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px 4px; border-radius: 999px; vertical-align: 3px; margin-left: 6px; }
+.tag.now { color: var(--accent); background: var(--accent-soft); }
+.tag.then { color: var(--muted); background: var(--hover); border: 1px solid var(--line); }
+/* the 3D stage and its side panel, as on The last minutes */
+.lm { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+.panel { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; }
+.stage { padding: 10px; display: grid; gap: 10px; min-width: 0; }
+.ds3d { position: relative; aspect-ratio: 16 / 10; max-width: 100%; border-radius: 12px; overflow: hidden; cursor: grab; touch-action: pan-y;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--panel-solid)), var(--panel-solid) 60%); border: 1px solid var(--line); }
+.ds3d:active { cursor: grabbing; } .ds3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ds3l { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ds3l span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 11px/1.2 Inter, system-ui, sans-serif; color: var(--fg); padding: 3px 7px; border-radius: 7px; background: color-mix(in srgb, var(--panel-solid) 80%, transparent); border: 1px solid var(--line); }
+.ds3l span.k { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.ds3l span.o { color: #e8590c; border-color: color-mix(in srgb, #e8590c 45%, transparent); }
+.ds3l span.era { left: 12px !important; top: 12px !important; transform: none; font: 700 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px 5px; }
+.ds3n { position: absolute; left: 10px; right: 10px; bottom: 6px; margin: 0; font-size: 11px; color: var(--muted); pointer-events: none; }
+.player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 2px 6px 4px; }
+.dsplay { display: inline-flex; gap: 7px; align-items: center; font: 600 13px/1 Inter, system-ui, sans-serif; color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 10px; padding: 9px 16px 9px 13px; cursor: pointer; }
+.dsplay:hover { filter: brightness(1.08); } .dsplay svg { width: 14px; height: 14px; }
+.dsplay .i-pause { display: none; } .dsplay.on .i-pause { display: inline; } .dsplay.on .i-play { display: none; }
+.dsseg { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: var(--hover); border: 1px solid var(--line); }
+.dsseg button { flex: 1 1 auto; font: 600 13px/1 Inter, system-ui, sans-serif; white-space: nowrap; color: var(--muted); background: none; border: 0; border-radius: 9px; padding: 9px 10px; cursor: pointer; }
+.dsseg button:hover { color: var(--fg); }
+.dsseg button[aria-checked="true"] { background: var(--panel-solid); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+.dsseg button:focus-visible, .dsplay:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.side { display: grid; gap: 14px; position: sticky; top: 16px; }
+.side .panel { padding: 16px; display: grid; gap: 12px; }
+.side h2, .side h3 { font-size: 15px; margin: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: st; }
+.steps li { counter-increment: st; }
+.steps button { width: 100%; display: grid; grid-template-columns: 26px 1fr; gap: 4px 10px; text-align: left; border: 1px solid transparent; background: none; color: var(--fg); font: 13.5px/1.45 Inter, system-ui, sans-serif; padding: 9px 10px; border-radius: 11px; cursor: pointer; }
+.steps button::before { content: counter(st); grid-row: span 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--hover); font: 700 12px/1 var(--mono); color: var(--muted); }
+.steps button b { font-weight: 600; } .steps button span { color: var(--muted); font-size: 13px; }
+.steps button:hover { background: var(--hover); }
+.steps button[aria-current="step"] { border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: var(--accent-soft); }
+.steps button[aria-current="step"]::before { background: var(--accent); color: var(--accent-fg); }
+.steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hintline { margin: 0; font-size: 12.5px; color: var(--muted); }
+/* the numbers */
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.nums div { display: grid; gap: 4px; align-content: start; padding: 14px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.nums b { font: 600 22px/1.15 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.nums span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.nums small { font-size: 11.5px; color: var(--faint); line-height: 1.35; }
+.src { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--faint); } .src a { color: var(--muted); }
+.cav { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cav li { padding: 14px 16px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; font-size: 14px; line-height: 1.5; min-width: 0; }
+.cav li b { display: block; margin-bottom: 4px; }
+.cav li .src { margin-top: 6px; }
+.cav.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.note { font-size: 13.5px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--fg); margin: 16px 0 0; max-width: 80ch; }
+/* diagrams */
+.fig { margin: 18px 0 0; padding: 14px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.figs { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.figs .fig { margin-top: 0; }
+.dg text { font: 600 12px Inter, system-ui, sans-serif; fill: var(--fg); }
+.dg text.m { fill: var(--muted); font-weight: 500; }
+.dg text.k { fill: var(--accent); }
+.dg text.o { fill: #e8590c; }
+.dg .bed { fill: color-mix(in srgb, var(--fg) 10%, var(--panel-solid)); stroke: color-mix(in srgb, var(--fg) 35%, transparent); stroke-width: 1.2; }
+.dg .fan { fill: var(--accent); fill-opacity: .16; stroke: var(--accent); stroke-opacity: .5; }
+.dg .mb { fill: #e8590c; fill-opacity: .18; stroke: #e8590c; stroke-opacity: .6; }
+.dg .veh { fill: #f59f00; stroke: color-mix(in srgb, var(--fg) 50%, transparent); }
+.dg .obj { fill: var(--fg); }
+.dg .shd { fill: #000; fill-opacity: .6; }
+.dg .ray { stroke: var(--fg); stroke-opacity: .45; stroke-dasharray: 4 4; fill: none; }
+.dg .dim { stroke: var(--muted); fill: none; }
+.dg .sw { fill: var(--accent); fill-opacity: .14; }
+.dg .trk { stroke: var(--fg); stroke-width: 1.6; fill: none; }
+.dg .nad { stroke: #e8590c; stroke-width: 3; stroke-opacity: .55; }
+/* resolution tiles */
+.res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.res figure { margin: 0; padding: 10px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.res canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 8px; image-rendering: pixelated; }
+.res figcaption { margin-top: 8px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.res figcaption b { display: block; font: 600 16px/1.2 var(--mono); color: var(--fg); }
+/* comparison table */
+.tablewrap { overflow-x: auto; margin-top: 18px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+td b { font-weight: 600; } td small { display: block; color: var(--faint); font-size: 12px; }
+/* public / not public */
+.pub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 6px; }
+.pub .panel { padding: 16px 18px; }
+.pub ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; } .pub li + li { margin-top: 6px; }
+.pub h3 { display: flex; gap: 8px; align-items: center; }
+.pub h3 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.maplink { display: inline-flex; gap: 6px; align-items: center; font: 600 12.5px/1 Inter, system-ui, sans-serif; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; margin: 4px 4px 0 0; background: var(--panel-solid); }
+.maplink:hover { border-color: var(--accent); } .maplink svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.refs { margin: 8px 0 0; padding-left: 22px; font-size: 13px; line-height: 1.5; color: var(--muted); } .refs li + li { margin-top: 5px; } .refs a { color: var(--muted); }
+code { font: 13px var(--mono); }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+@media (max-width: 980px) { .lm { grid-template-columns: minmax(0, 1fr); } .side { position: static; grid-template-columns: 1fr 1fr; align-items: start; }
+  .nums, .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cav.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .side { grid-template-columns: minmax(0, 1fr); } .ds3d { aspect-ratio: 1 / 1; } .ds3l span.opt { display: none; }
+  .ds3l span { white-space: normal; max-width: 130px; text-align: center; font-size: 10.5px; } .ds3l span.era { max-width: none; }
+  .cav, .cav.three, .pub { grid-template-columns: minmax(0, 1fr); } .nums b { font-size: 19px; } .dg text { font-size: 16px; } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+<link rel="stylesheet" href="../web/topnav.css">
+</head>
+<body>
+<!-- topnav -->
+<header class="tnav"><div class="tnav-in"><div class="tnav-card tnav-bcard"><a class="tnav-brand" href="../" aria-label="MH370 Open Search Map"><img src="../images/logo.svg" alt="" width="28" height="28"><span class="tl" aria-hidden="true">MH370 Open Search Map</span></a></div><nav class="tnav-links" aria-label="Pages"><div class="tnav-card"><a href=".././" aria-label="The map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="tl" aria-hidden="true">Map</span></a><a href="../timeline/" aria-label="Everything from the first data to today"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="tl" aria-hidden="true">Timeline</span></a><a href="../arcs/" aria-label="How the satellite arcs are made"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg><span class="tl" aria-hidden="true">Arcs</span></a><a href="../airplane/" aria-label="The airplane, 9M-MRO, in 3D"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span class="tl" aria-hidden="true">Airplane</span></a></div><div class="tnav-card"><a href="../last-minutes/" aria-label="The last minutes, from the side"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="tl" aria-hidden="true">Last minutes</span></a><a href="../search-tech/" aria-label="How the deep-sea search works" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><path d="M12 12h.01"/><path d="m13.41 10.59 5.66-5.66"/></svg><span class="tl" aria-hidden="true">The search</span></a><a href="../updates/" aria-label="Updates: what changed on the map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><span class="tl" aria-hidden="true">Updates</span><span class="ndot" data-updot hidden></span></a><a href="../about/" aria-label="About this map"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="tl" aria-hidden="true">About</span></a></div></nav></div></header>
+<script>(async () => { try { const k = 'mh370map.updseen', seen = localStorage.getItem(k); if (/[?]embed/.test(location.search) || //updates/$/.test(location.pathname)) return;
+  const n = ((await (await fetch('../web/changelog.json', { cache: 'no-cache' })).json()).entries || [])[0]?.date; if (!n) return;
+  if (!seen) localStorage.setItem(k, n); else if (n > seen) document.querySelectorAll('.tnav [data-updot]').forEach(d => d.hidden = false); } catch {} })();</script>
+<!-- /topnav -->
+<header class="wrap top">
+  <div class="eyebrow">Southern Indian Ocean · 2014 to today</div>
+  <h1>How the deep-sea search works</h1>
+  <p>MH370 is thought to lie thousands of metres down, somewhere near the 7th arc. Nobody can see that far into the sea, so the search listens instead: sonar sends sound to the seabed and turns the echoes into a picture. This page shows how that is done today, with robots that fly over the seabed on their own, how it was done in 2014-17, with a sonar towed on a cable many kilometres long, and what each method can and cannot see.</p>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#now">Today: robots</a></li>
+    <li><a href="#then">2014-17: a towed sonar</a></li>
+    <li><a href="#sees">What sonar sees</a></li>
+    <li><a href="#seabed">Why the seabed is hard</a></li>
+    <li><a href="#public">What is public</a></li>
+  </ul>
+</header>
+<main>
+
+<section class="wrap" id="now" aria-labelledby="nowH">
+  <h2 id="nowH">Today: robots that fly over the seabed <span class="tag now">2018, 2025 to now</span></h2>
+  <p class="sub">Ocean Infinity's ship does not drag anything. It puts autonomous underwater vehicles (AUVs) in the water, and each one dives on its own, flies set lines a short way above the seabed and scans it with sonar. The ship keeps track of them by sound and picks them up when their batteries run low. Several work at once.</p>
+  <div class="lm" id="auvBox">
+    <div class="panel stage">
+      <div class="ds3d" id="auv3d"><canvas aria-hidden="true"></canvas><div class="ds3l" aria-hidden="true"></div><p class="ds3n">Drag to turn. Not to scale: the depth is squeezed and the vehicles are drawn much larger than they are.</p></div>
+      <div class="player"><button type="button" class="dsplay" id="auvPlay" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="i-play" d="M7 4v16l13-8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Play</span></button>
+        <span class="hintline">Three AUVs, each with its own block of seabed. The blue strips are what their sonar has covered.</span></div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>One mission, step by step</h3>
+        <ol class="steps" id="auvSteps">
+          <li><button type="button" data-t="0"><b>Into the water</b><span>The ship puts the AUV in the sea. It has no cable: from here it runs on its own batteries and its own plan.</span></button></li>
+          <li><button type="button" data-t="4"><b>Down to the seabed</b><span>It dives thousands of metres while the ship follows it with acoustic positioning.</span></button></li>
+          <li><button type="button" data-t="12"><b>Back and forth</b><span>It flies straight lines like a lawnmower, following the terrain, with sonar to both sides and a multibeam echo sounder underneath.</span></button></li>
+          <li><button type="button" data-t="36"><b>Up and aboard</b><span>After up to two or three days it climbs to the surface and is lifted aboard. The data is downloaded, the batteries are swapped, and analysts go through the images.</span></button></li>
+        </ol>
+        <p class="hintline">Pick a step to jump to it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="nums">
+    <div><b>6,000 m</b><span>the depth a HUGIN 6000 is built for</span><small>Kongsberg datasheet</small></div>
+    <div><b>65-76 h</b><span>on one charge at 3 knots with all sensors on</span><small>Kongsberg datasheet</small></div>
+    <div><b>5 × 5 cm</b><span>picture detail of its synthetic aperture sonar (HISAS 1032)</span><small>Kongsberg datasheet</small></div>
+    <div><b>2-2.5 km²</b><span>of seabed per hour, per vehicle, with the standard sonar</span><small>Kongsberg datasheet</small></div>
+  </div>
+  <ul class="cav">
+    <li><b>Free-swimming, not towed</b>The vehicles are "free flying", untethered from the ship. Without a cable they can go deep, follow the shape of the seabed and fly closer to it than a towed sonar, which gives sharper images.<div class="src">Kongsberg, 2018; ATSB 2017, p.56</div></li>
+    <li><b>Which robots</b>Kongsberg HUGIN vehicles. In 2018 Ocean Infinity's Seabed Constructor could use up to eight. In January 2026 Malaysia's progress report described three Hugin AUVs on Armada 86 05; an earlier news report said two. The exact model and settings used in 2025-26 were not published.<div class="src">Kongsberg, 2018; Malay Mail, 24 Jan 2026; AP via PBS, 31 Dec 2025</div></li>
+    <li><b>How it knows where it is</b>There is no GPS under water. An inertial navigation system counts every movement, a Doppler velocity log measures the speed over the seabed, and the ship's HiPAP system (USBL) measures the range and bearing to the vehicle by sound and sends corrections. A HUGIN 6000 drifts about 0.08% of the distance it travels without help.<div class="src">Kongsberg HUGIN 6000 datasheet; ATSB 2017, p.56</div></li>
+    <li><b>What it carries</b>As standard on a HUGIN 6000: a synthetic aperture sonar (HISAS 1032) for the side images, a multibeam echo sounder (EM 2040) for depth and the strip right underneath, a sub-bottom profiler, a colour camera with lights, a laser profiler and a magnetometer.<div class="src">Kongsberg HUGIN 6000 datasheet</div></li>
+    <li><b>Synthetic aperture sonar</b>Ordinary side-scan sonar gets blurrier further out. A synthetic aperture sonar adds many pings together as the vehicle moves, as if it had one very long antenna, so the detail stays the same across the swath. Kongsberg gives a range of 240 m to each side at 3 knots on a HUGIN 6000, and about 1,000 m in total on its newer HUGIN Superior.<div class="src">Kongsberg HUGIN 6000 datasheet; Kongsberg, Dec 2018; ATSB 2017, p.59</div></li>
+    <li><b>The 2025-27 contract</b>"No find, no fee": Ocean Infinity is paid 70 million US dollars only if the wreckage is found. The area is about 15,000 km². In 28 days of work (25-28 March 2025 and 31 December 2025 to 23 January 2026) about 7,571 km² was surveyed, with no finding. The contract runs to 30 June 2027 for the remaining 7,428.54 km².<div class="src">AP via PBS, 8 Mar 2026; Malaysia AAIB / Ministry of Transport, 8 Mar 2026; Malay Mail, 29 Jun 2026</div></li>
+  </ul>
+  <p class="note">A rough sum, not a published figure: 7,571 km² in 28 days is about 270 km² a day for the whole operation. At 2-2.5 km² an hour, one standard HUGIN 6000 covers about 50-60 km² a day, so the ship's total suggests several vehicles, a wider sonar setting than the standard one, or both.</p>
+</section>
+
+<section class="wrap" id="then" aria-labelledby="thenH">
+  <h2 id="thenH">2014-17: a sonar on a cable many kilometres long <span class="tag then">the earlier method</span></h2>
+  <p class="sub">The first underwater search, run by Australia's ATSB, mostly used towed sonar. The ship dragged a "deep tow" vehicle, also called a towfish, on a steel cable. In 4,000 m of water up to 8,000-9,000 m of cable was let out, hanging in a long curve behind the ship. A heavy weight (a depressor) at the end of the cable and a soft tether to the towfish kept the ship's rolling from reaching the sonar.</p>
+  <div class="lm">
+    <div class="panel stage">
+      <div class="ds3d" id="tow3d"><canvas aria-hidden="true"></canvas><div class="ds3l" aria-hidden="true"></div><p class="ds3n">Drag to turn. Not to scale: the cable is far longer and the towfish far smaller than drawn.</p></div>
+      <div class="player"><button type="button" class="dsplay" id="towPlay" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="i-play" d="M7 4v16l13-8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Play</span></button>
+        <span class="hintline">Blue: side-scan sonar. Orange: the multibeam echo sounder that fills the gap straight below.</span></div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Why tow, and what it cost</h3>
+        <p class="hintline" style="font-size:13.5px;color:var(--fg)">A towed vehicle gets power and sends its data up the cable, so it can stay down for weeks and work in weather that would stop AUV launches. Long straight lines suit it.</p>
+        <p class="hintline" style="font-size:13.5px;color:var(--fg)">But it can hardly steer. The ship moves it by changing speed, course or cable length, and the towfish answers slowly. A turn onto the next line could take up to 12 hours, and over steep terrain it had to be lifted, leaving gaps.</p>
+        <p class="src" style="margin:0">ATSB 2017, pp.54-55</p>
+      </div>
+    </div>
+  </div>
+  <div class="nums">
+    <div><b>2,000 m</b><span>validated swath of the towed side-scan sonar (75 kHz)</span><small>ATSB 2017, p.58</small></div>
+    <div><b>2.5-3 kn</b><span>towing speed, about a brisk walk</span><small>ATSB 2017, p.58</small></div>
+    <div><b>200+ km²</b><span>per working day, not counting weather, repairs and turns</span><small>ATSB 2017, p.59</small></div>
+    <div><b>~50 m</b><span>how well the towfish's position was known, 8-9 km from the ship</span><small>ATSB 2017, p.56</small></div>
+  </div>
+  <ul class="cav three">
+    <li><b>First, a map of the seabed</b>Before any sonar went down, ships mapped the depth with hull-mounted multibeam sonar, mostly from May to December 2014: 278,650 km² in the search area and 710,000 km² in all. Earlier maps came from satellites and were far too coarse to fly a vehicle near the bottom safely.<div class="src">ATSB 2017, pp.45-46, 50</div></li>
+    <li><b>Six ships, 966 days</b>Six vessels worked the underwater search over 966 days, in 59 trips out from port and back. Fugro Equator and Fugro Discovery towed side-scan sonar. Go Phoenix, and later Dong Hai Jiu 101, towed a 60 kHz synthetic aperture sonar (ProSAS) with 10 cm detail. Fugro Supporter and Havila Harmony ran a HUGIN AUV in difficult terrain, and an ROV (a remotely operated vehicle on a cable, with a camera) checked contacts from 2016.<div class="src">ATSB 2017, pp.57, 59, 64-65, 132</div></li>
+    <li><b>Result</b>From 6 October 2014 to 17 January 2017 about 120,000 km² was searched to a high level of confidence. No debris of MH370 was found. Ocean Infinity's 2018 search with up to eight AUVs covered more than 112,000 km² in about four months, also without a find.<div class="src">ATSB 2017, pp.62-63; Ocean Infinity, 29 May 2018</div></li>
+  </ul>
+  <div class="tablewrap slim">
+    <table>
+      <thead><tr><th>Vehicle</th><th>Used</th><th>Tied to the ship</th><th>Sonar</th><th>Swath or range</th><th>Speed</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td><b>Deep tow (EdgeTech)</b><small>Fugro Equator, Fugro Discovery</small></td><td>2014-17</td><td>Yes, 8-10 km of cable</td><td>Side-scan, 75 and 410 kHz, multibeam below</td><td>2,000 m swath</td><td>2.5-3 kn</td><td>Enough to find a 2 m³ object (the test requirement)<small>ATSB 2017, pp.54, 58, 132</small></td></tr>
+        <tr><td><b>ProSAS deep tow</b><small>Go Phoenix, Dong Hai Jiu 101</small></td><td>2014-16</td><td>Yes</td><td>Synthetic aperture, 60 kHz</td><td>2,000 m swath</td><td>about 1.8 kn</td><td>10 cm across the whole swath<small>ATSB 2017, p.59</small></td></tr>
+        <tr><td><b>HUGIN 1000 AUV</b><small>Fugro Supporter, Fugro Equator, Havila Harmony</small></td><td>2015-17</td><td>No</td><td>Same side-scan as the deep tow</td><td>up to 2,000 m, usually less</td><td>up to 3.6 kn</td><td>Missions typically under 26 hours<small>ATSB 2017, pp.56, 59</small></td></tr>
+        <tr><td><b>HUGIN 6000 AUV</b><small>Ocean Infinity, 2018 (model in 2025-26 not published)</small></td><td>2018, 2025-</td><td>No</td><td>Synthetic aperture (HISAS 1032), multibeam (EM 2040)</td><td>240 m each side at 3 kn</td><td>2-5 kn, usually 3-4</td><td>5 × 5 cm; 65-76 h per charge<small>Kongsberg HUGIN 6000 datasheet; Kongsberg, 2018</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap" id="sees" aria-labelledby="seesH">
+  <h2 id="seesH">What sonar sees</h2>
+  <div class="prose">
+    <p>A side-scan sonar sends a fan of sound sideways and down, and listens. Hard things send back a strong echo and show up bright. Anything that sticks up blocks the sound behind it, so it leaves a dark acoustic shadow. The length of the shadow tells the analyst how tall the object is. Straight under the vehicle the side-scan sees almost nothing, so a multibeam echo sounder covers that strip.</p>
+    <p>Lines are run side by side with some overlap, so no strip is missed. In 2014-17 the towed sonar's lines were mostly 1,700 m apart for a 2,000 m swath, which left up to 300 m of overlap.</p>
+  </div>
+  <div class="figs">
+    <figure class="fig">
+      <svg class="dg" viewBox="0 0 640 290" role="img" aria-labelledby="xsT">
+        <title id="xsT">Cross-section: the vehicle sends sonar to both sides. A multibeam fan fills the strip below. An object on the seabed casts an acoustic shadow behind it.</title>
+        <polygon class="fan" points="312,96 34,232 268,236"/>
+        <polygon class="fan" points="328,96 606,234 372,236"/>
+        <polygon class="mb" points="320,100 284,236 356,236"/>
+        <path class="bed" d="M0 236 C 60 230, 120 240, 180 234 S 300 238, 360 236 S 470 232, 520 236 S 600 238, 640 233 L 640 290 L 0 290 Z"/>
+        <path class="ray" d="M328 96 L 470 210 L 520 236"/>
+        <polygon class="shd" points="476,234 522,236 476,236" />
+        <rect class="obj" x="460" y="210" width="16" height="25" rx="2"/>
+        <path class="shd" d="M476 235 L 522 236 L 522 240 L 476 240 Z" opacity=".9"/>
+        <ellipse class="veh" cx="320" cy="92" rx="26" ry="7"/>
+        <text x="320" y="70" text-anchor="middle">Vehicle, flying above the seabed</text>
+        <text class="k" x="70" y="160">Side-scan, left</text>
+        <text class="k" x="500" y="160">Side-scan, right</text>
+        <text class="o" x="320" y="272" text-anchor="middle">Multibeam fills the gap below</text>
+        <text x="468" y="200" text-anchor="middle">Object</text>
+        <text class="m" x="636" y="266" text-anchor="end">Shadow: its length</text>
+        <text class="m" x="636" y="283" text-anchor="end">gives the height</text>
+        <path class="dim" d="M522 250 L 522 256 M 476 250 L 476 256 M 476 253 L 522 253"/>
+      </svg>
+      <figcaption>Seen from behind the vehicle. Bright where sound comes back, dark where something blocks it.</figcaption>
+    </figure>
+    <figure class="fig">
+      <svg class="dg" viewBox="-40 0 510 262" role="img" aria-labelledby="lmT">
+        <title id="lmT">From above: three survey lines 1,700 m apart, each with a 2,000 m wide swath, overlapping by up to 300 m, joined by turns at the ends.</title>
+        <rect class="sw" x="60" y="20" width="250" height="60"/>
+        <rect class="sw" x="60" y="71" width="250" height="60"/>
+        <rect class="sw" x="60" y="122" width="250" height="60"/>
+        <path class="nad" d="M60 50 H310 M60 101 H310 M60 152 H310"/>
+        <path class="trk" d="M60 50 H310 A25.5 25.5 0 0 1 310 101 H60 A25.5 25.5 0 0 0 60 152 H310"/>
+        <path class="trk" d="M302 46 L310 50 L302 54 M68 97 L60 101 L68 105 M302 148 L310 152 L302 156"/>
+        <path class="dim" d="M350 20 V80 M346 20 H354 M346 80 H354"/>
+        <text x="360" y="54">2,000 m</text><text x="360" y="68" class="m">swath</text>
+        <path class="dim" d="M350 101 V152 M346 101 H354 M346 152 H354"/>
+        <text x="360" y="124">1,700 m</text><text x="360" y="138" class="m">between lines</text>
+        <path class="dim" d="M40 71 V80 M36 71 H44 M36 80 H44"/>
+        <text x="32" y="79" text-anchor="end" class="m">overlap</text>
+        <text x="60" y="212">Overlap: up to 300 m, so no strip is missed.</text>
+        <text x="60" y="230" class="o">Orange: the strip straight below, from multibeam.</text>
+        <text x="60" y="248" class="m">Each turn of a towed sonar could take up to 12 hours.</text>
+      </svg>
+      <figcaption>The lawnmower pattern, with the 2014-17 towed sonar's numbers (ATSB 2017, pp.58-59).</figcaption>
+    </figure>
+  </div>
+  <h3 style="margin-top:24px">How much detail</h3>
+  <p class="sub">The same imaginary patch of seabed, 8 m across, with a 2 m object and a few smaller pieces, drawn at four levels of detail. The 2014-17 tender asked for sonar that could find an object of 2 m³, about the size of a 777 engine core, which tends to survive an impact.</p>
+  <div class="res" id="res">
+    <figure><canvas width="160" height="160" data-px="5" aria-hidden="true"></canvas><figcaption><b>5 m</b>The free public mosaic of the 2014-17 search. The object is one grey pixel at most.</figcaption></figure>
+    <figure><canvas width="160" height="160" data-px="0.7" aria-hidden="true"></canvas><figcaption><b>about 0.7 m</b>The 2014-17 towed side-scan's full-resolution data (approximate; on request from Geoscience Australia).</figcaption></figure>
+    <figure><canvas width="160" height="160" data-px="0.1" aria-hidden="true"></canvas><figcaption><b>10 cm</b>The towed synthetic aperture sonar, ProSAS, used in 2014-16.</figcaption></figure>
+    <figure><canvas width="160" height="160" data-px="0.05" aria-hidden="true"></canvas><figcaption><b>5 cm</b>HISAS 1032 on a HUGIN AUV, as given by Kongsberg.</figcaption></figure>
+  </div>
+  <p class="src">ATSB 2017, pp.54, 59; Kongsberg HUGIN 6000 datasheet; data availability as in <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/SOURCES.md">SOURCES.md</a>. The pictures are drawings to show the idea, not real sonar images.</p>
+  <h3 style="margin-top:24px">From echo to "not the aircraft"</h3>
+  <ul class="cav three">
+    <li><b>Marked and ranked</b>Analysts mark anything unusual as a contact. In 2014-17: level 3 "unlikely to be related to the aircraft" (618), level 2 "only possibly" (41), level 1 "of high interest" (2).<div class="src">ATSB 2017, p.90</div></li>
+    <li><b>Looked at again</b>Interesting contacts were re-scanned from lower down with higher-frequency sonar, or filmed. One shipwreck was re-imaged with the towfish about 35 m above the seabed. 82 contacts were checked by AUV, ROV or deep tow and ruled out.<div class="src">ATSB 2017, p.90; Fugro summary report in ATSB 2017, p.29 of 52</div></li>
+    <li><b>Easy to mistake</b>The two level 1 contacts were the iron and coal remains of a wooden shipwreck and a field of rocks. The analyst's first note on that shipwreck said "probably outcropping rocks". Four shipwrecks were found in all.<div class="src">ATSB 2017, p.90; Geoscience Australia contacts layer (<a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/sonar-contacts.md">sources/sonar-contacts.md</a>)</div></li>
+  </ul>
+  <p class="note">For scale: the Air France 447 wreckage, searched for from 2009 to 2011, lay in a field about 600 m by 200 m at 3,980 m depth. A debris field like that fits easily inside one swath. The hard part is the sea of rocks and wrinkles around it. (ATSB 2017, p.53)</p>
+  <p class="sub" style="margin:16px 0 4px">On the map, the layer "Sonar contacts the 2014-17 search flagged (official)" shows the 43 published level 1 and 2 contacts, with each analyst's note.</p>
+  <p style="margin:0;display:flex;flex-wrap:wrap;gap:8px"><a class="maplink" href="../#5/-36/94/l=ct"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></svg>The 43 official contacts</a><a class="maplink" href="../#6/-35.5/92.5/l=rs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></svg>My automated re-scan of the public 5 m images</a></p>
+</section>
+
+<section class="wrap" id="seabed" aria-labelledby="bedH">
+  <h2 id="bedH">Why the seabed makes it hard</h2>
+  <div class="prose">
+    <p>The search runs along the 7th arc across some of the roughest seabed in the Indian Ocean. Its main feature is Broken Ridge, about 1,200 km long, formed when a tectonic plate broke apart more than 40 million years ago, with the Diamantina Escarpment beside it.</p>
+  </div>
+  <div class="nums">
+    <div><b>635-5,800 m</b><span>water depth north of Broken Ridge, with seamounts and landslides kilometres long</span><small>ATSB 2017, p.49</small></div>
+    <div><b>2,300-5,300 m</b><span>depth south of it: young seabed with ridges, volcanoes and valleys</span><small>ATSB 2017, p.50</small></div>
+    <div><b>98%</b><span>of the area the towed sonar covered in one pass; the rest were gaps</span><small>ATSB 2017, p.86</small></div>
+    <div><b>300 m</b><span>above the seabed: higher than this, the towfish's data counted as a gap</span><small>ATSB 2017, p.86</small></div>
+  </div>
+  <ul class="cav three">
+    <li><b>Lifting over hills</b>Over steep seamounts and fracture zones the towfish had to be raised to clear them, then lowered again. Those stretches became "terrain avoidance" gaps.<div class="src">ATSB 2017, pp.55, 86</div></li>
+    <li><b>Hidden behind slopes</b>A ridge or a steep down-slope can block the sound, so the area behind it is never lit. These "shadow" gaps were later revisited by AUV where possible.<div class="src">ATSB 2017, pp.86, 89</div></li>
+    <li><b>The seabed bites back</b>On 24 January 2016 Fugro Discovery's towfish hit a volcano about 2,500 m below the surface. Only 4,500 m of its 10,000 m cable came back. The vehicle was found and lifted by ROV ten days later.<div class="src">ATSB 2017, p.132</div></li>
+  </ul>
+  <p><a class="maplink" href="../#7/-34.6/93.6/l=st"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></svg>Steep seabed where wreckage could have been missed</a><a class="maplink" href="../#5/-35.5/92.5/l=dt.au"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></svg>Towed and AUV coverage 2014-17</a></p>
+</section>
+
+<section class="wrap" id="public" aria-labelledby="pubH">
+  <h2 id="pubH">What is public, and what is not</h2>
+  <p class="sub">The 2014-17 search published almost everything: reports, coverage maps, contact lists and the sonar images. The 2025-26 search is a private contract, and Malaysia has published only totals. This map draws what can be checked and says where it guesses.</p>
+  <div class="pub">
+    <div class="panel"><h3><i style="background:#2f9e44"></i>Public</h3><ul>
+      <li>2014-17: the full ATSB report, the coverage outlines, 5 m sonar mosaics to download, and 43 of the contacts (level 1 and 2).</li>
+      <li>2025-26: the dates, the area searched in total (about 7,571 km²) and that nothing was found, from Malaysia's statements.</li>
+      <li>The target zone only as Ocean Infinity described it in 2024: about 15,000 km² between 33° and 36°S, up to about 45 NM from the 7th arc. No coordinates.</li>
+      <li>The ships' own positions (AIS), which anyone can follow.</li>
+    </ul></div>
+    <div class="panel"><h3><i style="background:#e03131"></i>Not public</h3><ul>
+      <li>A map of what was covered in 2025-26, and of any gaps.</li>
+      <li>The sonar images and contact lists of 2018 and 2025-26.</li>
+      <li>The exact AUV model, sonar settings and line spacing used in 2025-26.</li>
+      <li>The 618 level 3 contacts of 2014-17, and the full-resolution 2014-17 data, which is now only on request.</li>
+    </ul></div>
+  </div>
+  <p><a class="maplink" href="../#5/-35/92/l=z25.sh25"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></svg>2025-27 zone and where the ships worked</a><a class="maplink" href="../#4/-28/95/l=sl.se"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></svg>The search ship now</a><a class="maplink" href="../about/">How far to trust each layer</a></p>
+  <p class="src">The "probably searched" area of 2025-26 on the map is this map's estimate from the ships' slow movements, matched to the reported total. It is not an official coverage map.</p>
+</section>
+
+<section class="wrap" id="refs" aria-labelledby="refH">
+  <h2 id="refH">Sources</h2>
+  <ol class="refs">
+    <li>ATSB, <i>The Operational Search for MH370</i>, 3 October 2017 (printed page numbers; the Fugro summary report is an appendix). <a href="https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf">PDF</a></li>
+    <li>Kongsberg, <i>HUGIN 6000</i> datasheet, 110-0047669/A. <a href="https://web.archive.org/web/20260313193701/https://www.kongsberg.com/globalassets/kongsberg-discovery/autonomous-and-uncrewed-solutions/hugin/documents/110-0047669-b-hugin_6000_datasheet.pdf">Archived copy</a></li>
+    <li>Kongsberg, "Search for flight MH370 continues", January 2018. <a href="https://www.kongsberg.com/news/stories/2018/1/search-flight-mh370-continues/">Link</a></li>
+    <li>Kongsberg, "Next generation HUGIN here", December 2018 (HUGIN Superior). <a href="https://www.kongsberg.com/news/stories/2018/12/next-generation-hugin-here/">Link</a></li>
+    <li>Malay Mail, "Latest Ocean Infinity sweep maps over 7,200 sq km, but still no MH370 breakthrough", 24 January 2026, quoting Malaysia's progress report. <a href="https://www.malaymail.com/news/malaysia/2026/01/24/latest-ocean-infinity-sweep-maps-over-7200-sq-km-but-still-no-mh370-breakthrough/206668">Link</a></li>
+    <li>AP via PBS NewsHour, "Latest deep-sea search begins for missing Malaysia Airlines Flight 370", 31 December 2025, and "Renewed search for missing flight MH370 comes up empty 12 years later", 8 March 2026. <a href="https://www.pbs.org/newshour/world/latest-deep-sea-search-begins-for-missing-malaysia-airlines-flight-370">Link</a> · <a href="https://www.pbs.org/newshour/world/renewed-search-for-missing-flight-mh370-comes-up-empty-12-years-later-as-families-press-for-answers">Link</a></li>
+    <li>The 2018 total, the 2025-27 zone, the contract extension and the data availability: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/SOURCES.md">SOURCES.md</a>.</li>
+  </ol>
+</section>
+</main>
+<footer><div class="wrap"><span>MH370 Open Search Map. Every number on this page, with its source and page: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/search-tech.md">sources/search-tech.md</a>. The 3D scenes and diagrams are my own drawings, not to scale.</span><a href="../">Back to the map</a></div></footer>
+<script type="module">
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#888';
+
+// ---- the detail tiles: one imaginary 8 m patch of seabed (an object of about 2 m, a few small pieces, a lit side and a
+// shadow), sampled at each pixel size. Drawings, not sonar data.
+{ const N = 8, objs = [[3.1, 3.4, 2.0, 1.1, .35], [5.6, 5.7, .6, .4, 1.2], [2.0, 6.1, .45, .3, -.4], [6.3, 2.2, .35, .5, .2]];
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const val = (x, y) => {   // echo strength 0..1 at (x, y) metres; sound comes from the left, shadows fall to the right
+    let v = .42 + .1 * Math.sin(x * 1.3 + y * .7) + .06 * Math.sin(x * 4.1 - y * 2.3) + .08 * (hash(Math.floor(x * 20), Math.floor(y * 20)) - .5);
+    for (const [cx, cy, w, h, a] of objs) { const c = Math.cos(a), s = Math.sin(a), dx = x - cx, dy = y - cy, u = (dx * c + dy * s) / (w / 2), t = (-dx * s + dy * c) / (h / 2);
+      if (u * u + t * t <= 1) return .95 - .25 * Math.max(0, u * c);
+      const sx = x - w * .8, du = ((sx - cx) * c + dy * s) / (w / 2), dt = (-(sx - cx) * s + dy * c) / (h / 2);
+      if (x > cx && du * du + dt * dt <= 1) v = .08; }
+    return Math.max(0, Math.min(1, v)); };
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
+  for (const cv of document.querySelectorAll('#res canvas')) {
+    const px = +cv.dataset.px, W = cv.width, ctx = cv.getContext('2d'), n = Math.max(1, Math.ceil(N / px)), cell = W / (N / px);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      let sum = 0, k = 0; const ss = Math.max(2, Math.min(8, Math.round(px / .05)));
+      for (let a = 0; a < ss; a++) for (let b = 0; b < ss; b++) { const x = (i + (a + .5) / ss) * px, y = (j + (b + .5) / ss) * px; if (x < N && y < N) { sum += val(x, y); k++; } }
+      const v = k ? sum / k : 0, g = Math.round((dark ? 20 + v * 200 : 30 + v * 215));
+      ctx.fillStyle = `rgb(${Math.round(g * .93)},${Math.round(g * .86)},${Math.round(g * .62)})`; ctx.fillRect(Math.floor(i * cell), Math.floor(j * cell), Math.ceil(cell), Math.ceil(cell)); }
+  }
+}
+
+// ---- the 3D scenes (owner 2026-12-05): a cutaway of the sea in the style of The last minutes (three.js, the map's
+// tokens, labels as HTML). Scene A: the ship, three AUVs flying lawnmower lines and painting their swaths on the seabed.
+// Scene B (the earlier method): a ship towing a sonar on a long cable. Drawings, not to scale.
+const THREE = await import('three').catch(() => null);
+const { OrbitControls } = THREE ? await import('three/addons/controls/OrbitControls.js') : {};
+
+// the seabed: rolling ridges and valleys, in scene units (the sea surface is y = 0)
+const BED = -10;
+const hash2 = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vnoise = (x, z) => { const i = Math.floor(x), j = Math.floor(z), fx = x - i, fz = z - j, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
+  const a = hash2(i, j), b = hash2(i + 1, j), c = hash2(i, j + 1), d = hash2(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+const fbm = (x, z) => { let s = 0, a = 1, f = 1; for (let o = 0; o < 4; o++) { s += a * (vnoise(x * f, z * f) - .5); a *= .5; f *= 2.03; } return s; };
+const seabedH = (x, z) => BED + 2.4 * fbm(x * .11 + 3.1, z * .13 - 1.7) + .5 * fbm(x * .45, z * .5)
+  + 1.8 * Math.exp(-Math.pow((x - 6) * .2, 2) - Math.pow((z + 3) * .28, 2)) - .9 * Math.exp(-Math.pow((x + 4 + z * .4) * .35, 2));
+
+function makeStage(box, { X0, X1, Z0, Z1, cam: camDir, fov = 30 }) {
+  const cv = box.querySelector('canvas'), lab = box.querySelector('.ds3l');
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 16 / 10, .1, 500);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-10, 20, 15); scene.add(sun);
+  const fg = new THREE.Color(css('--fg'));
+  // the seabed block: the terrain on top, cut walls down to a flat base (the cutaway)
+  const W = X1 - X0, D = Z1 - Z0, NX = Math.round(W * 2.5), NZ = Math.round(D * 2.5), BASE = BED - 3.2;
+  const g = new THREE.PlaneGeometry(W, D, NX, NZ); g.rotateX(-Math.PI / 2); g.translate((X0 + X1) / 2, 0, (Z0 + Z1) / 2);
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, seabedH(p.getX(i), p.getZ(i))); g.computeVertexNormals();
+  const bedMat = new THREE.MeshStandardMaterial({ color: css('--s-bed'), roughness: .95, flatShading: true });
+  const bed = new THREE.Mesh(g, bedMat); scene.add(bed);
+  const wallMat = new THREE.MeshStandardMaterial({ color: css('--s-bed-side'), roughness: 1, side: THREE.DoubleSide });
+  const wall = (pts) => { const pos = []; for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i + 1]];
+      pos.push(a[0], seabedH(a[0], a[1]), a[1], b[0], seabedH(b[0], b[1]), b[1], a[0], BASE, a[1], b[0], seabedH(b[0], b[1]), b[1], b[0], BASE, b[1], a[0], BASE, a[1]); }
+    const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); wg.computeVertexNormals(); scene.add(new THREE.Mesh(wg, wallMat)); };
+  const edge = (fx, n) => Array.from({ length: n + 1 }, (_, i) => fx(i / n));
+  wall(edge(t => [X0 + t * W, Z1], NX)); wall(edge(t => [X1, Z0 + t * D], NZ)); wall(edge(t => [X0 + t * W, Z0], NX)); wall(edge(t => [X0, Z0 + t * D], NZ));
+  // the water: the surface, faint walls, and the box's edges
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ color: css('--s-sea'), transparent: true, opacity: .22, roughness: .4, side: THREE.DoubleSide, depthWrite: false }));
+  sea.rotation.x = -Math.PI / 2; sea.position.set((X0 + X1) / 2, 0, (Z0 + Z1) / 2); sea.renderOrder = 5; scene.add(sea);
+  const waterMat = new THREE.MeshBasicMaterial({ color: css('--s-sea'), transparent: true, opacity: .05, side: THREE.DoubleSide, depthWrite: false });
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(W, -BASE), waterMat); back.position.set((X0 + X1) / 2, BASE / 2, Z0); scene.add(back);
+  const sideW = new THREE.Mesh(new THREE.PlaneGeometry(D, -BASE), waterMat); sideW.rotation.y = Math.PI / 2; sideW.position.set(X1, BASE / 2, (Z0 + Z1) / 2); scene.add(sideW);
+  const bx = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, -BASE, D)), new THREE.LineBasicMaterial({ color: fg, transparent: true, opacity: .18 }));
+  bx.position.set((X0 + X1) / 2, BASE / 2, (Z0 + Z1) / 2); scene.add(bx);
+  // the covered seabed: a canvas painted as the sonar passes, laid over the terrain
+  const CW = 512, CH = Math.round(512 * D / W), cc = document.createElement('canvas'); cc.width = CW; cc.height = CH; const ctx = cc.getContext('2d');
+  const tex = new THREE.CanvasTexture(cc); tex.colorSpace = THREE.SRGBColorSpace;
+  const cover = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  cover.renderOrder = 2; scene.add(cover);
+  const toC = (x, z) => [(x - X0) / W * CW, (z - Z0) / D * CH];
+  const paint = { clear() { ctx.clearRect(0, 0, CW, CH); tex.needsUpdate = true; },
+    strip(x, z, hx, hz, half, color, alpha) {   // a short band across the track at (x, z), heading (hx, hz), half-width half
+      const nx = -hz, nz = hx, a = toC(x + nx * half, z + nz * half), b = toC(x - nx * half, z - nz * half);
+      ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, CW / W * .14); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.globalAlpha = 1; },
+    done() { tex.needsUpdate = true; } };
+  // labels in HTML, placed each frame
+  let labels = []; const tmp = new THREE.Vector3();
+  const label = (v, cls, html) => { const e = document.createElement('span'); if (cls) e.className = cls; e.innerHTML = html; lab.append(e); const L = { v, e }; labels.push(L); return L; };
+  const ctl = new OrbitControls(cam, cv); ctl.enableZoom = false; ctl.enablePan = false; ctl.minPolarAngle = .3; ctl.maxPolarAngle = 1.55; let moved = false;
+  ctl.addEventListener('start', () => { moved = true; }); ctl.addEventListener('change', () => render());
+  const center = new THREE.Vector3((X0 + X1) / 2, BASE / 2 + .6, (Z0 + Z1) / 2), rad = Math.hypot(W, D, -BASE) / 2;
+  function frame() { const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect), dist = rad / Math.sin(Math.min(vf, hf)) * (cam.aspect < 1.2 ? .98 : .64);
+    ctl.target.copy(center); if (!moved) cam.position.copy(center).add(camDir.clone().normalize().multiplyScalar(dist)); ctl.update(); }
+  function render() { r.render(scene, cam); const w = box.clientWidth, h = box.clientHeight;
+    for (const l of labels) { if (l.hide) { l.e.style.visibility = 'hidden'; continue; } tmp.copy(l.v).project(cam); l.e.style.left = (tmp.x + 1) / 2 * w + 'px'; l.e.style.top = (1 - tmp.y) / 2 * h + 'px'; l.e.style.visibility = tmp.z < 1 ? '' : 'hidden'; } }
+  function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); frame(); render(); }
+  new ResizeObserver(size).observe(box);
+  return { scene, cam, render, size, label, paint, fg, sea };
+}
+
+// a simple survey ship: hull, deck house, bridge, mast and a stern frame
+function makeShip() {
+  const ship = new THREE.Group(), hullM = new THREE.MeshStandardMaterial({ color: css('--s-hull'), roughness: .6 }), deckM = new THREE.MeshStandardMaterial({ color: css('--s-deck'), roughness: .6 });
+  const s = new THREE.Shape([[-2.3, -.55], [1.5, -.55], [2.5, 0], [1.5, .55], [-2.3, .55]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const hg = new THREE.ExtrudeGeometry(s, { depth: .55, bevelEnabled: false }); hg.rotateX(-Math.PI / 2);
+  const hull = new THREE.Mesh(hg, hullM); hull.position.y = -.3; ship.add(hull);
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(1.5, .45, .9), deckM); deck.position.set(.7, .48, 0); ship.add(deck);
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(.8, .3, .8), deckM); bridge.position.set(.95, .86, 0); ship.add(bridge);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .7), hullM); mast.position.set(.95, 1.35, 0); ship.add(mast);
+  for (const z of [-.42, .42]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(.06, .7, .06), hullM); leg.position.set(-2.1, .55, z); ship.add(leg); }
+  const top = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, .9), hullM); top.position.set(-2.1, .9, 0); ship.add(top);
+  return ship;
+}
+// a torpedo-shaped vehicle along +x (an AUV, or a towfish with flat fins)
+function makeVehicle(color, towfish) {
+  const v = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color, roughness: .45 }), dm = new THREE.MeshStandardMaterial({ color: css('--s-hull'), roughness: .6 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.17, towfish ? .9 : 1.05, 6, 14), m); body.rotation.z = Math.PI / 2; v.add(body);
+  if (towfish) { const fin = new THREE.Mesh(new THREE.BoxGeometry(.32, .03, .7), dm); fin.position.x = -.45; v.add(fin); const vf = new THREE.Mesh(new THREE.BoxGeometry(.3, .32, .03), dm); vf.position.set(-.45, .16, 0); v.add(vf); }
+  else { for (const [rx] of [[0], [Math.PI / 2]]) { const f = new THREE.Mesh(new THREE.BoxGeometry(.22, .02, .5), dm); f.position.x = -.6; f.rotation.x = rx; v.add(f); }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.12, .025, 6, 16), dm); ring.rotation.y = Math.PI / 2; ring.position.x = -.78; v.add(ring); }
+  return v;
+}
+// a sonar fan: triangles from the vehicle to the seabed, updated every frame
+function makeFan(color, opacity, tris) {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(tris * 9), 3));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })); m.renderOrder = 3; m.frustumCulled = false;
+  return { m, set(list) { const a = g.attributes.position.array; list.flat(2).forEach((v, i) => a[i] = v); g.attributes.position.needsUpdate = true; } };
+}
+// a polyline with lookup by distance
+function track(pts) { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return { len: L[L.length - 1], at(s) { s = Math.max(0, Math.min(L[L.length - 1], s)); let i = 1; while (i < L.length - 1 && L[i] < s) i++;
+    const f = (s - L[i - 1]) / ((L[i] - L[i - 1]) || 1), x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, z = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f, d = L[i] - L[i - 1] || 1;
+    return { x, z, hx: (pts[i][0] - pts[i - 1][0]) / d, hz: (pts[i][1] - pts[i - 1][1]) / d }; } }; }
+const lawn = (x0, x1, z0, dz, n) => { const p = []; for (let k = 0; k < n; k++) { const z = z0 + k * dz, a = k % 2 ? x1 : x0, b = k % 2 ? x0 : x1; p.push([a, z], [b, z]);
+  if (k < n - 1) for (let j = 1; j < 8; j++) { const t = j / 8 * Math.PI, r = dz / 2; p.push([b + (k % 2 ? -1 : 1) * Math.sin(t) * r * .8, z + r - Math.cos(t) * r]); } } return p; };
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+// ---------------------------------------------------------------- scene A: the AUVs
+function sceneAUV(box) {
+  const S = makeStage(box, { X0: -16, X1: 16, Z0: -10, Z1: 10, cam: new THREE.Vector3(-.55, .62, 1) });
+  const ship = makeShip(); ship.scale.setScalar(1.5); ship.position.set(-11, 0, -6.5); ship.rotation.y = -.25; S.scene.add(ship); ship.updateMatrixWorld(true);
+  const SON = css('--s-sonar'), MB = css('--s-mbes'), COV = css('--s-cover'), ALT = 1.05, HALF = 1.45, SP = 2.5, T = 44, SPEED = .62;
+  // three blocks of seabed, one per vehicle, lines along x
+  const blocks = [[-9, 12, -8.2, 3], [-9, 12, -1.0, 3], [-9, 12, 6.2, 2]].map(([a, b, z, n]) => track(lawn(a, b, z, SP, n)));
+  const launch = [0, 2.2, 4.4];
+  const stern = () => ship.localToWorld(new THREE.Vector3(-2.4, -.1, 0));
+  const auvs = blocks.map((tr, i) => { const v = makeVehicle(css('--s-auv')); v.scale.setScalar(1.4); S.scene.add(v);
+    const fans = makeFan(SON, .34, 4), mb = makeFan(MB, .4, 1); S.scene.add(fans.m, mb.m);
+    const link = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineDashedMaterial({ color: S.fg, dashSize: .35, gapSize: .25, transparent: true, opacity: .45 }));
+    S.scene.add(link); return { tr, v, fans, mb, link, t0: launch[i], lastS: 0 }; });
+  // where vehicle i is at time t: phase, position, heading, survey distance
+  function state(a, t) {
+    const lt = t - a.t0, st = stern(), p0 = a.tr.at(0), alt0 = seabedH(p0.x, p0.z) + ALT, DIVE = 7, UP = 4, surveyT = a.tr.len / SPEED, end = T - 5 - a.t0;
+    if (lt < 0) return { ph: 'deck', x: st.x + .3, y: .55, z: st.z, hx: 1, hz: 0 };
+    if (lt < 1) { const f = ease(lt); return { ph: 'launch', x: st.x - f * .6, y: .55 - f * .7, z: st.z, hx: 1, hz: 0 }; }
+    if (lt < 1 + DIVE) { const f = ease((lt - 1) / DIVE), sx = st.x - .6, sz = st.z, ang = f * Math.PI * 1.5;
+      return { ph: 'dive', x: sx + (p0.x - sx) * f + Math.sin(ang) * 1.2 * (1 - f), y: -.15 + (alt0 + .15) * f, z: sz + (p0.z - sz) * f + (1 - Math.cos(ang)) * .8 * (1 - f), hx: p0.x - sx, hz: p0.z - sz }; }
+    const s = Math.min(a.tr.len, (lt - 1 - DIVE) * SPEED), q = a.tr.at(s), bedY = seabedH(q.x, q.z) + ALT;
+    const upAt = Math.min(1 + DIVE + surveyT, end - UP);
+    if (lt < upAt) return { ph: 'survey', s, x: q.x, y: bedY, z: q.z, hx: q.hx, hz: q.hz };
+    const f = Math.min(1, (lt - upAt) / UP), e = a.tr.at(Math.min(a.tr.len, (upAt - 1 - DIVE) * SPEED)), ey = seabedH(e.x, e.z) + ALT;
+    return { ph: f < 1 ? 'up' : 'surface', s: (upAt - 1 - DIVE) * SPEED, x: e.x + e.hx * f * 1.5, y: ey + (-.1 - ey) * ease(f), z: e.z + e.hz * f * 1.5, hx: e.hx, hz: e.hz };
+  }
+  const swath = (a, s0, s1) => { for (let s = s0; s < s1; s += .05) { const q = a.tr.at(s); S.paint.strip(q.x, q.z, q.hx, q.hz, HALF, COV, 1); S.paint.strip(q.x, q.z, q.hx, q.hz, .22, MB, 1); } };
+  const lShip = S.label(new THREE.Vector3(-9.5, 2.4, -6.5), '', 'Ship: launches, tracks and recovers');
+  const lAuv = S.label(new THREE.Vector3(), 'k', 'AUV');
+  const lLink = S.label(new THREE.Vector3(), 'opt', 'Acoustic link: position and status');
+  const lSw = S.label(new THREE.Vector3(), 'k opt', 'Sonar swath');
+  S.label(new THREE.Vector3(9, BED - 2.2, 10), 'opt', 'Seabed, thousands of metres down');
+  S.label(new THREE.Vector3(), 'era', 'Today · free-swimming AUVs');
+  let cur = 0;
+  function at(t) {
+    t = ((t % T) + T) % T; if (t < cur - .001) { S.paint.clear(); auvs.forEach(a => a.lastS = 0); } cur = t;
+    const st = stern();
+    auvs.forEach((a, i) => { const q = state(a, t); a.v.position.set(q.x, q.y, q.z); a.v.rotation.set(0, -Math.atan2(q.hz, q.hx), q.ph === 'dive' ? -.35 : q.ph === 'up' ? .45 : 0);
+      a.v.visible = q.ph !== 'surface' || t < T - 2;
+      const on = q.ph === 'survey'; a.fans.m.visible = a.mb.m.visible = on;
+      if (on) { const nx = -q.hz, nz = q.hx, P = [q.x, q.y - .1, q.z], side = sg => [[q.x + nx * sg * .25, seabedH(q.x + nx * sg * .25, q.z + nz * sg * .25), q.z + nz * sg * .25], [q.x + nx * sg * HALF, seabedH(q.x + nx * sg * HALF, q.z + nz * sg * HALF), q.z + nz * sg * HALF]];
+        const L = side(1), R = side(-1), dx = q.hx * .06, dz = q.hz * .06, sh = (v, k) => [v[0] + dx * k, v[1], v[2] + dz * k];
+        a.fans.set([[P, sh(L[0], 1), sh(L[1], 1)], [P, sh(L[1], -1), sh(L[0], -1)], [P, sh(R[0], 1), sh(R[1], 1)], [P, sh(R[1], -1), sh(R[0], -1)]]);
+        a.mb.set([[P, L[0], R[0]]]);
+        if (q.s > a.lastS) { swath(a, a.lastS, q.s); a.lastS = q.s; } }
+      const under = q.y < -.3 && q.ph !== 'deck'; a.link.visible = under;
+      if (under) { const g = a.link.geometry.attributes.position; g.setXYZ(0, st.x + 2.3, -.35, st.z); g.setXYZ(1, q.x, q.y + .2, q.z); g.needsUpdate = true; a.link.computeLineDistances(); a.link.material.dashOffset = -t * .8; }
+      if (i === 1) { lAuv.v.set(q.x, q.y + .65, q.z); lAuv.hide = !a.v.visible; lLink.v.set((st.x + 2.3 + q.x) / 2, (q.y - .35) / 2, (st.z + q.z) / 2); lLink.hide = !under || q.y > -3;
+        lSw.v.set(q.x - q.hz * HALF * 1.2, seabedH(q.x - q.hz * HALF, q.z + q.hx * HALF) + .2, q.z + q.hx * HALF * 1.2); lSw.hide = !on; } });
+    S.paint.done(); S.render();
+  }
+  return { at, size: S.size, T, phaseOf: t => (t < 3 ? 0 : t < 10 ? 1 : t < 35 ? 2 : 3) };
+}
+
+// ---------------------------------------------------------------- scene B: the towed sonar (2014-17)
+function sceneTow(box) {
+  const S = makeStage(box, { X0: -20, X1: 20, Z0: -8, Z1: 8, cam: new THREE.Vector3(-.2, .78, 1) });
+  const ship = makeShip(); ship.scale.setScalar(1.5); S.scene.add(ship);
+  const SON = css('--s-sonar'), MB = css('--s-mbes'), COV = css('--s-cover'), ALT = 1.9, HALF = 3.6, LAY = 11, T = 30, Z = 1.2;
+  const fish = makeVehicle(css('--s-fish'), true); fish.scale.setScalar(1.4); S.scene.add(fish);
+  const dep = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .5, 12), new THREE.MeshStandardMaterial({ color: css('--s-hull'), roughness: .5 })); dep.rotation.z = Math.PI / 2; S.scene.add(dep);
+  const cableM = new THREE.MeshStandardMaterial({ color: css('--s-cable'), roughness: .5 }); let cable = null, tether = null;
+  const fans = makeFan(SON, .34, 4), mb = makeFan(MB, .4, 1); S.scene.add(fans.m, mb.m);
+  const fx0 = -18, fx1 = 8.5;   // the towfish runs from fx0 to fx1; the ship is LAY ahead of it
+  const lShip = S.label(new THREE.Vector3(), '', 'Ship, towing at 2.5-3 knots');
+  const lCab = S.label(new THREE.Vector3(), '', 'Cable: 8-9 km in 4,000 m of water');
+  const lDep = S.label(new THREE.Vector3(), 'opt', 'Depressor (weight)');
+  const lFish = S.label(new THREE.Vector3(), 'k', 'Towfish with side-scan sonar');
+  const lSw = S.label(new THREE.Vector3(), 'k opt', 'Swath about 2 km');
+  S.label(new THREE.Vector3(), 'era', '2014-17 · the earlier method');
+  let cur = 0, lastX = fx0;
+  function at(t) {
+    t = ((t % T) + T) % T; if (t < cur - .001) { S.paint.clear(); lastX = fx0; } cur = t;
+    const f = Math.min(1, t / (T - 2)), x = fx0 + (fx1 - fx0) * f, y = seabedH(x, Z) + ALT, sx = x + LAY;
+    ship.position.set(sx, 0, Z); ship.visible = sx < 21;
+    fish.position.set(x, y, Z); fish.rotation.set(0, 0, 0);
+    const dx = x + 1.8, dy = y + 1.6; dep.position.set(dx, dy, Z);
+    // the cable: a long sagging curve from the stern down to the depressor; then a soft tether to the towfish
+    const st = new THREE.Vector3(sx - 3.4, .1, Z), d = new THREE.Vector3(dx, dy, Z);
+    const curve = new THREE.CubicBezierCurve3(st, new THREE.Vector3(st.x - 1.5, -5.5, Z), new THREE.Vector3(d.x + 6.5, d.y + .4, Z), d);
+    if (cable) { S.scene.remove(cable); cable.geometry.dispose(); } cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, .07, 6), cableM); S.scene.add(cable);
+    const tc = new THREE.CubicBezierCurve3(new THREE.Vector3(dx - .25, dy, Z), new THREE.Vector3(dx - .8, dy - 1.4, Z), new THREE.Vector3(x + 1.2, y + .9, Z), new THREE.Vector3(x + .55, y + .05, Z));
+    if (tether) { S.scene.remove(tether); tether.geometry.dispose(); } tether = new THREE.Mesh(new THREE.TubeGeometry(tc, 24, .04, 5), cableM); S.scene.add(tether);
+    const sideP = (sg, k) => [x, seabedH(x, Z + sg * k), Z + sg * k], P = [x, y - .12, Z];
+    const L0 = sideP(1, .45), L1 = sideP(1, HALF), R0 = sideP(-1, .45), R1 = sideP(-1, HALF), sh = (v, k) => [v[0] + .08 * k, v[1], v[2]];
+    fans.set([[P, sh(L0, 1), sh(L1, 1)], [P, sh(L1, -1), sh(L0, -1)], [P, sh(R0, 1), sh(R1, 1)], [P, sh(R1, -1), sh(R0, -1)]]); mb.set([[P, L0, R0]]);
+    for (let s = lastX; s < x; s += .05) { S.paint.strip(s, Z, 1, 0, HALF, COV, 1); S.paint.strip(s, Z, 1, 0, .45, MB, 1); } lastX = Math.max(lastX, x); S.paint.done();
+    lShip.v.set(sx, 2.3, Z); lShip.hide = !ship.visible; lCab.v.copy(curve.getPoint(.32)).add(new THREE.Vector3(.4, .4, 0)); lDep.v.set(dx + 1.6, dy + 1.1, Z);
+    lFish.v.set(x - 1.5, y + 1.1, Z); lSw.v.set(x - 1.5, seabedH(x - 1.5, Z + HALF) + .3, Z + HALF);
+    S.render();
+  }
+  return { at, size: S.size, T };
+}
+
+// ---------------------------------------------------------------- players: run only on screen, never on their own with reduced motion
+function player(sc, btn, onTime, start) {
+  let t = start, raf = 0, last = 0, vis = false, want = !reduce;
+  const setBtn = () => { const on = !!raf; btn.classList.toggle('on', on); btn.querySelector('span').textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+  const step = now => { const dt = Math.min(.1, (now - last) / 1000); last = now; t += dt; sc.at(t); onTime && onTime(t % sc.T); raf = requestAnimationFrame(step); };
+  const run = () => { if (raf || !vis || !want) { setBtn(); return; } last = performance.now(); raf = requestAnimationFrame(step); setBtn(); };
+  const halt = () => { cancelAnimationFrame(raf); raf = 0; setBtn(); };
+  btn.addEventListener('click', () => { want = !raf; if (raf) halt(); else run(); });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) run(); else halt(); }, { threshold: .15 }).observe(btn.closest('.stage'));
+  sc.at(t); onTime && onTime(t % sc.T); setBtn();
+  return { seek(nt) { if (nt < (t % sc.T)) sc.at(0); t = nt; sc.at(t); onTime && onTime(t); } };
+}
+
+if (!THREE) for (const b of document.querySelectorAll('.ds3d')) b.innerHTML = '<p class="ds3n" style="position:static;padding:12px">The 3D view could not start in this browser.</p>';
+else {
+  try {
+    const A = sceneAUV($('#auv3d')), steps = [...document.querySelectorAll('#auvSteps button')];
+    const mark = t => { const k = A.phaseOf(t); steps.forEach((b, i) => i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); };
+    const pa = player(A, $('#auvPlay'), mark, reduce ? 22 : 0);
+    steps.forEach(b => b.addEventListener('click', () => pa.seek(+b.dataset.t)));
+  } catch (e) { console.warn(e); $('#auv3d').innerHTML = '<p class="ds3n" style="position:static;padding:12px">The 3D view could not start in this browser.</p>'; }
+  try { const B = sceneTow($('#tow3d')); player(B, $('#towPlay'), null, reduce ? 17 : 0); }
+  catch (e) { console.warn(e); $('#tow3d').innerHTML = '<p class="ds3n" style="position:static;padding:12px">The 3D view could not start in this browser.</p>'; }
+}
+</script>
+</body>
+</html>

@@ -182,6 +182,15 @@
 - At 5 m per pixel, debris pieces of 1-10 m are at most one or two pixels, so an automated re-scan of the public mosaic
   could not credibly find or rule out a debris field. A re-scan would need the high-resolution data.
 
+## How the search works (page `search-tech/`; every number in `sources/search-tech.md`)
+
+- **ATSB, *The Operational Search for MH370*, 3 October 2017**, with Fugro's summary report in its appendix: the towed
+  sonar, the 2014 bathymetry, the AUV and ROV of 2014-17, the contacts and the seabed (printed page numbers).
+- **Kongsberg, *HUGIN 6000* datasheet 110-0047669/A** (Wayback copy of 13 March 2026, SHA-256 3b474e42…3745), and
+  Kongsberg's news stories of January 2018 (MH370) and December 2018 (HUGIN Superior).
+- **Malay Mail, 24 January 2026** (Malaysia's progress report: three Hugin AUVs on Armada 86 05) and **AP via PBS NewsHour,
+  31 December 2025 and 8 March 2026** (two AUVs reported at the start; no find, no fee, 70 million US dollars).
+
 ## Background
 
 - ATSB, *The Operational Search for MH370* (final report, 3 October 2017).

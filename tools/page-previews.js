@@ -1,6 +1,6 @@
 // Social previews (1280 x 640) for the subpages, in the style of tools/social-preview.js: the page's own picture on the right
 // (the 3D aircraft, the 3D globe with the seven rings, the timeline) and the title laid over the left side, dark theme.
-//   node tools/page-previews.js [base-url] [page...]   -> images/preview-<page>.jpg (airplane, arcs, last-minutes, about, timeline)
+//   node tools/page-previews.js [base-url] [page...]   -> images/preview-<page>.jpg (airplane, arcs, last-minutes, search-tech, about, timeline)
 // Needs a local server on BASE and the headless Chrome helper (CHROME_HELPER).
 const { open, sleep } = require(process.env.CHROME_HELPER || 'C:/Users/Rapand/Desktop/Coding/maskivo/tools/test/chrome');
 const fs = require('fs'), path = require('path');
@@ -52,6 +52,20 @@ const PAGES = {
       document.body.appendChild(v);
       Object.assign(v.style, { position: 'fixed', left: '360px', top: '0', width: '920px', height: '640px', zIndex: 1, borderRadius: 0, border: '0', aspectRatio: 'auto', background: 'none', boxShadow: 'none' });
       v.querySelectorAll('.ds3n').forEach(e => e.style.display = 'none');
+      document.body.style.overflow = 'hidden'; window.scrollTo(0, 0);
+    })()`,
+  },
+  'search-tech': {
+    eyebrow: 'MH370 · Under water', title: 'How the<br>search works',
+    lead: 'Robots that fly over the seabed with sonar, and the towed sonar of 2014-17, in 3D.',
+    // the AUV scene right of the title, in its survey step; the player, the labels' era tag and the note hidden
+    setup: `(() => {
+      document.querySelectorAll('#auvSteps button')[2].click();
+      const v = document.getElementById('auv3d');
+      for (const el of document.body.children) if (el.tagName !== 'SCRIPT') el.style.display = 'none';
+      document.body.appendChild(v);
+      Object.assign(v.style, { position: 'fixed', left: '400px', top: '0', width: '900px', height: '640px', zIndex: 1, borderRadius: 0, border: '0', aspectRatio: 'auto', background: 'none', boxShadow: 'none' });
+      v.querySelectorAll('.ds3n, .era').forEach(e => e.style.display = 'none');
       document.body.style.overflow = 'hidden'; window.scrollTo(0, 0);
     })()`,
   },
