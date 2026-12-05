@@ -152,6 +152,22 @@ section { padding-block: 26px; scroll-margin-top: 12px; } section + section { bo
 .res .cr { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.4; color: var(--faint); } .res .cr a { color: var(--muted); }
 .res figcaption { margin-top: 8px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 .res figcaption b { display: block; font: 600 16px/1.2 var(--mono); color: var(--fg); }
+/* lightbox for the resolution tiles */
+.lb { width: min(1200px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-solid); color: var(--fg); box-shadow: var(--shadow); overflow: hidden; }
+.lb::backdrop { background: rgba(4, 8, 14, .82); }
+.lb[open] { display: flex; flex-direction: column; }
+.lb .lbimg { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; background: #0b1320; }
+.lb .lbimg img { display: block; max-width: 100%; max-height: calc(100dvh - 200px); object-fit: contain; }
+.lb .lbcap { flex: 0 0 auto; padding: 12px 16px 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 90ch; }
+.lb .lbcap b { display: block; font: 600 16px/1.2 var(--mono); color: var(--fg); margin-bottom: 2px; }
+.lb .lbcap .cr { display: block; margin-top: 6px; font-size: 12px; color: var(--faint); } .lb .lbcap .cr a { color: var(--muted); }
+.lb button { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--fg); cursor: pointer; padding: 0; }
+.lb button:hover { background: var(--panel-solid); border-color: var(--faint); }
+.lb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lb button svg { width: 20px; height: 20px; }
+.lb .lbx { top: 10px; right: 10px; } .lb .lbp { left: 10px; top: 50%; transform: translateY(-50%); } .lb .lbn { right: 10px; top: 50%; transform: translateY(-50%); }
+.lb .lbc { position: absolute; left: 12px; top: 12px; font: 600 12px/1 var(--mono); color: #e6edf6; background: rgba(4, 8, 14, .6); padding: 6px 8px; border-radius: 8px; }
+.res a.im { cursor: zoom-in; }
 /* comparison table */
 .tablewrap { overflow-x: auto; margin-top: 18px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 16px; }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
@@ -309,7 +325,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
     <figure><a class="im" href="../images/search/atsb-fig69-anchor-photo.webp"><img src="../images/search/atsb-fig69-anchor-photo.webp" width="560" height="611" loading="lazy" alt="Black-and-white seabed photo: an anchor lies on pale sediment among small scattered pieces."></a><figcaption><b>AUV camera</b>The same anchor in a black-and-white photo taken by the AUV, which confirmed the shipwreck.<span class="cr">ATSB 2017, Figure 69 (right), p.93. Source: Australian Transport Safety Bureau, <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>. <a href="https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf">Report</a></span></figcaption></figure>
     <figure><div class="im"><canvas width="200" height="150" data-px="0.05" aria-hidden="true"></canvas><span class="tag then">Drawing</span></div><figcaption><b>5-10 cm, synthetic aperture</b>No public image of this wreck exists from a synthetic aperture sonar (ProSAS 10 cm in 2014-16, HISAS 5 cm on a HUGIN), and the 2018 and 2025-26 images are not published. So this tile is a drawing of an imaginary 2 m object at 5 cm, not data.<span class="cr">Resolutions: ATSB 2017, p.59; Kongsberg HUGIN 6000 datasheet.</span></figcaption></figure>
   </div>
-  <p class="src">The ATSB report is licensed CC BY 3.0 AU except material a third party holds copyright in; these figures are marked "Source: ATSB". Click a picture for the larger version. Which contact this was: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/sonar-contacts.md">sources/sonar-contacts.md</a> (FE0019, Class 1).</p>
+  <p class="src">The ATSB report is licensed CC BY 3.0 AU except material a third party holds copyright in; these figures are marked "Source: ATSB". Click a picture to see it larger; the arrows step through them. Which contact this was: <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/sonar-contacts.md">sources/sonar-contacts.md</a> (FE0019, Class 1).</p>
   <h3 style="margin-top:24px">From echo to "not the aircraft"</h3>
   <ul class="cav three">
     <li><b>Marked and ranked</b>Analysts mark anything unusual as a contact. In 2014-17: level 3 "unlikely to be related to the aircraft" (618), level 2 "only possibly" (41), level 1 "of high interest" (2).<div class="src">ATSB 2017, p.90</div></li>
@@ -713,6 +729,40 @@ else {
   try { const B = sceneTow($('#tow3d')); player(B, $('#towPlay'), null, reduce ? 17 : 0); }
   catch (e) { console.warn(e); $('#tow3d').innerHTML = '<p class="ds3n" style="position:static;padding:12px">The 3D view could not start in this browser.</p>'; }
 }
+</script>
+<dialog class="lb" id="lb" aria-label="Image viewer">
+  <div class="lbimg"><img id="lbImg" alt=""><span class="lbc" id="lbCount"></span>
+    <button type="button" class="lbx" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="lbp" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lbn" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="lbcap" id="lbCap"></div>
+</dialog>
+<script>
+// The resolution tiles open in a lightbox (the link still works without script, or with Ctrl/Cmd-click for a new tab).
+(() => {
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), count = document.getElementById('lbCount');
+  const links = [...document.querySelectorAll('#res a.im')];
+  if (!lb || !lb.showModal || !links.length) return;
+  let i = 0;
+  const show = n => {
+    i = (n + links.length) % links.length;
+    const a = links[i], t = a.querySelector('img'), fc = a.closest('figure').querySelector('figcaption');
+    img.src = a.href; img.alt = t ? t.alt : '';
+    cap.innerHTML = fc ? fc.innerHTML : '';
+    count.textContent = (i + 1) + ' / ' + links.length;
+  };
+  links.forEach((a, n) => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); show(n); lb.showModal(); document.getElementById('lbClose').focus();
+  }));
+  document.getElementById('lbClose').onclick = () => lb.close();
+  document.getElementById('lbPrev').onclick = () => show(i - 1);
+  document.getElementById('lbNext').onclick = () => show(i + 1);
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lbimg')) lb.close(); });   // the backdrop or the dark space around the picture
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'ArrowRight') show(i + 1); });
+  lb.addEventListener('close', () => { links[i].focus({ preventScroll: true }); img.removeAttribute('src'); });
+})();
 </script>
 </body>
 </html>
