@@ -1558,8 +1558,10 @@ function gcLine(a, b) {   // points along the great circle, every ~25 km, longit
 const fmtKm = km => `${km.toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km · ${(km / NM_KM).toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} NM`;
 // ---- Lat / lon grid (owner 2026-12-07): a graticule as a layer (layers/index.json "grid": true, no file). Lines every
 // 10°, 5°, 2°, 1°, 30′, 15′, 10′ or 5′ (about 4 to 10 across the view), under every data layer, with the degrees labelled
+// above every layer
 // along the left and top edges of the free map (clear of the panel and the page nav).
 map.createPane('grid').style.zIndex = 350; map.getPane('grid').style.pointerEvents = 'none';
+map.createPane('gridlab').style.zIndex = 650; map.getPane('gridlab').style.pointerEvents = 'none';   // the degrees above every layer (owner 2026-12-07), under popups
 const GRID_STEPS = [10, 5, 2, 1, 1 / 2, 1 / 4, 1 / 6, 1 / 12];
 const gridDeg = (v, ns) => { const a = Math.abs(v), d = Math.floor(a + 1e-9), m = Math.round((a - d) * 60);
   return `${d}°${m ? String(m).padStart(2, '0') + '′' : ''}${Math.abs(v) < 1e-9 ? '' : v < 0 ? (ns ? 'S' : 'W') : (ns ? 'N' : 'E')}`; };
@@ -1579,7 +1581,7 @@ const Graticule = L.Layer.extend({
     const b = m.getBounds(), s = b.getSouth(), n = b.getNorth(), w = b.getWest(), e = b.getEast();
     const span = Math.min(n - s, e - w), step = GRID_STEPS.find(x => span / x >= 4) || GRID_STEPS[GRID_STEPS.length - 1];
     const line = { renderer: this._r, color: '#9fb3c8', weight: 1, opacity: .55, interactive: false };
-    const [lx, ty] = this._inset(), lab = (ll, txt, cls) => L.marker(ll, { pane: 'grid', interactive: false, keyboard: false,
+    const [lx, ty] = this._inset(), lab = (ll, txt, cls) => L.marker(ll, { pane: 'gridlab', interactive: false, keyboard: false,
       icon: L.divIcon({ className: 'gl ' + cls, html: `<span>${txt}</span>`, iconSize: [0, 0] }) }).addTo(this._g);
     const labLon = m.containerPointToLatLng([lx + 8, 0]).lng, labLat = m.containerPointToLatLng([0, ty + 8]).lat;
     for (let i = Math.ceil(s / step); i * step <= n; i++) { const y = +(i * step).toFixed(6);
