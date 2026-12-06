@@ -1,4 +1,8 @@
-# Every 15 minutes (GitHub skips many scheduled runs: an hourly cron started 3 times in 27 hours): the search ship's
+# Hourly, as a chain: after each update the `next` job waits until the next :25 and starts this workflow again
+# (GITHUB_TOKEN may start workflow_dispatch runs). GitHub's schedule alone started it only every 5-6 hours, even at
+# every 15 minutes; the schedule stays as a backup that restarts the chain if it breaks, and `next` lets only the newest
+# run continue, so there is never more than one chain.
+# The update: the search ship's
 # newest AIS position from MH370-CAPTION's public Armada tracking map (src/caption-track.js),
 # merged into the ship layer by src/gfw-live.js (used only while newer than Global Fishing Watch's last position), then
 # published. Only the ship layers and sources/caption-positions.json change; nothing is committed when no position changed.
@@ -9,12 +13,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency:
-  group: ship-layers
-  cancel-in-progress: false
+  actions: write
 jobs:
   update:
     runs-on: ubuntu-latest
+    # only the update shares the group with the daily ship-track.yml; the waiting job below must not hold it
+    concurrency:
+      group: ship-layers
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,3 +39,19 @@ jobs:
           git config user.email "299311108+lilani-dk@users.noreply.github.com"
           git add sources/caption-positions.json layers/oi-ship-live.geojson web/lo/oi-ship-live.json web/mid/oi-ship-live.json web/hi/oi-ship-live.json layers/oi-ship-enroute.geojson web/lo/oi-ship-enroute.json web/mid/oi-ship-enroute.json web/hi/oi-ship-enroute.json
           if git diff --cached --quiet; then echo "no change"; else git commit -m "Ship position: hourly update from MH370-CAPTION" && git pull --rebase && git push; fi
+  next:
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Wait until the next :25
+        run: |
+          now=$(date -u +%s); t=$(( (now / 3600) * 3600 + 25 * 60 )); while [ $t -le $(( now + 600 )) ]; do t=$(( t + 3600 )); done
+          echo "waiting $(( t - now )) s"; sleep $(( t - now ))
+      - name: Start the next run, unless a newer run of this workflow is already active
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newer=$(gh api "repos/${{ github.repository }}/actions/workflows/ship-hourly.yml/runs?per_page=20" --jq "[.workflow_runs[] | select(.id > ${{ github.run_id }} and (.status == \"queued\" or .status == \"in_progress\" or .status == \"waiting\" or .status == \"pending\"))] | length")
+          if [ "$newer" -gt 0 ]; then echo "a newer run is active: this chain stops"; else gh workflow run ship-hourly.yml --repo "${{ github.repository }}" --ref main && echo "next run started"; fi
