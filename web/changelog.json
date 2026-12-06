@@ -2,6 +2,15 @@
   "about": "The map's changelog, written by hand, newest first. type: layer (new layer), analysis (a new test or model result), update (new or corrected data in an existing layer), feature (how the map works), fix. link: an optional {url, label} shown as a button. layers: the layers' short keys (layers/index.json), switched on by 'Show on map'. Full commit history: https://github.com/lilani-dk/mh370-open-search-map/commits/main",
   "entries": [
     {
+      "date": "2026-12-07",
+      "type": "layer",
+      "title": "Lat / lon grid",
+      "text": "A new switch under Map aids draws lines of latitude and longitude on the map, closer together as you zoom in (from 10 degrees down to 5 minutes), with the degrees labelled along the edge. It sits under every other layer, and the globe shows a grid too.",
+      "layers": [
+        "grid"
+      ]
+    },
+    {
       "date": "2026-12-05",
       "type": "feature",
       "title": "WSPR, tested: the claim and the blind test, step by step",

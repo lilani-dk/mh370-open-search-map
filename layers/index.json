@@ -135,6 +135,12 @@
         { "file": "descent.geojson", "key": "ds", "title": "The descent after 00:19", "colour": "#d62728", "on": false, "note": "From the last two satellite frequencies: going down at about 4,400 ft/min at 00:19:29 and 15,000 ft/min 8 seconds later. Thick: where a dive like that reaches the sea if it kept its heading (4-20 NM on). Dashed ring: the 15 NM of the no-pilot simulations. On the red and cyan routes", "badge": "ours", "swatch": "line", "doc": "sources/descent.md" },
         { "file": "ditching.geojson", "key": "di", "title": "If it was ditched", "colour": "#d62728", "on": false, "note": "If someone pulled out of the dive and landed on the sea: how far a glide reaches (rings: pulled out at 20,000 or 10,000 ft), the way a ditching would land there (white arrow, along the 3.6 m swell), and the published ditching point of Blelly and Marchand (orange). Low sun, rough sea. On the red and cyan routes", "badge": "ours", "swatch": "area", "doc": "sources/ditching.md" }
       ]
+    },
+    {
+      "id": "aids", "title": "Map aids", "sub": "Help for reading the map", "icon": "grid",
+      "layers": [
+        { "file": "graticule", "key": "grid", "grid": true, "title": "Lat / lon grid", "colour": "#9fb3c8", "on": false, "note": "Graticule: lines of latitude and longitude, closer together as you zoom in, with the degrees at the edge", "badge": "none", "swatch": "grid" }
+      ]
     }
   ]
 }

@@ -182,6 +182,7 @@ window.G = (() => {
     return widget.dataSources.add(ds); })
     .catch(e => { delete built[lv + '/' + file]; throw e; });
   async function partsFor(l, lv) {
+    if (l.grid) return [{ il: new C.ImageryLayer(new C.GridImageryProvider({ tilingScheme: new C.GeographicTilingScheme(), cells: 2, color: C.Color.fromCssColorString('#9fb3c8').withAlpha(.5), glowColor: C.Color.TRANSPARENT, glowWidth: 0, backgroundColor: C.Color.TRANSPARENT })) }];   // the lat / lon grid
     if (l.tiles) {   // MODIS true colour (NASA GIBS), the day and satellite from the layer's picker
       const { d, s } = gibs(); if (modisDay(s) === 'none') return [];
       return [{ il: new C.ImageryLayer(new C.UrlTemplateImageryProvider({ url: gibsUrl(s, d), maximumLevel: 9, credit: new C.Credit('MODIS imagery: NASA GIBS') }), { alpha: .95 }) }];
