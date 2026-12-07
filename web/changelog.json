@@ -4,6 +4,18 @@
     {
       "date": "2026-12-07",
       "type": "layer",
+      "title": "Depth contours, 7th-arc latitudes, undersea names, day and night",
+      "text": "Four more switches under Map aids. Seabed depth contours every 1,000 m (500 m when zoomed in), from NOAA ETOPO 2022. Latitude ticks along the ATSB 7th arc, down to 1 minute. The approved names of undersea features from the IHO-IOC GEBCO Gazetteer of Undersea Feature Names (www.gebco.net), such as Broken Ridge. And the night side of the Earth at the time the slider shows, 00:19 UTC on 8 March 2014 when it shows all dates. The map also remembers if you closed the side panel.",
+      "layers": [
+        "depth",
+        "arcl",
+        "names",
+        "night"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "layer",
       "title": "Lat / lon grid",
       "text": "A new switch under Map aids draws lines of latitude and longitude on the map, closer together as you zoom in (from 10 degrees down to 5 minutes), with the degrees labelled along the edge. It sits under every other layer, and the globe shows a grid too.",
       "layers": [

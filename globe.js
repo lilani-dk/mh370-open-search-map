@@ -3,7 +3,7 @@
 // fetchGJ(), baseId, BASES, GEBCO, ESRI, CANVAS, TRACK, gibs(), gibsUrl(), modisDay(), glossify(), esc(), fmt(), NEAR,
 // FRESH, map, defaultPad()), so the globe always shows the layers that are on, in their flat-map colours, with the same
 // popups. Seabed: our own heightmap tiles (src/terrain.js -> web/terrain/), drawn with an exaggeration the visitor sets.
-// Flat map only for now: the time slider, the measuring tool and the flight's label boxes (the globe shows their dots).
+// Flat map only for now: the time slider (only "Day and night" follows it here), the measuring tool and the flight's label boxes (the globe shows their dots).
 'use strict';
 window.G = (() => {
   const C = Cesium, D2R = Math.PI / 180, N = 65;
@@ -157,6 +157,9 @@ window.G = (() => {
           label: { ...base, text: p.ship || '', font: '500 12px Inter, system-ui, sans-serif', fillColor: col(old ? '#ced4da' : '#ffffff'), showBackground: true,
             backgroundColor: col('#0f141e', .8), backgroundPadding: new C.Cartesian2(6, 3), horizontalOrigin: C.HorizontalOrigin.LEFT, pixelOffset: new C.Cartesian2(17, 0) } }, p); }
       if (p.kind === 'satellite') return satellite(position, base, p, add, f.geometry.coordinates);
+      if (p.kind === 'undersea-name') { const km = gazKm(p); if (km < 60) return;   // sea-floor names (Map aids): the larger features, from closer for smaller ones
+        return add({ position, label: { text: p.label, font: 'italic 500 13px Inter, system-ui, sans-serif', fillColor: col('#e4dfff'), outlineColor: col('#0b1020', .9), outlineWidth: 3,
+          style: C.LabelStyle.FILL_AND_OUTLINE, distanceDisplayCondition: new C.DistanceDisplayCondition(0, km * 9000) } }, p); }
       const r = s.radius ?? 6;
       return add({ position, point: { ...base, pixelSize: 2 * r, color: col(s.fillColor || s.color, s.fillOpacity ?? .2), outlineColor: col(s.color || '#3388ff', s.opacity ?? 1), outlineWidth: s.weight ?? 3 } }, p);
     };
@@ -183,6 +186,8 @@ window.G = (() => {
     .catch(e => { delete built[lv + '/' + file]; throw e; });
   async function partsFor(l, lv) {
     if (l.grid) return [{ il: new C.ImageryLayer(new C.GridImageryProvider({ tilingScheme: new C.GeographicTilingScheme(), cells: 2, color: C.Color.fromCssColorString('#9fb3c8').withAlpha(.5), glowColor: C.Color.TRANSPARENT, glowWidth: 0, backgroundColor: C.Color.TRANSPARENT })) }];   // the lat / lon grid
+    if (l.aid === 'arcticks') return [];   // latitude ticks on the 7th arc: flat map only (drawn across the arc on the screen)
+    if (l.aid === 'night') return [{ on: () => sunlight(true), off: () => sunlight(false) }];   // Day and night: Cesium's own sunlight at the slider's time
     if (l.tiles) {   // MODIS true colour (NASA GIBS), the day and satellite from the layer's picker
       const { d, s } = gibs(); if (modisDay(s) === 'none') return [];
       return [{ il: new C.ImageryLayer(new C.UrlTemplateImageryProvider({ url: gibsUrl(s, d), maximumLevel: 9, credit: new C.Credit('MODIS imagery: NASA GIBS') }), { alpha: .95 }) }];
@@ -194,9 +199,15 @@ window.G = (() => {
     return parts;
   }
   const on = new Map();   // file -> { key, parts }
-  const keyFor = (l, lv) => l.tiles ? 'tiles/' + JSON.stringify(gibs()) + modisDay(gibs().s) : lv;
-  const showParts = parts => { for (const x of parts) { if (x.il) scene.globe.imageryLayers.add(x.il); if (x.ds) x.ds.show = true; } };
-  const hideParts = parts => { for (const x of parts) { if (x.il) scene.globe.imageryLayers.remove(x.il, true); if (x.ds) x.ds.show = false; } };
+  const keyFor = (l, lv) => l.aid === 'night' ? 'night/' + nightAt() : l.tiles ? 'tiles/' + JSON.stringify(gibs()) + modisDay(gibs().s) : lv;
+  const showParts = parts => { for (const x of parts) { if (x.il) scene.globe.imageryLayers.add(x.il); if (x.ds) x.ds.show = true; if (x.on) x.on(); } };
+  const hideParts = parts => { for (const x of parts) { if (x.il) scene.globe.imageryLayers.remove(x.il, true); if (x.ds) x.ds.show = false; if (x.off) x.off(); } };
+  // Day and night (Map aids, owner 2026-12-07): the globe lit by the sun at the time on the slider (all dates: 00:19 UTC,
+  // 8 March 2014), shaded at every distance (Cesium fades the lighting out close up unless told otherwise)
+  function sunlight(on) { const g = scene.globe; g.enableLighting = on;
+    if (on) { widget.clock.shouldAnimate = false; widget.clock.currentTime = C.JulianDate.fromDate(new Date(nightAt())); g.lightingFadeOutDistance = 0; g.lightingFadeInDistance = 1; }
+    else { g.lightingFadeOutDistance = 1e7; g.lightingFadeInDistance = 2e7; }
+    scene.requestRender(); }
   let lvNow = null, loading = 0;
   function sync() {
     if (!opened) return;

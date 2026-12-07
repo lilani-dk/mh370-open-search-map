@@ -176,6 +176,20 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 /* the ship and its label come above every other marker and callout box while hovered or focused (owner 2026-12-04) */
 .leaflet-marker-icon.gl span { position: absolute; font: 500 11px/1.3 var(--mono); color: var(--fg); background: var(--panel); padding: 1px 5px; border-radius: 5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .leaflet-marker-icon.gl.lat span { transform: translateY(-50%); } .leaflet-marker-icon.gl.lon span { transform: translateX(-50%); }
+/* the other map aids' labels (owner 2026-12-07): depths along the contours, latitudes on the 7th arc, sea-floor names, the night's time */
+:root { --aid-depth: #2c5d9c; --aid-gaz: #4a3a8c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --aid-depth: #a3c6f0; --aid-gaz: #cfc4ff; } }
+:root[data-theme="dark"] { --aid-depth: #a3c6f0; --aid-gaz: #cfc4ff; }
+.leaflet-marker-icon.al { background: none; border: 0; }
+.leaflet-marker-icon.al span { position: absolute; white-space: nowrap; }
+.leaflet-marker-icon.al.dep span { font: 600 10.5px/1.3 Inter, system-ui, sans-serif; color: var(--aid-depth); background: var(--panel); padding: 0 4px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.leaflet-marker-icon.al.arcl span { border-left: 2px solid #d6336c; }
+.leaflet-marker-icon.al.gaz span { transform: translate(-50%, -50%); font: italic 500 11.5px/1.25 Inter, system-ui, sans-serif; color: var(--aid-gaz); letter-spacing: .01em; cursor: pointer;
+  text-shadow: 0 0 2px var(--bg), 0 0 3px var(--bg), 0 0 5px var(--bg); }
+.leaflet-marker-icon.al.gaz:hover span, .leaflet-marker-icon.al.gaz:focus span, .leaflet-marker-icon.al.gaz.hot span { text-decoration: underline; }
+.leaflet-marker-icon.al.gaz:focus-visible { outline: none; } .leaflet-marker-icon.al.gaz:focus-visible span { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.leaflet-marker-icon.al.nite span { transform: translate(-50%, -50%); font: 500 11px/1.3 Inter, system-ui, sans-serif; color: var(--fg); background: var(--panel); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); text-align: center; }
+.leaflet-marker-icon.al.nite small { display: block; font-size: 10px; color: var(--muted); }
 .leaflet-marker-icon.ship:hover, .leaflet-marker-icon.ship:focus, .leaflet-marker-icon.ship:focus-within, .leaflet-marker-icon.sat:hover, .leaflet-marker-icon.sat:focus { z-index: 100001 !important; }
 .leaflet-marker-icon.ship.old span { color: #ced4da; }
 .leaflet-marker-icon.sat { background: none; border: 0; display: flex; align-items: center; gap: 5px; width: auto !important; white-space: nowrap; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
@@ -833,7 +847,7 @@ const start = fromHash() || saved.view || null;   // null: the default view belo
 // the north to the 7th arc and the fitted routes' end points near 37.5-38.5°S, clear of the panel (desktop) or the bottom bar
 // (phone). Used on a first visit, after "Reset to defaults" and by the "Overview" quick view.
 const DEFAULT_BOUNDS = L.latLngBounds([-41.5, 85], [9, 106]);
-const defaultPad = () => { const phone = matchMedia('(max-width: 720px)').matches, open = !phone && !EMBED && !document.getElementById('panel').classList.contains('closed');
+const defaultPad = () => { const phone = matchMedia('(max-width: 720px)').matches, open = !phone && !EMBED && !document.getElementById('panel').classList.contains('closed') && store.get('panel') !== 'closed';
   return phone ? { paddingTopLeft: L.point(16, 70), paddingBottomRight: L.point(64, 90) } : { paddingTopLeft: L.point(open ? 408 : 24, 60), paddingBottomRight: L.point(70, 80) }; };
 const fitDefault = opts => MODE === 'globe' ? G.fit(DEFAULT_BOUNDS) : map.fitBounds(DEFAULT_BOUNDS, { ...defaultPad(), ...opts });
 // the map stays inside the region of the story (Malaysia, the search area off Perth, the debris coasts of Africa, with room
@@ -934,7 +948,7 @@ let base = null, baseId = null;
 function setBase(id, visitOnly) {   // visitOnly: from a shared link, not saved
   const b = BASES.find(x => x.id === id) || BASES[0];
   if (base) map.removeLayer(base);
-  base = b.make().addTo(map); base.bringToBack(); baseId = b.id; if (!visitOnly) store.set('base', b.id);
+  base = b.make().addTo(map); base.bringToBack(); baseId = b.id; if (!visitOnly) store.set('base', b.id); map.fire('mh370base');
   $$('.base').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === b.id));
   if (MODE === 'globe') G.base();
   writeHash();
@@ -969,8 +983,11 @@ $('#reset').onclick = e => {
 
 // panel, tabs
 const openP = open => { $('#panel').classList.toggle('closed', !open); document.body.classList.toggle('panel-closed', !open); };
-$('#closePanel').onclick = () => openP(false); $('#openPanel').onclick = () => openP(true);
-if (matchMedia('(max-width: 720px)').matches) openP(false);
+// the panel stays as the user left it across a refresh (owner 2026-12-07): only their own clicks on its close and open
+// buttons are saved, and only on desktop; phones start with the sheet closed as before (the Layers button shows)
+const panelSave = open => { if (!matchMedia('(max-width: 720px)').matches) store.set('panel', open ? 'open' : 'closed'); };
+$('#closePanel').onclick = () => { openP(false); panelSave(false); }; $('#openPanel').onclick = () => { openP(true); panelSave(true); };
+if (matchMedia('(max-width: 720px)').matches || store.get('panel') === 'closed') openP(false);
 $$('.tabs [role=tab]').forEach(t => t.onclick = () => {
   $$('.tabs [role=tab]').forEach(x => x.setAttribute('aria-selected', x === t));
   $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab); store.set('tab', t.dataset.tab);
@@ -983,6 +1000,7 @@ const LABEL = { class: 'Class', description: 'What the analyst saw', size: 'Size
 const UNIT = { height_km: ' km', to_perth_km: ' km', launch_mass_kg: ' kg', range_m: ' m', fish_height_m: ' m', atsb_area_km2: ' km²', days_after_crash: ' days', speed_kn: ' knots', heading_deg: '°', age_days: ' days', max_slope_deg: '°', uncertainty_km: ' km', distance_to_arc_km: ' km', bto_us: ' µs', altitude_ft: ' ft', width_nm: ' NM', area_km2: ' km²' };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 function popup(p, file) {
+  if (p.kind === 'undersea-name') return nameCard(p);   // a sea-floor name (Map aids), also on the globe
   const val = k => typeof p[k] === 'boolean' ? (p[k] ? 'Yes' : 'No') : Array.isArray(p[k]) ? p[k].join('; ') : typeof p[k] === 'number' && k !== 'year' ? p[k].toLocaleString('en') + (UNIT[k] || '') : p[k];
   const tags = p.method ? `<span class="m-${esc(String(p.method).replace(/\s+/g, '-'))}">${esc(p.method)}</span>` : '';
   const pic = p.image ? `<button type="button" class="ph" data-full="${esc(p.image_full || p.image)}" data-cap="${esc(p.image_credit || '')}" aria-label="Open the picture full size"><img src="${esc(p.image)}" alt="${esc(p.what || '')}" loading="lazy" decoding="async"><span class="zoom">⤢</span></button>${p.image_credit ? `<div class="cap">${esc(p.image_credit)}</div>` : ''}` : '';
@@ -1012,6 +1030,8 @@ function satIcon(p, ll) {
   return m;
 }
 function style(colour, p) {
+  if (p.kind === 'isobath') return { color: DEPTH, weight: p.depth_m % 1000 ? .8 : 1.1, opacity: p.depth_m % 1000 ? .5 : .7, dashArray: p.depth_m % 1000 ? '4 4' : null, fill: false };   // Map aids, on the globe
+  if (p.kind === 'undersea-shape') return { stroke: false, fill: false };
   if (p.kind === 'sat-track') return { color: '#c4b5fd', weight: 2, dashArray: '2 4', lineCap: 'round' };
   const traced = p.method === 'traced' || p.method === 'approximate', extent = p.kind === 'extent';
   if (p.kind === 'arc') return { color: colour, weight: p.layer === 'arc7-atsb-reference' ? 3 : 1.8, dashArray: p.altitude_ft === 0 ? '7 5' : p.layer === 'arc7-ugib-2020' ? '2 5' : null, lineCap: 'round' };
@@ -1170,6 +1190,7 @@ function modisDay(sat) {
 const gibsUrl = (sat, d) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_${sat}_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;
 async function load(l, lv) {
   if (l.grid) return GRID;   // the lat / lon grid draws itself (no file)
+  if (l.aid) return AIDS[l.aid];   // the other map aids (owner 2026-12-07) read their own files
   if (l.tiles) {
     const { d, s: sat } = gibs(), key = 'tiles/' + d + '/' + sat;
     if (!cache[key]) cache[key] = L.tileLayer(gibsUrl(sat, d), { maxNativeZoom: 9, maxZoom: 14, opacity: .95, className: 'raster', attribution: 'MODIS imagery: NASA GIBS (Global Imagery Browse Services)' });
@@ -1284,7 +1305,11 @@ const SWATCH = (k, c) => ({
   dots: `<g fill="${c}" stroke="#fff" stroke-width=".8"><circle cx="6" cy="11" r="3.2"/><circle cx="15" cy="6" r="3.2"/><circle cx="24" cy="12" r="3.2"/></g>`,
   raster: `<rect x="2" y="3" width="26" height="12" rx="2" fill="${c}" opacity=".85"/><rect x="2" y="3" width="13" height="12" rx="2" fill="#21918c" opacity=".7"/>`,
   ship: `<path d="M6 12 L24 12 L20 15 L9 15 Z M12 12 L12 5 L19 10 Z" fill="${c}" stroke="#111" stroke-width=".7"/>`,
-  grid: `<path d="M2 6H28M2 12H28M9 2V16M21 2V16" stroke="${c}" stroke-width="1.3" fill="none"/>` })[k] || '';
+  grid: `<path d="M2 6H28M2 12H28M9 2V16M21 2V16" stroke="${c}" stroke-width="1.3" fill="none"/>`,
+  depth: `<g fill="none" stroke="${c}"><path d="M2 5 C9 2 16 9 28 4" stroke-width="1.3"/><path d="M2 11 C10 8 17 14 28 10" stroke-width="1" stroke-dasharray="3 2"/><path d="M2 16 C9 13 18 18 28 15" stroke-width="1.3"/></g>`,
+  ticks: `<path d="M4 16 L26 2" stroke="${c}" stroke-width="2"/><path d="M8.5 9.5 L12.5 15.5 M15 5.5 L19 11.5" stroke="currentColor" stroke-width="1.6"/>`,
+  names: `<text x="15" y="13" text-anchor="middle" font-size="10" font-style="italic" font-weight="600" fill="${c}">Ridge</text>`,
+  night: `<rect x="2" y="3" width="26" height="12" rx="2" fill="${c}" opacity=".25"/><rect x="15" y="3" width="13" height="12" rx="2" fill="${c}" opacity=".75"/>` })[k] || '';
 const BADGE = { obs: ['obs', 'Observed', 'Measured or reported by the agency or source that holds it.'], tr: ['tr', 'Traced', 'Drawn by me from a published map or figure: shapes are approximate.'],
   mod: ['mod', 'Model', 'Calculated, by me or by others, from published numbers; only as good as its assumptions.'], ours: ['ours', 'Mine', 'My own assessment, not an official one.'],
   live: ['live', 'Live', 'Updated every day from ship AIS (Global Fishing Watch), with a delay of a few days.'] };
@@ -1308,7 +1333,9 @@ function refresh() {
 }
 function openInfo(l) {
   const [cls, name, what] = BADGE[l.badge] || BADGE.obs;
-  $('#drawerBody').innerHTML = l.grid ? `<h3>${esc(l.title)}</h3><p>${esc(l.note || '')}</p>` : `<h3>${esc(l.title)}<span class="lb ${cls}">${name}</span></h3><p>${esc(l.note || '')}</p><p>${esc(what)} Click any shape on the map for its own source, date and how far to trust it.</p>` +
+  const noFile = l.grid || l.aid === 'arcticks' || l.aid === 'night';   // map aids: no badge; those without a file of their own, no download
+  $('#drawerBody').innerHTML = noFile ? `<h3>${esc(l.title)}</h3><p>${esc(l.note || '')}</p>` + (l.doc ? `<div class="links"><a href="${GH + esc(l.doc)}" target="_blank" rel="noopener">How it was made ↗</a></div>` : '')
+    : l.aid ? `<h3>${esc(l.title)}</h3><p>${esc(l.note || '')}</p>` + `<div class="links">${l.doc ? `<a href="${GH + esc(l.doc)}" target="_blank" rel="noopener">How it was made ↗</a>` : ''}<a href="layers/${esc(l.file)}" target="_blank" rel="noopener">Download GeoJSON ↗</a></div>` : `<h3>${esc(l.title)}<span class="lb ${cls}">${name}</span></h3><p>${esc(l.note || '')}</p><p>${esc(what)} Click any shape on the map for its own source, date and how far to trust it.</p>` +
     `<div class="links">${l.doc ? `<a href="${GH + esc(l.doc)}" target="_blank" rel="noopener">How it was made ↗</a>` : ''}<a href="layers/${esc(l.file)}" target="_blank" rel="noopener">Download GeoJSON ↗</a></div>`;
   glossify($('#drawerBody p'));
   $('#drawer').hidden = false; $('#drawerX').focus();
@@ -1515,6 +1542,7 @@ function setTimeAt(i) {
   $('#tbAll').setAttribute('aria-pressed', String(tNow == null)); $('#tbar').classList.toggle('dated', tNow != null);
   for (const [f, a] of active) if (a.l.tiles) show(f);
   pickerSync(); timeNote();   // timeNote() applies the time to every other layer on the map
+  map.fire('mh370time'); if (MODE === 'globe' && active.has('night')) G.sync();   // Day and night (Map aids) follows the slider
 }
 {
   const r = $('#tbRange'); r.max = TALL; r.value = TALL;
@@ -1556,6 +1584,18 @@ function gcLine(a, b) {   // points along the great circle, every ~25 km, longit
   return out;
 }
 const fmtKm = km => `${km.toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km · ${(km / NM_KM).toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} NM`;
+// ---- Labels of the map aids (owner 2026-12-07): an aid's labels (the grid's degrees, depths, latitudes on the arc, names)
+// are kept apart from each other and clear of the floating cards and buttons over the map (the page nav, the panel or its
+// open button, the map buttons, the time bar, the cards of the tools). Boxes in map-container pixels: [left, top, right, bottom].
+const AID_OBST = '.tnav-card, #panel:not(.closed), #openPanel, .ctl, #br, #tbar, #gbar, #busy, #toast, #mcard, #dcard, #ecard, #dc, #tourAsk, #tour, .leaflet-control-attribution';
+function aidRoom(m) {
+  const c = m.getContainer().getBoundingClientRect(), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const obs = $$(AID_OBST).filter(e => !e.closest('[hidden]')).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height)
+    .map(r => [r.left - c.left - 4, r.top - c.top - 4, r.right - c.left + 4, r.bottom - c.top + 4]);
+  const taken = [];
+  return { take(b) { if (b[0] < 2 || b[1] < 2 || b[2] > c.width - 2 || b[3] > c.height - 2 || obs.some(o => hit(b, o)) || taken.some(o => hit(b, o))) return false; taken.push(b); return true; } };
+}
+const labW = (t, px = 11) => t.length * px * .62 + 12;   // about how wide a label is (px), from its length
 // ---- Lat / lon grid (owner 2026-12-07): a graticule as a layer (layers/index.json "grid": true, no file). Lines every
 // 10°, 5°, 2°, 1°, 30′, 15′, 10′ or 5′ (about 4 to 10 across the view), under every data layer, with the degrees labelled
 // above every layer
@@ -1566,9 +1606,8 @@ const GRID_STEPS = [10, 5, 2, 1, 1 / 2, 1 / 4, 1 / 6, 1 / 12];
 const gridDeg = (v, ns) => { const a = Math.abs(v), d = Math.floor(a + 1e-9), m = Math.round((a - d) * 60);
   return `${d}°${m ? String(m).padStart(2, '0') + '′' : ''}${Math.abs(v) < 1e-9 ? '' : v < 0 ? (ns ? 'S' : 'W') : (ns ? 'N' : 'E')}`; };
 const Graticule = L.Layer.extend({
-  onAdd(m) { this._m = m; this._g = L.layerGroup().addTo(m); this._r = this._r || L.canvas({ pane: 'grid', padding: .1 });
-    m.on('moveend zoomend resize', this._draw, this); this._draw(); },
-  onRemove(m) { m.off('moveend zoomend resize', this._draw, this); m.removeLayer(this._g); },
+  onAdd(m) { this._m = m; this._g = L.layerGroup().addTo(m); this._r = this._r || L.canvas({ pane: 'grid', padding: .1 }); aidsDraw(); },   // redrawn with the other aids after each move
+  onRemove(m) { m.removeLayer(this._g); },
   _inset() {   // the part of the map not covered by the page nav or the open panel (container pixels)
     const box = this._m.getContainer().getBoundingClientRect(); let left = 0, top = 0;
     for (const el of [$('.tnav'), $('#panel:not(.closed)')]) { if (!el) continue; const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
@@ -1576,13 +1615,15 @@ const Graticule = L.Layer.extend({
       else if (r.width > box.width * .5 && r.top - box.top < 120) top = Math.max(top, r.bottom - box.top); }
     return [left, top];
   },
-  _draw() {
-    const m = this._m; if (!m) return; this._g.clearLayers();
+  _draw(room) {
+    const m = this._m; if (!m || !this._map) return; this._g.clearLayers();
     const b = m.getBounds(), s = b.getSouth(), n = b.getNorth(), w = b.getWest(), e = b.getEast();
     const span = Math.min(n - s, e - w), step = GRID_STEPS.find(x => span / x >= 4) || GRID_STEPS[GRID_STEPS.length - 1];
     const line = { renderer: this._r, color: '#9fb3c8', weight: 1, opacity: .55, interactive: false };
-    const [lx, ty] = this._inset(), lab = (ll, txt, cls) => L.marker(ll, { pane: 'gridlab', interactive: false, keyboard: false,
-      icon: L.divIcon({ className: 'gl ' + cls, html: `<span>${txt}</span>`, iconSize: [0, 0] }) }).addTo(this._g);
+    // a label is left out where it would cover a floating card or button (owner 2026-12-07: under the open-panel button)
+    const [lx, ty] = this._inset(), lab = (ll, txt, cls) => { const p = m.latLngToContainerPoint(ll), w = labW(txt);
+      if (!(room || (room = aidRoom(m))).take(cls === 'lat' ? [p.x, p.y - 9, p.x + w, p.y + 9] : [p.x - w / 2, p.y, p.x + w / 2, p.y + 18])) return;
+      L.marker(ll, { pane: 'gridlab', interactive: false, keyboard: false, icon: L.divIcon({ className: 'gl ' + cls, html: `<span>${txt}</span>`, iconSize: [0, 0] }) }).addTo(this._g); };
     const labLon = m.containerPointToLatLng([lx + 8, 0]).lng, labLat = m.containerPointToLatLng([0, ty + 8]).lat;
     for (let i = Math.ceil(s / step); i * step <= n; i++) { const y = +(i * step).toFixed(6);
       L.polyline([[y, w - 1], [y, e + 1]], line).addTo(this._g); if (y < labLat) lab([y, labLon], gridDeg(y, true), 'lat'); }
@@ -1591,7 +1632,194 @@ const Graticule = L.Layer.extend({
   },
 });
 const GRID = new Graticule();
-{ const p = $('#panel'); if (p) new MutationObserver(() => { if (GRID._map) setTimeout(() => GRID._draw(), 350); }).observe(p, { attributes: true, attributeFilter: ['class'] }); }
+// ---- More map aids (owner 2026-12-07), in the "Map aids" group, each with index.json "aid": the layer object below.
+// Lines and shading under every data layer (pane 'grid', or 'night' under it), labels in the label pane above every layer
+// ('gridlab'), redrawn after each move; the files they read are the web copies up to "hi" (the full file is the download).
+map.createPane('night').style.zIndex = 340; map.getPane('night').style.pointerEvents = 'none';
+const AidLayer = L.Layer.extend({   // a group for the shapes and one for the labels; _draw() on every move
+  onAdd(m) { this._m = m; this._g = L.layerGroup().addTo(m); this._lab = L.layerGroup().addTo(m); aidsDraw(); },
+  onRemove(m) { m.removeLayer(this._g); m.removeLayer(this._lab); this._lv = null; this._loaded = false; },
+  async _go(room) {   // room: shared by the aids drawn together (aidsDraw); once a file has loaded, all aids draw again together
+    if (this._file) { const lv = level() === 'full' ? 'hi' : level();
+      if (lv !== this._lv) { this._lv = lv; let gj; try { gj = await fetchGJ(this._file, lv); } catch (e) { console.error(e); return; }
+        if (!this._map || this._lv !== lv) return; this._g.clearLayers(); this._load(gj); return aidsDraw(); } }
+    else if (this._load && !this._loaded) { this._loaded = true; try { await this._load(); } catch (e) { console.error(e); this._loaded = false; return; } return aidsDraw(); }
+    if (!this._map) return; this._lab.clearLayers(); this._draw(room || aidRoom(this._m));
+  },
+});
+const aidLab = (ll, html, cls, opt = {}) => L.marker(ll, { pane: 'gridlab', interactive: false, keyboard: false, ...opt, icon: L.divIcon({ className: 'al ' + cls, html, iconSize: [0, 0] }) });
+// The rotated box of a label, as the upright box around it
+const rotBox = (x, y, w, h, deg) => { const a = deg * Math.PI / 180, W = Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a)), H = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+  return [x - W / 2, y - H / 2, x + W / 2, y + H / 2]; };
+
+// 1. Seabed depth contours: layers/depth-contours.geojson (src/depth-contours.js; ETOPO 2022, which carries the GEBCO grid in
+// the open ocean). 1,000 m lines thin and solid, 500 m lines (from the mid copy, zoom 8 on) dashed. The depth is written
+// along a line every ~320 px of its length, the 1,000 m lines first, as long as it does not cover another label.
+const DEPTH = '#5b8fd0';   // the globe's (and the swatch's) colour; on the flat map it follows the background:
+const depthCol = () => baseId === 'light' || baseId === 'ocean' ? '#4a78b5' : baseId === 'dark' ? '#6f9ad6' : '#e6efff';
+const Contours = AidLayer.extend({
+  options: { attribution: 'Depth contours: NOAA NCEI ETOPO 2022' }, _file: 'depth-contours.geojson',
+  _load(gj) {
+    this._r ||= L.canvas({ pane: 'grid', padding: .2 }); this._lines = [];
+    for (const f of gj.features) { const d = f.properties.depth_m, major = d % 1000 === 0;
+      L.geoJSON(f, { renderer: this._r, interactive: false, style: { color: (this._col = depthCol()), weight: major ? 1 : .8, opacity: major ? .55 : .4, dashArray: major ? null : '4 4' } }).addTo(this._g);
+      for (const c of f.geometry.coordinates) { const lls = c.map(([x, y]) => L.latLng(y, x)); this._lines.push({ d, major, lls, b: L.latLngBounds(lls) }); } }
+  },
+  _draw(room) {
+    if (this._col && this._col !== depthCol()) { this._col = depthCol(); this._g.eachLayer(g => g.setStyle({ color: this._col })); }   // the background changed
+    const m = this._m, vb = m.getBounds(), GAP = 420; let n = 0;
+    for (const o of (this._lines || []).filter(o => o.b.intersects(vb)).sort((a, b) => b.major - a.major || b.lls.length - a.lls.length)) {
+      const txt = o.d.toLocaleString('en') + ' m', w = labW(txt, 10), pts = o.lls.map(ll => m.latLngToContainerPoint(ll));
+      let run = GAP / 2;
+      for (let i = 2; i < pts.length - 2 && n < 28; i++) {
+        run += pts[i].distanceTo(pts[i - 1]); if (run < GAP) continue;
+        const a = pts[i - 2], b = pts[i + 2]; let deg = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        if (deg > 90) deg -= 180; else if (deg < -90) deg += 180;
+        if (!room.take(rotBox(pts[i].x, pts[i].y, w, 15, deg))) continue;
+        aidLab(o.lls[i], `<span style="transform:translate(-50%,-50%) rotate(${deg.toFixed(1)}deg)">${txt}</span>`, 'dep').addTo(this._lab); run = 0; n++;
+      }
+    }
+  },
+});
+
+// 2. Latitude along the 7th arc: ticks across the ATSB reference arc (layers/arc7.geojson, "arc7-atsb-reference": BTO
+// 18,400 µs at 40,000 ft, 00:19:29 UTC) every 5°, 2°, 1°, 30′, 15′, 10′, 5′, 2′ or 1′ (at least ~24 px apart), the
+// latitude written at every tick that has room (whole degrees, then 30′ and so on as you zoom in). A faint copy of the arc
+// under the data shows where the ticks belong when the arc layer itself is off.
+const ARC_STEPS = [300, 120, 60, 30, 15, 10, 5, 2, 1];   // minutes of latitude
+const ArcTicks = AidLayer.extend({
+  async _load() {
+    const gj = await fetchGJ('arc7.geojson', 'hi'), pr = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
+    const f = gj.features.find(f => pr(f).layer === 'arc7-atsb-reference');
+    this._arc = f.geometry.coordinates.map(([x, y]) => L.latLng(y, x)).sort((a, b) => a.lat - b.lat);
+    this._r0 ||= L.canvas({ pane: 'grid', padding: .2 }); this._r ||= L.canvas({ pane: 'gridlab', padding: .2 });
+    L.polyline(this._arc, { renderer: this._r0, color: '#d6336c', weight: 1, opacity: .55, dashArray: '2 5', interactive: false }).addTo(this._g);
+    this._ticks = L.layerGroup().addTo(this._g);
+  },
+  _at(lat) {   // the arc's point at a latitude, and the arc's direction there
+    const a = this._arc; let i = 1; while (i < a.length - 1 && a[i].lat < lat) i++;
+    const p = a[i - 1], q = a[i], f = (lat - p.lat) / (q.lat - p.lat || 1);
+    return { ll: L.latLng(lat, p.lng + f * (q.lng - p.lng)), p, q };
+  },
+  _draw(room) {
+    const m = this._m, a = this._arc; if (!a) return; this._ticks.clearLayers();
+    const vb = m.getBounds().pad(.1), c = Math.max(a[0].lat, Math.min(a[a.length - 1].lat, m.getCenter().lat));
+    const pxDeg = Math.abs(m.latLngToContainerPoint([c - .5, 95]).y - m.latLngToContainerPoint([c + .5, 95]).y);
+    const step = ARC_STEPS.filter(s => s / 60 * pxDeg >= 24).pop() || ARC_STEPS[0];
+    const lab = ARC_STEPS.filter(s => s % step === 0 && s / 60 * pxDeg >= 40).pop() || step;
+    const line = { renderer: this._r, interactive: false };
+    for (let k = Math.ceil(a[0].lat * 60 / step); k * step <= a[a.length - 1].lat * 60; k++) {
+      const mins = k * step, lat = mins / 60, { ll, p, q } = this._at(lat); if (!vb.contains(ll)) continue;
+      const P = m.latLngToContainerPoint(ll), A = m.latLngToContainerPoint(p), B = m.latLngToContainerPoint(q);
+      let nx = -(B.y - A.y), ny = B.x - A.x; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl; if (nx < 0) { nx = -nx; ny = -ny; }   // across the arc, pointing east
+      const big = mins % lab === 0, len = big ? 9 : 5, ends = [-len, len].map(s => m.containerPointToLatLng([P.x + nx * s, P.y + ny * s]));
+      L.polyline(ends, { ...line, color: '#0b1220', weight: 4, opacity: .55 }).addTo(this._ticks);
+      L.polyline(ends, { ...line, color: '#f8f9fa', weight: 2, opacity: 1 }).addTo(this._ticks);
+      if (!big) continue;
+      const txt = gridDeg(lat, true), w = labW(txt), x = P.x + nx * (len + 5), y = P.y + ny * (len + 5);
+      if (room.take([x, y - 9, x + w, y + 9])) aidLab(m.containerPointToLatLng([x, y]), `<span>${txt}</span>`, 'gl lat arcl').addTo(this._lab);
+    }
+  },
+});
+
+// 3. Undersea feature names: layers/undersea-features.geojson (src/undersea-names.js), the approved names of the IHO-IOC
+// GEBCO Gazetteer of Undersea Feature Names. Each name at the gazetteer's own label point, in italics (the usual way to
+// write sea-floor names); the largest features first, a name only once its feature is at least ~40 px across on the screen
+// (features with no outline count by their kind) and where it covers no other label. The outlines and lines the gazetteer
+// gives come from the mid copy on (zoom 8), faint, under the data. Click a name for its kind, depths and source.
+const GAZ = 'IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net';
+const GAZ_KM = { 'Abyssal Plain': 600, Basin: 600, Plateau: 400, Rise: 400, 'Fracture Zone': 400, Ridge: 250, Trench: 300, Escarpment: 200, Trough: 150, Terrace: 120, Fan: 150, Plain: 300, Spur: 80, Valley: 60, Canyon: 40, Seachannel: 60, Saddle: 60, Hole: 40, Deep: 40, Guyot: 30, Seamount: 25, Bank: 25, Hill: 12, Knoll: 12, Seamounts: 50, Hills: 30, Knolls: 25 };
+const gazKm = p => p.size_km || GAZ_KM[p.generic_term] || 25;
+const Names = AidLayer.extend({
+  options: { attribution: 'Names: IHO-IOC GEBCO Gazetteer of Undersea Feature Names' }, _file: 'undersea-features.geojson',
+  _load(gj) {
+    this._r ||= L.canvas({ pane: 'grid', padding: .2 }); const pr = f => f.properties.shared !== undefined ? gj.shared[f.properties.shared] : f.properties;
+    this._pts = gj.features.filter(f => f.properties.kind === 'undersea-name').map(f => ({ p: f.properties, ll: L.latLng(f.geometry.coordinates[1], f.geometry.coordinates[0]) }))
+      .sort((a, b) => gazKm(b.p) - gazKm(a.p));
+    L.geoJSON({ type: 'FeatureCollection', features: gj.features.filter(f => pr(f).kind === 'undersea-shape') },
+      { renderer: this._r, interactive: false, style: { color: '#8b9dc3', weight: 1, opacity: .45, dashArray: '2 4', fill: false } }).addTo(this._g);
+  },
+  _draw(room) {
+    const m = this._m, vb = m.getBounds(), c = m.getCenter();
+    const kmPx = 40075.016686 * Math.cos(c.lat * Math.PI / 180) / (256 * 2 ** m.getZoom()); let n = 0;
+    for (const o of this._pts || []) {
+      if (n >= 80) break; if (gazKm(o.p) / kmPx < 40 || !vb.contains(o.ll)) continue;
+      const P = m.latLngToContainerPoint(o.ll), w = labW(o.p.label, 11.5);
+      if (!room.take([P.x - w / 2, P.y - 9, P.x + w / 2, P.y + 9])) continue;
+      aidLab(o.ll, `<span>${esc(o.p.label)}</span>`, 'gaz', { interactive: true, keyboard: true, alt: o.p.label })
+        .bindPopup(() => nameCard(o.p), { maxWidth: 320 }).addTo(this._lab); n++;
+    }
+  },
+});
+function nameCard(p) {   // the popup of a name (also on the globe, through popup())
+  const dep = p.min_depth_m != null || p.max_depth_m != null ? [p.min_depth_m, p.max_depth_m].filter(v => v != null).map(v => v.toLocaleString('en')).join(' to ') + ' m' : '';
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
+  return `<div class="pp"><h4>${esc(p.label)}</h4><dl>${row('Kind', p.generic_term)}${row('Depth', dep)}${row('Size', p.dimension)}${row('Approved at', p.approved_at)}` +
+    `${row('Source', GAZ + ' (feature ' + p.feature_id + ', database at NOAA NCEI)')}</dl><div class="pf"><a class="dl" href="https://www.ngdc.noaa.gov/gazetteer/" target="_blank" rel="noopener">GEBCO Gazetteer ↗</a></div></div>`;
+}
+
+// 4. Day and night: the night side of the Earth at the time on the time slider (all dates: 00:19 UTC, 8 March 2014, the
+// last satellite log-on). The point under the sun from the Astronomical Almanac's low-precision solar coordinates (the
+// sun's longitude and declination, and Greenwich sidereal time, from the days since J2000; about 0.01° for 1950-2050); night is where the sun is below the horizon (more than 90°
+// from that point), the darker part where it is more than 6° below (after civil twilight). Shaded under every data layer;
+// redrawn when the slider moves (the 'mh370time' map event from setTimeAt()). A label on the edge of the night side, near
+// the middle of the view, gives the time.
+const sunAt = t => { const n = t / DAY + 2440587.5 - 2451545, R = Math.PI / 180;   // days from J2000.0
+  const g = (357.528 + .9856003 * n) * R, lam = (280.46 + .9856474 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * R, eps = (23.439 - 4e-7 * n) * R;
+  const ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / R, gmst = (18.697374558 + 24.06570982441908 * n) % 24;
+  return { lat: Math.asin(Math.sin(eps) * Math.sin(lam)) / R, lng: ((ra - gmst * 15) % 360 + 540) % 360 - 180 }; };
+const nightAt = () => tNow ?? CRASH;
+// the circle r degrees around a point, as polygons for the map's longitudes (-110 to 280°E); one that holds a pole is
+// closed along the map's top or bottom edge
+const dest = (c, r, b) => { const R = Math.PI / 180, p1 = c.lat * R, d = r * R, th = b * R, p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(th));
+  return [p2 / R, c.lng + Math.atan2(Math.sin(th) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2)) / R]; };   // r degrees from c, bearing b
+function capRings(c, r) {
+  const ring = [];
+  for (let b = 0; b <= 360; b += 2) { let [lat, lng] = dest(c, r, b);
+    if (ring.length) { const prev = ring[ring.length - 1][1]; while (lng - prev > 180) lng -= 360; while (prev - lng > 180) lng += 360; }
+    ring.push([Math.max(-85, Math.min(85, lat)), lng]); }
+  const turn = ring[ring.length - 1][1] - ring[0][1];
+  if (Math.abs(turn) > 180) { const pole = 90 - c.lat < r ? 85 : -85; ring.push([pole, ring[ring.length - 1][1]], [pole, ring[0][1]]); }
+  const lo = Math.min(...ring.map(q => q[1])), hi = Math.max(...ring.map(q => q[1])), out = [];
+  for (let k = -3; k <= 3; k++) if (hi + k * 360 > -120 && lo + k * 360 < 290) out.push(ring.map(([a, b]) => [a, b + k * 360]));
+  return out;
+}
+const Night = AidLayer.extend({
+  onAdd(m) { AidLayer.prototype.onAdd.call(this, m); m.on('mh370time', aidsDraw); },
+  onRemove(m) { m.off('mh370time', aidsDraw); AidLayer.prototype.onRemove.call(this, m); },
+  _draw(room) {
+    const m = this._m, t = nightAt(), s = sunAt(t), anti = { lat: -s.lat, lng: s.lng + 180 };
+    this._r ||= L.canvas({ pane: 'night', padding: .3 }); this._g.clearLayers();
+    const shade = { renderer: this._r, interactive: false, stroke: false, fillColor: '#050b1f' };
+    for (const rg of capRings(anti, 90)) L.polygon(rg, { ...shade, fillOpacity: .22 }).addTo(this._g);   // sun below the horizon
+    for (const rg of capRings(anti, 84)) L.polygon(rg, { ...shade, fillOpacity: .26 }).addTo(this._g);  // and more than 6° below
+    // the label: on the line between day and night, nearest the middle of the view, on the night side
+    const d = new Date(t), txt = `Night at ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC, ` +
+      d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) + (tNow == null ? ' (last log-on)' : '');
+    const C = m.latLngToContainerPoint(m.getCenter()), w = labW(txt), cand = [];
+    for (let b = 0; b < 360; b += 3) { const q = dest(anti, 90, b), i = dest(anti, 86, b); if (Math.abs(q[0]) >= 84) continue;
+      for (let k = -2; k <= 2; k++) { const lng = q[1] + k * 360; let il = i[1] + k * 360; while (il - lng > 180) il -= 360; while (lng - il > 180) il += 360;
+        const P = m.latLngToContainerPoint([q[0], lng]), I = m.latLngToContainerPoint([i[0], il]), dl = Math.hypot(I.x - P.x, I.y - P.y) || 1;
+        const x = P.x + (I.x - P.x) / dl * (w / 2 + 10), y = P.y + (I.y - P.y) / dl * 14; cand.push({ x, y, d: Math.hypot(x - C.x, y - C.y) }); } }
+    cand.sort((a, b) => a.d - b.d);
+    // no room on the edge of the night (or none in view): the label sits low in the middle of the map, saying whether the
+    // view is all night or all day when the edge is not in it
+    const ctr = m.getCenter(), R = Math.PI / 180, dark = Math.sin(ctr.lat * R) * Math.sin(s.lat * R) + Math.cos(ctr.lat * R) * Math.cos(s.lat * R) * Math.cos((ctr.lng - s.lng) * R) < 0;
+    const box = m.getContainer().getBoundingClientRect(), seen = cand.some(o => o.x > 0 && o.x < box.width && o.y > 0 && o.y < box.height),
+      sub = seen ? '' : dark ? 'All of this view is in night' : 'No night in this view', w2 = Math.max(w, labW(sub, 10)), h2 = sub ? 17 : 10;;
+    for (let y = box.height - 80; y > 40; y -= 20) cand.push({ x: C.x, y, alt: true });
+    let at = null; for (const o of cand) { const ww = o.alt ? w2 : w, hh = o.alt ? h2 : 10; if (room.take([o.x - ww / 2, o.y - hh, o.x + ww / 2, o.y + hh])) { at = o; break; } }
+    if (at && at.alt) aidLab(m.containerPointToLatLng([at.x, at.y]), `<span>${esc(txt)}${sub ? `<small>${sub}</small>` : ''}</span>`, 'nite').addTo(this._lab);
+    else if (at) aidLab(m.containerPointToLatLng([at.x, at.y]), `<span>${esc(txt)}</span>`, 'nite').addTo(this._lab);
+  },
+});
+const AIDS = { contours: new Contours(), arcticks: new ArcTicks(), names: new Names(), night: new Night() };
+// after each move every aid on the map redraws its labels in one room, in this order of priority: the night's time (one
+// label, the key to the shading), the grid's degrees, the latitudes on the arc, the names, the depths
+function aidsDraw() { const room = aidRoom(map); if (AIDS.night._map) AIDS.night._go(room); if (GRID._map) GRID._draw(room); for (const a of [AIDS.arcticks, AIDS.names, AIDS.contours]) if (a._map) a._go(room); }
+map.on('moveend resize mh370base', aidsDraw);
+// the labels move clear of the panel when it opens or closes
+{ const p = $('#panel'); if (p) new MutationObserver(() => setTimeout(aidsDraw, 350)).observe(p, { attributes: true, attributeFilter: ['class'] }); }
 map.createPane('measure').style.zIndex = 640;
 function measureDraw() {
   const m = meas; m.group.clearLayers();

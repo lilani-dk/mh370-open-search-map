@@ -73,6 +73,17 @@
 - **Iannello, V. et al.**, posts on the unscanned steep slope near 34.53°S 93.84°E, https://mh370.radiantphysics.com (2020, 2023,
   2025). Used only to check the model, not as an input.
 
+## Map aids (write-up `sources/map-aids.md`)
+
+- **Seabed depth contours** (`src/depth-contours.js`): ETOPO 2022 v1, 15 arc-second surface elevation (NOAA NCEI,
+  doi:10.25921/fd45-gt74; public domain; in the open ocean built from the GEBCO grid), tiles N15/N00/S15/S30 × E075/E090/E105,
+  45°S-15°N, 75-120°E. Isobaths every 500 m from a 1′ mean grid.
+- **Undersea feature names** (`src/undersea-names.js`): IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net
+  (the citation GEBCO asks for when its data are reproduced), downloaded from the database at NOAA NCEI,
+  https://www.ngdc.noaa.gov/gazetteer/ (export API, approved names), 6 December 2026; raw copy in `data/gazetteer/`.
+- **Latitude along the 7th arc**: drawn in the browser on the ATSB reference arc of `layers/arc7.geojson` (no new data).
+- **Day and night**: the sun's position from the Astronomical Almanac's low-precision solar coordinates (no data file).
+
 ## Globe view: 3D seabed (`src/terrain.js` -> `web/terrain/`) and CesiumJS
 
 - **ETOPO 2022 v1, 15 arc-second surface elevation** (NOAA NCEI, doi:10.25921/fd45-gt74), tiles N00E075, N00E090, N00E105,

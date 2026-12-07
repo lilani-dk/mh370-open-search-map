@@ -11,9 +11,14 @@ const IN = path.join(__dirname, '..', 'layers'), OUT = path.join(__dirname, '..'
 // left out of that copy (about 2 screen pixels at the zooms it is shown at). All in degrees.
 const LEVELS = { lo: { eps: 0.01, dec: 3, min: 0.02 }, mid: { eps: 0.002, dec: 4, min: 0.005 }, hi: { eps: 0.0005, dec: 4, min: 0.001 } };
 
+// A collection can set its own copies (owner 2026-12-07, depth contours): "web": { "eps": { lo, mid, hi }, "min": { lo, mid,
+// hi } } (line tolerance and smallest line kept, degrees), and a feature "web_from": "mid" or "hi" is left out of the
+// lighter copies before that one.
+const ORDER = ['lo', 'mid', 'hi'];
+const lineSpan = l => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of l) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return Math.max(x1 - x0, y1 - y0); };
 // a line that closes on itself (a full satellite arc) has a zero-length start-end baseline: simplify it as a ring
 const line = (l, eps) => { const a = l[0], b = l[l.length - 1]; return a[0] === b[0] && a[1] === b[1] ? dp(l, eps) : dpOpen(l, eps); };
-function simplifyGeom(g, eps, dec, min) {
+function simplifyGeom(g, eps, dec, min, own) {
   const f = 10 ** dec, r = c => c.map(v => Math.round(v * f) / f);
   // drop repeated points after rounding, keep the ring closed
   const clean = ring => { const o = []; for (const p of ring.map(r)) if (!o.length || o.at(-1)[0] !== p[0] || o.at(-1)[1] !== p[1]) o.push(p); return o; };
@@ -23,8 +28,9 @@ function simplifyGeom(g, eps, dec, min) {
   switch (g.type) {
     case 'Polygon': { const p = poly(g.coordinates); return p && { type: 'Polygon', coordinates: p }; }
     case 'MultiPolygon': { const ps = g.coordinates.map(poly).filter(Boolean); return ps.length ? { type: 'MultiPolygon', coordinates: ps } : null; }
-    case 'LineString': return { type: 'LineString', coordinates: clean(line(g.coordinates, eps / 5)) };
-    case 'MultiLineString': return { type: 'MultiLineString', coordinates: g.coordinates.map(l => clean(line(l, eps / 5))).filter(l => l.length > 1) };
+    case 'LineString': return { type: 'LineString', coordinates: clean(line(g.coordinates, own ? own.eps : eps / 5)) };
+    case 'MultiLineString': { const ls = g.coordinates.filter(l => !own || lineSpan(l) >= own.min).map(l => clean(line(l, own ? own.eps : eps / 5))).filter(l => l.length > 1);
+      return ls.length ? { type: 'MultiLineString', coordinates: ls } : null; }
     default: return g;
   }
 }
@@ -37,7 +43,9 @@ for (const file of fs.readdirSync(IN).filter(f => f.endsWith('.geojson')).sort()
   for (const [lv, { eps, dec, min }] of Object.entries(LEVELS)) {
     // A multipolygon is split into one feature per polygon, so the viewer can skip those outside the screen; its properties
     // are then stored once, in the collection's "shared" list (a GeoJSON foreign member), and each part points to it.
-    const shared = []; const features = src.features.map(ft => ({ ...ft, geometry: simplifyGeom(ft.geometry, eps, dec, min) })).filter(ft => ft.geometry)
+    const own = src.web && { eps: src.web.eps[lv], min: src.web.min[lv] };
+    const shared = []; const features = src.features.filter(ft => !ft.properties.web_from || ORDER.indexOf(ft.properties.web_from) <= ORDER.indexOf(lv))
+      .map(ft => ({ ...ft, geometry: simplifyGeom(ft.geometry, eps, dec, min, own) })).filter(ft => ft.geometry)
       .flatMap(ft => { if (ft.geometry.type !== 'MultiPolygon') return [ft]; const s = shared.push(ft.properties) - 1;
         return ft.geometry.coordinates.map(c => ({ type: 'Feature', properties: { shared: s }, geometry: { type: 'Polygon', coordinates: c } })); });
     const out = JSON.stringify({ type: 'FeatureCollection', ...(shared.length && { shared }), features });

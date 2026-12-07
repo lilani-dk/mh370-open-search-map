@@ -139,7 +139,11 @@
     {
       "id": "aids", "title": "Map aids", "sub": "Help for reading the map", "icon": "grid",
       "layers": [
-        { "file": "graticule", "key": "grid", "grid": true, "title": "Lat / lon grid", "colour": "#9fb3c8", "on": false, "note": "Graticule: lines of latitude and longitude, closer together as you zoom in, with the degrees at the edge", "badge": "none", "swatch": "grid" }
+        { "file": "graticule", "key": "grid", "grid": true, "title": "Lat / lon grid", "colour": "#9fb3c8", "on": false, "note": "Graticule: lines of latitude and longitude, closer together as you zoom in, with the degrees at the edge", "badge": "none", "swatch": "grid" },
+        { "file": "depth-contours.geojson", "key": "depth", "aid": "contours", "title": "Seabed depth contours", "colour": "#5b8fd0", "on": false, "note": "Lines of equal depth every 1,000 m, and every 500 m (dashed) when zoomed in, labelled in metres. From NOAA's ETOPO 2022, which carries the GEBCO grid at sea; 45°S to 15°N, 75 to 120°E", "badge": "none", "swatch": "depth", "doc": "sources/map-aids.md" },
+        { "file": "arc7-latitude", "key": "arcl", "aid": "arcticks", "title": "Latitude along the 7th arc", "colour": "#d6336c", "on": false, "note": "Ticks across the 7th arc with the latitude: every degree, then every 30′, 15′, 10′ down to 1′ as you zoom in. On the ATSB reference arc (00:19:29 UTC, 40,000 ft), the solid line of the arc layer", "badge": "none", "swatch": "ticks", "doc": "sources/map-aids.md" },
+        { "file": "undersea-features.geojson", "key": "names", "aid": "names", "title": "Undersea feature names", "colour": "#7c6fd0", "on": false, "note": "The official names of ridges, basins, seamounts and other sea-floor features, from the IHO-IOC GEBCO Gazetteer of Undersea Feature Names. Bigger features first; more names as you zoom in. Click a name for its kind, depth and source", "badge": "none", "swatch": "names", "doc": "sources/map-aids.md" },
+        { "file": "night", "key": "night", "aid": "night", "title": "Day and night", "colour": "#33416b", "on": false, "note": "The night side of the Earth at the time on the time slider: darker where the sun is more than 6° below the horizon, lighter in twilight. With the slider on all dates: 00:19 UTC, 8 March 2014, the last satellite log-on", "badge": "none", "swatch": "night", "doc": "sources/map-aids.md" }
       ]
     }
   ]
