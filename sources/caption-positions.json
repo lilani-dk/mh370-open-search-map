@@ -903,6 +903,8 @@
   {"ship":"ARMADA 86 05","utc":"2026-12-10 14:00","lat":-35.5273,"lon":91.02258,"course_deg":null,"speed_kn":0.5},
   {"ship":"ARMADA 86 05","utc":"2026-12-10 14:30","lat":-35.51973,"lon":91.01733,"course_deg":null,"speed_kn":0.5},
   {"ship":"ARMADA 86 05","utc":"2026-12-10 15:00","lat":-35.51311,"lon":91.01154,"course_deg":null,"speed_kn":0.5},
-  {"ship":"ARMADA 86 05","utc":"2026-12-10 15:30","lat":-35.5067,"lon":91.00892,"course_deg":null,"speed_kn":0.4}
+  {"ship":"ARMADA 86 05","utc":"2026-12-10 15:30","lat":-35.5067,"lon":91.00892,"course_deg":null,"speed_kn":0.4},
+  {"ship":"ARMADA 86 05","utc":"2026-12-10 16:00","lat":-35.49956,"lon":91.0087,"course_deg":null,"speed_kn":0.4},
+  {"ship":"ARMADA 86 05","utc":"2026-12-10 16:30","lat":-35.49311,"lon":91.00823,"course_deg":null,"speed_kn":0.4}
  ]
 }
