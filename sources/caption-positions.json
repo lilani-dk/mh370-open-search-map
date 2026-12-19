@@ -3,8 +3,12 @@
  "source": "MH370-CAPTION, Armada tracking: https://www.mh370-caption.net/index.php/armada-tracking/ (data file https://trise5631.github.io/tracking.js)",
  "caption_note": "Armada 86 05 en route to search area ETA: December 24",
  "positions": [
-  {"ship":"ARMADA 86 05","utc":"2026-12-19 02:00","lat":-31.93335,"lon":115.51467,"course_deg":null,"speed_kn":null},
-  {"ship":"ARMADA 86 05","utc":"2026-12-19 02:30","lat":-31.93078,"lon":115.4199,"course_deg":null,"speed_kn":null},
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 00:00","lat":-31.96126,"lon":115.56051,"course_deg":null,"speed_kn":null},
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 00:30","lat":-31.96124,"lon":115.56048,"course_deg":null,"speed_kn":null},
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 01:00","lat":-31.96124,"lon":115.56049,"course_deg":null,"speed_kn":0},
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 01:30","lat":-31.96123,"lon":115.56048,"course_deg":null,"speed_kn":0},
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 02:00","lat":-31.93329,"lon":115.51467,"course_deg":306,"speed_kn":5.7},
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 02:30","lat":-31.93078,"lon":115.4199,"course_deg":272,"speed_kn":9.7},
   {"ship":"ARMADA 86 05","utc":"2026-12-19 03:00","lat":-31.93681,"lon":115.32476,"course_deg":266,"speed_kn":9.7},
   {"ship":"ARMADA 86 05","utc":"2026-12-19 03:30","lat":-31.94373,"lon":115.23319,"course_deg":265,"speed_kn":9.4},
   {"ship":"ARMADA 86 05","utc":"2026-12-19 04:00","lat":-31.9606,"lon":115.14231,"course_deg":258,"speed_kn":9.5},
@@ -20,6 +24,8 @@
   {"ship":"ARMADA 86 05","utc":"2026-12-19 09:00","lat":-32.05145,"lon":114.29896,"course_deg":262,"speed_kn":8.6},
   {"ship":"ARMADA 86 05","utc":"2026-12-19 09:30","lat":-32.0623,"lon":114.21369,"course_deg":261,"speed_kn":8.8},
   {"ship":"ARMADA 86 05","utc":"2026-12-19 10:00","lat":-32.07285,"lon":114.12658,"course_deg":262,"speed_kn":8.9},
-  {"ship":"ARMADA 86 05","utc":"2026-12-19 10:30","lat":-32.08254,"lon":114.03877,"course_deg":263,"speed_kn":9}
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 10:30","lat":-32.08254,"lon":114.03877,"course_deg":263,"speed_kn":9},
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 11:00","lat":-32.09075,"lon":113.94446,"course_deg":264,"speed_kn":9.6},
+  {"ship":"ARMADA 86 05","utc":"2026-12-19 11:30","lat":-32.10042,"lon":113.84576,"course_deg":263,"speed_kn":10.1}
  ]
 }
