@@ -1,7 +1,7 @@
 {
  "about": "Hourly AIS positions of the search ship, read automatically every hour from MH370-CAPTION's public Armada tracking map. src/gfw-live.js uses them only while they are newer than Global Fishing Watch's last position. CAPTION says its position is updated every hour, about 90 minutes behind real time; it does not name its AIS feed.",
  "source": "MH370-CAPTION, Armada tracking: https://www.mh370-caption.net/index.php/armada-tracking/ (data file https://trise5631.github.io/tracking.js)",
- "caption_note": "Armada 86 05 en route to search area ETA: December 24",
+ "caption_note": "Armada 86 05 in the search area",
  "positions": [
   {"ship":"ARMADA 86 05","utc":"2026-12-19 00:00","lat":-31.96126,"lon":115.56051,"course_deg":null,"speed_kn":null},
   {"ship":"ARMADA 86 05","utc":"2026-12-19 00:30","lat":-31.96124,"lon":115.56048,"course_deg":null,"speed_kn":null},
@@ -258,6 +258,8 @@
   {"ship":"ARMADA 86 05","utc":"2026-12-24 06:00","lat":-34.24444,"lon":94.94677,"course_deg":null,"speed_kn":0.4},
   {"ship":"ARMADA 86 05","utc":"2026-12-24 06:30","lat":-34.24203,"lon":94.94288,"course_deg":null,"speed_kn":0.5},
   {"ship":"ARMADA 86 05","utc":"2026-12-24 07:00","lat":-34.24008,"lon":94.93976,"course_deg":null,"speed_kn":0.4},
-  {"ship":"ARMADA 86 05","utc":"2026-12-24 07:30","lat":-34.23738,"lon":94.93612,"course_deg":null,"speed_kn":0.5}
+  {"ship":"ARMADA 86 05","utc":"2026-12-24 07:30","lat":-34.23738,"lon":94.93612,"course_deg":null,"speed_kn":0.5},
+  {"ship":"ARMADA 86 05","utc":"2026-12-24 08:00","lat":-34.23535,"lon":94.93258,"course_deg":null,"speed_kn":0.4},
+  {"ship":"ARMADA 86 05","utc":"2026-12-24 08:30","lat":-34.23293,"lon":94.9295,"course_deg":null,"speed_kn":0.4}
  ]
 }
