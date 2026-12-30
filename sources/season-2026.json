@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "forecast": "sources/forecast-2026-12.md",
- "searched_so_far_km2": 1441,
- "dates": "2026-12-07 to 2026-12-25",
- "forecast_share_searched": 0.0044,
- "chance_of_a_find_so_far": 0.0035,
+ "searched_so_far_km2": 1666,
+ "dates": "2026-12-07 to 2026-12-26",
+ "forecast_share_searched": 0.0045,
+ "chance_of_a_find_so_far": 0.0036,
  "sonar_pod": 0.8,
  "forecast_upper_bound_for_the_season": 0.0404,
- "plain": "So far the ships have worked about 1,441 km². My forecast put 0.4% of the remaining probability there, so the chance they have found the aircraft is about 0.4% (my forecast for the whole season: at most 4.0%).",
+ "plain": "So far the ships have worked about 1,666 km². My forecast put 0.4% of the remaining probability there, so the chance they have found the aircraft is about 0.4% (my forecast for the whole season: at most 4.0%).",
  "models": {
   "forecast (default)": {
-   "share_searched": 0.0044,
-   "chance_of_a_find_so_far": 0.0035,
+   "share_searched": 0.0045,
+   "chance_of_a_find_so_far": 0.0036,
    "share_before": {
     "A": 0.0203,
     "B": 0.0731,
@@ -19,7 +19,7 @@
    },
    "share_after_update": {
     "A": 0.0203,
-    "B": 0.0733,
+    "B": 0.0734,
     "oi_zone": 0.0866
    }
   },
@@ -34,7 +34,7 @@
    "share_after_update": {
     "A": 0.0098,
     "B": 0.0346,
-    "oi_zone": 0.0915
+    "oi_zone": 0.0914
    }
   }
  },
