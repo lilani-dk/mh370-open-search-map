@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "forecast": "sources/forecast-2026-12.md",
- "searched_so_far_km2": 1666,
- "dates": "2026-12-07 to 2026-12-26",
+ "searched_so_far_km2": 1715,
+ "dates": "2026-12-07 to 2026-12-27",
  "forecast_share_searched": 0.0045,
  "chance_of_a_find_so_far": 0.0036,
  "sonar_pod": 0.8,
  "forecast_upper_bound_for_the_season": 0.0404,
- "plain": "So far the ships have worked about 1,666 km². My forecast put 0.4% of the remaining probability there, so the chance they have found the aircraft is about 0.4% (my forecast for the whole season: at most 4.0%).",
+ "plain": "So far the ships have worked about 1,715 km². My forecast put 0.4% of the remaining probability there, so the chance they have found the aircraft is about 0.4% (my forecast for the whole season: at most 4.0%).",
  "models": {
   "forecast (default)": {
    "share_searched": 0.0045,
