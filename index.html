@@ -1475,7 +1475,7 @@ function setLayer(l, on) { if (!!active.get(l.file) === on) return; toggle(l, on
 var onmapAll = false;   // var: refresh() may run before this line
 function refresh() {
   for (const l of ALL) for (const i of rowsOf[l.file] || []) { i.checked = active.has(l.file); i.closest('.lrow').classList.toggle('on', i.checked); }
-  for (const g of $$('.grp')) { const ins = g.querySelectorAll('.lrow input'); g.querySelector('.gc').textContent = `${[...ins].filter(i => i.checked).length}/${ins.length}`; }
+  for (const g of $$('.grp')) { const ins = g.querySelectorAll('.lrow .sw input[type=checkbox]'); g.querySelector('.gc').textContent = `${[...ins].filter(i => i.checked).length}/${ins.length}`; }
   const on = ALL.filter(l => active.has(l.file));
   // one line (owner 2026-12-02): the number of layers on and Clear; the number opens every layer as a pill (until closed again)
   const shown = onmapAll ? on : [];
