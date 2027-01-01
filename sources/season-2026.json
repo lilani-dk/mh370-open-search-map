@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "forecast": "sources/forecast-2026-12.md",
- "searched_so_far_km2": 1715,
- "dates": "2026-12-07 to 2026-12-27",
- "forecast_share_searched": 0.0045,
- "chance_of_a_find_so_far": 0.0036,
+ "searched_so_far_km2": 1985,
+ "dates": "2026-12-07 to 2026-12-28",
+ "forecast_share_searched": 0.0046,
+ "chance_of_a_find_so_far": 0.0037,
  "sonar_pod": 0.8,
  "forecast_upper_bound_for_the_season": 0.0404,
- "plain": "So far the ships have worked about 1,715 km². My forecast put 0.4% of the remaining probability there, so the chance they have found the aircraft is about 0.4% (my forecast for the whole season: at most 4.0%).",
+ "plain": "So far the ships have worked about 1,985 km². My forecast put 0.5% of the remaining probability there, so the chance they have found the aircraft is about 0.4% (my forecast for the whole season: at most 4.0%).",
  "models": {
   "forecast (default)": {
-   "share_searched": 0.0045,
-   "chance_of_a_find_so_far": 0.0036,
+   "share_searched": 0.0046,
+   "chance_of_a_find_so_far": 0.0037,
    "share_before": {
     "A": 0.0203,
     "B": 0.0731,
@@ -20,11 +20,11 @@
    "share_after_update": {
     "A": 0.0203,
     "B": 0.0734,
-    "oi_zone": 0.0866
+    "oi_zone": 0.0865
    }
   },
   "evidence-based end of flight": {
-   "share_searched": 0.0021,
+   "share_searched": 0.0022,
    "chance_of_a_find_so_far": 0.0017,
    "share_before": {
     "A": 0.0098,
