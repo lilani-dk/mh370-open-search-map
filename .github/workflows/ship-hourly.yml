@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "lilani-dk"
           git config user.email "299311108+lilani-dk@users.noreply.github.com"
-          git add sources/caption-positions.json layers/oi-ship-live.geojson web/lo/oi-ship-live.json web/mid/oi-ship-live.json web/hi/oi-ship-live.json layers/oi-ship-enroute.geojson web/lo/oi-ship-enroute.json web/mid/oi-ship-enroute.json web/hi/oi-ship-enroute.json
+          git add sources/caption-positions.json layers/oi-ship-live.geojson web/lo/oi-ship-live.json web/mid/oi-ship-live.json web/hi/oi-ship-live.json layers/oi-ship-enroute.geojson web/lo/oi-ship-enroute.json web/mid/oi-ship-enroute.json web/hi/oi-ship-enroute.json web/ship-track.json
           if git diff --cached --quiet; then echo "no change"; else git commit -m "Ship position: hourly update from MH370-CAPTION" && git pull --rebase && git push; fi
   next:
     needs: update

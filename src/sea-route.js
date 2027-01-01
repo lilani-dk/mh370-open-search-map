@@ -119,7 +119,7 @@ function seaRoute(a, b) {
 }
 
 // a whole track: AIS positions kept as they are, the legs between them routed by sea.
-// Returns { coords, legs, rerouted, straight_km, route_km }
+// Returns { coords, legs, rerouted, straight_km, route_km }; a rerouted leg also has via, its points between the two positions
 function seaLine(points, dec = 3) {
   const f = 10 ** dec, rd = p => [Math.round(p[0] * f) / f, Math.round(p[1] * f) / f];
   const coords = [points[0]], legs = []; let rerouted = 0, s = 0, r = 0;
@@ -127,7 +127,7 @@ function seaLine(points, dec = 3) {
     const a = points[i - 1], b = points[i];
     if (a[0] === b[0] && a[1] === b[1]) continue;
     const res = seaRoute(a, b); s += res.straight_km; r += res.route_km; if (res.rerouted) rerouted++;
-    legs.push({ from: a, to: b, rerouted: res.rerouted, straight_km: res.straight_km, route_km: res.route_km });
+    legs.push({ from: a, to: b, rerouted: res.rerouted, straight_km: res.straight_km, route_km: res.route_km, ...(res.rerouted ? { via: res.coords.slice(1, -1).map(rd) } : {}) });
     for (const p of res.coords.slice(1, -1)) coords.push(rd(p));
     coords.push(b);
   }

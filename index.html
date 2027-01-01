@@ -418,6 +418,22 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .tbpop { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(330px, calc(100vw - 32px)); padding: 10px 12px; display: grid; gap: 8px;
   background: var(--panel-solid); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
 .tbnote { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+/* ship playback (2027-01-01): in the time bar's place while it is open (the time bar hides meanwhile) */
+#spbar { position: fixed; z-index: 1000; bottom: 30px; left: calc((392px + var(--navw, 0px)) + (100vw - (392px + var(--navw, 0px)) - 300px) / 2); transform: translateX(-50%); padding: 3px 3px 8px; border-radius: 14px;
+  width: min(480px, calc(100vw - (392px + var(--navw, 0px)) - 316px)); min-width: 320px; max-width: calc(100vw - 32px); }
+body.shipplay #tbar { display: none; }
+.sphead { display: flex; align-items: center; gap: 8px; padding: 2px 2px 0 10px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.sphead svg { flex: none; } .sphead span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.sphead .iconbtn { width: 32px; height: 32px; color: var(--muted); } .sphead .iconbtn svg { width: 16px; height: 16px; }
+.spspd { display: flex; gap: 4px; flex: none; }
+#spbar .tbticks { padding: 0 8px 4px 46px; }
+.spinfo { margin: 2px 10px 0; font-size: 12.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.spinfo b { font-weight: 600; } .spinfo span { color: var(--muted); }
+#spbar .tbnote { margin: 4px 10px 0; font-size: 12px; }
+.lact a + a { margin-left: 6px; }
+.leaflet-marker-icon.ship.play { z-index: 100002 !important; } .leaflet-marker-icon.ship.play em { font-style: normal; font-variant-numeric: tabular-nums; }
+body.shipplay .leaflet-marker-icon.ship:not(.play) { opacity: .4; }
+.embed #spbar, .embed .spgo { display: none !important; }
 .tbnote:first-child { color: var(--fg); }
 .tbpill:focus-visible, .tball:focus-visible, .tbrow input:focus-visible, .mbtns button:focus-visible, .ctl .iconbtn:focus-visible, .newsmore:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* measuring tool */
@@ -563,12 +579,16 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(var(--navw, 0px
   /* not enough room between the panel and the scale: the time bar goes above the scale, on the right */
   #tbar, body.panel-closed #tbar, #gbar { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; bottom: 80px; }
   #tbar.open, body.panel-closed #tbar.open, #gbar.open { width: min(440px, calc(100vw - 424px - var(--navw, 0px))); }
+  #spbar { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; bottom: 80px; width: min(440px, calc(100vw - 424px - var(--navw, 0px))); }
 }
 @media (max-width: 720px) {
   #tbar, body.panel-closed #tbar, #gbar { top: calc(var(--navh, 0px) + 16px); bottom: auto; left: max(16px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 86px); }
   #tbar.open, body.panel-closed #tbar.open, #gbar.open { width: calc(100vw - 86px); min-width: 0; }
   .tbrow { flex-wrap: wrap; } .tbrow input[type="range"] { order: -1; flex-basis: 100%; margin: 0 6px; }
   .tbrow .tball { margin-left: auto; }
+  #spbar { top: calc(var(--navh, 0px) + 16px); bottom: auto; left: max(16px, env(safe-area-inset-left)); transform: none; width: calc(100vw - 86px); min-width: 0; max-width: calc(100vw - 86px); }
+  #spbar .tbrow .spspd { margin-left: auto; }
+  body.touring #spbar, body.shipplay #tourAsk { display: none; }   /* the tour question waits while the playback is open */
   .tbticks { display: none; }
   .tbpop { top: calc(100% + 8px); bottom: auto; left: 0; right: auto; width: 100%; }
   #mcard { top: auto; bottom: calc(92px + var(--navb, 0px)); left: 16px; right: 16px; width: auto; }
@@ -599,7 +619,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(var(--navw, 0px
 #globe { position: fixed; inset: 0 0 var(--navb, 0px) 0; background: #02030a; display: none; }
 body.globe #globe { display: block; }
 body.globe #map { visibility: hidden; }
-body.globe #tbar, body.globe .mtool, body.globe #mcard, body.globe #dcard, body.globe #br .leaflet-control-scale { display: none !important; }
+body.globe #tbar, body.globe #spbar, body.globe .mtool, body.globe #mcard, body.globe #dcard, body.globe #br .leaflet-control-scale { display: none !important; }
 body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 #globe .cesium-widget-credits { left: auto; right: 0; bottom: 0; padding: 2px 8px; border-radius: 8px 0 0 0; background: var(--panel); color: var(--muted); text-shadow: none;
   font-size: 10.5px; line-height: 1.5; backdrop-filter: blur(8px); max-width: calc(100vw - 16px); }
@@ -802,6 +822,18 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
     <p class="tbnote" id="tbNote" aria-live="polite"></p>
     <p class="tbnote">Steps: an hour on the flight night, then a day. With "Debris paths back to the arc" on, the range runs on to the last debris find (a week per step after 30 April 2014) and each path reaches its beach on the day the piece was found.</p>
   </div>
+</section>
+<!-- ship playback (2027-01-01): the search ship's deployment replayed from its own AIS positions (web/ship-track.json) -->
+<section id="spbar" class="card" aria-label="Ship playback" hidden>
+  <div class="sphead"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M12 2 L17 9 L17 21 L7 21 L7 9 Z" fill="#fab005" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span id="spLabel">Ship playback</span><button type="button" class="iconbtn" id="spX" aria-label="Close the ship playback"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="tbrow">
+    <button type="button" class="iconbtn" id="spPlay" aria-label="Play"><svg id="spPlayI" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
+    <input type="range" id="spRange" step="1" aria-label="Time in the ship's voyage">
+    <div class="spspd" role="group" aria-label="Playback speed"><button type="button" class="tball" data-s="360" aria-pressed="false">6 h/s</button><button type="button" class="tball" data-s="1440" aria-pressed="true">1 day/s</button><button type="button" class="tball" data-s="5760" aria-pressed="false">4 days/s</button></div>
+  </div>
+  <div class="tbticks" aria-hidden="true"><span id="spFrom"></span><span id="spTo"></span></div>
+  <p class="spinfo" id="spInfo"></p>
+  <p class="tbnote">Only the ship's reported AIS positions, one every 30 minutes (MH370-CAPTION). Between them the ship is drawn on a straight line; a gap of over 3 hours is not filled in.</p>
 </section>
 <!-- Globe view bar (in the time bar's place): the seabed's vertical exaggeration and what stays on the flat map -->
 <section id="gbar" class="card" aria-label="Globe">
@@ -1007,7 +1039,7 @@ function popup(p, file) {
   const html = `<div class="pp">${pic}<h4>${esc(p.what || p.layer || '')}</h4><div class="tags">${tags}</div><dl>` +
     SHOW.filter(k => p[k] !== undefined).map(k => `<dt>${LABEL[k] || cap(k)}</dt><dd>${esc(val(k))}</dd>`).join('') +
     // a published picture we link to instead of hosting (owner 2026-12-01: third-party copyright): first button
-    `</dl>${p.picture_link ? `<a class="dl" href="${esc(p.picture_link)}" target="_blank" rel="noopener">${esc(p.picture_label || 'See the published picture')} ↗</a>${p.picture_credit ? `<div class="cap">${esc(p.picture_credit)}</div>` : ''}<br>` : ''}${p.layer === 'descent' && p.dive_vs_ms ? `<a class="dl" href="#descent" data-descent="${esc(p.dive_vs_ms)},${esc(p.dive_accel_ms2)}">Show the descent from the side</a><br>` : ''}${p.layer === 'our-suggestion' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/suggestion.md" target="_blank" rel="noopener">Read the reasoning and caveats ↗</a><br>' : ''}${p.live_link ? `<a class="dl" href="${esc(p.live_link)}" target="_blank" rel="noopener">See the live position on MarineTraffic ↗</a><br>` : ''}${p.layer === 'drift-arc' || p.layer === 'drift-paths' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/drift.md" target="_blank" rel="noopener">Method and comparison with CSIRO ↗</a><br>' : ''}${p.layer === 'sightings-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/sightings.md" target="_blank" rel="noopener">Method and limits ↗</a><br>' : ''}${p.layer === 'hydro-perth-canyon' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/hydro.md" target="_blank" rel="noopener">Method, findings and limits ↗</a><br>' : ''}${p.layer === 'ships-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/ships-2014.md" target="_blank" rel="noopener">What this shows and its limits ↗</a><br>' : ''}${p.layer === 'vbd-search-ships' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/satellite-tests.md" target="_blank" rel="noopener">How this was tested ↗</a><br>' : ''}<a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download full-detail GeoJSON ↗</a></div>`;
+    `</dl>${p.picture_link ? `<a class="dl" href="${esc(p.picture_link)}" target="_blank" rel="noopener">${esc(p.picture_label || 'See the published picture')} ↗</a>${p.picture_credit ? `<div class="cap">${esc(p.picture_credit)}</div>` : ''}<br>` : ''}${p.layer === 'descent' && p.dive_vs_ms ? `<a class="dl" href="#descent" data-descent="${esc(p.dive_vs_ms)},${esc(p.dive_accel_ms2)}">Show the descent from the side</a><br>` : ''}${p.layer === 'our-suggestion' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/suggestion.md" target="_blank" rel="noopener">Read the reasoning and caveats ↗</a><br>' : ''}${p.layer === 'oi-ship-live' && (p.kind === 'ship-route' || (p.kind === 'ship-now' && (p.seen_utc || '') >= SP_FROM)) ? `<a class="dl spgo" href="#" data-ship="${esc(p.ship)}">${SP_ICON}Play the voyage</a><br>` : ''}${p.live_link ? `<a class="dl" href="${esc(p.live_link)}" target="_blank" rel="noopener">See the live position on MarineTraffic ↗</a><br>` : ''}${p.layer === 'drift-arc' || p.layer === 'drift-paths' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/drift.md" target="_blank" rel="noopener">Method and comparison with CSIRO ↗</a><br>' : ''}${p.layer === 'sightings-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/sightings.md" target="_blank" rel="noopener">Method and limits ↗</a><br>' : ''}${p.layer === 'hydro-perth-canyon' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/hydro.md" target="_blank" rel="noopener">Method, findings and limits ↗</a><br>' : ''}${p.layer === 'ships-2014' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/ships-2014.md" target="_blank" rel="noopener">What this shows and its limits ↗</a><br>' : ''}${p.layer === 'vbd-search-ships' ? '<a class="dl" href="https://github.com/lilani-dk/mh370-open-search-map/blob/main/sources/satellite-tests.md" target="_blank" rel="noopener">How this was tested ↗</a><br>' : ''}<a class="dl" href="layers/${esc(file)}" target="_blank" rel="noopener">Download full-detail GeoJSON ↗</a></div>`;
   // the links after the list become one row of buttons
   return html.replace(/<\/dl>([\s\S]*)<\/div>$/, (m, l) => `</dl><div class="pf">${l.replace(/<br>/g, '')}</div></div>`);
 }
@@ -1029,6 +1061,9 @@ function satIcon(p, ll) {
   m.on('add', () => { SATS.add(m); satSync(); }).on('remove', () => { SATS.delete(m); satSync(); });
   return m;
 }
+// the ship playback (below the time slider): its start (PLAYBACK_FROM in src/gfw-live.js) and the play icon of its buttons
+const SP_FROM = '2026-11-21', SP_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
+let shipDim = false;   // the ship playback is open: the whole route is drawn faint under the part already sailed
 function style(colour, p) {
   if (p.kind === 'isobath') return { color: DEPTH, weight: p.depth_m % 1000 ? .8 : 1.1, opacity: p.depth_m % 1000 ? .5 : .7, dashArray: p.depth_m % 1000 ? '4 4' : null, fill: false };   // Map aids, on the globe
   if (p.kind === 'undersea-shape') return { stroke: false, fill: false };
@@ -1088,7 +1123,7 @@ function style(colour, p) {
   if (p.kind === 'handshake-arc') return { color: colour, weight: 1.6, opacity: .85 };
   if (p.kind === 'estimate') { const weak = p.tier === 'disputed' || /^(low|very low)/.test(p.confidence || '');
     return weak ? { radius: 6, color: colour, weight: 2.5, dashArray: '3 3', fillColor: colour, fillOpacity: .25 } : { radius: 7, color: '#fff', weight: 1.5, fillColor: colour, fillOpacity: 1 }; }
-  if (p.kind === 'ship-route') return { color: colour, weight: 2.5, opacity: .9, dashArray: p.source && /events only/.test(p.source) ? '6 6' : null };
+  if (p.kind === 'ship-route') return { color: colour, weight: 2.5, opacity: shipDim ? .35 : .9, dashArray: p.source && /events only/.test(p.source) ? '6 6' : null };
   if (p.kind === 'ship-enroute') return { color: colour, weight: 2.5, opacity: .75, dashArray: '2 7', lineCap: 'round' };   // estimated, to the search zone
   if (p.kind === 'np-path') return { color: p.colour, weight: p.best ? 3 : 1.4, opacity: p.best ? .95 : .5, dashArray: '8 6' };   // north-paths: the timing-only northern fits
   if (p.kind === 'dt-reach') return { color: p.colour, weight: 1.4, dashArray: p.rank ? '2 4' : '6 5', fillColor: p.colour, fillOpacity: p.rank ? .07 : .04 };   // ditching: glide reach, landing direction
@@ -1363,6 +1398,8 @@ function rowFor(l) {
   const input = r.querySelector('input'); (rowsOf[l.file] ||= []).push(input);
   input.addEventListener('change', () => setLayer(l, input.checked));
   r.querySelector('.linfo').addEventListener('click', e => { e.stopPropagation(); openInfo(l); });
+  if (l.key === 'sl') { const a = document.createElement('div'); a.className = 'lact';
+    a.innerHTML = `<a href="#" class="spgo" data-ship="">${SP_ICON}Play the ship's voyage since Singapore</a>`; r.append(a); }
   if (l.key === 'ds') { const a = document.createElement('div'); a.className = 'lact';
     a.innerHTML = '<a href="last-minutes/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>The last minutes, from the side</a>'; r.append(a); }
   r.addEventListener('click', e => { if (e.target.closest('.sw, .linfo, .gpick, .gq, .lact')) return; input.checked = !input.checked; setLayer(l, input.checked); });
@@ -1569,6 +1606,87 @@ function setTimeAt(i) {
 // and the range follows the drift paths being switched on (once loaded) or off
 map.on('layeradd layerremove', () => { clearTimeout(timeNote._t); timeNote._t = setTimeout(() => { timeRange(); if (!$('#tbBody').hidden) timeNote(); }, 150); });
 
+// ---- Ship playback (owner 2027-01-01): the search ship's voyage replayed from its own AIS positions (web/ship-track.json,
+// made by src/gfw-live.js with the ship layer). A ship marker moves along the route, which is drawn faint with the part
+// already sailed on top; the bar shows the time (UTC) and the speed and status of the last reported position. Between two
+// positions the ship moves on a straight line (on a leg drawn around land: along that line); over a gap of more than
+// SP_GAP minutes it waits at the last position, and the bar says so. Opened from the ship's popup or its layer row.
+const SP_GAP = 180, SP = { rows: null, data: null, ship: '', t: 0, speed: 1440, raf: 0, last: 0, i: -1, done: [], hdg: 0, marker: null, trail: null };
+const spFmt = t => { const d = new Date(t * 6e4); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) + ', ' + d.toISOString().slice(11, 16) + ' UTC'; };
+const spHm = t => new Date(t * 6e4).toISOString().slice(11, 16);
+const spBearing = (a, b) => { const r = Math.PI / 180, y = Math.sin((b.lng - a.lng) * r) * Math.cos(b.lat * r), x = Math.cos(a.lat * r) * Math.sin(b.lat * r) - Math.sin(a.lat * r) * Math.cos(b.lat * r) * Math.cos((b.lng - a.lng) * r); return (Math.atan2(y, x) / r + 360) % 360; };
+async function spOpen(ship) {
+  try { SP.data ||= await (await fetch('web/ship-track.json', FRESH)).json(); } catch (e) { console.error(e); toastSay('The ship playback could not load. Check the connection and try again'); return; }
+  const tracks = SP.data.tracks || {}, name = ship ? (tracks[ship] ? ship : '') : Object.keys(tracks)[0];
+  if (!name) { toastSay('No timed positions of this ship to play back'); return; }
+  spClose();
+  // rows -> positions, each with its way to the next one: [from, ...points around land, to]
+  SP.ship = name; SP.rows = tracks[name].map(([t, x, y, kn]) => ({ t, ll: L.latLng(y, x), kn }));
+  SP.rows.forEach((p, i) => { const n = SP.rows[i + 1], via = tracks[name][i][4] || []; p.way = n ? [p.ll, ...via.map(([x, y]) => L.latLng(y, x)), n.ll] : [p.ll]; });
+  const t0 = SP.rows[0].t, t1 = SP.rows[SP.rows.length - 1].t, r = $('#spRange');
+  r.min = t0; r.max = t1; $('#spFrom').textContent = spFmt(t0).split(',')[0].replace(/ \d{4}$/, ''); $('#spTo').textContent = spFmt(t1).split(',')[0];
+  shipDim = true; spRestyle(); document.body.classList.add('shipplay'); $('#spbar').hidden = false;
+  SP.trail = L.polyline([], { color: '#fab005', weight: 4, opacity: 1, interactive: false }).addTo(map);
+  SP.marker = L.marker(SP.rows[0].ll, { icon: L.divIcon({ className: 'ship play', iconSize: [26, 26], iconAnchor: [13, 13],
+    html: `<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2 L17 9 L17 21 L7 21 L7 9 Z" fill="#fab005" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.2" fill="#111"/></svg><span><b>${esc(name)}</b><br><em></em></span>` }),
+    interactive: false, keyboard: false, zIndexOffset: 30000 }).addTo(map);
+  const wide = !matchMedia('(max-width: 720px)').matches, open = !$('#panel').classList.contains('closed');
+  map.fitBounds(L.latLngBounds(SP.rows.map(p => p.ll)), { paddingTopLeft: [wide && open ? 408 : 16, wide ? 16 : 230], paddingBottomRight: [70, wide ? 200 : 140] });
+  SP.i = -1; SP.hdg = 0; spSeek(t0); spPlay(true);
+}
+function spClose() {
+  if (!SP.rows) return;
+  spPlay(false); map.removeLayer(SP.marker); map.removeLayer(SP.trail); SP.rows = SP.marker = SP.trail = null;
+  shipDim = false; spRestyle(); document.body.classList.remove('shipplay'); $('#spbar').hidden = true;
+}
+// the ship layer's route, faint or back to normal (every zoom level already loaded; new ones read shipDim themselves)
+function spRestyle() { for (const [k, g] of Object.entries(cache)) if (k.includes('oi-ship-live') && g.resetStyle) g.resetStyle(); }
+// the ship at time t (unix minutes): on its way from the last position at or before t towards the next
+function spSeek(t) {
+  const R = SP.rows; SP.t = t = Math.max(R[0].t, Math.min(R[R.length - 1].t, t));
+  let lo = 0, hi = R.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (R[m].t <= t) lo = m; else hi = m - 1; }
+  const a = R[lo], b = R[lo + 1], gap = b ? b.t - a.t : 0, moving = !!b && gap <= SP_GAP;
+  let pos = a.ll, k = 0;
+  if (moving && t > a.t) {   // along the way, by its length
+    const w = a.way, d = [0]; for (let j = 1; j < w.length; j++) d.push(d[j - 1] + w[j - 1].distanceTo(w[j]));
+    const want = (t - a.t) / gap * d[d.length - 1];
+    while (k < w.length - 2 && d[k + 1] < want) k++;
+    const f = d[k + 1] > d[k] ? (want - d[k]) / (d[k + 1] - d[k]) : 0;
+    pos = L.latLng(w[k].lat + f * (w[k + 1].lat - w[k].lat), w[k].lng + f * (w[k + 1].lng - w[k].lng));
+    if (d[k + 1] - d[k] > 100) SP.hdg = spBearing(w[k], w[k + 1]);
+  } else {   // at a position (or waiting in a gap): the way it last moved, over 100 m, in the last day; else as it was
+    for (let j = lo - 1; j >= 0 && j >= lo - 48; j--) { const w = R[j].way; if (w[w.length - 2].distanceTo(w[w.length - 1]) > 100) { SP.hdg = spBearing(w[w.length - 2], w[w.length - 1]); break; } }
+  }
+  // the part already sailed: every way up to this position, then this way as far as the ship
+  if (lo !== SP.i) { let j = 0; if (SP.i >= 0 && lo > SP.i) j = SP.i; else SP.done = [R[0].ll];
+    for (; j < lo; j++) SP.done.push(...R[j].way.slice(1)); SP.i = lo; }
+  SP.trail.setLatLngs(SP.done.concat(moving ? a.way.slice(1, k + 1) : [], [pos]));
+  SP.marker.setLatLng(pos);
+  const el = SP.marker.getElement(); if (el) { el.querySelector('svg').style.transform = `rotate(${SP.hdg}deg)`; el.querySelector('em').textContent = spFmt(t); }
+  const r = $('#spRange'); r.value = t; r.setAttribute('aria-valuetext', spFmt(t));
+  $('#spLabel').textContent = `${spFmt(t)} · ${SP.ship}`;   // the time first: on a phone the name is cut, not the time
+  const status = a.kn == null ? 'Speed not reported' : a.kn < 0.5 ? 'Not moving' : 'Underway';
+  $('#spInfo').innerHTML = b && !moving && t > a.t ? `<b>No reported position</b> <span>from ${esc(spFmt(a.t))} to ${esc(spFmt(b.t))}: shown at the last one</span>`
+    : `<b>${status}</b>${a.kn == null ? '' : ` · <b>${a.kn.toLocaleString('en')} knots</b>`} <span>(AIS position at ${spHm(a.t)} UTC)</span>`;
+}
+function spPlay(on) {
+  cancelAnimationFrame(SP.raf); SP.raf = 0;
+  $('#spPlay').setAttribute('aria-label', on ? 'Pause' : 'Play');
+  $('#spPlayI').innerHTML = on ? '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>' : '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>';
+  if (!on || !SP.rows) return;
+  const end = SP.rows[SP.rows.length - 1].t; if (SP.t >= end) spSeek(SP.rows[0].t);
+  SP.last = performance.now();
+  const tick = now => { const dt = Math.min(100, now - SP.last); SP.last = now;   // after a hidden tab it goes on, it does not jump
+    spSeek(SP.t + dt / 1000 * SP.speed); if (SP.t >= end) return spPlay(false); SP.raf = requestAnimationFrame(tick); };
+  SP.raf = requestAnimationFrame(tick);
+}
+{
+  $('#spPlay').onclick = () => spPlay(!SP.raf);
+  $('#spX').onclick = spClose;
+  $('#spRange').addEventListener('input', e => { spPlay(false); spSeek(+e.target.value); });
+  $$('.spspd .tball').forEach(b => { b.onclick = () => { SP.speed = +b.dataset.s; $$('.spspd .tball').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }; });
+  document.addEventListener('click', e => { const b = e.target.closest('.spgo'); if (!b) return; e.preventDefault(); map.closePopup(); spOpen(b.dataset.ship); });
+}
 // ---- Measuring tool (owner-approved 2026-12-01): click points for a great-circle path; segment and total length in km
 // and NM. While it is on, it takes every click on the map (no popups, no dot magnet); Esc or Done ends it, × removes it.
 const EARTH_KM = 6371.0088, NM_KM = 1.852, rad = d => d * Math.PI / 180;
@@ -2155,7 +2273,7 @@ async function setMode(m, opt = {}) {
     setMode.busy = true; busy.textContent = 'Loading the 3D globe'; busy.hidden = false;
     try { await loadGlobe(); } catch (e) { console.error(e); toastSay('The globe could not load. Check the connection and try again'); return; }
     finally { setMode.busy = false; busy.textContent = 'Loading layer'; busy.hidden = !pending; }
-    if (meas) measureEnd(true); map.closePopup(); unhot();
+    if (meas) measureEnd(true); map.closePopup(); unhot(); spClose();
     MODE = 'globe'; document.body.classList.add('globe');
     try { G.open({ center: map.getCenter(), zoom: map.getZoom(), pitch: opt.pitch, heading: opt.heading });
       const S = window.MH370_SPACE; if (S) { S.mount($('#globe')); S.start(); } }

@@ -3,7 +3,7 @@
 // is up; while GFW has it paused it falls back to the ship's events (port visits, slow movement), which are sparser.
 // The layer says which source was used. Legs whose straight line would cross land are drawn as the shortest way by sea
 // (src/sea-route.js), marked as estimated in the route's note. Run daily by .github/workflows/ship-track.yml. Needs GFW_TOKEN.
-//   node src/gfw-live.js   -> layers/oi-ship-live.geojson
+//   node src/gfw-live.js   -> layers/oi-ship-live.geojson, layers/oi-ship-enroute.geojson, web/ship-track.json
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -15,6 +15,10 @@ const DAYS = 45;
 // Hourly CAPTION positions beat GFW's sparser points: a GFW (or hand-read) point is dropped when a CAPTION position of the
 // same ship lies within NEAR_H hours of it; GFW still fills the hours CAPTION does not cover.
 const NEAR_H = 3;
+// Ship playback on the web map (owner 2027-01-01): the route's own positions with their times, from the day before the ship
+// left Singapore, in web/ship-track.json. Rows: [unix minutes, lon, lat, AIS speed in knots or null (GFW points have none)],
+// plus, on a leg drawn around land, a 5th item: that leg's points between the two positions (the same as on the route).
+const PLAYBACK_FROM = '2026-11-21';
 const API = 'https://gateway.api.globalfishingwatch.org/v3';
 const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gfw-token.txt'), 'utf8').trim();
 const H = { Authorization: 'Bearer ' + token };
@@ -27,6 +31,7 @@ const CAPTION = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT,
 const CAPTION_AUTO = { read_from: "MH370-CAPTION's Armada tracking map (read automatically every hour)", source: CAPTION.source, uncertainty_km: 1, auto: true,
   position_basis: "Coordinates as published in MH370-CAPTION's tracking data (hourly AIS, about 90 minutes behind real time; CAPTION does not name its AIS feed)." };
 const iso = d => d.toISOString().slice(0, 10);
+const utcMs = t => Date.parse(/Z$|[+-]\d\d:?\d\d$/.test(t) ? t : String(t).replace(' ', 'T') + (t.length <= 16 ? ':00Z' : 'Z'));   // GFW's and our times, all UTC
 const VOYAGES = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources', 'ship-voyage.json'), 'utf8')).voyages;
 // the 2025-26 search zone: its outer ring and the centre of its points (the assumed end of the en-route line)
 const ZONE = (() => { try { const z = JSON.parse(fs.readFileSync(path.join(ROOT, 'layers', 'oi-2025-zone.geojson'), 'utf8')).features[0].geometry;
@@ -52,7 +57,7 @@ async function events(id, from, to) {
   pts.sort((a, b) => a.t < b.t ? -1 : 1); return pts;
 }
 (async () => {
-  const now = new Date(), from = iso(new Date(Math.min(Date.parse(DEPLOYMENT_FROM), now - DAYS * 864e5))), to = iso(now), features = [], enroute = [];   // enroute: its own layer (owner: own toggle)
+  const now = new Date(), from = iso(new Date(Math.min(Date.parse(DEPLOYMENT_FROM), now - DAYS * 864e5))), to = iso(now), features = [], enroute = [], tracks = {};   // enroute: its own layer (owner: own toggle)
   const licence = 'AIS data: Global Fishing Watch (globalfishingwatch.org), non-commercial use with attribution; this layer CC BY 4.0';
   for (const [name, id] of Object.entries(SHIPS)) {
     let pts, source, note;
@@ -90,6 +95,10 @@ async function events(id, from, to) {
         properties: { ...common, note: (note ? note + ' ' : '') + est, method: sea.rerouted ? 'observed positions, estimated route between them' : 'observed', kind: 'ship-route', what: `${name}: route since ${pts[0].t.slice(0, 10)}`, from_utc: pts[0].t.slice(0, 16).replace('T', ' '), to_utc: last.t.slice(0, 16).replace('T', ' '), points: pts.length,
           route_basis: basis, legs_rerouted: sea.rerouted, legs: sea.legs.length, route_km: Math.round(sea.route_km), straight_km: Math.round(sea.straight_km) } });
       console.log(`${name}: ${sea.rerouted} of ${sea.legs.length} legs rerouted by sea, ${Math.round(sea.straight_km)} km straight -> ${Math.round(sea.route_km)} km`);
+      const via = new Map(sea.legs.filter(l => l.via).map(l => [l.from + '|' + l.to, l.via]));
+      const rows = pts.filter(q => utcMs(q.t) >= Date.parse(PLAYBACK_FROM)).map(q => [Math.round(utcMs(q.t) / 6e4), +q.x.toFixed(3), +q.y.toFixed(3), q.manual && q.manual.speed_kn != null ? q.manual.speed_kn : null]);
+      rows.forEach((r, i) => { const n = rows[i + 1], v = n && via.get(r[1] + ',' + r[2] + '|' + n[1] + ',' + n[2]); if (v) r.push(v); });
+      if (rows.length > 1) tracks[name] = rows;
     }
     features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+last.x.toFixed(3), +last.y.toFixed(3)] }, properties: { ...common, kind: 'ship-now',
       what: `${name}: last known position`, seen_utc: last.t.slice(0, 16).replace('T', ' '), last_event: last.what, port: last.port, heading_deg: prev ? Math.round(bearing([prev.x, prev.y], [last.x, last.y])) : 0,
@@ -122,4 +131,7 @@ async function events(id, from, to) {
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-ship-live.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
   // always written (empty once the ship is in the zone or the ETA has passed), so the daily Action can commit it
   fs.writeFileSync(path.join(ROOT, 'layers', 'oi-ship-enroute.geojson'), JSON.stringify({ type: 'FeatureCollection', features: enroute }) + '\n');
+  // the ship playback's timed positions: one row per line, so a commit shows the new hours as new lines
+  const head = { about: 'Timed positions of the search ship for the map\'s ship playback, made by src/gfw-live.js from the same positions as the route in layers/oi-ship-live.geojson. Rows: [unix time in minutes, lon, lat, AIS speed in knots or null]; a leg drawn around land has a 5th item, its points between the two positions.', source: `${CAPTION.source}; Global Fishing Watch AIS only in hours CAPTION does not cover`, from: PLAYBACK_FROM, fetched: iso(now), licence };
+  fs.writeFileSync(path.join(ROOT, 'web', 'ship-track.json'), JSON.stringify({ ...head, tracks: {} }, null, 1).replace('"tracks": {}', '"tracks": {\n' + Object.entries(tracks).map(([k, rows]) => `  ${JSON.stringify(k)}: [\n` + rows.map(r => '   ' + JSON.stringify(r)).join(',\n') + '\n  ]').join(',\n') + '\n }') + '\n');
 })().catch(e => { console.error(e.message); process.exit(1); });

@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2027-01-01",
+      "type": "feature",
+      "title": "Search ship: play back its voyage",
+      "text": "The search ship's whole deployment can now be played back. Open the ship's popup or its layer row and press \"Play the voyage\": the ship moves along its route from Singapore to the search zone, to Fremantle (17 to 20 December) and back, with the date and time (UTC), its reported speed and whether it is moving. A slider moves to any moment, and the speed can be 6 hours, 1 day or 4 days a second. Only the ship's reported AIS positions are used, one every 30 minutes; between them the ship is drawn on a straight line.",
+      "layers": [
+        "sl"
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "type": "update",
       "title": "Search ship: the whole deployment, hour by hour",
       "text": "The search ship's route no longer loses its older parts. It now keeps every hourly AIS position from MH370-CAPTION's public tracking map since ARMADA 86 05 left Singapore on 22 November 2026, nearly 2,000 so far, restored from this map's own history. So the trip to Fremantle and back in the middle of the search (17 to 20 December) shows again, and the line no longer changes shape from day to day. Global Fishing Watch's sparser positions fill only the hours CAPTION does not cover.",
