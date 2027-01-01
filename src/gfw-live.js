@@ -8,7 +8,13 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SHIPS = { 'ARMADA 86 05': '7d9f03ed8-8ec3-1535-0e1f-1f1fdcfc6bef', 'ARMADA 78 06': '0b99187cb-b7cc-256e-c1f4-2ad482594e6b' };
-const DAYS = 45;   // route length
+// Route start: the whole 2026-27 deployment, from ARMADA 86 05 leaving Singapore (VesselFinder ATD 22 Nov 2026 04:37 UTC).
+// Never shorter than the last DAYS days, so a ship that has not sailed since then keeps its last known position.
+const DEPLOYMENT_FROM = '2026-11-22';
+const DAYS = 45;
+// Hourly CAPTION positions beat GFW's sparser points: a GFW (or hand-read) point is dropped when a CAPTION position of the
+// same ship lies within NEAR_H hours of it; GFW still fills the hours CAPTION does not cover.
+const NEAR_H = 3;
 const API = 'https://gateway.api.globalfishingwatch.org/v3';
 const token = process.env.GFW_TOKEN || fs.readFileSync(path.join(ROOT, '..', 'gfw-token.txt'), 'utf8').trim();
 const H = { Authorization: 'Bearer ' + token };
@@ -46,7 +52,7 @@ async function events(id, from, to) {
   pts.sort((a, b) => a.t < b.t ? -1 : 1); return pts;
 }
 (async () => {
-  const now = new Date(), from = iso(new Date(now - DAYS * 864e5)), to = iso(now), features = [], enroute = [];   // enroute: its own layer (owner: own toggle)
+  const now = new Date(), from = iso(new Date(Math.min(Date.parse(DEPLOYMENT_FROM), now - DAYS * 864e5))), to = iso(now), features = [], enroute = [];   // enroute: its own layer (owner: own toggle)
   const licence = 'AIS data: Global Fishing Watch (globalfishingwatch.org), non-commercial use with attribution; this layer CC BY 4.0';
   for (const [name, id] of Object.entries(SHIPS)) {
     let pts, source, note;
@@ -57,12 +63,20 @@ async function events(id, from, to) {
     const lastGfw = pts.length ? pts[pts.length - 1].t : '';
     // CAPTION's hourly positions replace the hand-read ones in the hours they cover (the same public source, read by a script)
     const auto = CAPTION.positions.filter(m => m.ship === name).map(m => ({ ...CAPTION_AUTO, ...m, status: m.speed_kn == null ? undefined : m.speed_kn < 0.5 ? 'Not moving' : 'Underway', t: m.utc.replace(' ', 'T') + ':00Z' }));
-    const autoFrom = auto.length ? Date.parse(auto[0].t) : Infinity;
-    const manual = [...MANUAL.filter(m => m.ship === name).map(m => ({ ...m, t: m.utc.replace(' ', 'T') + ':00Z' })).filter(m => Date.parse(m.t) < autoFrom), ...auto]
-      .filter(m => !lastGfw || Date.parse(m.t) > Date.parse(lastGfw));
+    const autoMs = auto.map(m => Date.parse(m.t)).sort((a, b) => a - b);
+    const nearAuto = t => { const ms = Date.parse(t); let lo = 0, hi = autoMs.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (autoMs[mid] < ms) lo = mid + 1; else hi = mid; }
+      return [autoMs[lo - 1], autoMs[lo]].some(a => a != null && Math.abs(a - ms) <= NEAR_H * 36e5); };
+    const gfwCount = pts.length;
+    pts = pts.filter(q => !nearAuto(q.t));
+    const gfwDropped = gfwCount - pts.length;
+    const hand = MANUAL.filter(m => m.ship === name).map(m => ({ ...m, t: m.utc.replace(' ', 'T') + ':00Z' }))
+      .filter(m => !nearAuto(m.t) && (!lastGfw || Date.parse(m.t) > Date.parse(lastGfw)));
+    const manual = [...hand, ...auto];
+    if (auto.length) source = `hourly AIS positions from MH370-CAPTION from ${auto[0].t.slice(0, 10)}; before that and in gaps: ${source.replace('events only', 'events')}`;   // not "events only": that makes the web map dash the route
+    if (auto.length) console.log(`${name}: ${auto.length} hourly CAPTION positions; ${gfwDropped} of ${gfwCount} GFW points replaced by them`);
     for (const m of manual) pts.push({ t: m.t, x: m.lon, y: m.lat, what: m.auto ? 'reported position (MH370-CAPTION, hourly AIS)' : 'reported position (read by hand)', manual: m });
     pts.sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
-    if (manual.length) note = (note ? note + ' ' : '') + (manual.some(m => m.auto) ? "The points after GFW's last are hourly AIS positions from MH370-CAPTION's public tracking map, read automatically every hour; see the ship's popup." : 'The newest point was read by hand from a public source because GFW has nothing newer yet; see its own popup for how exact it is.');
+    if (manual.length) note = (note ? note + ' ' : '') + (manual.some(m => m.auto) ? `From ${auto[0].t.slice(0, 10)} the route follows the hourly AIS positions from MH370-CAPTION's public tracking map (read automatically every hour and kept); GFW's sparser points are used only in hours CAPTION does not cover. See the ship's popup.` : 'The newest point was read by hand from a public source because GFW has nothing newer yet; see its own popup for how exact it is.');
     if (!pts.length) { console.log(name, 'no data in the last', DAYS, 'days'); continue; }
     const last = pts[pts.length - 1], prev = pts.length > 1 ? pts[pts.length - 2] : null;
     const common = { layer: 'oi-ship-live', ship: name, source, note, method: 'observed', fetched: iso(now), licence };
@@ -73,7 +87,7 @@ async function events(id, from, to) {
       const basis = 'Between AIS positions the line is the shortest way by sea (estimated), not a recorded track';
       const est = sea.rerouted ? `${basis}: ${sea.rerouted} of ${sea.legs.length} legs would cross land as straight lines and are drawn around it (${Math.round(sea.straight_km).toLocaleString('en')} km straight, ${Math.round(sea.route_km).toLocaleString('en')} km by sea). The other legs are straight lines.` : `${basis}; here every leg is a straight line at sea.`;
       features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: sea.coords },
-        properties: { ...common, note: (note ? note + ' ' : '') + est, method: sea.rerouted ? 'observed positions, estimated route between them' : 'observed', kind: 'ship-route', what: `${name}: route, last ${DAYS} days`, from_utc: pts[0].t.slice(0, 16).replace('T', ' '), to_utc: last.t.slice(0, 16).replace('T', ' '), points: pts.length,
+        properties: { ...common, note: (note ? note + ' ' : '') + est, method: sea.rerouted ? 'observed positions, estimated route between them' : 'observed', kind: 'ship-route', what: `${name}: route since ${pts[0].t.slice(0, 10)}`, from_utc: pts[0].t.slice(0, 16).replace('T', ' '), to_utc: last.t.slice(0, 16).replace('T', ' '), points: pts.length,
           route_basis: basis, legs_rerouted: sea.rerouted, legs: sea.legs.length, route_km: Math.round(sea.route_km), straight_km: Math.round(sea.straight_km) } });
       console.log(`${name}: ${sea.rerouted} of ${sea.legs.length} legs rerouted by sea, ${Math.round(sea.straight_km)} km straight -> ${Math.round(sea.route_km)} km`);
     }

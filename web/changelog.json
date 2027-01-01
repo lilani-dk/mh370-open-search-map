@@ -2,6 +2,15 @@
   "about": "The map's changelog, written by hand, newest first. type: layer (new layer), analysis (a new test or model result), update (new or corrected data in an existing layer), feature (how the map works), fix. link: an optional {url, label} shown as a button. layers: the layers' short keys (layers/index.json), switched on by 'Show on map'. Full commit history: https://github.com/lilani-dk/mh370-open-search-map/commits/main",
   "entries": [
     {
+      "date": "2027-01-01",
+      "type": "update",
+      "title": "Search ship: the whole deployment, hour by hour",
+      "text": "The search ship's route no longer loses its older parts. It now keeps every hourly AIS position from MH370-CAPTION's public tracking map since ARMADA 86 05 left Singapore on 22 November 2026, nearly 2,000 so far, restored from this map's own history. So the trip to Fremantle and back in the middle of the search (17 to 20 December) shows again, and the line no longer changes shape from day to day. Global Fishing Watch's sparser positions fill only the hours CAPTION does not cover.",
+      "layers": [
+        "sl"
+      ]
+    },
+    {
       "date": "2026-12-07",
       "type": "layer",
       "title": "Depth contours, 7th-arc latitudes, undersea names, day and night",
