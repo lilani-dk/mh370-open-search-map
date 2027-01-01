@@ -627,6 +627,18 @@
    "page": "SIR p.4 (PDF p.50), p.6 (PDF p.52), Fig.1.1C p.9 (PDF p.55); OPS p.10, Table 3; JON p.18"
   },
   {
+   "id": "E32A",
+   "time_utc": "2014-03-07T18:22:12Z",
+   "time_myt": "2014-03-08T02:22:12+08:00",
+   "position_basis": "analyst estimate (not official): 6.583 N 96.329 E, the measured military radar position 6.572 N 96.324 E shifted onto airway N571 (Iannello 2026, Table 1); the marker above stays on the official description",
+   "confidence": "medium",
+   "tracked_by": "Malaysian military primary radar screenshot, analysed by an independent researcher",
+   "title": "Refined 18:22:12 position (analyst, 2026)",
+   "detail": "In December 2026 Malaysia released civil and military radar material to independent analyst Victor Iannello, who published a composite image with Malaysia's permission but was not allowed to publish the data tables. From a military radar screenshot he measured the 18:22:12 position as 6.572 N 96.324 E and recommends 6.583 N 96.329 E (shifted onto N571): about 1.1 NM from the official \"10 NM beyond MEKAR\" point. He also finds real radar detections between 18:02 and 18:22, supporting the 2014 \"Lido hotel\" slide. The shift does not correct errors along the track. No official body has commented (checked 1 Jan 2027). Journalist Jeff Wise (31 Dec 2026) argues from this point for a route north; that is his own unverified claim.",
+   "source": "V. Iannello, MH370: New Evidence Validates the Lido Hotel Radar Image, 15 December 2026, https://mh370.radiantphysics.com/2026/12/15/mh370-new-evidence-validates-the-lido-hotel-radar-image/ ; J. Wise, Deep Dive MH370 S2Ep69, 31 December 2026, https://www.deepdivemh370.com/p/mh370-secret-radar-data-leaked-s2ep69",
+   "page": "Iannello 2026, Table 1 and Figure 1"
+  },
+  {
    "id": "E33",
    "time_utc": "2014-03-07T18:25:27Z",
    "time_myt": "2014-03-08T02:25:27+08:00",

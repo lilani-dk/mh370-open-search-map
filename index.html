@@ -392,7 +392,7 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .evnote { font-size: 11.5px; color: var(--muted); border-left: 3px solid var(--trc); padding: 4px 0 4px 8px; margin-top: 10px; }
 .pp .tags span { text-transform: uppercase; font-size: 9.5px; letter-spacing: .06em; font-weight: 700; border: 0; border-radius: 4px; padding: 2px 6px; }
 .pp .tags .m-observed, .pp .tags .m-official, .pp .tags .m-published { color: var(--obs); background: var(--obs-bg); }
-.pp .tags .m-traced, .pp .tags .m-approximate, .pp .tags .m-read-by-hand { color: var(--trc); background: var(--trc-bg); }
+.pp .tags .m-traced, .pp .tags .m-approximate, .pp .tags .m-read-by-hand, .pp .tags .m-analyst-estimate { color: var(--trc); background: var(--trc-bg); }
 .pp .tags .m-derived, .pp .tags .m-model { color: var(--mod); background: var(--mod-bg); }
 .pp .pf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .pp .pf .dl { margin: 0; }
@@ -1142,6 +1142,7 @@ function style(colour, p) {
   if (p.kind === 'radar-range') return { color: { yes: '#40c057', no: '#adb5bd', unclear: '#fab005' }[p.saw], weight: 1.4, opacity: .8, dashArray: '6 6', fill: false };
   // sea state on the 7th arc (src/sea-state.js): thick segments, light blue 2.5 m to dark violet 4 m significant wave height
   if (p.kind === 'sea-seg') { const k = Math.max(0, Math.min(1, (p.hs_m - 2.5) / 1.5)); return { color: `hsl(${Math.round(205 + 65 * k)},${Math.round(85 - 10 * k)}%,${Math.round(70 - 35 * k)}%)`, weight: 7, opacity: .9, lineCap: 'butt' }; }
+  if (p.kind === 'radar-fix-2026') return { radius: 6, color: colour, weight: 2.5, dashArray: '3 2', fillColor: '#0f172a', fillOpacity: .85 };   // analyst's refined 18:22 point beside the official box
   if (p.kind === 'sim-point') return { radius: 6, color: '#212529', weight: 2, fillColor: colour, fillOpacity: 1 };
   if (p.kind === 'sim-line') return { color: colour, weight: 3, opacity: .95, dashArray: '2 8', lineCap: 'round' };
   if (p.kind === 'sim-gap') return { color: colour, weight: 2.5, opacity: .6, dashArray: '2 14', lineCap: 'round' };

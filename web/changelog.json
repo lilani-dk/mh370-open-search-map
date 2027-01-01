@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2027-01-01",
+      "type": "update",
+      "title": "Last radar contact: a refined 18:22 position from newly released radar",
+      "text": "In December 2026 Malaysia released civil and military radar material to independent analyst Victor Iannello. He published a composite image with Malaysia's permission, but not the data tables. His analysis finds real radar detections between 18:02 and 18:22 UTC, a track rather than a single blip, which supports the \"Lido hotel\" slide shown to families in 2014. He measured the last military radar position at 18:22:12 and recommends 6.583 N 96.329 E, about 1.1 NM from the official point 10 NM beyond MEKAR. The map now shows his point as a dashed marker beside the official one, labelled as an analyst estimate, and the last-radar box lists it. It does not move the satellite arcs or the search area. No official body has commented so far. Journalist Jeff Wise, who calls the material leaked, argues for a route north from here; that is his own unverified claim and is not drawn.",
+      "link": {
+        "url": "https://mh370.radiantphysics.com/2026/12/15/mh370-new-evidence-validates-the-lido-hotel-radar-image/",
+        "label": "Read the analyst's post"
+      },
+      "layers": [
+        "fl"
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "type": "feature",
       "title": "Print the map on A4, and measure an area",
       "text": "The new print button (under share and embed) prints the flat map as you see it on an A4 page, landscape or portrait, through your browser's print dialog: the same place and zoom with a title line and the date, a scale bar, the legend of the layers that are on, the data credits and a link back to the view. The measuring tool (the ruler) can now also close the shape: switch on \"Close the shape\" and it adds the leg back to the first point and shows the area inside, in km² and NM². Both tools work on the flat map only."

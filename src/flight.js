@@ -139,7 +139,7 @@ const CALL = [
   { id: 'turnback', at: moved.turnback.at, time: '17:21-17:37', title: 'Turns back across the peninsula', by: 'Military and Kota Bharu primary radar', type: 'radar', ids: ['E17', 'E18', 'X01', 'E19', 'E20', 'E21'], dx: -90, dy: -120, prio: 2 },
   { id: 'penang', at: moved.penang.at, time: '17:52', title: 'Passes Penang; co-pilot\'s phone registers', by: 'Military radar, mobile network', type: 'phone', ids: ['E22', 'E23', 'E24', 'E25', 'X02', 'E26'], dx: -70, dy: 120, prio: 2 },
   { id: 'perak', at: moved.perak.at, time: '18:02', title: 'Near Pulau Perak; satellite link down', by: 'Military radar; ACARS messages go unanswered', type: 'off', ids: ['E27', 'E28', 'E29', 'E30', 'E31'], dx: -150, dy: 90, prio: 2 },
-  { id: 'lastradar', at: lastRadar, time: '18:22', title: 'Last radar contact', by: 'Military primary radar', type: 'radar', ids: ['E32'], dx: -110, dy: -110, prio: 1 },
+  { id: 'lastradar', at: lastRadar, time: '18:22', title: 'Last radar contact', by: 'Military primary radar', type: 'radar', ids: ['E32', 'E32A'], dx: -110, dy: -110, prio: 1 },
   { id: 'logon', at: logonAt, time: '18:25', title: 'Satellite unit logs on again (arc 1)', by: 'Inmarsat satellite', type: 'satcom', ids: ['E33', 'E34', 'E35'], dx: -170, dy: 50, prio: 2 },
   { id: 'turn', at: turnMid, time: '18:25-18:40', title: 'Turns south (somewhere here)', by: 'Satellite frequency: north-west at 18:25, south by the 18:40 phone call', type: 'satcom', ids: ['E36', 'E36T', 'E37', 'X03'], dx: -160, dy: -40, prio: 1 },
   { id: 'hourly', at: nearestOn(arcRuns(5), [93, -12]), time: '19:41-22:41', title: 'Hourly handshakes (arcs 2 to 5)', by: 'Inmarsat satellite: distance only, not position', type: 'satcom', ids: ['E38', 'E39', 'E40', 'E41', 'E42', 'E43'], dx: -170, dy: 0, prio: 2 },
@@ -149,6 +149,17 @@ segs.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: [lastR
   layer: 'flight-path', kind: 'turn-window', method: 'approximate', what: 'Where it turned south: between 18:25 and 18:40 UTC (approximate)',
   confidence: 'Satellite frequency analysis (ATSB, 8 Oct 2014): the aircraft had approximately kept its north-west track at 18:25 and was travelling approximately south at 18:40, assuming roughly constant altitude. The exact time and place of the turn are not known; this line continues the last traced radar heading (289.5 deg) at about 500 kt from 18:22 to 18:40, so the turn lies on or near its far part.',
   source: 'ATSB, MH370 - Flight Path Analysis Update, AE-2014-054, 8 October 2014, pp.4-5', points: '18:22 last radar; 18:25 log-on (still north-west); 18:40 phone call (south)', licence } });
+
+// 18:22:12 refined by an independent analyst from Malaysian radar released to him in Dec 2026 (owner 2027-01-01: marker beside
+// the official point, worded "released to an analyst", not "leaked"; only these published coordinates, never digitised figures)
+segs.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [96.329, 6.583] }, properties: {
+  layer: 'flight-path', kind: 'radar-fix-2026', method: 'analyst estimate', what: 'Last radar contact 18:22:12 UTC, refined (analyst estimate, 2026)',
+  time: '18:22:12 UTC', place: '6.583 N 96.329 E (measured on the military radar screenshot: 6.572 N 96.324 E, then shifted onto airway N571)',
+  official: 'No. Malaysian civil and military radar material released to an independent analyst in December 2026; he published a composite image with Malaysia\'s permission, not the data. About 1.1 NM from the official point (10 NM beyond MEKAR, the orange box). No comment from Malaysia, the ATSB or Ocean Infinity (checked 1 Jan 2027)',
+  detail: 'The same analysis finds real radar detections between 18:02 and 18:22, a track rather than one blip, supporting the 2014 "Lido hotel" slide. It does not move the satellite arcs or the search area. Jeff Wise (podcast, 31 Dec 2026) calls the material leaked and argues for a route north from here; that is his own unverified claim',
+  source: 'V. Iannello, MH370: New Evidence Validates the Lido Hotel Radar Image, 15 Dec 2026, Table 1; J. Wise, Deep Dive MH370 S2Ep69, 31 Dec 2026 (deepdivemh370.com)',
+  picture_link: 'https://mh370.radiantphysics.com/2026/12/15/mh370-new-evidence-validates-the-lido-hotel-radar-image/', picture_label: 'Read the analysis and see the radar image',
+  licence: 'Coordinates cited from the analyst\'s post' } });
 
 // leader-line directions chosen so the boxes do not overlap at zoom 6: eastern events to the right (Gulf of Thailand),
 // western ones up-left (Andaman Sea), Penang down (Strait of Malacca)
