@@ -1,0 +1,406 @@
+{
+ "about": "What if the Ulich & Bodin satellite light (VIIRS DNB, 18:55:37 UTC) was MH370: constant true track from the light, ground speed linear in time, fitted to our handshake arcs 2-6 and the ATSB 7th arc (BTO only, as in GitHub issue #2). A thought experiment on an analyst claim, not our estimate.",
+ "light": {
+  "lat": 5.35385,
+  "lon": 94.21238,
+  "t": "18:55:37",
+  "sea_level": {
+   "lat": 5.36855,
+   "lon": 94.12915
+  }
+ },
+ "radar_1822_to_light": {
+  "nm": 146,
+  "minutes": 33.4,
+  "kt": 263
+ },
+ "square": {
+  "lat": -37.4,
+  "lon": 89.5,
+  "km": 90,
+  "corners": "not published; drawn from the stated centre and size",
+  "share_in_2014_17_coverage": 1
+ },
+ "fits": [
+  {
+   "track_deg": 184,
+   "rms_km": 17.9,
+   "kt_start": 441,
+   "kt_end": 490,
+   "end_0019": {
+    "lat": -36.4,
+    "lon": 91.1,
+    "from_arc7_km": 7.4
+   },
+   "arc7_crossing": {
+    "lat": -36.31,
+    "lon": 91.11
+   },
+   "issue2": {
+    "rms_km": 17.9,
+    "lat": -36.4,
+    "lon": 91.1,
+    "apart_km": 0.2
+   },
+   "arc_misses_km": [
+    {
+     "arc": 2,
+     "km": 13.7
+    },
+    {
+     "arc": 3,
+     "km": 31.9
+    },
+    {
+     "arc": 4,
+     "km": 11.9
+    },
+    {
+     "arc": 5,
+     "km": 22.9
+    },
+    {
+     "arc": 6,
+     "km": 1.6
+    },
+    {
+     "arc": 7,
+     "km": 7.4
+    }
+   ],
+   "coverage": {
+    "at_end": true,
+    "disc_15nm": 1,
+    "straight_on_nm": 53,
+    "edge_within_20deg_nm": [
+     42,
+     88
+    ]
+   },
+   "leads": [
+    {
+     "lead": 3,
+     "nm": 172,
+     "bearing_deg": 216,
+     "covered": false
+    },
+    {
+     "lead": 5,
+     "nm": 123,
+     "bearing_deg": 209,
+     "covered": false
+    },
+    {
+     "lead": 6,
+     "nm": 198,
+     "bearing_deg": 218,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "track_deg": 185,
+   "rms_km": 12.1,
+   "kt_start": 467,
+   "kt_end": 477,
+   "end_0019": {
+    "lat": -36.93,
+    "lon": 90.26,
+    "from_arc7_km": 5.7
+   },
+   "arc7_crossing": {
+    "lat": -36.86,
+    "lon": 90.27
+   },
+   "issue2": {
+    "rms_km": 12.1,
+    "lat": -36.93,
+    "lon": 90.26,
+    "apart_km": 0.3
+   },
+   "arc_misses_km": [
+    {
+     "arc": 2,
+     "km": 2.3
+    },
+    {
+     "arc": 3,
+     "km": 21
+    },
+    {
+     "arc": 4,
+     "km": 10.2
+    },
+    {
+     "arc": 5,
+     "km": 17.2
+    },
+    {
+     "arc": 6,
+     "km": 1.4
+    },
+    {
+     "arc": 7,
+     "km": 5.7
+    }
+   ],
+   "coverage": {
+    "at_end": true,
+    "disc_15nm": 1,
+    "straight_on_nm": 56.5,
+    "edge_within_20deg_nm": [
+     39,
+     89
+    ]
+   },
+   "leads": [
+    {
+     "lead": 3,
+     "nm": 123,
+     "bearing_deg": 210,
+     "covered": false
+    },
+    {
+     "lead": 5,
+     "nm": 78,
+     "bearing_deg": 196,
+     "covered": false
+    },
+    {
+     "lead": 6,
+     "nm": 149,
+     "bearing_deg": 214,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "track_deg": 186,
+   "rms_km": 8.2,
+   "kt_start": 494,
+   "kt_end": 463,
+   "end_0019": {
+    "lat": -37.45,
+    "lon": 89.4,
+    "from_arc7_km": 3.9
+   },
+   "arc7_crossing": {
+    "lat": -37.4,
+    "lon": 89.4
+   },
+   "issue2": {
+    "rms_km": 8.2,
+    "lat": -37.45,
+    "lon": 89.4,
+    "apart_km": 0.4
+   },
+   "arc_misses_km": [
+    {
+     "arc": 2,
+     "km": 10.1
+    },
+    {
+     "arc": 3,
+     "km": 9.3
+    },
+    {
+     "arc": 4,
+     "km": 8.4
+    },
+    {
+     "arc": 5,
+     "km": 11.1
+    },
+    {
+     "arc": 6,
+     "km": 1.3
+    },
+    {
+     "arc": 7,
+     "km": 3.9
+    }
+   ],
+   "coverage": {
+    "at_end": true,
+    "disc_15nm": 1,
+    "straight_on_nm": 57.5,
+    "edge_within_20deg_nm": [
+     46,
+     90
+    ]
+   },
+   "leads": [
+    {
+     "lead": 3,
+     "nm": 78,
+     "bearing_deg": 196,
+     "covered": false
+    },
+    {
+     "lead": 5,
+     "nm": 48,
+     "bearing_deg": 156,
+     "covered": false
+    },
+    {
+     "lead": 6,
+     "nm": 101,
+     "bearing_deg": 206,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "track_deg": 187,
+   "rms_km": 10.2,
+   "kt_start": 521,
+   "kt_end": 449,
+   "end_0019": {
+    "lat": -37.94,
+    "lon": 88.51,
+    "from_arc7_km": 2
+   },
+   "arc7_crossing": {
+    "lat": -37.92,
+    "lon": 88.52
+   },
+   "issue2": {
+    "rms_km": 10.2,
+    "lat": -37.94,
+    "lon": 88.51,
+    "apart_km": 0.5
+   },
+   "arc_misses_km": [
+    {
+     "arc": 2,
+     "km": 23.2
+    },
+    {
+     "arc": 3,
+     "km": 3.1
+    },
+    {
+     "arc": 4,
+     "km": 6.4
+    },
+    {
+     "arc": 5,
+     "km": 4.9
+    },
+    {
+     "arc": 6,
+     "km": 1.1
+    },
+    {
+     "arc": 7,
+     "km": 2
+    }
+   ],
+   "coverage": {
+    "at_end": true,
+    "disc_15nm": 1,
+    "straight_on_nm": 58.5,
+    "edge_within_20deg_nm": [
+     47,
+     91
+    ]
+   },
+   "leads": [
+    {
+     "lead": 3,
+     "nm": 50,
+     "bearing_deg": 156,
+     "covered": false
+    },
+    {
+     "lead": 5,
+     "nm": 63,
+     "bearing_deg": 103,
+     "covered": false
+    },
+    {
+     "lead": 6,
+     "nm": 61,
+     "bearing_deg": 182,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "track_deg": 188,
+   "rms_km": 16.7,
+   "kt_start": 549,
+   "kt_end": 435,
+   "end_0019": {
+    "lat": -38.43,
+    "lon": 87.6,
+    "from_arc7_km": 0.1
+   },
+   "arc7_crossing": {
+    "lat": -38.42,
+    "lon": 87.6
+   },
+   "issue2": {
+    "rms_km": 16.8,
+    "lat": -38.43,
+    "lon": 87.6,
+    "apart_km": 0.6
+   },
+   "arc_misses_km": [
+    {
+     "arc": 2,
+     "km": 37.3
+    },
+    {
+     "arc": 3,
+     "km": 16.3
+    },
+    {
+     "arc": 4,
+     "km": 4.3
+    },
+    {
+     "arc": 5,
+     "km": 1.5
+    },
+    {
+     "arc": 6,
+     "km": 1
+    },
+    {
+     "arc": 7,
+     "km": 0.1
+    }
+   ],
+   "coverage": {
+    "at_end": true,
+    "disc_15nm": 1,
+    "straight_on_nm": 59.5,
+    "edge_within_20deg_nm": [
+     48,
+     92
+    ]
+   },
+   "leads": [
+    {
+     "lead": 3,
+     "nm": 65,
+     "bearing_deg": 105,
+     "covered": false
+    },
+    {
+     "lead": 5,
+     "nm": 106,
+     "bearing_deg": 83,
+     "covered": false
+    },
+    {
+     "lead": 6,
+     "nm": 51,
+     "bearing_deg": 129,
+     "covered": false
+    }
+   ]
+  }
+ ]
+}

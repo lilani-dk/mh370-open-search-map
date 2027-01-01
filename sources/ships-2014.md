@@ -63,6 +63,30 @@ ships themselves) came later, when the debris had spread; their matches are 0-4 
 3. When GFW's full-position service returns, re-run `src/ships-2014.js` with full tracks: more ships and the routes
    between events.
 
+## A possible witness from AMSA's archive (added 1 January 2027)
+
+GitHub issue #7 (Nekoo1107) found one ship in AMSA's public, anonymised vessel tracking archive for March 2014 that was
+crossing the 7th arc near the time of the last satellite signal. I checked it against the AMSA file myself
+(`src/amsa-2014.mjs`, which reads only this ship's rows over HTTP and writes `sources/amsa-2014-ship.json`):
+
+- craft ID 252872945, type "Cargo ship - All", 292 x 45 m, draught 17.4 m (loaded); sailing west along about 37°S;
+- reported 7 March 21:23:15 UTC at 36.94665°S 90.57885°E (8.5 kn) and 8 March 03:15:06 UTC at 36.93567°S 89.6475°E
+  (7.7 kn), with no report in the 5.9 hours between;
+- interpolated at 00:19:29 UTC: 36.941°S 90.111°E, 1.9 km from the 7th arc (ATSB reference), if it held course and
+  speed through the gap.
+
+The map shows its reported positions (7 March 13:14 to 8 March 05:33 UTC) in yellow and the interpolated 00:19 position
+as a hollow dashed circle. It is a possible witness, not evidence: as far as anyone has said, it was never asked, and
+the archive hides ship names on purpose. Issue #7 suggests asking AMSA to forward one question to the owner. Its other
+figures (cloud, sunrise, chance of the aircraft within 20 km, the debris-lookout estimate) are the contributor's and
+were not rechecked here. The one other ship in the archive within 35-39°S 88-92°E that night (craft 1855428429,
+180 x 30 m, eastbound along 37.9°S) was about 185 km from the arc at 00:19, by the same interpolation, and is not shown.
+
+Data: AMSA and IMOS, *Australian Search and Rescue Region: Vessel Tracking - Aggregated data product (2012 - ongoing)*,
+file `cts_srr_03_2014_thinned_pt`,
+https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/2a5739e7-0cb8-444a-b83b-b2bc841b0ce8, CC BY-NC 4.0.
+Script dependencies: `npm i hyparquet hyparquet-compressors`.
+
 ## Reproduce
 
 ```
@@ -71,6 +95,7 @@ node src/ships-drift.js
 SHIPS_DRIFT_CFG='{"R_KM":10}' SHIPS_DRIFT_OUT=ships-drift-r10.json node src/ships-drift.js
 SHIPS_DRIFT_CFG='{"R_KM":50}' SHIPS_DRIFT_OUT=ships-drift-r50.json node src/ships-drift.js
 SHIPS_DRIFT_CFG='{"seed":777}' SHIPS_DRIFT_OUT=ships-drift-s777.json node src/ships-drift.js
+node src/amsa-2014.mjs
 node src/ships-layer.js && node src/build-web.js
 ```
 Needs a GFW API token (free) and the OSCAR and MERRA-2 files from `sources/drift.md`.

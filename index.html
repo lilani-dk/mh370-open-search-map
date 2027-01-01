@@ -1195,10 +1195,16 @@ function style(colour, p) {
   if (p.kind === 'lo-end') return { radius: 5.5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
   if (p.kind === 'lt-path') return { color: p.colour, weight: p.ref ? 2 : 2.4, opacity: .95, dashArray: p.ref ? '4 6' : null };   // late-turn: one colour per turn time
   if (p.kind === 'lt-end') return { radius: 5.5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
+  if (p.kind === 'sl-path') return { color: p.colour, weight: 2.4, opacity: .95, dashArray: '8 6' };   // light-route: analyst's satellite light, tracks recomputed from our arcs
+  if (p.kind === 'sl-cross') return { radius: 5.5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
+  if (p.kind === 'sl-light') return { radius: 7, color: '#fab005', weight: 2.5, dashArray: '3 2', fillColor: p.colour, fillOpacity: .95 };
+  if (p.kind === 'sl-square') return { color: p.colour, weight: 2, dashArray: '6 5', fillColor: p.colour, fillOpacity: .06 };   // corners not published: drawn from the stated centre and size
   if (p.kind === 'np-airport') return { radius: p.big ? 6 : 4.5, color: p.colour, weight: 2, fillColor: p.near_end ? p.colour : '#fff', fillOpacity: 1 };   // north-airports: filled = within glide of the end
   if (p.kind === 'np-arc') return { radius: 5, color: '#fff', weight: 1.5, fillColor: p.colour, fillOpacity: 1 };
   if (p.kind === 'ship-hourly') return { color: p.colour || colour, weight: 1.6, opacity: .8 };   // caption-tracks: one colour per ship
   if (p.kind === 'ship-footprint') return { color: colour, weight: 1.2, fillColor: colour, fillOpacity: .28 };
+  if (p.kind === 'ship-event' && p.amsa) return p.interpolated ? { radius: 7, color: '#fab005', weight: 2.5, dashArray: '3 3', fillColor: '#fab005', fillOpacity: .2 } : { radius: 5, color: '#0f172a', weight: 1.5, fillColor: '#fab005', fillOpacity: .95 };   // AMSA possible witness (issue #7); hollow dashed = interpolated 00:19 position
+  if (p.kind === 'ship-path' && p.amsa) return { color: '#fab005', weight: 2.2, opacity: .9, dashArray: '2 5', lineCap: 'round' };
   if (p.kind === 'ship-event') return { radius: 3.5, color: '#fff', weight: 1, fillColor: colour, fillOpacity: .95 };
   if (p.kind === 'drift-path') return { color: colour, weight: p.typical ? 2.4 : 1.1, opacity: p.typical ? .95 : .4, dashArray: p.typical ? null : '3 5', lineCap: 'round' };
   if (p.kind === 'drift-segment') return { color: colour, weight: 3 + 9 * p.relative, opacity: 0.15 + 0.85 * p.relative, lineCap: 'butt' };

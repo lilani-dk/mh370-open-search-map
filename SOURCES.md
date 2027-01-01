@@ -156,6 +156,15 @@ System (ESDIS)." Open data policy: https://www.earthdata.nasa.gov/engage/open-da
   (Australian National Seismograph Network, Geoscience Australia), 8 March 2014.
 - **USGS** earthquake catalogue (FDSN event service).
 
+## Ships in 2014 and the satellite light (`src/amsa-2014.mjs`, `src/light-route.js`)
+
+- **AMSA and IMOS**, *Australian Search and Rescue Region: Vessel Tracking - Aggregated data product (2012 - ongoing)*,
+  March 2014 file `cts_srr_03_2014_thinned_pt` (AODN open data,
+  https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/2a5739e7-0cb8-444a-b83b-b2bc841b0ce8), CC BY-NC 4.0.
+  Only one ship's reports are kept (`sources/amsa-2014-ship.json`); found by GitHub issue #7.
+- **Satellite light**: B. Ulich and F. Bodin, https://hay.works/case/mh370, and V. Iannello, Radiant Physics, 13 Dec 2026.
+  Position cited, no image copied. Route method from GitHub issue #2, caveat from issue #6 (Nekoo1107).
+
 ## Seabed Constructor 2018 (`src/gfw-2018.js`)
 
 - **Global Fishing Watch API v3**, loitering events for SEABED CONSTRUCTOR (MMSI 257224000), January-June 2018.

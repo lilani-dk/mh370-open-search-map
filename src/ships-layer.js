@@ -51,5 +51,31 @@ features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [oy.lon
   title: 'ORYONG NO801 fishes in my suggested area', tracked_by: 'Day 5-11. In the modelled debris if MH370 ended at ~35.75°S', type: 'ship', dx: 170, dy: 230, prio: 1, method: 'observed',
   position: 'GFW fishing event position (14 March)', events: [ev(oy, 'ORYONG NO801 fishing, 6 km from the 7th arc (14 Mar 09:01 UTC)', `${ABOUT['ORYONG NO801']} ${mo.text}`)],
   sources: [ships.source, 'WCPFC vessel record 2165; CCSBT vessel record 4493', 'drift test: src/ships-drift.js'], licence } });
+// a possible witness from AMSA's anonymised vessel archive (GitHub issue #7; src/amsa-2014.mjs -> sources/amsa-2014-ship.json):
+// a loaded bulk carrier sailing west across the 7th arc around 00:19 UTC. Its reports, and the 00:19 position interpolated
+// between the two reports either side (21:23 and 03:15), clearly marked as interpolated
+{
+  const A = S('amsa-2014-ship.json'), R = 6371.0088, rad = Math.PI / 180, ship = `AMSA craft ${A.craft_id}`;
+  const hav = (a, b) => { const s = Math.sin((b[1] - a[1]) * rad / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin((b[0] - a[0]) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(s)); };
+  const arc = JSON.parse(fs.readFileSync(path.join(ROOT, 'layers', 'arc7.geojson'), 'utf8')).features.find(f => f.properties.layer === 'arc7-atsb-reference').geometry.coordinates;
+  const toArc = p => { let best = Infinity; for (let i = 1; i < arc.length; i++) { const a = arc[i - 1], b = arc[i], n = Math.max(1, Math.ceil(hav(a, b) / 0.2)); for (let k = 0; k <= n; k++) best = Math.min(best, hav(p, [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n])); } return best; };
+  const T = r => Date.parse(r.utc.replace(' ', 'T') + 'Z'), before = A.reports.filter(r => T(r) <= CRASH).pop(), after = A.reports.find(r => T(r) > CRASH);
+  const f = (CRASH + 29e3 - T(before)) / (T(after) - T(before)), at = [before.lon + f * (after.lon - before.lon), before.lat + f * (after.lat - before.lat)];
+  const gapH = ((T(after) - T(before)) / 36e5).toFixed(1), kmAt = +toArc(at).toFixed(1);
+  const lic = `${A.licence}; layer CC BY 4.0`, src = `${A.source} (${A.record})`, size = `${A.length_m} x ${A.beam_m} m, draught ${A.draught_m} m (loaded)`;
+  const why = 'A possible witness, not evidence: it was never asked. The archive is anonymised on purpose, so the ship\'s name is not known; AMSA could forward one question to the owner (any log entry of a flash, noise, low aircraft, splash, smoke, floating objects or oil between 23:30 and 03:00 UTC). Found by GitHub issue #7 (Nekoo1107); checked against the AMSA file by me.';
+  features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: A.reports.map(r => [r.lon, r.lat]) }, properties: { layer: 'ships-2014', kind: 'ship-path', ship, amsa: true,
+    what: `${ship}: possible witness, never asked (7-8 March 2014)`, vessel_type: 'Cargo ship (AMSA type "Cargo ship - All"); its size fits a large bulk carrier', size,
+    note: `${why} The line joins its reported positions; between 21:23 and 03:15 UTC there is a ${gapH}-hour gap with no report.`, method: 'observed', points: A.reports.length, source: src, licence: lic } });
+  for (const r of A.reports) features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lon, r.lat] }, properties: { layer: 'ships-2014', kind: 'ship-event', ship, amsa: true,
+    what: `${ship}: reported position, ${r.utc.slice(0, 16)} UTC`, vessel_type: 'Cargo ship', size, from_utc: r.utc.slice(0, 16), speed_kn: r.speed_kn, heading_deg: r.course_deg,
+    distance_to_arc_km: +toArc([r.lon, r.lat]).toFixed(1), note: why, method: 'observed', source: src, licence: lic } });
+  features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+at[0].toFixed(4), +at[1].toFixed(4)] }, properties: { layer: 'ships-2014', kind: 'ship-event', ship, amsa: true, interpolated: true,
+    what: `${ship}: at 00:19 UTC, 8 March 2014 (interpolated)`, vessel_type: 'Cargo ship', size, from_utc: '2014-03-08 00:19',
+    position_basis: `Interpolated, not reported: a straight line at steady speed between the reports at ${before.utc.slice(11, 16)} (${before.speed_kn} kn) and ${after.utc.slice(11, 16)} UTC (${after.speed_kn} kn), ${gapH} hours apart`,
+    distance_to_arc_km: kmAt, note: `${why} At the time of the last satellite signal it was about ${Math.round(kmAt)} km from the 7th arc, if it held its course and speed through the gap. A ship this close to some point of the arc is not unusual (issue #7 puts the median nearest ship on other March days at about 45 km).`,
+    method: 'derived', source: src, licence: lic } });
+  console.log(`AMSA craft ${A.craft_id}: 00:19:29 interpolated ${(-at[1]).toFixed(3)}S ${at[0].toFixed(3)}E, ${kmAt} km from the arc (gap ${gapH} h)`);
+}
 fs.writeFileSync(path.join(ROOT, 'layers', 'ships-2014.geojson'), JSON.stringify({ type: 'FeatureCollection', features }) + '\n');
 console.log('ships', Object.keys(byShip).length, 'events', rows.length, 'features', features.length);

@@ -3,6 +3,55 @@
   "entries": [
     {
       "date": "2027-01-01",
+      "type": "layer",
+      "title": "What if: the satellite light proposed as MH370",
+      "text": "In December 2026 Bobby Ulich and Fredrik Bodin proposed that a single light seen by the Suomi NPP weather satellite at 18:55:37 UTC on 7 March 2014 (5.354 N 94.212 E, corrected for an aircraft at FL380) was MH370. This is an analyst claim, not official. A new What-if layer shows the light and two routes from it: constant true tracks of 186° and 187°, with the speed free to change steadily, fitted to the satellite timing rings. I recomputed them from this map's own arcs with the method of GitHub issue #2 and got the same result (186°: 8.2 km RMS, at the 7th arc near 37.45 S 89.4 E; 187°: 10.2 km, near 37.94 S 88.51 E). The layer also shows the authors' proposed 90 km square near 37.4 S 89.5 E, drawn from its stated centre and size because its corners were never published. Both route ends and the whole square lie in seabed the 2014-17 sonar search already covered. Only a long glide, past about 57 NM, would leave unsearched ground on these routes, and that ground meets the SE-strip leads of my combined model. A contributor's test (issue #6) found that VIIRS detects a side-on 777 only about 1 time in 5. No line is drawn from the 18:22 radar point to the light: 146 NM in 33 minutes does not fit a straight leg.",
+      "link": {
+        "url": "https://mh370.radiantphysics.com/2026/12/13/was-mh370-detected-by-an-earth-observation-satellite/",
+        "label": "Read the analysts' post"
+      },
+      "layers": [
+        "lr"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "type": "update",
+      "title": "Ships in 2014: a cargo ship about 2 km from the 7th arc at 00:19",
+      "text": "GitHub issue #7 found a ship in AMSA's public, anonymised vessel archive for March 2014 that was crossing the 7th arc near the time of the last satellite signal. I checked it in the AMSA file (AODN/IMOS open data, CC BY-NC 4.0). It is a loaded cargo ship, 292 x 45 m with a draught of 17.4 m, sailing west along about 37 S. It reported at 21:23 UTC on 7 March (36.947 S 90.579 E) and at 03:15 on 8 March (36.936 S 89.648 E), with nothing in between. Interpolated between those two reports, it was at about 36.94 S 90.11 E at 00:19, 1.9 km from the arc. The ships layer now shows its reported positions in yellow and the 00:19 position as a dashed circle, marked as interpolated. It is a possible witness, not evidence. As far as is known it was never asked, and its name is hidden in the archive.",
+      "link": {
+        "url": "https://github.com/lilani-dk/mh370-open-search-map/issues/7",
+        "label": "Read GitHub issue #7"
+      },
+      "layers": [
+        "sh14"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "type": "update",
+      "title": "Search progress: 2.7% of the survey lines by 13 December",
+      "text": "Official: Malaysia's Ministry of Transport said the new search by Ocean Infinity's Armada 86 05 began on 6 December 2026 and runs intermittently over a cumulative 60 days (the ministry's PDF now returns an error, so this is as reported by the media). A progress report up to 13 December, passed on through the families' channel, gives 270.31 of 10,079.79 km of survey lines done (2.7%). It names a Northern Area, where work began on 12 December, and a South-East Area, where it is planned next. AUV work was stopped by weather on 9 and 10 December, and on 13 December both AUVs were recovered and the ship sailed for Fremantle \"for operational requirements\". No official map of the areas has been published. From this map's own AIS layer (hourly positions via MH370-CAPTION): the ship was off Rottnest Island on 19 December and turned back the same day. It was working again near 34.2 S 95 E from 24 to 31 December, and since 1 January it has been heading east.",
+      "link": {
+        "url": "https://www.aljazeera.com/news/2026/12/7/search-for-missing-malaysia-airlines-flight-mh370-resumes",
+        "label": "Read the report of the restart"
+      },
+      "layers": [
+        "sl"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "type": "analysis",
+      "title": "A rival crash zone at 39.6 S (analyst claim)",
+      "text": "On 31 December 2026 analyst Paul Smithson proposed, in comments on Victor Iannello's blog, that MH370 came down near 39.6 S. His highest priority is 39.5-39.7 S within 5 NM of the 7th arc, with a wider zone to 39.9 S and 15 NM from the arc. He argues that the satellite timing favours about 39 S and that the frequency data are unreliable for latitude. This is an analyst claim, not official, and his paper has not been posted yet. Another commenter, George G, found that Smithson's path is 168 seconds out against the refined 18:22:12 radar point; Smithson answers that the radar clock may be off. Bobby Ulich had earlier estimated that reaching 39.5 S needs about 5% more fuel flow. Nothing is drawn on the map until the paper and its coordinates are published.",
+      "link": {
+        "url": "https://mh370.radiantphysics.com/2026/12/15/mh370-new-evidence-validates-the-lido-hotel-radar-image/",
+        "label": "Read the blog thread"
+      }
+    },
+    {
+      "date": "2027-01-01",
       "type": "update",
       "title": "Last radar contact: a refined 18:22 position from newly released radar",
       "text": "In December 2026 Malaysia released civil and military radar material to independent analyst Victor Iannello. He published a composite image with Malaysia's permission, but not the data tables. His analysis finds real radar detections between 18:02 and 18:22 UTC, a track rather than a single blip, which supports the \"Lido hotel\" slide shown to families in 2014. He measured the last military radar position at 18:22:12 and recommends 6.583 N 96.329 E, about 1.1 NM from the official point 10 NM beyond MEKAR. The map now shows his point as a dashed marker beside the official one, labelled as an analyst estimate, and the last-radar box lists it. It does not move the satellite arcs or the search area. No official body has commented so far. Journalist Jeff Wise, who calls the material leaked, argues for a route north from here; that is his own unverified claim and is not drawn.",

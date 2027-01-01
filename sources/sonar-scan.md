@@ -221,6 +221,47 @@ highest flags checked were a SAS nadir artefact, sediment texture and a point on
 - A detector trained on real aircraft debris examples would need the full-resolution data (about 3 TB for 4,900 km² in
   2022, so tens of TB for the whole search).
 
+## A blind re-reading by a contributor (GitHub issue #8, added 1 January 2027)
+
+Nekoo1107 had the public 5 m sonar mosaics near the 7th arc read by eye by AI readers (Claude), each working alone and
+knowing that some images held an artificial debris field but not which. That gives a measured miss rate rather than a
+guess. Nothing from it is drawn on the map.
+
+**Method.** Artificial fields of three kinds were hidden in the images: compact (about 500 x 150 m), small dense
+fragments (160 x 110 m) and a loose scatter over 1-2 km.
+
+| What was read | Images | Artificial fields found |
+|---|---|---|
+| Deep tow, 7.6 km overview sheets, about 22,300 km² | 415 | 49 of 62 bright, 4 of 34 faint |
+| Deep tow, 2.8 km close-ups, 33-38.5°S | 5,191 | 485 of 579 |
+| Go Phoenix SAS, 2.8 km close-ups, within 15 km of the arc, 32.7-35.2°S | 1,671 | 134 of 162 |
+
+In a harder test with fields built from real accidents (AF447, SAA295, AI182, Adam Air 574), two readers found 41 and 42
+of 45; with echoes copied from real objects in the mosaics (shipwrecks, a drum, a cable), 28 and 29 of 45, missing
+mostly the small or faint ones.
+
+**Result: no wreck found.** No real mark convinced on closer view: in a blind re-judging of the Go Phoenix marks, the
+artificial fields got a median 92% "man-made" and the highest real mark 45%. An automatic search for isolated hard
+echoes over 72,000 km² of deep tow gave 300 best spots; the known wreck HH0009 (37.891°S 88.987°E) scored above all of
+them.
+
+**Six spots left unexplained, probably rock** (the contributor's own reading):
+
+- 34.9714°S 92.9656°E, 34.8409°S 93.2987°E, 34.5371°S 93.3786°E, 34.1453°S 94.1610°E: compact groups of small echoes,
+  60-125 m, on smooth ground, with no published contact within 2 km. Perhaps 40-65 similar groups exist elsewhere in the
+  mosaic, with no concentration near the arc.
+- 37.0290°S 89.4666°E: about 25 hard echoes in 200 x 200 m in a shallow basin, picked by a reader and the automatic
+  search independently; denser than any simulated accident field, and about nine similar spots exist elsewhere.
+- 37.5520°S 89.0301°E: a round echo about 75 m across on flat ground, under 1 km from the arc; four similar spots sit at
+  the edge of the band under the towfish elsewhere.
+
+**Limits.** The known shipwreck at 35.553°S 92.331°E (contact FE0152) was not recognised, even in the last test: at 5 m
+a real wreck can stay invisible. The artificial fields are the contributor's own models, and the readers are not
+professional sonar analysts. Only the full-resolution survey lines could settle the rough ground. This does not exclude
+anything for certain.
+
+Source: GitHub issue #8 of this repository, Nekoo1107 (images, positions, key and scores on request from the author).
+
 ## Reproduce
 
 ```

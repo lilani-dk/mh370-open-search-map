@@ -1,0 +1,71 @@
+{
+ "about": "One anonymised ship from AMSA's March 2014 vessel tracking archive, crossing the 7th arc near 00:19 UTC on 8 March 2014 (GitHub issue #7). Moving position reports from 7 March 12:00 to 8 March 12:00 UTC.",
+ "craft_id": "252872945",
+ "type": "Cargo ship - All",
+ "length_m": 292,
+ "beam_m": 45,
+ "draught_m": 17.4,
+ "reports_in_march": 113,
+ "source": "AMSA and IMOS, Australian Search and Rescue Region: Vessel Tracking - Aggregated data product (2012 - ongoing), file cts_srr_03_2014_thinned_pt",
+ "url": "https://data-uplift-public.s3.ap-southeast-2.amazonaws.com/stored/datauplift/amsa/dataset/year=2014/source=cts_srr_03_2014_thinned_pt.shp/0.parquet",
+ "record": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/2a5739e7-0cb8-444a-b83b-b2bc841b0ce8",
+ "licence": "CC BY-NC 4.0 (AMSA, IMOS)",
+ "reports": [
+  {
+   "utc": "2014-03-07 13:14:56",
+   "lat": -37.00763,
+   "lon": 91.8513,
+   "speed_kn": 7.4,
+   "course_deg": 278
+  },
+  {
+   "utc": "2014-03-07 14:39:47",
+   "lat": -36.98822,
+   "lon": 91.64513,
+   "speed_kn": 7.1,
+   "course_deg": 277
+  },
+  {
+   "utc": "2014-03-07 16:24:15",
+   "lat": -36.96585,
+   "lon": 91.38835,
+   "speed_kn": 7.6,
+   "course_deg": 276
+  },
+  {
+   "utc": "2014-03-07 17:57:06",
+   "lat": -36.95663,
+   "lon": 91.14957,
+   "speed_kn": 7.8,
+   "course_deg": 270
+  },
+  {
+   "utc": "2014-03-07 19:44:57",
+   "lat": -36.95043,
+   "lon": 90.85663,
+   "speed_kn": 7.8,
+   "course_deg": 274
+  },
+  {
+   "utc": "2014-03-07 21:23:15",
+   "lat": -36.94665,
+   "lon": 90.57885,
+   "speed_kn": 8.5,
+   "course_deg": 271
+  },
+  {
+   "utc": "2014-03-08 03:15:06",
+   "lat": -36.93567,
+   "lon": 89.6475,
+   "speed_kn": 7.7,
+   "course_deg": 275
+  },
+  {
+   "utc": "2014-03-08 05:33:17",
+   "lat": -36.91427,
+   "lon": 89.27478,
+   "speed_kn": 8,
+   "course_deg": 279
+  }
+ ]
+}
