@@ -1,6 +1,6 @@
 // The Globe view (owner chose CesiumJS with a 3D seabed, 2026-12-01). index.html loads this file after Cesium.js the first
 // time Globe is opened. It uses index.html's top-level state and helpers (active, byFile, style(), popup(), eventPopup(),
-// fetchGJ(), baseId, BASES, GEBCO, ESRI, CANVAS, TRACK, gibs(), gibsUrl(), modisDay(), glossify(), esc(), fmt(), NEAR,
+// fetchGJ(), baseId, BASES, GEBCO, ESRI, CANVAS, TRACK, gibs(), gibsUrl(), modisDay(), OCEAN, oceanUrls(), oceanDay(), oceanPick(), GIBS_ACK, glossify(), esc(), fmt(), NEAR,
 // FRESH, map, defaultPad()), so the globe always shows the layers that are on, in their flat-map colours, with the same
 // popups. Seabed: our own heightmap tiles (src/terrain.js -> web/terrain/), drawn with an exaggeration the visitor sets.
 // Flat map only for now: the time slider (only "Day and night" follows it here), the measuring tool and the flight's label boxes (the globe shows their dots).
@@ -188,6 +188,12 @@ window.G = (() => {
     if (l.grid) return [{ il: new C.ImageryLayer(new C.GridImageryProvider({ tilingScheme: new C.GeographicTilingScheme(), cells: 2, color: C.Color.fromCssColorString('#9fb3c8').withAlpha(.5), glowColor: C.Color.TRANSPARENT, glowWidth: 0, backgroundColor: C.Color.TRANSPARENT })) }];   // the lat / lon grid
     if (l.aid === 'arcticks') return [];   // latitude ticks on the 7th arc: flat map only (drawn across the arc on the screen)
     if (l.aid === 'night') return [{ on: () => sunlight(true), off: () => sunlight(false) }];   // Day and night: Cesium's own sunlight at the slider's time
+    if (OCEAN[l.tiles]) {   // the ocean on a day (NASA GIBS): the day from the slider or the rows' picker; days GIBS lacks draw nothing
+      const o = OCEAN[l.tiles];
+      return oceanUrls(l).map(url => { const p = new C.UrlTemplateImageryProvider({ url, maximumLevel: o.max, credit: new C.Credit(o.credit + '. ' + GIBS_ACK) });
+        p.errorEvent.addEventListener(() => {});   // a 404 (no data that day) is expected: no console line per tile
+        return { il: new C.ImageryLayer(p, { alpha: .85 }) }; });
+    }
     if (l.tiles) {   // MODIS true colour (NASA GIBS), the day and satellite from the layer's picker
       const { d, s } = gibs(); if (modisDay(s) === 'none') return [];
       return [{ il: new C.ImageryLayer(new C.UrlTemplateImageryProvider({ url: gibsUrl(s, d), maximumLevel: 9, credit: new C.Credit('MODIS imagery: NASA GIBS') }), { alpha: .95 }) }];
@@ -199,7 +205,7 @@ window.G = (() => {
     return parts;
   }
   const on = new Map();   // file -> { key, parts }
-  const keyFor = (l, lv) => l.aid === 'night' ? 'night/' + nightAt() : l.tiles ? 'tiles/' + JSON.stringify(gibs()) + modisDay(gibs().s) : lv;
+  const keyFor = (l, lv) => l.aid === 'night' ? 'night/' + nightAt() : OCEAN[l.tiles] ? 'ocean/' + oceanDay() + oceanPick().p : l.tiles ? 'tiles/' + JSON.stringify(gibs()) + modisDay(gibs().s) : lv;
   const showParts = parts => { for (const x of parts) { if (x.il) scene.globe.imageryLayers.add(x.il); if (x.ds) x.ds.show = true; if (x.on) x.on(); } };
   const hideParts = parts => { for (const x of parts) { if (x.il) scene.globe.imageryLayers.remove(x.il, true); if (x.ds) x.ds.show = false; if (x.off) x.off(); } };
   // Day and night (Map aids, owner 2026-12-07): the globe lit by the sun at the time on the slider (all dates: 00:19 UTC,

@@ -84,6 +84,26 @@
 - **Latitude along the 7th arc**: drawn in the browser on the ATSB reference arc of `layers/arc7.geojson` (no new data).
 - **Day and night**: the sun's position from the Astronomical Almanac's low-precision solar coordinates (no data file).
 
+## The ocean on a day (NASA GIBS tiles, drawn in the browser; no data copied into this repository)
+
+Both layers load NASA GIBS WMTS tiles (`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/`) for the day picked, as NASA
+serves them; a day GIBS has no data for draws nothing. Layer names, tile sets and dates checked in the GIBS capabilities
+(`1.0.0/WMTSCapabilities.xml`) on 1 January 2027. NASA asks for this acknowledgement: "We acknowledge the use of imagery
+provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information
+System (ESDIS)." Open data policy: https://www.earthdata.nasa.gov/engage/open-data-services-software-policies
+
+- **Sea surface temperature**: GIBS layer `GHRSST_L4_MUR_Sea_Surface_Temperature` (tiles `GoogleMapsCompatible_Level7`,
+  about 1.2 km a pixel), from *GHRSST Level 4 MUR Global Foundation Sea Surface Temperature Analysis v4.1*
+  (`MUR-JPL-L4-GLOB-v4.1`), NASA JPL MUR MEaSUREs project, distributed by PO.DAAC. Daily since 1 June 2002, with a few
+  missing days. Colours: GIBS colour map `GHRSST_Sea_Surface_Temperature` (°C).
+- **Wind speed over the sea**: GIBS layers `SSMI_DMSP_F16_Wind_Speed_Over_Oceans_Descending` / `_Ascending` and the same for
+  `F17` (tiles `GoogleMapsCompatible_Level6`), from *RSS SSMIS Ocean Product Grids Daily from DMSP F16 / F17 v7*
+  (`rssmif16d`, `rssmif17d`), Remote Sensing Systems, distributed by NASA GHRC DAAC; 0.25° grid, one pass a day each way
+  (Descending = local morning, Ascending = local evening). F16 is drawn over F17. GIBS has F16 from October 2003 and F17
+  from December 2006 to now, with missing days (8 March 2014: both). Rain and the gaps between passes have no value. Speed only.
+  Colours: GIBS colour map `SSMI_Wind_Speed_Over_Oceans_Ascending` (m/s; knots = m/s × 1.944).
+- Not used: AMSR2 wind (`AMSRU2_Wind_Speed_*`, GIBS ends 1 September 2025), CYGNSS (2017-2021), monthly products.
+
 ## Globe view: 3D seabed (`src/terrain.js` -> `web/terrain/`) and CesiumJS
 
 - **ETOPO 2022 v1, 15 arc-second surface elevation** (NOAA NCEI, doi:10.25921/fd45-gt74), tiles N00E075, N00E090, N00E105,

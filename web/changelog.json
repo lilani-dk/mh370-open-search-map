@@ -3,6 +3,16 @@
   "entries": [
     {
       "date": "2027-01-01",
+      "type": "layer",
+      "title": "The ocean on a day: sea temperature and wind",
+      "text": "Two new layers show the sea surface temperature and the wind speed over the sea for a day you pick, from 8 March 2014 to any day of the current search. Sea temperature is NASA JPL's daily MUR analysis (about 1 km); wind is measured by the SSMIS instruments on the DMSP F16 and F17 weather satellites (about 25 km), from their morning or evening pass, with gaps between passes and under rain. Both come as NASA GIBS imagery, exactly as NASA serves it; the colour scales are in the layer rows. The time slider sets the day while it stands on one.",
+      "layers": [
+        "sst",
+        "wind"
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "type": "feature",
       "title": "Search ship: play back its voyage",
       "text": "The search ship's whole deployment can now be played back. Open the ship's popup or its layer row and press \"Play the voyage\": the ship moves along its route from Singapore to the search zone, to Fremantle (17 to 20 December) and back, with the date and time (UTC), its reported speed and whether it is moving. A slider moves to any moment, and the speed can be 6 hours, 1 day or 4 days a second. Only the ship's reported AIS positions are used, one every 30 minutes; between them the ship is drawn on a straight line.",

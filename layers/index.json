@@ -137,6 +137,13 @@
       ]
     },
     {
+      "id": "ocean", "icon": "waves", "title": "The ocean on a day", "sub": "Sea temperature and wind from NASA satellites",
+      "layers": [
+        { "file": "ocean-sst", "key": "sst", "tiles": "sst", "title": "Sea surface temperature on a chosen day (NASA MUR)", "colour": "#fa6d00", "on": false, "note": "NASA JPL's daily sea surface temperature analysis (MUR, about 1 km), which blends many satellites with ship and buoy readings, for the day you pick: 8 March 2014, any day of the 2025-27 search or any day since June 2002. Colour scale in this row", "badge": "obs", "swatch": "raster", "doc": "SOURCES.md" },
+        { "file": "ocean-wind", "key": "wind", "tiles": "wind", "title": "Wind speed over the sea on a chosen day (SSMIS)", "colour": "#8bb7f7", "on": false, "note": "Wind speed measured by the SSMIS microwave instruments on two US weather satellites (DMSP F16 and F17), about 25 km, from one morning or evening pass on the day you pick. Empty stripes: no pass there that day, or rain. Speed only, no direction", "badge": "obs", "swatch": "raster", "doc": "SOURCES.md" }
+      ]
+    },
+    {
       "id": "aids", "title": "Map aids", "sub": "Help for reading the map", "icon": "grid",
       "layers": [
         { "file": "graticule", "key": "grid", "grid": true, "title": "Lat / lon grid", "colour": "#9fb3c8", "on": false, "note": "Graticule: lines of latitude and longitude, closer together as you zoom in, with the degrees at the edge", "badge": "none", "swatch": "grid" },

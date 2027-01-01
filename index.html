@@ -316,6 +316,16 @@ body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has
 .gpick button { border: 1px solid var(--line); background: var(--panel-solid); font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 8px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .gpick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
 .gpick .sep { width: 100%; height: 0; }
+/* The ocean on a day: the day, the pass (wind) and the colour scale in the layer row */
+.opick input[type="date"] { border: 1px solid var(--line); background: var(--panel-solid); color: var(--fg); font: 600 12px/1 Inter, system-ui, sans-serif; padding: 4px 6px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.opick input[type="date"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.olegend { width: 100%; max-width: 280px; display: grid; grid-template-columns: 1fr auto; column-gap: 6px; align-items: center; margin-top: 2px; }
+.olegend i { display: block; height: 10px; border-radius: 3px; grid-column: 1; }
+.olegend .ot { grid-column: 1; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.olegend .ou { grid-column: 2; font-size: 11px; color: var(--muted); }
+.olegend .ot b { font-weight: 500; }
+.opick .ostat { width: 100%; font-size: 11.5px; color: var(--ours); }
+.opick .ostat:empty { display: none; }
 .fspark { display: block; width: 120px; height: 20px; margin-top: 4px; }
 .feff { display: block; font-size: 11.5px; margin-top: 3px; color: var(--fg); }
 .feff.none { color: var(--faint); }
@@ -1223,9 +1233,69 @@ function modisDay(sat) {
 }
 // black stripes are orbit gaps: the satellite recorded nothing there that day, so nothing is shown (owner 2026-12-01: no filling in)
 const gibsUrl = (sat, d) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_${sat}_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;
+// The ocean on a day (owner 2027-01-01): two daily NASA GIBS products (index.json "tiles": "sst" / "wind"), one day for
+// both, from the time slider while it stands on a day, else from the layer rows' picker. Only what GIBS serves: on a day
+// without data GIBS answers 404, nothing is drawn and the row says so. Wind: F17 under F16, the same pass (morning =
+// GIBS "Descending, Local AM", evening = "Ascending, Local PM"), so a day missing on one satellite shows the other's.
+// Colour scales: sampled from the GIBS colour maps (colormaps/v1.3/GHRSST_Sea_Surface_Temperature.xml,
+// SSMI_Wind_Speed_Over_Oceans_Ascending.xml), linear in the value.
+const GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
+const GIBS_ACK = 'Imagery: <a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener">NASA GIBS</a>, part of NASA ESDIS';
+const OCEAN = {
+  sst: { tms: 'GoogleMapsCompatible_Level7', max: 7, ids: () => ['GHRSST_L4_MUR_Sea_Surface_Temperature'], credit: 'Sea temperature: NASA JPL MUR v4.1 (PO.DAAC)',
+    scale: '#2d001c 0%, #550249 6.3%, #7a0677 12.5%, #490a5e 18.8%, #1e124e 25%, #1f2e76 31.3%, #214ea1 37.5%, #2878c8 43.8%, #2ea3ef 50%, #1ba548 56.3%, #78d300 62.5%, #f8f500 68.8%, #ffaf00 75%, #fa6d00 81.3%, #e03e00 87.5%, #ab1900 93.8%, #6b0200 100%',
+    ticks: [['0', '8', '16', '24', '32+', '°C']] },
+  wind: { tms: 'GoogleMapsCompatible_Level6', max: 6, ids: p => ['F17', 'F16'].map(s => `SSMI_DMSP_${s}_Wind_Speed_Over_Oceans_${p}`), credit: 'Wind: Remote Sensing Systems SSMIS v7, DMSP F16 and F17 (NASA GHRC)',
+    scale: '#daf2e7 0%, #c9f2e8 8.3%, #baf5f3 16.7%, #a4e2f5 25%, #93c8f5 33.3%, #83a9f7 41.7%, #6f79f7 50%, #765ef7 58.3%, #8f4dfa 66.7%, #b237fa 75%, #db25fa 83.3%, #fc14ea 91.7%, #fc03a9 100%',
+    ticks: [['0', '10', '20', '30+', 'm/s'], ['0', '19', '39', '58+', 'knots']] } };
+const OCEAN_FIRST = '2014-03-08';
+const oceanPick = () => ({ d: OCEAN_FIRST, p: 'Descending', ...json('ocean', null) });
+const oceanDay = () => tNow != null ? new Date(tNow).toISOString().slice(0, 10) : oceanPick().d;
+const oceanUrls = l => { const o = OCEAN[l.tiles]; return o.ids(oceanPick().p).map(id => `${GIBS}${id}/default/${oceanDay()}/${o.tms}/{z}/{y}/{x}.png`); };
+// the row's note when GIBS had no tile at all for the day (checked once every tile of the view has answered)
+function oceanWatch(g, l) {
+  const subs = g.getLayers(), note = () => {
+    if (subs.some(t => t.isLoading()) || active.get(l.file)?.shown !== g) return;
+    const ok = subs.reduce((n, t) => n + t._ok, 0), err = subs.reduce((n, t) => n + t._err, 0);
+    $$(`.ostat[data-o="${l.tiles}"]`).forEach(s => { s.textContent = !ok && err ? `NASA GIBS has no ${l.tiles === 'sst' ? 'sea temperature' : 'wind'} data for ${oceanDay()}${l.tiles === 'wind' ? ' (this pass)' : ''}.` : ''; }); };
+  for (const t of subs) { t._ok = t._err = 0;
+    t.on('loading', () => { t._ok = t._err = 0; }).on('tileload', () => t._ok++).on('tileerror', () => t._err++).on('load', note); }
+  g._note = note;
+}
+// "Latest": the newest day both products have (GIBS DescribeDomains, the last 60 days)
+async function oceanLatest() {
+  const to = new Date().toISOString().slice(0, 10), from = new Date(Date.now() - 60 * DAY).toISOString().slice(0, 10);
+  const last = async (id, tms) => { try { const t = await (await fetch(`${GIBS}1.0.0/${id}/default/${tms}/all/${from}--${to}.xml`)).text();
+    const m = t.match(/<Domain>([^<]*)</); return m ? m[1].split(',').pop().split('/')[1].slice(0, 10) : null; } catch { return null; } };
+  const [s, ...w] = await Promise.all([last(OCEAN.sst.ids()[0], OCEAN.sst.tms), ...OCEAN.wind.ids(oceanPick().p).map(id => last(id, OCEAN.wind.tms))]);
+  const wl = w.filter(Boolean).sort().pop(), d = [s, wl].filter(Boolean).sort()[0];
+  if (!d) toastSay('NASA GIBS could not be reached'); return d || null;
+}
+async function oceanSet(ch) {
+  if (ch.d === 'latest' && !(ch.d = await oceanLatest())) return;
+  store.set('ocean', JSON.stringify({ ...oceanPick(), ...ch }));
+  // while the time slider stands on a day, a picked day moves it there (or to all dates, outside its range)
+  if (ch.d && tNow != null) setTimeAt(timeStopOfDay(ch.d));
+  else { oceanSync(); for (const [f, a] of active) if (OCEAN[a.l.tiles]) show(f); }
+  if (MODE === 'globe') G.sync();
+}
+function oceanSync() {
+  const d = oceanDay(), p = oceanPick().p;
+  $$('.opick .oday').forEach(x => { x.value = d; });
+  $$('.opick [data-od]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.od === d)));
+  $$('.opick [data-op]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.op === p)));
+  $$('.opick .ostat').forEach(x => { x.textContent = ''; });
+  for (const [, a] of active) if (a.shown && a.shown._note) a.shown._note();
+}
 async function load(l, lv) {
   if (l.grid) return GRID;   // the lat / lon grid draws itself (no file)
   if (l.aid) return AIDS[l.aid];   // the other map aids (owner 2026-12-07) read their own files
+  if (OCEAN[l.tiles]) {
+    const key = 'ocean/' + l.tiles + '/' + oceanDay() + (l.tiles === 'wind' ? '/' + oceanPick().p : '');
+    if (!cache[key]) { cache[key] = L.layerGroup(oceanUrls(l).map(u => L.tileLayer(u, { maxNativeZoom: OCEAN[l.tiles].max, opacity: .85, className: 'raster', attribution: OCEAN[l.tiles].credit })), { attribution: GIBS_ACK });   // the same credit once, however many layers
+      oceanWatch(cache[key], l); }
+    return cache[key];
+  }
   if (l.tiles) {
     const { d, s: sat } = gibs(), key = 'tiles/' + d + '/' + sat;
     if (!cache[key]) cache[key] = L.tileLayer(gibsUrl(sat, d), { maxNativeZoom: 9, maxZoom: 14, opacity: .95, className: 'raster', attribution: 'MODIS imagery: NASA GIBS (Global Imagery Browse Services)' });
@@ -1312,7 +1382,7 @@ async function show(file) {
   const a = active.get(file); if (!a) return;
   let lay; try { lay = await load(a.l, level()); } catch (e) { console.error(e); return; }
   if (active.get(file) !== a) return;
-  if (a.l.tiles && modisDay(gibs().s) === 'none') { if (a.shown) map.removeLayer(a.shown); a.shown = null; return; }   // before the first pass
+  if (a.l.tiles === 'gibs-modis' && modisDay(gibs().s) === 'none') { if (a.shown) map.removeLayer(a.shown); a.shown = null; return; }   // before the first pass
   applyTime(lay, a.l);
   if (a.shown !== lay) { if (a.shown) map.removeLayer(a.shown); a.shown = lay.addTo(map); }
 }
@@ -1326,7 +1396,8 @@ function toggle(l, on) {
 map.on('zoomend', () => { for (const f of active.keys()) show(f); });
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 // ---- the panel (redesign approved 2026-12-01): quick views, search, on-the-map chips, groups by question, badges, info drawer
-const ICON = { plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+const ICON = { waves: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
   sonar: '<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/>',
   ship: '<path d="M12 2v2"/><path d="M12 9.189V13"/><path d="M19 12V6a2 2 0 00-2-2H7a2 2 0 00-2 2v6"/><path d="M19.38 19A11.6 11.6 0 0021 13l-8.188-3.639a2 2 0 00-1.624 0L3 13.001a11.6 11.6 0 002.81 7.76"/><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
   target: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/>',
@@ -1368,7 +1439,7 @@ function refresh() {
 }
 function openInfo(l) {
   const [cls, name, what] = BADGE[l.badge] || BADGE.obs;
-  const noFile = l.grid || l.aid === 'arcticks' || l.aid === 'night';   // map aids: no badge; those without a file of their own, no download
+  const noFile = l.grid || OCEAN[l.tiles] || l.aid === 'arcticks' || l.aid === 'night';   // map aids: no badge; those without a file of their own, no download
   $('#drawerBody').innerHTML = noFile ? `<h3>${esc(l.title)}</h3><p>${esc(l.note || '')}</p>` + (l.doc ? `<div class="links"><a href="${GH + esc(l.doc)}" target="_blank" rel="noopener">How it was made ↗</a></div>` : '')
     : l.aid ? `<h3>${esc(l.title)}</h3><p>${esc(l.note || '')}</p>` + `<div class="links">${l.doc ? `<a href="${GH + esc(l.doc)}" target="_blank" rel="noopener">How it was made ↗</a>` : ''}<a href="layers/${esc(l.file)}" target="_blank" rel="noopener">Download GeoJSON ↗</a></div>` : `<h3>${esc(l.title)}<span class="lb ${cls}">${name}</span></h3><p>${esc(l.note || '')}</p><p>${esc(what)} Click any shape on the map for its own source, date and how far to trust it.</p>` +
     `<div class="links">${l.doc ? `<a href="${GH + esc(l.doc)}" target="_blank" rel="noopener">How it was made ↗</a>` : ''}<a href="layers/${esc(l.file)}" target="_blank" rel="noopener">Download GeoJSON ↗</a></div>`;
@@ -1383,7 +1454,7 @@ function rowFor(l) {
   r.innerHTML = `<svg class="lsw" viewBox="0 0 30 18" aria-hidden="true">${SWATCH(l.swatch, l.colour)}</svg><span class="lname">${esc(l.title)}${l.badge === 'none' ? '' : `<span class="lb ${cls}">${name}</span>`}${l.note ? `<span class="sub">${esc(l.note)}</span>` : ''}</span>` +
     `<button type="button" class="linfo" aria-label="About ${esc(l.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>` +
     `<span class="sw"><input type="checkbox" aria-label="${esc(l.title)}"><i></i></span>`;
-  if (l.tiles) {
+  if (l.tiles === 'gibs-modis') {
     const days = l.dates || [], cur = gibs(), pk = document.createElement('div'); pk.className = 'gpick';
     pk.innerHTML = `<span class="lab">Day (2014) and satellite: pick the clearest view</span>` + days.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === cur.d}">${+d.slice(8)} Mar</button>`).join('') +
       `<span class="sep"></span><button type="button" data-s="Terra" aria-pressed="${cur.s === 'Terra'}">Terra ~03 UTC</button><button type="button" data-s="Aqua" aria-pressed="${cur.s === 'Aqua'}">Aqua ~07 UTC</button>`;
@@ -1392,6 +1463,20 @@ function rowFor(l) {
       // while the time slider chooses the day, picking a day moves the slider to the end of that day
       if (b.dataset.d && modisDay(g.s)) { setTimeAt(timeStopOfDay(b.dataset.d)); return; }
       pickerSync(); show(l.file); if (MODE === 'globe') G.sync(); });
+    r.append(pk);
+  }
+  if (OCEAN[l.tiles]) {
+    const o = OCEAN[l.tiles], d = oceanDay(), p = oceanPick().p, pk = document.createElement('div'); pk.className = 'gpick opick';
+    pk.innerHTML = `<span class="lab">Day (UTC), shared by both ocean layers; set by the time slider while it is on a day</span>` +
+      `<input type="date" class="oday" min="2002-06-01" max="${new Date().toISOString().slice(0, 10)}" value="${d}" aria-label="Day for ${esc(l.title)}">` +
+      `<button type="button" data-od="${OCEAN_FIRST}" aria-pressed="${d === OCEAN_FIRST}">8 Mar 2014</button><button type="button" data-od="latest">Latest</button>` +
+      (l.tiles === 'wind' ? `<span class="sep"></span><button type="button" data-op="Descending" aria-pressed="${p === 'Descending'}">Morning pass</button><button type="button" data-op="Ascending" aria-pressed="${p === 'Ascending'}">Evening pass</button>` : '') +
+      `<div class="olegend" aria-hidden="true"><i style="background: linear-gradient(90deg, ${o.scale})"></i>` +
+      o.ticks.map(t => `<span class="ot">${t.slice(0, -1).map(v => `<b>${v}</b>`).join('')}</span><span class="ou">${t[t.length - 1]}</span>`).join('') + '</div>' +
+      `<span class="ostat" data-o="${l.tiles}" role="status"></span>`;
+    pk.querySelector('.oday').addEventListener('change', e => { if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) oceanSet({ d: e.target.value }); });
+    pk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      oceanSet(b.dataset.od ? { d: b.dataset.od } : { p: b.dataset.op }); });
     r.append(pk);
   }
   glossify(r.querySelector('.lname .sub'));   // a "?" after known terms in the note
@@ -1546,7 +1631,7 @@ const tLabel = i => { if (i >= TALL) return 'all dates'; const s = STOPS[i], d =
   const day = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   return s.hour ? `${day}, ${String(d.getUTCHours()).padStart(2, '0')}:00 UTC` : day; };
 const timeStopOfDay = d => { const i = STOPS.findIndex(s => !s.hour && new Date(s.t).toISOString().slice(0, 10) === d); return i < 0 ? TALL : i; };
-function pickerSync() { const g = gibs(); $$('.gpick [data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === g.d)); $$('.gpick [data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === g.s)); }
+function pickerSync() { const g = gibs(); $$('.gpick [data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === g.d)); $$('.gpick [data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === g.s)); oceanSync(); }
 function timeNote() {
   let hidden = 0, react = 0;
   for (const [f, a] of active) { if (a.l.tiles) { if (tNow != null) react++; continue; } if (!a.shown) continue; const [h, n] = applyTime(a.shown, a.l); hidden += h; if (n) react++; }
@@ -2261,7 +2346,7 @@ const loadGlobe = () => globeLoad ||= (async () => {
   await Promise.all([
     addTag('link', { rel: 'stylesheet', href: CESIUM + 'Widgets/CesiumWidget/CesiumWidget.css', integrity: 'sha384-8Ks1t6G4x11950+T9lShhZ+d7qPxFg7sKXBwCy2LkRyHdWx4yD09qB3IiwGexpvZ', crossOrigin: 'anonymous' }),
     addTag('script', { src: CESIUM + 'Cesium.js', integrity: 'sha384-MsL9BLNAnIOaKqfaH6xNODs0FmBa4Ol8wwzL5MJ+w3w+63xjOHH0MD8x1uZoKlZg', crossOrigin: 'anonymous' })]);
-  await addTag('script', { src: 'globe.js?v=1' });
+  await addTag('script', { src: 'globe.js?v=2' });
   await addTag('script', { src: 'space.js?v=2' });   // the animated space behind the globe (owner 2026-12-01)
 })().catch(e => { globeLoad = null; throw e; });
 const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
