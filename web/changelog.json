@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2027-01-01",
+      "type": "feature",
+      "title": "Print the map on A4, and measure an area",
+      "text": "The new print button (under share and embed) prints the flat map as you see it on an A4 page, landscape or portrait, through your browser's print dialog: the same place and zoom with a title line and the date, a scale bar, the legend of the layers that are on, the data credits and a link back to the view. The measuring tool (the ruler) can now also close the shape: switch on \"Close the shape\" and it adds the leg back to the first point and shows the area inside, in km² and NM². Both tools work on the flat map only."
+    },
+    {
+      "date": "2027-01-01",
       "type": "layer",
       "title": "The ocean on a day: sea temperature and wind",
       "text": "Two new layers show the sea surface temperature and the wind speed over the sea for a day you pick, from 8 March 2014 to any day of the current search. Sea temperature is NASA JPL's daily MUR analysis (about 1 km); wind is measured by the SSMIS instruments on the DMSP F16 and F17 weather satellites (about 25 km), from their morning or evening pass, with gaps between passes and under rain. Both come as NASA GIBS imagery, exactly as NASA serves it; the colour scales are in the layer rows. The time slider sets the day while it stands on one.",

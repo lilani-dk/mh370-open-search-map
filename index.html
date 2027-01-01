@@ -214,7 +214,7 @@ h1 { grid-column: 1; margin: 0; font-size: 20px; font-weight: 700; letter-spacin
 #dc > a:focus-visible, .dcx:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 .dcx { flex: none; align-self: flex-start; width: 26px; height: 26px; margin: 5px 5px 0 2px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #fff; opacity: .8; cursor: pointer; }
 .dcx svg { width: 14px; height: 14px; } .dcx:hover { opacity: 1; background: rgba(255,255,255,.18); }
-body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has(#ecard:not([hidden])) #dc, body.asking #dc, body.touring #dc, .embed #dc { display: none; }
+body:has(#mcard:not([hidden])) #dc, body:has(#dcard:not([hidden])) #dc, body:has(#ecard:not([hidden])) #dc, body:has(#pcard:not([hidden])) #dc, body.asking #dc, body.touring #dc, .embed #dc { display: none; }
 @media (max-width: 720px) { #dc { top: calc(var(--navh, 0px) + 70px); left: max(12px, env(safe-area-inset-left)); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: auto; }
   #dc > a > div > span { display: none; } }
 /* Support box and dialog (owner 2026-12-01): yellow on both themes, dark text for contrast */
@@ -457,6 +457,8 @@ body.shipplay .leaflet-marker-icon.ship:not(.play) { opacity: .4; }
 .mtotal { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
 .mtotal b { font: 600 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
 .mbtns { display: flex; gap: 6px; margin-top: 10px; }
+.marea { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 12.5px; cursor: pointer; }
+.mtarea { margin-top: 4px; padding-top: 0; border-top: 0; }
 /* drawing tool (owner 2026-12-02) */
 #dcard { position: fixed; z-index: 1000; top: calc(var(--navh, 0px) + 16px); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 292px; padding: 10px 12px 12px 14px; }
 .dtools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border-radius: 11px; background: var(--hover); margin: 4px 0 10px; }
@@ -579,9 +581,36 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(var(--navw, 0px
 /* embed code card, under the map buttons like the measuring card */
 #ecard { position: fixed; z-index: 1001; top: calc(var(--navh, 0px) + 16px); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 320px; padding: 10px 12px 12px 14px; }
 #eCode { width: 100%; resize: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--hover); color: var(--fg); font: 500 12px/1.4 var(--mono); }
+/* print on A4 (owner 2027-01-01): body.printing gives the map its size on paper (set in px by prep()) a moment before
+   the print dialog opens; on paper only the title line, the map and the footer show, in black on white */
+#pcard { position: fixed; z-index: 1001; top: calc(var(--navh, 0px) + 16px); right: calc(max(16px, env(safe-area-inset-right)) + 58px); width: 290px; padding: 10px 12px 12px 14px; }
+#pcard .seg { margin: 4px 0 8px; }
+#phead, #pfoot { display: none; }
+body.printing #map { inset: auto; left: 0; top: var(--pth); width: var(--pw); height: var(--pmh); }
+body.pquick #map { width: var(--psw); height: var(--psh); transform: scale(var(--pk)); transform-origin: 0 0; }
+body.printing #phead, body.printing #pfoot { display: block; position: absolute; left: 0; width: var(--pw); background: #fff; color: #000; font: 9pt/1.35 Inter, system-ui, sans-serif; visibility: hidden; }
+body.printing #phead { top: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 2mm; }
+body.printing #pfoot { top: calc(var(--pth) + var(--pmh)); padding-top: 2mm; }
+#phead b { font-size: 13pt; } #phead span { color: #333; }
+#pfoot .prow { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; }
+#pfoot .pleg { display: flex; flex-wrap: wrap; gap: 1mm 4mm; font-size: 8pt; }
+#pfoot .pleg span { display: inline-flex; align-items: center; gap: 1.5mm; } #pfoot .pleg svg { width: 7mm; height: 4.2mm; flex: none; }
+#pfoot .pleg .olegend { display: inline-grid; width: 30mm; margin: 0; } #pfoot .pleg .olegend .ot, #pfoot .pleg .olegend .ou { color: #333; font-size: 6.5pt; }
+#pfoot .pscale .leaflet-control-scale-line { border: 1.5px solid #000; border-top: 0; color: #000; background: none; font-size: 7.5pt; line-height: 1.2; padding: 0 3px; white-space: nowrap; }
+#pfoot .pcred { margin-top: 1.5mm; font-size: 7pt; color: #222; } #pfoot .pcred a { color: #222; text-decoration: none; }
+#pfoot .purl { margin-top: 1mm; font: 7pt/1.3 var(--mono); color: #000; word-break: break-all; }
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  html, body { height: auto; overflow: visible; background: #fff; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.printing > :not(#map):not(#phead):not(#pfoot) { display: none !important; }
+  body.printing #phead, body.printing #pfoot { visibility: visible; }
+  body.printing #map { position: absolute; }
+  body.printing #map .leaflet-control-container, body.printing #map .leaflet-popup-pane { display: none; }
+}
 /* embed mode (?embed): no panel, no time bar, no share; a link to the full map instead */
 #fullLink { display: none; }
-.embed #panel, .embed #openPanel, .embed #tbar, .embed #share, .embed #embed, .embed #tourAsk, .embed #tour, .embed #ecard { display: none !important; }
+.embed #panel, .embed #openPanel, .embed #tbar, .embed #share, .embed #embed, .embed #printBtn, .embed #pcard, .embed #tourAsk, .embed #tour, .embed #ecard { display: none !important; }
 .embed #fullLink { display: block; position: fixed; z-index: 1000; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); padding: 8px 12px; border-radius: 10px;
   font-size: 13px; font-weight: 600; color: var(--fg); text-decoration: none; }
 .embed #fullLink:hover { color: var(--accent); }
@@ -605,7 +634,8 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(var(--navw, 0px
   #tourAsk, #tour, body.panel-closed #tourAsk, body.panel-closed #tour { left: 16px; right: 70px; width: auto; transform: none; }
   #tour { max-height: 52vh; overflow-y: auto; }
   body.touring #tbar, body.touring #tourAsk, body.asking #tbar { display: none; }
-  #ecard { top: auto; bottom: calc(92px + var(--navb, 0px)); left: 16px; right: 16px; width: auto; }
+  #ecard, #pcard { top: auto; bottom: calc(92px + var(--navb, 0px)); left: 16px; right: 16px; width: auto; }
+  #pcard { right: 70px; }   /* clear of its own button at the foot of the map buttons */
   .msegs { max-height: 72px; }
   body.measuring #br { display: none; }
 }
@@ -629,7 +659,7 @@ body.panel-closed #tourAsk, body.panel-closed #tour { left: calc(var(--navw, 0px
 #globe { position: fixed; inset: 0 0 var(--navb, 0px) 0; background: #02030a; display: none; }
 body.globe #globe { display: block; }
 body.globe #map { visibility: hidden; }
-body.globe #tbar, body.globe #spbar, body.globe .mtool, body.globe #mcard, body.globe #dcard, body.globe #br .leaflet-control-scale { display: none !important; }
+body.globe #tbar, body.globe #spbar, body.globe .mtool, body.globe #mcard, body.globe #dcard, body.globe #printBtn, body.globe #pcard, body.globe #br .leaflet-control-scale { display: none !important; }
 body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
 #globe .cesium-widget-credits { left: auto; right: 0; bottom: 0; padding: 2px 8px; border-radius: 8px 0 0 0; background: var(--panel); color: var(--muted); text-shadow: none;
   font-size: 10.5px; line-height: 1.5; backdrop-filter: blur(8px); max-width: calc(100vw - 16px); }
@@ -760,14 +790,17 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   <div class="card">
     <button class="iconbtn" id="share" data-tip="Copy a link to this view" aria-label="Copy a link to this view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
     <button class="iconbtn" id="embed" data-tip="Embed this map" aria-label="Embed this map on a website" aria-expanded="false" aria-controls="ecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button>
+    <button class="iconbtn" id="printBtn" data-tip="Print on A4" aria-label="Print this view on A4" aria-expanded="false" aria-controls="pcard"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button>
   </div>
 </div>
 <!-- measuring tool (owner-approved 2026-12-01): great-circle distances in km and NM -->
 <section id="mcard" class="card" aria-label="Measure distance" hidden>
   <div class="mhead"><b>Measure distance</b><button type="button" class="iconbtn" id="mX" aria-label="Close the measuring tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <p class="mhint" id="mHint" aria-live="polite"></p>
+  <label class="marea"><span>Close the shape (area)</span><span class="sw"><input type="checkbox" id="mArea"><i></i></span></label>
   <ol class="msegs" id="mSegs" aria-label="Segments"></ol>
   <div class="mtotal"><span>Total</span><b id="mTotal">0 km · 0 NM</b></div>
+  <div class="mtotal mtarea" id="mAreaRow" hidden><span>Area</span><b id="mAreaV"></b></div>
   <div class="mbtns"><button type="button" id="mUndo">Undo point</button><button type="button" id="mClear">Clear</button><button type="button" id="mDone">Done</button></div>
 </section>
 <section id="dcard" class="card" aria-label="Draw and mark" hidden>
@@ -798,6 +831,15 @@ body:not(.globe) #gbar, body:not(.globe) #tilt { display: none !important; }
   <textarea id="eCode" readonly rows="4" aria-label="Embed code" spellcheck="false"></textarea>
   <div class="mbtns"><button type="button" id="eCopy">Copy code</button></div>
 </section>
+<!-- print on A4 (owner 2027-01-01): the map view with a title, scale, legend, credits and link; the browser's print dialog -->
+<section id="pcard" class="card" aria-labelledby="pT" hidden>
+  <div class="mhead"><b id="pT">Print on A4</b><button type="button" class="iconbtn" id="pX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="seg" id="pOrient" role="group" aria-label="Paper"><button type="button" data-o="landscape" aria-pressed="true">Landscape</button><button type="button" data-o="portrait" aria-pressed="false">Portrait</button></div>
+  <p class="mhint">Prints this place and zoom with the layers that are on, a scale bar, the legend, the credits and a link back to this view.</p>
+  <div class="mbtns"><button type="button" id="pGo" class="primary">Print</button></div>
+</section>
+<div id="phead" aria-hidden="true"></div>
+<div id="pfoot" aria-hidden="true"></div>
 <!-- in an embed: a link to the full map -->
 <a id="fullLink" class="card" href="./" target="_blank" rel="noopener">Open the full map ↗</a>
 <!-- guided tour (owner-approved 2026-12-01): a first-visit offer and the tour card -->
@@ -1790,10 +1832,10 @@ const fmtKm = km => `${km.toLocaleString('en', { minimumFractionDigits: 1, maxim
 // ---- Labels of the map aids (owner 2026-12-07): an aid's labels (the grid's degrees, depths, latitudes on the arc, names)
 // are kept apart from each other and clear of the floating cards and buttons over the map (the page nav, the panel or its
 // open button, the map buttons, the time bar, the cards of the tools). Boxes in map-container pixels: [left, top, right, bottom].
-const AID_OBST = '.tnav-card, #panel:not(.closed), #openPanel, .ctl, #br, #tbar, #gbar, #busy, #toast, #mcard, #dcard, #ecard, #dc, #tourAsk, #tour, .leaflet-control-attribution';
+const AID_OBST = '.tnav-card, #panel:not(.closed), #openPanel, .ctl, #br, #tbar, #gbar, #busy, #toast, #mcard, #dcard, #ecard, #pcard, #dc, #tourAsk, #tour, .leaflet-control-attribution';
 function aidRoom(m) {
   const c = m.getContainer().getBoundingClientRect(), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
-  const obs = $$(AID_OBST).filter(e => !e.closest('[hidden]')).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height)
+  const obs = document.body.classList.contains('printing') ? [] : $$(AID_OBST).filter(e => !e.closest('[hidden]')).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height)
     .map(r => [r.left - c.left - 4, r.top - c.top - 4, r.right - c.left + 4, r.bottom - c.top + 4]);
   const taken = [];
   return { take(b) { if (b[0] < 2 || b[1] < 2 || b[2] > c.width - 2 || b[3] > c.height - 2 || obs.some(o => hit(b, o)) || taken.some(o => hit(b, o))) return false; taken.push(b); return true; } };
@@ -2026,23 +2068,31 @@ map.on('moveend resize mh370base', aidsDraw);
 map.createPane('measure').style.zIndex = 640;
 function measureDraw() {
   const m = meas; m.group.clearLayers();
-  const segs = m.pts.slice(1).map((p, i) => gcKm(m.pts[i], p)), total = segs.reduce((a, b) => a + b, 0);
-  m.pts.slice(1).forEach((p, i) => { const line = gcLine(m.pts[i], p);
+  // closed (owner 2027-01-01): the leg back to the first point counts too, and the area inside the great-circle legs is shown
+  const closed = m.area && m.pts.length > 2, ring = closed ? [...m.pts, m.pts[0]] : m.pts;
+  const segs = ring.slice(1).map((p, i) => gcKm(ring[i], p)), total = segs.reduce((a, b) => a + b, 0);
+  const edge = closed ? ring.slice(1).flatMap((p, i) => gcLine(ring[i], p)) : null, area = closed ? areaKm2(edge.slice(0, -1)) : 0;
+  if (closed) { L.polygon(edge, { pane: 'measure', interactive: false, stroke: false, fillColor: '#ff2d6f', fillOpacity: .14 }).addTo(m.group);
+    L.marker(L.polygon(m.pts).getBounds().getCenter(), { pane: 'measure', interactive: false, keyboard: false,
+      icon: L.divIcon({ className: 'mlab', html: `<span>${area.toLocaleString('en', { maximumFractionDigits: area < 100 ? 1 : 0 })} km²</span>`, iconSize: null }) }).addTo(m.group); }
+  ring.slice(1).forEach((p, i) => { const line = gcLine(ring[i], p);
     L.polyline(line, { pane: 'measure', interactive: false, color: '#fff', weight: 6, opacity: .85 }).addTo(m.group);
     L.polyline(line, { pane: 'measure', interactive: false, color: '#ff2d6f', weight: 3 }).addTo(m.group);
     L.marker(line[Math.floor(line.length / 2)], { pane: 'measure', interactive: false, keyboard: false,
       icon: L.divIcon({ className: 'mlab', html: `<span>${segs[i].toLocaleString('en', { maximumFractionDigits: segs[i] < 100 ? 1 : 0 })} km</span>`, iconSize: null }) }).addTo(m.group); });
   m.pts.forEach((p, i) => L.circleMarker(p, { pane: 'measure', interactive: false, radius: i === 0 ? 6 : 5, color: '#fff', weight: 2, fillColor: '#ff2d6f', fillOpacity: 1 }).addTo(m.group));
   m.live = null;
-  $('#mSegs').innerHTML = segs.map((s, i) => `<li><span>${i + 1}.</span><span>${fmtKm(s)}</span></li>`).join('');
+  $('#mSegs').innerHTML = segs.map((s, i) => `<li><span>${i + 1}.${closed && i === segs.length - 1 ? ' to start' : ''}</span><span>${fmtKm(s)}</span></li>`).join('');
+  $('#mAreaRow').hidden = !closed; $('#mAreaV').textContent = closed ? fmtA(area) : '';
   $('#mTotal').textContent = fmtKm(total); $('#mTotal').dataset.km = total.toFixed(3);
   $('#mUndo').disabled = !m.pts.length || m.done; $('#mClear').disabled = !m.pts.length; $('#mDone').disabled = m.done;
   $('#mHint').textContent = m.done ? 'Finished. Press the ruler to measure again, or × to remove the line.'
+    : m.area && m.pts.length && m.pts.length < 3 ? 'Click to add points; the area shows from 3 points. Esc or Done ends.'
     : m.pts.length ? 'Click to add the next point. Esc or Done ends.' : 'Click the map to add points (Enter adds the map centre). Esc or Done ends.';
 }
 function measureStart() {
   measureEnd(true); map.closePopup(); unhot();
-  meas = { pts: [], group: L.layerGroup().addTo(map), done: false, live: null };
+  meas = { pts: [], group: L.layerGroup().addTo(map), done: false, live: null, area: $('#mArea').checked };
   $('#map').classList.add('measuring'); document.body.classList.add('measuring'); map.doubleClickZoom.disable();
   $('#mcard').hidden = false; $('#measure').setAttribute('aria-pressed', 'true');
   if (matchMedia('(max-width: 720px)').matches) openP(false);
@@ -2060,6 +2110,7 @@ function measureEnd(quiet) {
 const measureAdd = ll => { meas.pts.push(L.latLng(ll.lat, ll.lng)); measureDraw(); };
 $('#measure').onclick = () => measuring() ? measureFinish() : measureStart();
 $('#mX').onclick = () => measureEnd();
+$('#mArea').onchange = e => { if (meas) { meas.area = e.target.checked; measureDraw(); } };
 $('#mDone').onclick = () => measureFinish();
 $('#mClear').onclick = () => { if (!meas) return; meas.pts = []; if (meas.liveLine) meas.liveLine.remove(); if (meas.done) measureStart(); else measureDraw(); };
 $('#mUndo').onclick = () => { if (measuring() && meas.pts.length) { meas.pts.pop(); if (meas.liveLine) meas.liveLine.remove(); measureDraw(); } };
@@ -2331,6 +2382,75 @@ if (EMBED) openP(false);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) { show(false); btn.focus(); } });
   map.on('moveend', () => { if (!card.hidden) $('#eCode').value = code(); });
   document.addEventListener('globemove', () => { if (!card.hidden) $('#eCode').value = code(); });
+}
+
+// ---- Print on A4 (owner 2027-01-01): the flat map's view through the browser's print dialog, landscape or portrait. Before
+// the dialog the map gets its size on paper (body.printing, in CSS px at 96 per inch, so the scale bar stays true), keeps
+// its zoom and centres on the middle of the part the panel did not cover; the title line and the footer (legend, scale,
+// credits, link) are filled in; the dialog opens once the new tiles have loaded. Afterwards everything goes back.
+{
+  const card = $('#pcard'), btn = $('#printBtn'), MM = 96 / 25.4, A4 = { landscape: [297, 210], portrait: [210, 297] }, MARGIN = 10;
+  const page = document.head.appendChild(document.createElement('style'));
+  let orient = 'landscape', was = null;
+  const showCard = on => { card.hidden = !on; btn.setAttribute('aria-expanded', String(on)); btn.setAttribute('aria-pressed', String(on)); if (on) $('#pGo').focus(); };
+  const setOrient = o => { orient = o; $$('#pOrient button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.o === o)));
+    page.textContent = `@media print { @page { size: A4 ${o}; margin: ${MARGIN}mm; } }`; };
+  function foot() {
+    const on = ALL.filter(l => active.has(l.file)), leg = on.map(l => { const ol = rowsOf[l.file]?.[0]?.closest('.lrow')?.querySelector('.olegend');
+      return `<span><svg viewBox="0 0 30 18">${SWATCH(l.swatch, l.colour)}</svg>${esc(l.title)}${ol ? ol.outerHTML : ''}</span>`; });
+    if (meas && meas.pts.length > 1) leg.push(`<span>Measured: ${esc($('#mTotal').textContent)}${$('#mAreaRow').hidden ? '' : ', area ' + esc($('#mAreaV').textContent)}</span>`);
+    $('#pfoot').innerHTML = `<div class="prow"><div class="pleg">${leg.join('')}</div><div class="pscale"></div></div>` +
+      `<div class="pcred">${map.attributionControl.getContainer().innerHTML}</div><div class="purl">${esc(was.url)}</div>`;
+    const b = BASES.find(x => x.id === baseId);
+    $('#phead').innerHTML = `<b>MH370 Open Search Map</b><span>${b ? esc(b.name) + ' · ' : ''}${esc($('#tbLabel').textContent)} · ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>`;
+  }
+  // quick (the browser's own Print, which prints at once): the map is not touched, only scaled down to the page as it is on screen
+  function prep(quick) {
+    if (was || MODE !== 'flat') return false;
+    const box = map.getContainer(), p = $('#panel'), phone = matchMedia('(max-width: 720px)').matches;
+    const left = !phone && !EMBED && !p.classList.contains('closed') ? Math.max(0, p.getBoundingClientRect().right) : 0;
+    const sw = box.clientWidth, sh = box.clientHeight, mid = map.containerPointToLatLng(L.point((left + sw) / 2, sh / 2));
+    was = { center: map.getCenter(), zoom: map.getZoom(), url: location.origin + location.pathname + hashNow(), quick };
+    map.closePopup(); unhot(); foot();
+    const [pw, ph] = A4[orient], w = Math.floor((pw - 2 * MARGIN) * MM), h = Math.floor((ph - 2 * MARGIN) * MM) - 6, st = document.body.style;
+    st.setProperty('--pw', w + 'px'); st.setProperty('--pth', '0px'); st.setProperty('--pmh', '100px'); document.body.classList.add('printing');
+    const th = $('#phead').offsetHeight, fh = $('#pfoot').offsetHeight + 24;   // 24: room for the scale bar
+    const sc = () => { const e = $('#br .leaflet-control-scale'); $('#pfoot .pscale').innerHTML = e ? e.innerHTML : ''; };
+    st.setProperty('--pth', th + 'px');
+    if (quick) { const k = Math.min(w / sw, (h - th - fh) / sh);
+      st.setProperty('--psw', sw + 'px'); st.setProperty('--psh', sh + 'px'); st.setProperty('--pk', k); st.setProperty('--pmh', Math.floor(sh * k) + 'px');
+      document.body.classList.add('pquick'); sc(); const line = $('#pfoot .leaflet-control-scale-line'); if (line) line.style.width = Math.round(parseFloat(line.style.width) * k) + 'px';
+      return true; }
+    st.setProperty('--pmh', Math.max(200, h - th - fh) + 'px');
+    // a pan, not setView: the tiles already on screen stay (setView would load them all again)
+    map.invalidateSize({ pan: false }); map.panBy(map.latLngToContainerPoint(mid).subtract(map.getSize().divideBy(2)), { animate: false }); sc();
+    return true;
+  }
+  function restore() {
+    if (!was) return; const v = was; was = null;
+    document.body.classList.remove('printing', 'pquick'); ['--pw', '--pth', '--pmh', '--psw', '--psh', '--pk'].forEach(k => document.body.style.removeProperty(k));
+    if (!v.quick) { map.invalidateSize({ pan: false }); map.setView(v.center, v.zoom, { animate: false }); }
+  }
+  const tilesBusy = () => { let b = [...map.getContainer().querySelectorAll('img.leaflet-tile')].some(i => !i.complete);
+    map.eachLayer(l => { if (l instanceof L.GridLayer && (l.isLoading ? l.isLoading() : l._loading)) b = true; }); return b; };
+  btn.onclick = () => showCard(card.hidden);
+  $('#pX').onclick = () => { showCard(false); btn.focus(); };
+  $('#pOrient').onclick = e => { const b = e.target.closest('[data-o]'); if (b) setOrient(b.dataset.o); };
+  async function go() {
+    if (!prep(false)) return;
+    busy.textContent = 'Preparing the print'; busy.hidden = false;
+    const t0 = performance.now(); do await new Promise(r => setTimeout(r, 150)); while (tilesBusy() && performance.now() - t0 < 8000);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // the canvases redraw
+    busy.textContent = 'Loading layer'; busy.hidden = !pending;
+    window.print();
+  }
+  $('#pGo').onclick = () => { showCard(false); go(); };
+  // Ctrl+P / Cmd+P takes the same way, so the new tiles load first (the browser's menu still prints through beforeprint)
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'p' && MODE === 'flat' && !was) { e.preventDefault(); go(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) { showCard(false); btn.focus(); } });
+  addEventListener('beforeprint', () => prep(true));
+  addEventListener('afterprint', restore);
+  setOrient('landscape');
 }
 
 // ---- Globe view (owner chose CesiumJS with a 3D seabed, 2026-12-01). Flat stays the default. CesiumJS (Apache 2.0) comes
