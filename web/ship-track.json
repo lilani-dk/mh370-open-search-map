@@ -2,7 +2,7 @@
  "about": "Timed positions of the search ship for the map's ship playback, made by src/gfw-live.js from the same positions as the route in layers/oi-ship-live.geojson. Rows: [unix time in minutes, lon, lat, AIS speed in knots or null]; a leg drawn around land has a 5th item, its points between the two positions.",
  "source": "MH370-CAPTION, Armada tracking: https://www.mh370-caption.net/index.php/armada-tracking/ (data file https://trise5631.github.io/tracking.js); Global Fishing Watch AIS only in hours CAPTION does not cover",
  "from": "2026-11-21",
- "fetched": "2027-01-01",
+ "fetched": "2027-01-02",
  "licence": "AIS data: Global Fishing Watch (globalfishingwatch.org), non-commercial use with attribution; this layer CC BY 4.0",
  "tracks": {
   "ARMADA 86 05": [
@@ -1974,7 +1974,9 @@
    [29980560,99.682,-33.642,10.3],
    [29980590,99.783,-33.633,10.2],
    [29980620,99.885,-33.623,10.2],
-   [29980650,99.985,-33.612,10.1]
+   [29980650,99.985,-33.612,10.1],
+   [29980680,100.083,-33.6,9.8],
+   [29980710,100.184,-33.588,10.2]
   ]
  }
 }
